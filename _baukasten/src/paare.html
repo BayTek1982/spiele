@@ -1,0 +1,151 @@
+@title=Bilder-Paare
+@folder=bilder-paare
+@acc=#ff5c8a
+@ink=#ffffff
+@emoji=🃏
+@h1=Bilder-<b>Paare</b>
+<!--css-->
+.setup .seatrow{display:flex;gap:8px;margin-bottom:8px}
+.setup input{flex:1;min-width:0;font:inherit;font-weight:700;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.players{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pchip{flex:1;min-width:80px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px;text-align:center}
+.pchip.cur{border-color:var(--acc);box-shadow:0 0 16px -4px var(--acc)}
+.pchip b{display:block;font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--acc)}
+#status{text-align:center;font-weight:900;font-size:16px;min-height:24px;margin:2px 0 10px}
+#grid{display:grid;gap:8px;margin:0 auto;width:min(94vw,var(--gw,480px))}
+.mc{aspect-ratio:3/4;perspective:600px;cursor:pointer}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in,.mc.done .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.mc .b{background:linear-gradient(135deg,var(--acc),#7b5cff);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+.mc .b::after{content:"?";font-family:'JetBrains Mono',monospace;font-weight:800;color:rgba(255,255,255,.75);font-size:clamp(18px,5vw,28px)}
+.mc .f{background:var(--card);border:2px solid var(--line);transform:rotateY(180deg);font-size:clamp(26px,8.5vw,46px)}
+.mc.done .f{border-color:var(--acc);animation:matched .5s}
+.mc.done{cursor:default}
+@keyframes matched{40%{transform:rotateY(180deg) scale(1.12)}}
+<!--/css-->
+<!--body-->
+  <section id="setup" class="setup">
+    <div class="card opts">
+      <div><div class="lbl">Modus</div><div class="seg" id="modeSeg"><button data-v="solo">🙋 Allein</button><button data-v="cpu">🤖 Computer</button><button data-v="fam">👥 Familie</button></div></div>
+      <div id="namesBox"><div class="lbl">Namen</div><div id="names"></div></div>
+      <div id="lvlBox"><div class="lbl">Gedächtnis vom Computer</div><div class="seg" id="lvlSeg"><button data-v="1">Vergesslich</button><button data-v="2">Gut</button><button data-v="3">Super</button></div></div>
+      <div><div class="lbl">Karten</div><div class="seg" id="sizeSeg"><button data-v="12">12</button><button data-v="16">16</button><button data-v="20">20</button><button data-v="30">30</button></div></div>
+      <div><div class="lbl">Bilder</div><div class="seg" id="themeSeg"><button data-v="tiere">🐶 Tiere</button><button data-v="essen">🍕 Essen</button><button data-v="fahr">🚗 Fahrzeuge</button><button data-v="sport">⚽ Sport</button></div></div>
+    </div>
+    <div class="row"><button class="primary" id="btnStart">Spiel starten</button></div>
+    <div class="note" id="best"></div>
+  </section>
+  <section id="game" class="hidden">
+    <div class="players" id="players"></div>
+    <div id="status"></div>
+    <div id="grid"></div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="small" id="btnMenu">‹ Menü</button><button class="small primary" id="btnAgain">Nochmal</button></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🃏 So spielst du Bilder-Paare</h2>
+<h3>Ziel</h3><p>Finde alle <b>Paare</b> – also zwei gleiche Bilder.</p>
+<h3>So geht's</h3><ol><li>Tippe eine Karte an – sie dreht sich um.</li><li>Tippe eine zweite Karte an.</li><li><b>Gleiches Bild?</b> Super, das Paar gehört dir und du darfst <b>nochmal</b>.</li><li><b>Verschieden?</b> Die Karten drehen sich wieder um und der Nächste ist dran.</li><li>Merk dir gut, wo welches Bild liegt!</li></ol>
+<h3>Spielarten</h3><ul><li><b>Allein:</b> Schaffst du es mit möglichst wenigen Zügen? Dein Rekord wird gespeichert.</li><li><b>Computer:</b> Spiel gegen den Computer. „Vergesslich“ ist leicht, „Super“ hat ein sehr gutes Gedächtnis.</li><li><b>Familie:</b> 2 bis 4 Spieler am selben Handy – wer am Ende die meisten Paare hat, gewinnt.</li></ul>
+<div class="tip">💡 Tipp: Für Kleine erst mit 12 Karten anfangen, Profis nehmen 30.</div>`;
+const THEMES={tiere:'🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🐔🐧🐢🐙🦋',essen:'🍕🍔🍟🌭🍿🥨🧀🍎🍌🍇🍓🍉🍒🥕🌽🍩🍪🎂🍦🥐',fahr:'🚗🚕🚌🚑🚒🚓🚜🏎️🛵🚲🚂🚁✈️🚀⛵🚤🛴🚚🛺🚠',sport:'⚽🏀🏈⚾🎾🏐🏉🎱🏓🏸🥊⛳🏒🎳🥏🏹⛷️🏊🚴🤸'};
+const split=s=>(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter('de',{granularity:'grapheme'}).segment(s)].map(x=>x.segment):Array.from(s.replace(/\uFE0F/g,''));
+let cfg=KIT.get('paare-cfg',{mode:'solo',names:['','','',''],lvl:2,size:16,theme:'tiere'});
+let cards,players,cur,open=[],busy=false,moves=0,t0=0,memory=new Map(),found=0,timerI=null;
+function seg(id,val){$$('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(val)));}
+function renderSetup(){
+  seg('modeSeg',cfg.mode);seg('lvlSeg',cfg.lvl);seg('sizeSeg',cfg.size);seg('themeSeg',cfg.theme);
+  $('#lvlBox').classList.toggle('hidden',cfg.mode!=='cpu');
+  const n=cfg.mode==='fam'?4:1;let h='';for(let i=0;i<n;i++)h+=`<div class="seatrow"><input data-i="${i}" maxlength="12" placeholder="${cfg.mode==='fam'?'Spieler '+(i+1)+(i>=2?' (optional)':''):'Dein Name'}" value="${esc(cfg.names[i]||'')}"></div>`;
+  $('#names').innerHTML=h;
+  const b=KIT.get('paare-best-'+cfg.size,null);$('#best').textContent=b?`Allein-Rekord bei ${cfg.size} Karten: ${b} Züge`:'';
+}
+for(const [id,key,num] of [['modeSeg','mode',0],['lvlSeg','lvl',1],['sizeSeg','size',1],['themeSeg','theme',0]])
+  $('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg[key]=num?+b.dataset.v:b.dataset.v;KIT.set('paare-cfg',cfg);renderSetup();};
+$('#names').oninput=e=>{cfg.names[+e.target.dataset.i]=e.target.value.trim();KIT.set('paare-cfg',cfg);};
+$('#btnStart').onclick=start;$('#btnAgain').onclick=start;
+$('#btnMenu').onclick=()=>{clearInterval(timerI);$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');renderSetup();};
+function start(){
+  if(cfg.mode==='solo')players=[{n:cfg.names[0]||'Du',s:0}];
+  else if(cfg.mode==='cpu')players=[{n:cfg.names[0]||'Du',s:0},{n:'Computer',s:0,cpu:true}];
+  else{players=cfg.names.map((n,i)=>({n,s:0})).filter((p,i)=>i<2||p.n);players.forEach((p,i)=>p.n=p.n||'Spieler '+(i+1));}
+  const pics=split(THEMES[cfg.theme]).sort(()=>Math.random()-.5).slice(0,cfg.size/2);
+  cards=[...pics,...pics].map(e=>({e})).sort(()=>Math.random()-.5);
+  cur=0;open=[];busy=false;moves=0;found=0;memory=new Map();t0=Date.now();
+  const cols=cfg.size===12?4:cfg.size===16?4:cfg.size===20?5:6;
+  $('#grid').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('#grid').style.setProperty('--gw',(cols*92)+'px');
+  $('#grid').innerHTML=cards.map((c,i)=>`<div class="mc" data-i="${i}"><div class="in"><div class="b"></div><div class="f">${c.e}</div></div></div>`).join('');
+  $('#setup').classList.add('hidden');$('#game').classList.remove('hidden');
+  clearInterval(timerI);if(cfg.mode==='solo')timerI=setInterval(status,1000);
+  renderPlayers();status();
+}
+function renderPlayers(){
+  if(cfg.mode==='solo'){$('#players').innerHTML=`<div class="pchip">Züge<b>${moves}</b></div><div class="pchip">Paare<b>${found}/${cards.length/2}</b></div><div class="pchip">Zeit<b id="tm">0:00</b></div>`;return;}
+  $('#players').innerHTML=players.map((p,i)=>`<div class="pchip ${i===cur?'cur':''}">${p.cpu?'🤖 ':''}${esc(p.n)}<b>${p.s}</b></div>`).join('');
+}
+function status(){
+  if(cfg.mode==='solo'){const s=Math.floor((Date.now()-t0)/1000);const el=$('#tm');if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#status').textContent=found===cards.length/2?'':'Finde alle Paare!';return;}
+  const p=players[cur];if(ON){$('#status').textContent=p.uid===myUid?'👉 Du bist dran!':`⏳ ${p.n} ist dran …`;return;}$('#status').textContent=p.cpu?'🤖 Computer ist dran …':(cfg.mode==='cpu'?'Du bist dran!':`${p.n} ist dran!`);
+}
+$('#grid').onclick=e=>{const c=e.target.closest('.mc');if(!c||busy||players[cur].cpu)return;if(ON){onClick(+c.dataset.i);return;}flip(+c.dataset.i);};
+function flip(i){
+  const el=$(`.mc[data-i="${i}"]`);if(el.classList.contains('up')||el.classList.contains('done')||open.length>=2)return;
+  el.classList.add('up');open.push(i);tone(600+open.length*120,.05,0,'sine',.12);
+  // Computer merkt sich Karten
+  if(cfg.mode==='cpu'&&Math.random()<[0,.45,.75,.97][cfg.lvl])memory.set(i,cards[i].e);
+  if(open.length===2){moves++;busy=true;setTimeout(check,750);}
+  if(cfg.mode==='solo')renderPlayers();
+}
+function check(){
+  const [a,b]=open,same=cards[a].e===cards[b].e;
+  if(same){[a,b].forEach(i=>{$(`.mc[data-i="${i}"]`).classList.add('done');memory.delete(i);});players[cur].s++;found++;tone(784,.08);tone(1046,.12,.08);}
+  else{[a,b].forEach(i=>$(`.mc[data-i="${i}"]`).classList.remove('up'));if(players.length>1)cur=(cur+1)%players.length;}
+  open=[];busy=false;renderPlayers();
+  if(found===cards.length/2)return finish();
+  if(ON)setTimeout(pump,0);
+  status();if(players[cur].cpu)setTimeout(cpuTurn,700);
+}
+function finish(){
+  clearInterval(timerI);
+  if(cfg.mode==='solo'){const k='paare-best-'+cfg.size,b=KIT.get(k,null),rec=!b||moves<b;if(rec)KIT.set(k,moves);
+    const s=Math.floor((Date.now()-t0)/1000);$('#status').textContent=`Geschafft in ${moves} Zügen und ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} Minuten!${rec?' 🏆 Rekord!':''}`;confetti();sWin();return;}
+  const max=Math.max(...players.map(p=>p.s)),win=players.filter(p=>p.s===max);
+  if(ON){onFinish(win,max);return;}
+  if(win.length>1)$('#status').textContent='Unentschieden! 🤝';
+  else if(win[0].cpu){$('#status').textContent='Der Computer gewinnt 🤖';sLose();return;}
+  else{$('#status').textContent=`🏆 ${cfg.mode==='cpu'?'Du gewinnst':win[0].n+' gewinnt'}!`;}
+  confetti();sWin();
+}
+function cpuTurn(){
+  if(!players[cur].cpu||found===cards.length/2)return;
+  const closed=cards.map((c,i)=>i).filter(i=>!$(`.mc[data-i="${i}"]`).classList.contains('done'));
+  // bekanntes Paar?
+  const seen=[...memory.entries()].filter(([i])=>closed.includes(i));let first=null,second=null;
+  for(const [i,e] of seen){const o=seen.find(([j,f])=>j!==i&&f===e);if(o){first=i;second=o[0];break;}}
+  if(first===null)first=pickRandom(closed.filter(i=>!memory.has(i)))??pickRandom(closed);
+  flip(first);
+  setTimeout(()=>{
+    if(second===null){const e=cards[first].e;const m=[...memory.entries()].find(([j,f])=>j!==first&&f===e&&closed.includes(j));
+      second=m?m[0]:pickRandom(closed.filter(i=>i!==first&&!memory.has(i)))??pickRandom(closed.filter(i=>i!==first));}
+    flip(second);},650);
+}
+const pickRandom=a=>a.length?a[Math.floor(Math.random()*a.length)]:null;
+window.onTheme=()=>{};applyTheme();renderSetup();
+/* ---------- Online: zusammen am selben Spielfeld ---------- */
+let ON=false,OD={},myUid=null,done=0,started=false,keepMode=null;
+const pad=n=>String(n).padStart(5,'0');
+function onClick(i){const p=players[cur];if(p.uid!==myUid||busy||open.length>=2)return;const el=$(`.mc[data-i="${i}"]`);if(el.classList.contains('up')||el.classList.contains('done'))return;
+  const f=OD.f||{};const n=Math.max(done,Object.keys(f).length)+(window._pend||0);window._pend=(window._pend||0)+1;NET.put('f/'+pad(n),i).then(()=>{window._pend=Math.max(0,(window._pend||1)-1);});}
+function pump(){if(!ON)return;const f=OD.f||{};while(!busy&&open.length<2&&f[pad(done)]!=null){const i=+f[pad(done)];done++;flip(i);}}
+function onBegin(c){started=true;done=0;window._pend=0;keepMode=cfg.mode;const save={...cfg};cfg.size=c.size;cfg.theme=c.theme;cfg.mode='fam';
+  NET.seeded(()=>start());players=NET.players().map(p=>({n:p.name,s:0,uid:p.uid}));cur=0;renderPlayers();status();cfg.size=save.size;cfg.theme=save.theme;
+  $('#btnAgain').style.display='none';ONLINE.toast('🃏 Abwechselnd aufdecken – wer findet die meisten Paare?');}
+function onFinish(win,max){const meWin=win.some(p=>p.uid===myUid);$('#status').textContent=win.length>1?'Unentschieden! 🤝':`🏆 ${win[0].uid===myUid?'Du gewinnst':win[0].n+' gewinnt'}!`;if(meWin){confetti();sWin();}else sLose();
+  setTimeout(()=>modal(`<div class="big">${meWin?'🏆':'🃏'}</div><h2 style="text-align:center">${win.length>1?'Unentschieden!':esc(win[0].n)+' gewinnt!'}</h2><ol>${[...players].sort((a,b)=>b.s-a.s).map(p=>`<li><b>${esc(p.n)}</b>: ${p.s} Paare</li>`).join('')}</ol><div class="row">${NET.isHost()?'<button class="primary" data-v="a">🔄 Nochmal</button>':''}<button data-v="l">Verlassen</button></div>`,null,false).then(v=>{if(v==='a')NET.clearData().then(()=>NET.again());else{NET.leave();onOff();}}),1200);}
+function onOff(){ON=false;started=false;if(keepMode)cfg.mode=keepMode;$('#btnAgain').style.display='';$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');renderSetup();}
+if(window.NET&&NET.supported()){NET.coop({title:'Bilder-Paare',label:'Online zusammen spielen',note:'Alle am selben Spielfeld – deckt abwechselnd Karten auf. Wer ein Paar findet, darf nochmal!',max:4,
+  start(){ON=true;started=false;OD={};myUid=(NET.me()||{}).uid;$('#setup').classList.add('hidden');$('#game').classList.remove('hidden');$('#grid').innerHTML='';$('#status').textContent='⏳ Gleich geht’s los …';if(NET.isHost())NET.put('cfg',{size:cfg.size,theme:cfg.theme});},
+  onData(d){OD=d||{};if(!ON)return;if(!started&&d.cfg)onBegin(d.cfg);if(started)pump();},
+  onPlayers(){},stop(){if(ON)onOff();}});}
+<!--/js-->

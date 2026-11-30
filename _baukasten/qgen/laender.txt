@@ -1,0 +1,169 @@
+Afghanistan;Kabul;Asien;🇦🇫;Afghani
+Ägypten;Kairo;Afrika;🇪🇬;Ägyptisches Pfund
+Albanien;Tirana;Europa;🇦🇱;Lek
+Algerien;Algier;Afrika;🇩🇿;Algerischer Dinar
+Andorra;Andorra la Vella;Europa;🇦🇩;Euro
+Angola;Luanda;Afrika;🇦🇴;Kwanza
+Argentinien;Buenos Aires;Südamerika;🇦🇷;Argentinischer Peso
+Armenien;Jerewan;Asien;🇦🇲;Dram
+Aserbaidschan;Baku;Asien;🇦🇿;Manat
+Äthiopien;Addis Abeba;Afrika;🇪🇹;Birr
+Australien;Canberra;Australien und Ozeanien;🇦🇺;Australischer Dollar
+Bahamas;Nassau;Nordamerika;🇧🇸;
+Bahrain;Manama;Asien;🇧🇭;
+Bangladesch;Dhaka;Asien;🇧🇩;Taka
+Barbados;Bridgetown;Nordamerika;🇧🇧;
+Belarus;Minsk;Europa;🇧🇾;Belarus-Rubel
+Belgien;Brüssel;Europa;🇧🇪;Euro
+Belize;Belmopan;Nordamerika;🇧🇿;
+Benin;Porto-Novo;Afrika;🇧🇯;
+Bhutan;Thimphu;Asien;🇧🇹;
+Bolivien;Sucre;Südamerika;🇧🇴;Boliviano
+Bosnien und Herzegowina;Sarajevo;Europa;🇧🇦;Konvertible Mark
+Botswana;Gaborone;Afrika;🇧🇼;Pula
+Brasilien;Brasília;Südamerika;🇧🇷;Real
+Brunei;Bandar Seri Begawan;Asien;🇧🇳;
+Bulgarien;Sofia;Europa;🇧🇬;Lew
+Burkina Faso;Ouagadougou;Afrika;🇧🇫;
+Burundi;Gitega;Afrika;🇧🇮;
+Chile;Santiago de Chile;Südamerika;🇨🇱;Chilenischer Peso
+China;Peking;Asien;🇨🇳;Renminbi (Yuan)
+Costa Rica;San José;Nordamerika;🇨🇷;Colón
+Dänemark;Kopenhagen;Europa;🇩🇰;Dänische Krone
+Deutschland;Berlin;Europa;🇩🇪;Euro
+Dominikanische Republik;Santo Domingo;Nordamerika;🇩🇴;
+Dschibuti;Dschibuti;Afrika;🇩🇯;
+Ecuador;Quito;Südamerika;🇪🇨;US-Dollar
+El Salvador;San Salvador;Nordamerika;🇸🇻;
+Elfenbeinküste;Yamoussoukro;Afrika;🇨🇮;
+Eritrea;Asmara;Afrika;🇪🇷;
+Estland;Tallinn;Europa;🇪🇪;Euro
+Fidschi;Suva;Australien und Ozeanien;🇫🇯;
+Finnland;Helsinki;Europa;🇫🇮;Euro
+Frankreich;Paris;Europa;🇫🇷;Euro
+Gabun;Libreville;Afrika;🇬🇦;
+Gambia;Banjul;Afrika;🇬🇲;
+Georgien;Tiflis;Asien;🇬🇪;Lari
+Ghana;Accra;Afrika;🇬🇭;Cedi
+Griechenland;Athen;Europa;🇬🇷;Euro
+Guatemala;Guatemala-Stadt;Nordamerika;🇬🇹;Quetzal
+Guinea;Conakry;Afrika;🇬🇳;
+Guyana;Georgetown;Südamerika;🇬🇾;
+Haiti;Port-au-Prince;Nordamerika;🇭🇹;
+Honduras;Tegucigalpa;Nordamerika;🇭🇳;
+Indien;Neu-Delhi;Asien;🇮🇳;Indische Rupie
+Indonesien;Jakarta;Asien;🇮🇩;Rupiah
+Irak;Bagdad;Asien;🇮🇶;
+Iran;Teheran;Asien;🇮🇷;Rial
+Irland;Dublin;Europa;🇮🇪;Euro
+Island;Reykjavík;Europa;🇮🇸;Isländische Krone
+Israel;Jerusalem;Asien;🇮🇱;Schekel
+Italien;Rom;Europa;🇮🇹;Euro
+Jamaika;Kingston;Nordamerika;🇯🇲;
+Japan;Tokio;Asien;🇯🇵;Yen
+Jemen;Sanaa;Asien;🇾🇪;
+Jordanien;Amman;Asien;🇯🇴;
+Kambodscha;Phnom Penh;Asien;🇰🇭;Riel
+Kamerun;Jaunde;Afrika;🇨🇲;
+Kanada;Ottawa;Nordamerika;🇨🇦;Kanadischer Dollar
+Kasachstan;Astana;Asien;🇰🇿;Tenge
+Katar;Doha;Asien;🇶🇦;Katar-Riyal
+Kenia;Nairobi;Afrika;🇰🇪;Kenia-Schilling
+Kirgisistan;Bischkek;Asien;🇰🇬;
+Kolumbien;Bogotá;Südamerika;🇨🇴;Kolumbianischer Peso
+Kroatien;Zagreb;Europa;🇭🇷;Euro
+Kuba;Havanna;Nordamerika;🇨🇺;Kubanischer Peso
+Kuwait;Kuwait-Stadt;Asien;🇰🇼;
+Laos;Vientiane;Asien;🇱🇦;
+Lettland;Riga;Europa;🇱🇻;Euro
+Libanon;Beirut;Asien;🇱🇧;
+Liberia;Monrovia;Afrika;🇱🇷;
+Libyen;Tripolis;Afrika;🇱🇾;
+Liechtenstein;Vaduz;Europa;🇱🇮;Schweizer Franken
+Litauen;Vilnius;Europa;🇱🇹;Euro
+Luxemburg;Luxemburg;Europa;🇱🇺;Euro
+Madagaskar;Antananarivo;Afrika;🇲🇬;
+Malawi;Lilongwe;Afrika;🇲🇼;
+Malaysia;Kuala Lumpur;Asien;🇲🇾;Ringgit
+Malediven;Malé;Asien;🇲🇻;
+Mali;Bamako;Afrika;🇲🇱;
+Malta;Valletta;Europa;🇲🇹;Euro
+Marokko;Rabat;Afrika;🇲🇦;Dirham
+Mauretanien;Nouakchott;Afrika;🇲🇷;
+Mauritius;Port Louis;Afrika;🇲🇺;
+Mexiko;Mexiko-Stadt;Nordamerika;🇲🇽;Mexikanischer Peso
+Moldau;Chișinău;Europa;🇲🇩;Leu
+Monaco;Monaco;Europa;🇲🇨;Euro
+Mongolei;Ulaanbaatar;Asien;🇲🇳;Tögrög
+Montenegro;Podgorica;Europa;🇲🇪;Euro
+Mosambik;Maputo;Afrika;🇲🇿;
+Myanmar;Naypyidaw;Asien;🇲🇲;
+Namibia;Windhoek;Afrika;🇳🇦;
+Nepal;Kathmandu;Asien;🇳🇵;Nepalesische Rupie
+Neuseeland;Wellington;Australien und Ozeanien;🇳🇿;Neuseeland-Dollar
+Nicaragua;Managua;Nordamerika;🇳🇮;
+Niederlande;Amsterdam;Europa;🇳🇱;Euro
+Niger;Niamey;Afrika;🇳🇪;
+Nigeria;Abuja;Afrika;🇳🇬;Naira
+Nordkorea;Pjöngjang;Asien;🇰🇵;
+Nordmazedonien;Skopje;Europa;🇲🇰;Denar
+Norwegen;Oslo;Europa;🇳🇴;Norwegische Krone
+Oman;Maskat;Asien;🇴🇲;
+Österreich;Wien;Europa;🇦🇹;Euro
+Pakistan;Islamabad;Asien;🇵🇰;Pakistanische Rupie
+Panama;Panama-Stadt;Nordamerika;🇵🇦;
+Papua-Neuguinea;Port Moresby;Australien und Ozeanien;🇵🇬;
+Paraguay;Asunción;Südamerika;🇵🇾;Guaraní
+Peru;Lima;Südamerika;🇵🇪;Sol
+Philippinen;Manila;Asien;🇵🇭;Philippinischer Peso
+Polen;Warschau;Europa;🇵🇱;Złoty
+Portugal;Lissabon;Europa;🇵🇹;Euro
+Ruanda;Kigali;Afrika;🇷🇼;
+Rumänien;Bukarest;Europa;🇷🇴;Leu
+Russland;Moskau;Europa;🇷🇺;Rubel
+Sambia;Lusaka;Afrika;🇿🇲;
+Samoa;Apia;Australien und Ozeanien;🇼🇸;
+San Marino;San Marino;Europa;🇸🇲;Euro
+Saudi-Arabien;Riad;Asien;🇸🇦;Saudi-Riyal
+Schweden;Stockholm;Europa;🇸🇪;Schwedische Krone
+Schweiz;Bern;Europa;🇨🇭;Schweizer Franken
+Senegal;Dakar;Afrika;🇸🇳;
+Serbien;Belgrad;Europa;🇷🇸;Serbischer Dinar
+Seychellen;Victoria;Afrika;🇸🇨;
+Sierra Leone;Freetown;Afrika;🇸🇱;
+Simbabwe;Harare;Afrika;🇿🇼;
+Singapur;Singapur;Asien;🇸🇬;Singapur-Dollar
+Slowakei;Bratislava;Europa;🇸🇰;Euro
+Slowenien;Ljubljana;Europa;🇸🇮;Euro
+Somalia;Mogadischu;Afrika;🇸🇴;
+Spanien;Madrid;Europa;🇪🇸;Euro
+Sri Lanka;Sri Jayewardenepura Kotte;Asien;🇱🇰;
+Südafrika;Pretoria;Afrika;🇿🇦;Rand
+Sudan;Khartum;Afrika;🇸🇩;
+Südkorea;Seoul;Asien;🇰🇷;Won
+Suriname;Paramaribo;Südamerika;🇸🇷;
+Syrien;Damaskus;Asien;🇸🇾;
+Tadschikistan;Duschanbe;Asien;🇹🇯;
+Tansania;Dodoma;Afrika;🇹🇿;
+Thailand;Bangkok;Asien;🇹🇭;Baht
+Togo;Lomé;Afrika;🇹🇬;
+Tonga;Nukuʻalofa;Australien und Ozeanien;🇹🇴;
+Trinidad und Tobago;Port of Spain;Nordamerika;🇹🇹;
+Tschad;N’Djamena;Afrika;🇹🇩;
+Tschechien;Prag;Europa;🇨🇿;Tschechische Krone
+Tunesien;Tunis;Afrika;🇹🇳;Tunesischer Dinar
+Türkei;Ankara;Asien;🇹🇷;Türkische Lira
+Turkmenistan;Aşgabat;Asien;🇹🇲;
+Uganda;Kampala;Afrika;🇺🇬;
+Ukraine;Kiew;Europa;🇺🇦;Hrywnja
+Ungarn;Budapest;Europa;🇭🇺;Forint
+Uruguay;Montevideo;Südamerika;🇺🇾;Uruguayischer Peso
+USA;Washington, D.C.;Nordamerika;🇺🇸;US-Dollar
+Usbekistan;Taschkent;Asien;🇺🇿;
+Vatikanstadt;Vatikanstadt;Europa;🇻🇦;Euro
+Venezuela;Caracas;Südamerika;🇻🇪;Bolívar
+Vereinigte Arabische Emirate;Abu Dhabi;Asien;🇦🇪;Dirham
+Vereinigtes Königreich;London;Europa;🇬🇧;Pfund Sterling
+Vietnam;Hanoi;Asien;🇻🇳;Đồng
+Zentralafrikanische Republik;Bangui;Afrika;🇨🇫;
+Zypern;Nikosia;Europa;🇨🇾;Euro

@@ -1,0 +1,130 @@
+@title=Mein Tierheim
+@folder=mein-tierheim
+@acc=#ff9f6b
+@ink=#2a1000
+@emoji=🐶
+@h1=Mein <b>Tierheim</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar .pill{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:900}
+.bar .pill small{color:var(--mut);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.tabs button{padding:9px 4px;font-size:13.5px;position:relative}.tabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tabs button i{position:absolute;top:-6px;right:-4px;background:#e0453a;color:#fff;border-radius:10px;font-style:normal;font-size:11px;padding:1px 6px}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.an{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px;position:relative}
+.an.happy{border-color:#2fbf71}.an.sad{border-color:#e0453a}
+.an .hd{display:flex;gap:10px;align-items:center}
+.an .em{font-size:52px;line-height:1;position:relative;transition:transform .2s}.an .em.bounce{animation:bnc .5s}
+@keyframes bnc{30%{transform:translateY(-12px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+.an .mood{position:absolute;right:-8px;top:-6px;font-size:20px}
+.an .nm{flex:1}.an .nm b{font-size:17px;cursor:pointer}.an .nm small{display:block;color:var(--mut)}
+.needs{display:grid;grid-template-columns:auto 1fr;gap:3px 6px;align-items:center;margin:8px 0;font-size:13px}
+.nb{height:9px;border-radius:5px;background:var(--bg2);overflow:hidden}.nb i{display:block;height:100%;border-radius:5px;transition:width .4s}
+.acts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.acts button{padding:6px 0;font-size:20px;position:relative}.acts button i{position:absolute;bottom:-3px;right:1px;font-style:normal;font-size:10px;font-weight:900}
+.acts button:disabled{opacity:.35}
+.fx{position:absolute;pointer-events:none;font-size:22px;animation:up 1s forwards}@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.fam{display:flex;gap:10px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.fam .e{font-size:38px}.fam div{flex:1}.fam small{color:var(--mut);display:block}
+.cand{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.cand button{font-size:13px;padding:6px 8px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.si{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center}.si .e{font-size:32px}.si div{flex:1;font-size:13px}.si small{color:var(--mut);display:block}.si.own{border-color:#2fbf71}
+.empty{border:2px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--mut);min-height:140px;font-weight:800;text-align:center;padding:10px}
+.lvl{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden;width:120px;display:inline-block;vertical-align:middle}.lvl i{display:block;height:100%;background:#ffd23f}
+.onl{background:#2f80ed22;border:1px solid #2f80ed;border-radius:12px;padding:6px 10px;margin-bottom:8px;font-weight:800;font-size:13px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <div id="onl" class="onl hidden"></div>
+  <div class="bar"><span class="pill">💶 <span id="hM">0</span> €</span><span class="pill">⭐ <span id="hS">0</span> <small id="hT"></small></span><span class="pill"><span class="lvl"><i id="hL"></i></span></span><span class="pill">🏠 <span id="hK"></span></span></div>
+  <div class="tabs" id="tabs"><button data-t="tiere" class="on">🐾 Tiere</button><button data-t="fam">👨‍👩‍👧 Familien<i id="nFam" class="hidden">0</i></button><button data-t="laden">🛒 Laden</button><button data-t="bau">🏗️ Ausbau</button></div>
+  <div id="view"></div>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🐶 Mein Tierheim</h2><p>Kümmere dich um die Tiere in deinem Tierheim und finde für jedes eine liebe Familie!</p><ul><li><b>🍖 Füttern</b>, <b>🛁 Waschen</b>, <b>🎾 Spielen</b>, <b>🤗 Streicheln</b>, <b>🦴 Leckerli</b> und <b>🩺 Tierarzt</b> machen die Tiere glücklich.</li><li>Ist ein Tier <b>glücklich</b> (mindestens 70 %), kann es an eine passende <b>Familie</b> vermittelt werden. Dafür bekommst du Geld und ⭐ Sterne.</li><li>Im <b>Laden</b> kaufst du Futter, Shampoo, Leckerli und Medizin.</li><li>Unter <b>Ausbau</b> bekommst du mehr Platz, einen Stall für Pferde, eine Voliere für Papageien und Helfer.</li><li>Neue Tiere werden gefunden, wenn ein Gehege frei ist.</li></ul><p>Dein Tierheim wird automatisch gespeichert. 💛</p>`;
+const AT={
+ hund:{n:'Hund',e:['🐶','🐕','🦮'],dec:[.3,.18,.35],price:120},katze:{n:'Katze',e:['🐱','🐈','🐈‍⬛'],dec:[.25,.1,.25],price:100},hase:{n:'Hase',e:['🐰','🐇'],dec:[.3,.15,.2],price:80},
+ meer:{n:'Meerschweinchen',e:['🐹'],dec:[.32,.15,.2],price:70},igel:{n:'Igel',e:['🦔'],dec:[.22,.12,.15],price:90},schild:{n:'Schildkröte',e:['🐢'],dec:[.12,.1,.1],price:110,need:'teich'},
+ papagei:{n:'Papagei',e:['🦜'],dec:[.22,.15,.4],price:150,need:'voliere'},pferd:{n:'Pferd',e:['🐴'],dec:[.35,.25,.3],price:260,need:'stall'}};
+const TRAITS=['verspielt','verschmust','schüchtern','frech','ruhig','neugierig','verfressen','mutig'];
+const NAMES=['Bello','Luna','Mimi','Felix','Paul','Kiki','Nala','Charly','Bruno','Coco','Pünktchen','Lotte','Rocky','Toffee','Momo','Sammy','Lilly','Balu','Krümel','Flocke','Emil','Mia','Oskar','Pepper','Simba','Tiger','Hoppel','Schnuffi','Wuschel','Fridolin'];
+const FAMS=[['Familie Müller','👨‍👩‍👧'],['Oma Gerda','👵'],['Opa Hans','👴'],['Familie Yilmaz','👨‍👩‍👦'],['Lena (8)','👧'],['Tim (10)','👦'],['Familie Schmidt','👨‍👩‍👧‍👦'],['Herr Weber','👨'],['Frau Koch','👩'],['Familie Nguyen','👪']];
+const ACTS=[['futter','🍖','Füttern'],['wasch','🛁','Waschen'],['spiel','🎾','Spielen'],['streichel','🤗','Streicheln'],['leckerli','🦴','Leckerli'],['arzt','🩺','Tierarzt']];
+const SHOP=[['futter',10,20,'🍖','10× Futter'],['shampoo',5,25,'🧴','5× Shampoo'],['leckerli',10,30,'🦴','10× Leckerli'],['medizin',3,40,'💊','3× Medizin']];
+const UPG=[{k:'gehege',e:'🏠',n:'Neues Gehege',d:'Platz für ein weiteres Tier',cost:s=>150*(s.kennels-2),max:12,rep:1},{k:'automat',e:'🤖',n:'Futterautomat',d:'Die Tiere werden langsamer hungrig',cost:()=>300},{k:'spielplatz',e:'🛝',n:'Spielplatz',d:'Die Tiere langweilen sich langsamer',cost:()=>350},{k:'praxis',e:'🏥',n:'Tierarzt-Zimmer',d:'Tiere werden seltener krank',cost:()=>400},
+ {k:'teich',e:'🪷',n:'Teich',d:'Jetzt können Schildkröten kommen',cost:()=>250},{k:'voliere',e:'🪺',n:'Voliere',d:'Jetzt können Papageien kommen',cost:()=>400},{k:'stall',e:'🐎',n:'Pferdestall',d:'Jetzt können Pferde kommen',cost:()=>700},{k:'helfer',e:'🧑‍🔧',n:'Helfer',d:'Ein Helfer kümmert sich alle 20 s um das traurigste Tier',cost:s=>500*((s.up.helfer||0)+1),max:3,rep:1},{k:'werbung',e:'📰',n:'Zeitungsanzeige',d:'Familien kommen öfter vorbei',cost:()=>450}];
+const TITLES=[[0,'Kleines Tierheim'],[5,'Gemütliches Tierheim'],[15,'Beliebtes Tierheim'],[30,'Tolles Tierheim'],[50,'Großes Tierheim'],[80,'Berühmtes Tierheim'],[120,'Super-Tierheim'],[180,'Tierparadies']];
+/* ======================= Zustand ======================= */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function freshState(money){return {v:1,money:money||200,stars:0,kennels:3,up:{},inv:{futter:12,shampoo:4,leckerli:5,medizin:2},animals:[],fams:[],nid:1,famT:20,newT:5,adopted:0,t:Date.now(),helpT:0};}
+let S=KIT.get('tierheim',null)||freshState();let online=false,tab='tiere';
+function save(){if(online)return;S.t=Date.now();KIT.set('tierheim',S);}
+function allowed(){return Object.keys(AT).filter(k=>!AT[k].need||S.up[AT[k].need]);}
+function newAnimal(){const k=rnd(allowed());const T=AT[k];return {id:S.nid++,k,e:rnd(T.e),name:rnd(NAMES),trait:rnd(TRAITS),age:1+Math.floor(Math.random()*9),n:{h:30+Math.random()*30,c:20+Math.random()*40,f:20+Math.random()*30,g:50+Math.random()*30},arr:Date.now(),pet:0};}
+const happy=a=>Math.round((a.n.h+a.n.c+a.n.f+a.n.g)/4);
+const level=()=>{let i=0;TITLES.forEach((t,j)=>{if(S.stars>=t[0])i=j;});return i;};
+/* ======================= Ablauf ======================= */
+function tick(dt){for(const a of S.animals){const T=AT[a.k];const [dh,dc,df]=T.dec;a.n.h-=dh*dt*(S.up.automat?.6:1);a.n.c-=dc*dt;a.n.f-=df*dt*(S.up.spielplatz?.6:1);if(a.n.h<25||a.n.c<25)a.n.g-=.25*dt*(S.up.praxis?.5:1);else a.n.g+=.03*dt;for(const k in a.n)a.n[k]=Math.max(0,Math.min(100,a.n[k]));if(a.pet>0)a.pet-=dt;}
+  // Familien
+  S.famT-=dt*(S.up.werbung?1.5:1);S.fams=S.fams.filter(f=>f.until>Date.now());if(S.famT<=0&&S.fams.length<3){S.famT=50+Math.random()*40;const ks=Object.keys(AT).filter(k=>!AT[k].need||S.up[AT[k].need]);const have=S.animals.map(a=>a.k);const k=have.length&&Math.random()<.75?rnd(have):rnd(ks);const f=rnd(FAMS);S.fams.push({id:S.nid++,name:f[0],e:f[1],k,trait:Math.random()<.4?rnd(TRAITS):null,until:Date.now()+240000});note(`👨‍👩‍👧 ${f[0]} sucht ${art(k)}!`);}
+  // Neue Tiere
+  S.newT-=dt;if(S.newT<=0){S.newT=60+Math.random()*40;if(S.animals.length<S.kennels){const a=newAnimal();S.animals.push(a);note(`🐾 Ein neues Tier ist angekommen: <b>${a.name}</b> ${a.e}`);tone(660,.08);tone(880,.1,.08);}}
+  // Helfer
+  if(S.up.helfer){S.helpT-=dt*S.up.helfer;if(S.helpT<=0){S.helpT=20;const a=S.animals.slice().sort((x,y)=>happy(x)-happy(y))[0];if(a){const low=Object.entries(a.n).sort((x,y)=>x[1]-y[1])[0][0];a.n[low]=Math.min(100,a.n[low]+30);}}}}
+const art=k=>({hund:'einen Hund',katze:'eine Katze',hase:'einen Hasen',meer:'ein Meerschweinchen',igel:'einen Igel',schild:'eine Schildkröte',papagei:'einen Papagei',pferd:'ein Pferd'})[k];
+function note(t){if(window.ONLINE&&ONLINE.toast)ONLINE.toast(t);}
+/* ======================= Aktionen ======================= */
+function doAct(id,act,fromHost){const a=S.animals.find(x=>x.id===id);if(!a)return false;const inv=S.inv;
+  const use=(k)=>{if((inv[k]||0)<=0)return false;inv[k]--;return true;};
+  switch(act){case 'futter':if(!use('futter'))return 'Kein Futter mehr – kauf welches im Laden!';a.n.h+=40;break;
+    case 'wasch':if(!use('shampoo'))return 'Kein Shampoo mehr!';a.n.c+=55;if(a.k==='katze')a.n.f-=5;break;
+    case 'spiel':a.n.f+=35;a.n.h-=8;a.n.c-=6;break;
+    case 'streichel':if(a.pet>0)return `${a.name} möchte gerade nicht mehr gestreichelt werden.`;a.n.f+=12;a.n.g+=2;a.pet=8;break;
+    case 'leckerli':if(!use('leckerli'))return 'Keine Leckerli mehr!';a.n.h+=18;a.n.f+=12;break;
+    case 'arzt':if(!use('medizin'))return 'Keine Medizin mehr!';a.n.g+=60;break;}
+  for(const k in a.n)a.n[k]=Math.max(0,Math.min(100,a.n[k]));return true;}
+function adopt(fid,aid){const f=S.fams.find(x=>x.id===fid),a=S.animals.find(x=>x.id===aid);if(!f||!a)return false;if(a.k!==f.k||happy(a)<70)return false;const h=happy(a);const money=Math.round(AT[a.k].price*(.6+h/100)+(f.trait&&f.trait===a.trait?60:0));const st=(h>=90?3:h>=80?2:1)+(f.trait===a.trait?1:0);
+  S.money+=money;S.stars+=st;S.adopted++;S.animals=S.animals.filter(x=>x!==a);S.fams=S.fams.filter(x=>x!==f);S.newT=Math.min(S.newT,15);return {money,st,a,f};}
+function buy(k){const it=SHOP.find(s=>s[0]===k);if(!it||S.money<it[2])return false;S.money-=it[2];const key=k==='futter'?'futter':k;S.inv[key]=(S.inv[key]||0)+it[1];return true;}
+function upgrade(k){const u=UPG.find(x=>x.k===k);if(!u)return false;const c=u.cost(S);if(S.money<c)return false;if(!u.rep&&S.up[k])return false;if(u.max&&(k==='gehege'?S.kennels>=u.max:(S.up[k]||0)>=u.max))return false;S.money-=c;if(k==='gehege')S.kennels++;else S.up[k]=(S.up[k]||0)+1;return true;}
+function rename(id,nm){const a=S.animals.find(x=>x.id===id);if(a&&nm)a.name=nm.slice(0,16);}
+/* Netz: Gastgeber führt, die anderen schicken Wünsche */
+function request(op){if(online&&!NET.isHost()){NET.emit({t:'op',op});return {wait:true};}return applyOp(op);}
+function applyOp(op){let r;if(op.o==='act')r=doAct(op.id,op.a);else if(op.o==='adopt')r=adopt(op.f,op.a);else if(op.o==='buy')r=buy(op.k);else if(op.o==='up')r=upgrade(op.k);else if(op.o==='ren'){rename(op.id,op.nm);r=true;}save();return r;}
+/* ======================= Anzeige ======================= */
+const barCol=v=>v>=70?'#2fbf71':v>=40?'#ffd23f':'#e0453a';
+function render(){const lv=level();$('#hM').textContent=Math.floor(S.money).toLocaleString('de-DE');$('#hS').textContent=S.stars;$('#hT').textContent=TITLES[lv][1];const nx=TITLES[lv+1];$('#hL').style.width=(nx?((S.stars-TITLES[lv][0])/(nx[0]-TITLES[lv][0])*100):100)+'%';$('#hK').textContent=`${S.animals.length}/${S.kennels} Tiere`;
+  const nf=S.fams.length;$('#nFam').textContent=nf;$('#nFam').classList.toggle('hidden',!nf);
+  const v=$('#view');let h='';
+  if(tab==='tiere'){h='<div class="ag">'+S.animals.map(a=>{const hp=happy(a);return `<div class="an ${hp>=70?'happy':hp<35?'sad':''}" data-a="${a.id}"><div class="hd"><span class="em" id="em${a.id}">${a.e}<span class="mood">${hp>=85?'😍':hp>=70?'😊':hp>=45?'😐':hp>=25?'😟':'😢'}</span></span><div class="nm"><b data-ren="${a.id}">${esc(a.name)} ✏️</b><small>${AT[a.k].n} · ${a.age} Jahre · ${a.trait}</small><small>💛 Glücklich: <b style="color:${barCol(hp)}">${hp} %</b>${hp>=70?' – bereit für eine Familie!':''}</small></div></div>
+      <div class="needs"><span>🍖</span><div class="nb"><i style="width:${a.n.h}%;background:${barCol(a.n.h)}"></i></div><span>🛁</span><div class="nb"><i style="width:${a.n.c}%;background:${barCol(a.n.c)}"></i></div><span>🎾</span><div class="nb"><i style="width:${a.n.f}%;background:${barCol(a.n.f)}"></i></div><span>❤️‍🩹</span><div class="nb"><i style="width:${a.n.g}%;background:${barCol(a.n.g)}"></i></div></div>
+      <div class="acts">${ACTS.map(([k,e,n])=>{const c=k==='futter'?S.inv.futter:k==='wasch'?S.inv.shampoo:k==='leckerli'?S.inv.leckerli:k==='arzt'?S.inv.medizin:null;return `<button data-act="${k}" title="${n}" ${c===0?'disabled':''}>${e}${c!=null?`<i>${c}</i>`:''}</button>`;}).join('')}</div></div>`;}).join('')+(S.animals.length<S.kennels?`<div class="empty">🏠 Freies Gehege<br><small>Bald kommt ein neues Tier (${Math.ceil(S.newT)} s)</small></div>`:'')+'</div>';
+    if(!S.animals.length)h+='<p class="note">Noch keine Tiere – gleich wird das erste gebracht! 🐾</p>';}
+  else if(tab==='fam'){h=S.fams.length?S.fams.map(f=>{const c=S.animals.filter(a=>a.k===f.k);const left=Math.max(0,Math.ceil((f.until-Date.now())/1000));return `<div class="fam"><span class="e">${f.e}</span><div><b>${esc(f.name)}</b> sucht ${art(f.k)}${f.trait?` – am liebsten <b>${f.trait}</b>`:''}<small>⏳ wartet noch ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} Min.</small>
+      <div class="cand">${c.length?c.map(a=>{const hp=happy(a);return `<button class="${hp>=70?'primary':''}" data-f="${f.id}" data-ad="${a.id}" ${hp<70?'disabled':''}>${a.e} ${esc(a.name)} ${hp}%${f.trait===a.trait?' ⭐':''}</button>`;}).join(''):'<small>Du hast gerade kein passendes Tier.</small>'}</div>${c.length&&c.every(a=>happy(a)<70)?'<small>Das Tier muss mindestens 70 % glücklich sein.</small>':''}</div></div>`;}).join(''):`<p class="note">Gerade ist keine Familie da. Die nächste kommt in etwa ${Math.ceil(S.famT)} Sekunden.</p>`;
+    h+=`<p class="note">🏆 Schon <b>${S.adopted}</b> Tiere haben ein neues Zuhause gefunden.</p>`;}
+  else if(tab==='laden'){h=`<p class="note">Vorrat: 🍖 ${S.inv.futter} · 🧴 ${S.inv.shampoo} · 🦴 ${S.inv.leckerli} · 💊 ${S.inv.medizin}</p><div class="shop">${SHOP.map(([k,n,c,e,t])=>`<div class="si"><span class="e">${e}</span><div><b>${t}</b><small>${c} €</small></div><button class="small primary" data-buy="${k}" ${S.money<c?'disabled':''}>Kaufen</button></div>`).join('')}</div>`;}
+  else{h=`<div class="shop">${UPG.map(u=>{const c=u.cost(S);const own=!u.rep&&S.up[u.k];const max=u.max&&(u.k==='gehege'?S.kennels>=u.max:(S.up[u.k]||0)>=u.max);return `<div class="si ${own?'own':''}"><span class="e">${u.e}</span><div><b>${u.n}</b>${u.k==='helfer'&&S.up.helfer?` (${S.up.helfer})`:''}<small>${u.d}</small></div>${own?'<b>✅</b>':max?'<b>MAX</b>':`<button class="small primary" data-up="${u.k}" ${S.money<c?'disabled':''}>${c} €</button>`}</div>`;}).join('')}</div>`;}
+  v.innerHTML=h;}
+function fx(id,e){const el=$('#em'+id);if(!el)return;el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce');const s=document.createElement('span');s.className='fx';s.textContent=e;const r=el.getBoundingClientRect();s.style.left=(r.left+r.width/2-10)+'px';s.style.top=(r.top+window.scrollY-10)+'px';s.style.position='absolute';document.body.appendChild(s);setTimeout(()=>s.remove(),1000);}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));tone(500,.04);render();};
+$('#view').addEventListener('click',async e=>{const ac=e.target.closest('[data-act]');if(ac){const id=+ac.closest('[data-a]').dataset.a;const k=ac.dataset.act;const r=request({o:'act',id,a:k});if(r===true||r&&r.wait){const fe={futter:'🍖',wasch:'🫧',spiel:'🎾',streichel:'💕',leckerli:'😋',arzt:'💊'}[k];fx(id,fe);tone(k==='streichel'?700:550,.05);tone(k==='streichel'?900:700,.06,.06);render();}else if(typeof r==='string'){if(window.ONLINE)ONLINE.toast('⚠️ '+r);tone(200,.1);}return;}
+  const rn=e.target.closest('[data-ren]');if(rn){const id=+rn.dataset.ren;const a=S.animals.find(x=>x.id===id);let nm=null;await modal(`<h2>✏️ Neuer Name für ${a.e}</h2><input id="rn" maxlength="16" value="${esc(a.name)}" style="width:100%;font:inherit;font-size:18px;font-weight:800;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)"><div class="row"><button data-v="x">Abbrechen</button><button class="primary" id="rnOk">Speichern</button></div>`,(box,close)=>{box.querySelector('#rnOk').onclick=()=>{nm=box.querySelector('#rn').value.trim();close();};});if(nm){request({o:'ren',id,nm});render();}return;}
+  const ad=e.target.closest('[data-ad]');if(ad){const r=request({o:'adopt',f:+ad.dataset.f,a:+ad.dataset.ad});if(r&&r.money){sWin();confetti();infoBox(`<div class="big">${r.a.e}🏡</div><h2 style="text-align:center">${esc(r.a.name)} hat ein Zuhause!</h2><p style="text-align:center">${esc(r.f.name)} ${r.f.e} freut sich riesig.<br>Du bekommst <b>${r.money} €</b> und <b>${'⭐'.repeat(r.st)}</b></p>`,'Juhu!');}render();return;}
+  const bu=e.target.closest('[data-buy]');if(bu){if(request({o:'buy',k:bu.dataset.buy}))tone(800,.05);render();return;}
+  const up=e.target.closest('[data-up]');if(up){const r=request({o:'up',k:up.dataset.up});if(r===true){sWin();}render();}});
+/* ======================= Schleife ======================= */
+let lastTick=Date.now();
+setInterval(()=>{const now=Date.now();const dt=Math.min(5,(now-lastTick)/1000);lastTick=now;if(online&&!NET.isHost()){const h=NET.liveOf(NET.hostUid());if(h&&h.st)S=h.st;}else{tick(dt);if(online)NET.live({st:S});else if(Math.random()<.2)save();}
+  if(!pdown&&$('#modal').classList.contains('hidden'))render();},1000);
+let pdown=false;addEventListener('pointerdown',()=>pdown=true);addEventListener('pointerup',()=>setTimeout(()=>pdown=false,50));addEventListener('pointercancel',()=>pdown=false);
+// Zeit, während das Spiel zu war (gedeckelt, damit die Tiere nicht zu traurig werden)
+(function offline(){const away=Math.min(600,(Date.now()-(S.t||Date.now()))/1000);if(away>20){tick(Math.min(away,240));S.famT=Math.min(S.famT,10);}})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+if(window.NET&&NET.supported()){NET.coop({title:'Mein Tierheim',label:'Online: Ein Tierheim zusammen',note:'Bis zu 8 Spieler kümmern sich gemeinsam um ein Tierheim – jeder kann füttern, spielen und vermitteln.',min:2,max:8,
+  start(){NET.evReset();online=true;save();window.__solo=S;S=freshState(350);S.newT=1;tab='tiere';$('#onl').classList.remove('hidden');$('#onl').innerHTML='👥 Ihr spielt <b>zusammen</b> in einem gemeinsamen Tierheim! <button class="small" id="onLeave">Verlassen</button>';$('#onLeave').onclick=()=>NET.leave();render();},
+  onData(){if(!online)return;NET.evPump(ev=>{if(ev.t==='op'&&NET.isHost()){applyOp(ev.op);}});},
+  stop(){if(online){online=false;S=window.__solo||KIT.get('tierheim',null)||freshState();$('#onl').classList.add('hidden');render();}}});}
+if(!S.animals.length&&!S.adopted){S.animals.push(newAnimal());S.newT=25;}
+applyTheme();render();
+<!--/js-->

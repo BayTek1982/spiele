@@ -1,0 +1,127 @@
+@title=Zauber-Labor
+@folder=zauber-labor
+@acc=#b98cff
+@ink=#1a0a33
+@emoji=🧪
+@h1=Zauber-<b>Labor</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bar .pill{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:900}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;background:radial-gradient(circle at 50% 30%,#2a1a4a,#120a22);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+#cv{width:100%;aspect-ratio:1/1;display:block}
+.pot{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}.pot span{font-size:28px;background:#ffffff18;border-radius:12px;padding:2px 6px;cursor:pointer}
+.ing{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.ig{border:2px solid var(--line);border-radius:14px;background:var(--card2);padding:6px 2px;text-align:center;cursor:pointer;user-select:none}
+.ig .e{font-size:30px;line-height:1.1}.ig b{display:block;font-size:11px;line-height:1.15}.ig small{font-size:10.5px;color:#ffd23f;font-family:'JetBrains Mono',monospace}
+.ig.lock{opacity:.5}.ig.in{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.acts{display:flex;gap:8px;margin:10px 0}.acts button{flex:1}
+.orders{display:grid;gap:6px}.od{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px}.od .e{font-size:30px}.od div{flex:1;font-size:13.5px}.od small{color:var(--mut);display:block}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:52vh;overflow:auto}
+.bk{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:12.5px;display:flex;gap:6px;align-items:center}.bk .e{font-size:18px}.bk.no{opacity:.45}
+.res{text-align:center}.res .e{font-size:60px}.res h2{margin:4px 0}
+.onl{background:#2f80ed22;border:1px solid #2f80ed;border-radius:12px;padding:6px 10px;margin-bottom:8px;font-weight:800;font-size:13px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <div id="onl" class="onl hidden"></div>
+  <div class="bar"><span class="pill">🪙 <span id="hC">0</span></span><span class="pill">📖 <span id="hD">0</span>/<span id="hT">0</span> Tränke</span><span class="pill" id="hR"></span></div>
+  <div class="lab">
+    <div><div class="stage"><canvas id="cv" width="400" height="400"></canvas><div class="pot" id="pot"></div></div>
+      <div class="acts"><button id="bClear">🧹 Leeren</button><button class="primary" id="bBrew">🥄 Brauen!</button><button id="bBook">📖 Buch</button></div></div>
+    <div><div class="card" style="margin:0 0 10px"><h3 style="margin:0 0 6px">🧺 Zutaten <small style="color:var(--mut);font-weight:700">– wähle 2 oder 3</small></h3><div class="ing" id="ing"></div></div>
+      <div class="card" style="margin:0"><h3 style="margin:0 0 6px">📜 Aufträge</h3><div class="orders" id="orders"></div></div></div>
+  </div>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🧪 Zauber-Labor</h2><p>Du bist Zauberlehrling! Wirf <b>2 oder 3 Zutaten</b> in den Kessel und drück <b>🥄 Brauen</b>. Dein Lehrling Kalle probiert jeden Trank – und manchmal passiert etwas Lustiges! 🐸</p><ul><li>Es gibt <b>über 100 Tränke</b> zu entdecken – alle stehen im 📖 Zauberbuch.</li><li>Ganz besondere Tränke brauchen <b>3 Zutaten</b> (Legenden-Tränke ✨).</li><li>Erfülle <b>Aufträge</b> für Münzen 🪙 und kaufe damit neue Zutaten.</li><li>Vorsicht: Manche Mischungen machen <b>💥 BUMM</b>!</li></ul>`;
+const IG=[
+ ['w','💧','Wasser','Frische','frisch','nass','#4aa3ff',0],['f','🔥','Feuer','Hitze','heiß','feuer','#ff6a1a',0],['k','🌿','Kraut','Heilung','heilend','herzen','#4caf50',0],['p','🍄','Pilz','Schrumpf','winzig','klein','#d9534f',0],['h','🍯','Honig','Süße','süß','bienen','#f5a623',0],
+ ['b','🌸','Blüte','Duft','duftend','blumen','#ff7ab8',30],['e','❄️','Eiskristall','Kälte','eisig','eis','#bfe6ff',40],['fr','🐸','Froschschleim','Sprung','hüpfend','frosch','#7ed957',50],['fe','🪶','Feder','Flug','fliegend','schweben','#e6e6e6',70],
+ ['m','🌙','Mondtau','Traum','träumend','schlaf','#8e9cff',90],['s','⭐','Sternenstaub','Glanz','glitzernd','glitzer','#ffd23f',120],['bl','⚡','Blitz','Energie','blitzend','blitz','#fff066',160],['c','💎','Kristall','Klarheit','funkelnd','durchsichtig','#5ad1ff',200],['r','🌈','Regenbogen','Farbe','bunt','bunt','#ff5ad1',260]];
+const IGK=IG.map(i=>i[0]);const ig=k=>IG.find(i=>i[0]===k);
+const SPECIAL={'w+f':['Dampftrank','♨️','Kalle dampft wie ein Wasserkessel!'],'f+bl':['BUMM-Trank','💥','Kalles Haare stehen in alle Richtungen!',1],'w+bl':['Kurzschluss-Brühe','💥','Zzzap! Das hat gekitzelt!',1],'f+e':['Lauwarmer Tee','🍵','Weder heiß noch kalt … einfach lauwarm.'],'p+k':['Schrumpftrank','🔍','Kalle ist plötzlich ganz winzig!'],'fe+fr':['Flugfrosch-Trank','🐸','Kalle ist ein fliegender Frosch!'],'h+b':['Blumenhonig-Saft','🌼','Mmmh, lecker – die Bienen kommen!'],'w+k':['Kräutertee','🍵','Ganz gesund und warm.'],'k+s':['Glitzer-Heiltrank','💖','Kalle fühlt sich wie neu!'],'m+s':['Sternentraum-Trank','🌌','Kalle träumt von den Sternen …'],'e+w':['Eiswürfel-Trank','🧊','Brrr! Kalle ist eingefroren!'],'r+s':['Einhorn-Glitzer','🦄','Alles glitzert in Regenbogenfarben!'],'fe+m':['Wolkentrank','☁️','Kalle schwebt wie eine Wolke.'],'p+fr':['Hüpfpilz-Brause','🍄','Boing! Boing! Boing!'],'c+w':['Unsichtbar-Wasser','👻','Wo ist Kalle hin?!'],'bl+e':['Gewitter-Eis','🌩️','Es blitzt und schneit gleichzeitig!'],'f+h':['Karamell-Trank','🍮','Süß und knusprig!'],'r+fr':['Regenbogen-Frosch','🐸','Ein bunter Frosch quakt fröhlich!'],'b+r':['Frühlingstrank','🌷','Überall wachsen Blumen!'],'bl+s':['Sternschnuppen-Trank','🌠','Kalle saust wie eine Sternschnuppe!']};
+const TRIPLE={'c+m+s':['Wunschtrank','🌠','Kalle darf sich etwas wünschen – ein Eis!'],'f+fe+s':['Phönix-Trank','🔥','Kalle hat Flammenflügel!'],'e+fe+w':['Schneesturm-Trank','🌨️','Ein Schneesturm im Labor!'],'b+r+s':['Einhorn-Trank','🦄','Kalle hat ein Einhorn-Horn!'],'fr+m+p':['Froschkönig-Trank','👑','Kalle ist ein Frosch mit Krone!'],'b+h+k':['Omas Kräutertee','🫖','Der beste Tee der Welt!'],'bl+c+s':['Sternenblitz-Elixier','✨','Kalle leuchtet wie ein Stern!'],'e+m+w':['Mondsee-Trank','🌊','Kalle schwimmt im Mondlicht.'],'bl+fe+r':['Regenbogenrakete','🚀','Kalle fliegt bis an die Decke!'],'c+k+s':['Heiltrank des Königs','👑','Der König wäre stolz!'],'fr+p+r':['Kunterbunter Hüpfpilz','🍄','Bunt hüpft Kalle durchs Labor!'],'f+fr+h':['Honig-Frosch-Grillparty','🎉','Party im Labor!']};
+const keyOf=arr=>arr.slice().sort((a,b)=>IGK.indexOf(a)-IGK.indexOf(b)).join('+');
+for(const k of Object.keys(TRIPLE)){const n=keyOf(k.split('+'));if(n!==k){TRIPLE[n]=TRIPLE[k];delete TRIPLE[k];}}
+const ALL=[];for(let i=0;i<IG.length;i++)for(let j=i+1;j<IG.length;j++)ALL.push(IG[i][0]+'+'+IG[j][0]);for(const k of Object.keys(TRIPLE))ALL.push(keyOf(k.split('+')));
+function potion(key){const parts=key.split('+');if(parts.length===3){const t=TRIPLE[keyOf(parts)];if(t)return {key:keyOf(parts),n:t[0],e:t[1],d:t[2],fx:parts.map(p=>ig(p)[5]),leg:1};return null;}
+  const k=keyOf(parts);const sp=SPECIAL[k];const A=ig(parts[0]),B=ig(parts[1]);const [a,b]=IGK.indexOf(parts[0])<IGK.indexOf(parts[1])?[A,B]:[B,A];
+  if(sp)return {key:k,n:sp[0],e:sp[1],d:sp[2],fx:sp[3]?['boom']:[a[5],b[5]],boom:!!sp[3]};
+  const adj=a[4].charAt(0).toUpperCase()+a[4].slice(1)+'er';return {key:k,n:`${adj} ${b[3]}-Trank`,e:'🧪',d:`Kalle wird ${a[4]} und spürt ${b[3]==='Flug'?'Flügel':'die '+b[3]}!`,fx:[a[5],b[5]]};}
+const CUST=[['König Bruno','👑'],['Hexe Hilde','🧙‍♀️'],['Drache Fauchi','🐉'],['Fee Flora','🧚'],['Ritter Kunibert','🛡️'],['Bäuerin Erna','🧑‍🌾'],['Meerjungfrau Mira','🧜‍♀️'],['Einhorn Glitzi','🦄'],['Zwerg Bodo','🧔'],['Pirat Pit','🏴‍☠️']];
+const WISH={w:'etwas Erfrischendes',f:'etwas gegen Kälte',k:'etwas, das heilt',p:'etwas zum Schrumpfen',h:'etwas Süßes',b:'etwas, das gut duftet',e:'etwas, das abkühlt',fr:'etwas zum Hüpfen',fe:'etwas zum Fliegen',m:'etwas für süße Träume',s:'etwas Glitzerndes',bl:'etwas mit Power',c:'etwas zum Unsichtbar-Werden',r:'etwas ganz Buntes'};
+/* ======================= Zustand ======================= */
+function fresh(c){return {v:1,coins:c||20,unl:['w','f','k','p','h'],disc:[],orders:[],oid:1,made:0};}
+let S=KIT.get('zauber',null)||fresh();let online=false,pot=[];
+function save(){if(!online)KIT.set('zauber',S);}
+function newOrder(){const have=S.unl;const a=have[Math.floor(Math.random()*have.length)];let need=[a];if(Math.random()<.45&&have.length>2){let b;do b=have[Math.floor(Math.random()*have.length)];while(b===a);need.push(b);}const c=CUST[Math.floor(Math.random()*CUST.length)];return {id:S.oid++,c:c[0],e:c[1],need,reward:need.length===2?35+Math.floor(Math.random()*20):15+Math.floor(Math.random()*15)};}
+function fillOrders(){while(S.orders.length<3)S.orders.push(newOrder());}
+fillOrders();
+/* Gastgeber-Logik */
+function brew(list,by){const key=keyOf(list);const p=potion(key);const r={key,list,by,ok:!!p};if(!p){r.n='Matschiger Brei';r.e='🤢';r.d='Igitt! Das ist kein richtiger Trank. Versuch eine andere Mischung!';r.fx=['matsch'];return r;}
+  Object.assign(r,p);r.isNew=!S.disc.includes(p.key);if(r.isNew){S.disc.push(p.key);S.coins+=p.leg?25:5;}S.made++;
+  const done=S.orders.filter(o=>o.need.every(n=>list.includes(n)));if(done.length){const o=done[0];S.coins+=o.reward;r.order=o;S.orders=S.orders.filter(x=>x!==o);fillOrders();}save();return r;}
+function unlock(k){const i=ig(k);if(S.unl.includes(k)||S.coins<i[7])return false;S.coins-=i[7];S.unl.push(k);save();return true;}
+/* ======================= Kessel-Bild ======================= */
+const cv=$('#cv'),ctx=cv.getContext('2d');let fx=null,fxT=0,bubbles=[],stir=0;
+function potColor(){if(!pot.length)return '#3a8a4a';let r=0,g=0,b=0;for(const k of pot){const c=parseInt(ig(k)[6].slice(1),16);r+=c>>16;g+=c>>8&255;b+=c&255;}const n=pot.length;return `rgb(${r/n|0},${g/n|0},${b/n|0})`;}
+let liquid='#3a8a4a';
+function draw(t){requestAnimationFrame(draw);const tm=t/1000;ctx.clearRect(0,0,400,400);
+  // Kalle
+  const F=fx?fx.fx:[];const has=k=>F.includes(k);let sc=has('klein')?.55:1;let float=has('schweben')?-30-Math.sin(tm*3)*10:0;if(has('frosch'))float+=Math.abs(Math.sin(tm*6))*-20;const cx=95,cy=230+float;
+  ctx.save();ctx.translate(cx,cy+(1-sc)*60);ctx.scale(sc,sc);ctx.globalAlpha=has('durchsichtig')?.25:1;
+  const skin=has('frosch')?'#7ed957':has('eis')?'#bfe6ff':'#f1c27d';const robe=has('bunt')?`hsl(${tm*120%360},80%,55%)`:'#5b3fc4';
+  ctx.fillStyle=robe;ctx.beginPath();ctx.moveTo(-34,80);ctx.lineTo(34,80);ctx.lineTo(18,0);ctx.lineTo(-18,0);ctx.fill();ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-14,24,0,7);ctx.fill();
+  ctx.fillStyle='#1b1b1b';const eyes=has('schlaf')?1:4;ctx.fillRect(-10,-18,5,eyes);ctx.fillRect(6,-18,5,eyes);ctx.strokeStyle='#1b1b1b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-6,7,.2,Math.PI-.2);ctx.stroke();
+  ctx.fillStyle='#3a2a8a';ctx.beginPath();ctx.moveTo(-30,-30);ctx.lineTo(30,-30);ctx.lineTo(4,-90);ctx.fill();ctx.fillStyle='#ffd23f';ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('★',2,-48);
+  if(has('frosch')){ctx.font='26px sans-serif';ctx.fillText('🐸',0,-100);}if(fx&&fx.e==='👑'){ctx.font='30px sans-serif';ctx.fillText('👑',0,-92);}
+  ctx.restore();ctx.globalAlpha=1;
+  // Effekt-Teilchen
+  if(fx){fxT+=1/60;const P=(e,n,f)=>{for(let i=0;i<n;i++){const a=tm*1.5+i*6.283/n;f(a,i);}};ctx.textAlign='center';ctx.textBaseline='middle';
+    if(has('feuer')){ctx.font='24px sans-serif';P(0,3,(a,i)=>ctx.fillText('🔥',cx-14+i*14,cy-118*sc+Math.sin(tm*10+i)*4));}
+    if(has('nass')){ctx.font='16px sans-serif';P(0,5,(a,i)=>ctx.fillText('💧',cx-40+i*20,(cy-60+((tm*120+i*40)%140))));}
+    if(has('herzen')){ctx.font='20px sans-serif';P(0,4,(a,i)=>ctx.fillText('💖',cx+Math.cos(a)*60,cy-20+Math.sin(a)*50));}
+    if(has('bienen')){ctx.font='18px sans-serif';P(0,3,(a,i)=>ctx.fillText('🐝',cx+Math.cos(a*1.3)*70,cy-40+Math.sin(a*2)*40));}
+    if(has('blumen')){ctx.font='20px sans-serif';P(0,6,(a,i)=>ctx.fillText(['🌸','🌼','🌷'][i%3],30+i*25,330+Math.sin(tm*3+i)*4));}
+    if(has('eis')){ctx.font='18px sans-serif';P(0,6,(a,i)=>ctx.fillText('❄️',cx-60+i*24,((tm*60+i*50)%300)));}
+    if(has('glitzer')){ctx.font='16px sans-serif';P(0,8,(a,i)=>ctx.fillText('✨',cx+Math.cos(a*2)*80,cy-30+Math.sin(a*2)*70));}
+    if(has('schlaf')){ctx.font='900 22px Nunito';ctx.fillStyle='#fff';P(0,3,(a,i)=>ctx.fillText('Z',cx+30+i*14,cy-80-((tm*40+i*20)%60)));}
+    if(has('blitz')){ctx.font='22px sans-serif';P(0,4,(a,i)=>ctx.fillText('⚡',cx+Math.cos(a*3)*50,cy-70+Math.sin(a*3)*30));}
+    if(has('bunt')){ctx.font='26px sans-serif';ctx.fillText('🌈',cx,cy-150);}
+    if(has('boom')){const r=(fxT*300)%200;ctx.fillStyle=`rgba(255,${120+r/2|0},0,${Math.max(0,1-r/200)})`;ctx.beginPath();ctx.arc(cx+60,cy,r,0,7);ctx.fill();ctx.font='60px sans-serif';if(fxT<1.2)ctx.fillText('💥',cx+60,cy-20);}
+    if(has('matsch')){ctx.font='30px sans-serif';ctx.fillText('🤢',cx,cy-120*sc);}
+    if(fxT>6)fx=null;}
+  // Kessel
+  liquid=potColor();const kx=270,ky=270;ctx.fillStyle='#ff6a1a';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(kx-40+i*20,ky+70+Math.sin(tm*12+i)*3,10,0,7);ctx.fill();}
+  ctx.fillStyle='#2a2a32';ctx.beginPath();ctx.ellipse(kx,ky+10,85,70,0,0,Math.PI);ctx.fill();ctx.fillRect(kx-85,ky-20,170,30);ctx.fillStyle=liquid;ctx.beginPath();ctx.ellipse(kx,ky-20,80,18,0,0,7);ctx.fill();ctx.strokeStyle='#4a4a55';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(kx,ky-20,84,20,0,0,7);ctx.stroke();
+  if(Math.random()<.2+stir)bubbles.push({x:kx+(Math.random()-.5)*120,y:ky-22,r:3+Math.random()*6,v:20+Math.random()*30});for(const b of bubbles){b.y-=b.v/60*(1+stir*3);b.r*=.995;}bubbles=bubbles.filter(b=>b.y>ky-120);ctx.fillStyle=liquid;ctx.globalAlpha=.8;for(const b of bubbles){ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();}ctx.globalAlpha=1;
+  if(stir>0){stir-=.01;ctx.strokeStyle='#8a5a2b';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(kx+Math.cos(tm*8)*40,ky-20+Math.sin(tm*8)*8);ctx.lineTo(kx+Math.cos(tm*8)*40+30,ky-110);ctx.stroke();}}
+requestAnimationFrame(draw);
+/* ======================= Oberfläche ======================= */
+function render(){$('#hC').textContent=S.coins;$('#hD').textContent=S.disc.length;$('#hT').textContent=ALL.length;const pct=S.disc.length/ALL.length;$('#hR').textContent=pct>=1?'🏆 Großmeister':pct>.6?'🧙 Meisterzauberer':pct>.3?'🔮 Zauberer':pct>.1?'🪄 Lehrling':'🧹 Anfänger';
+  $('#ing').innerHTML=IG.map(([k,e,n,,,,,cost])=>{const un=S.unl.includes(k);return `<div class="ig ${un?'':'lock'} ${pot.includes(k)?'in':''}" data-k="${k}"><div class="e">${un?e:'🔒'}</div><b>${n}</b>${un?'':`<small>${cost} 🪙</small>`}</div>`;}).join('');
+  $('#pot').innerHTML=pot.map(k=>`<span data-k="${k}">${ig(k)[1]}</span>`).join('');
+  $('#orders').innerHTML=S.orders.map(o=>`<div class="od"><span class="e">${o.e}</span><div><b>${esc(o.c)}</b> möchte ${o.need.map(n=>WISH[n]).join(' und ')}.<small>Belohnung: ${o.reward} 🪙 ${o.need.every(n=>S.unl.includes(n))?'':'· 🔒 Zutat fehlt noch'}</small></div></div>`).join('');}
+$('#ing').onclick=async e=>{const el=e.target.closest('[data-k]');if(!el)return;const k=el.dataset.k;const i=ig(k);
+  if(!S.unl.includes(k)){if(S.coins<i[7]){toast(`🔒 ${i[2]} kostet ${i[7]} 🪙 – erfülle Aufträge!`);return;}if(!(await confirmBox(`${i[1]} <b>${i[2]}</b> für ${i[7]} 🪙 kaufen?`,'Kaufen','Abbrechen')))return;if(online&&!NET.isHost())NET.emit({t:'unl',k});else unlock(k);sWin();render();return;}
+  if(pot.includes(k))pot=pot.filter(x=>x!==k);else if(pot.length<3){pot.push(k);tone(400+pot.length*120,.06);for(let j=0;j<6;j++)bubbles.push({x:250+Math.random()*40,y:250,r:6,v:60});}else toast('🧪 Höchstens 3 Zutaten!');render();};
+$('#pot').onclick=e=>{const el=e.target.closest('[data-k]');if(!el)return;pot=pot.filter(x=>x!==el.dataset.k);render();};
+$('#bClear').onclick=()=>{pot=[];render();};
+$('#bBrew').onclick=()=>{if(pot.length<2){toast('🥄 Wirf mindestens 2 Zutaten in den Kessel!');return;}const list=pot.slice();pot=[];stir=1;tone(200,.3,0,'sine',.08);render();
+  if(online&&!NET.isHost()){NET.emit({t:'brew',l:list});return;}setTimeout(()=>{const r=brew(list,online?NET.myUid():'me');if(online)NET.emit({t:'res',r});show(r,true);},900);};
+function show(r,mine){fx={fx:r.fx||[],e:r.e};fxT=0;if(r.boom){tone(80,.4,0,'sawtooth',.15);}else if(r.ok){tone(523,.08);tone(659,.08,.08);tone(784,.12,.16);}else tone(150,.2,0,'square',.06);
+  const who=online&&r.by!==NET.myUid()?`<p class="note">🧑‍🔬 ${esc((NET.players().find(p=>p.uid===r.by)||{}).name||'Jemand')} hat gebraut:</p>`:'';
+  if(r.isNew){sWin();if(r.leg)confetti();}render();
+  if(r.isNew||r.order||!r.ok)infoBox(`<div class="res">${who}<div class="e">${r.e}</div><h2>${esc(r.n)}</h2><p>${esc(r.d)}</p>${r.isNew?`<p><b>✨ Neu entdeckt!</b> ${r.leg?'Ein <b>Legenden-Trank</b>! +25 🪙':'+5 🪙'}</p>`:r.ok?'<p class="note">Den kennst du schon.</p>':''}${r.order?`<p>📜 Auftrag für <b>${esc(r.order.c)}</b> ${r.order.e} erfüllt! <b>+${r.order.reward} 🪙</b></p>`:''}</div>`,'Weiter');
+  else toast(`${r.e} ${esc(r.n)} – kennst du schon.`);}
+$('#bBook').onclick=()=>{const done=new Set(S.disc);modal(`<h2>📖 Zauberbuch (${S.disc.length}/${ALL.length})</h2><div class="book">${ALL.map(k=>{const p=potion(k);const d=done.has(k);return `<div class="bk ${d?'':'no'}"><span class="e">${d?p.e:'❓'}</span><span>${d?esc(p.n):k.split('+').map(x=>S.unl.includes(x)&&Math.random()<0?ig(x)[1]:'?').join(' + ')}${TRIPLE[k]&&d?' ✨':''}</span></div>`;}).join('')}</div><p class="note">✨ = Legenden-Trank mit 3 Zutaten. Tipp: Probiere jede Zutat mit jeder anderen!</p><div class="row"><button class="primary" data-v="x">Schließen</button></div>`);};
+function toast(t){if(window.ONLINE&&ONLINE.toast)ONLINE.toast(t);}
+/* ======================= Online ======================= */
+if(window.NET&&NET.supported()){NET.coop({title:'Zauber-Labor',label:'Online: Ein Labor zusammen',note:'Bis zu 8 Zauberlehrlinge brauen gemeinsam – ein Zauberbuch, eine Münzkasse!',min:2,max:8,
+  start(){NET.evReset();online=true;save();window.__solo=S;S=fresh(40);fillOrders();pot=[];$('#onl').classList.remove('hidden');$('#onl').innerHTML='👥 Ihr braut <b>zusammen</b> – alles, was einer entdeckt, steht im gemeinsamen Zauberbuch! <button class="small" id="onLeave">Verlassen</button>';$('#onLeave').onclick=()=>NET.leave();render();},
+  onData(){if(!online)return;NET.evPump(ev=>{if(NET.isHost()){if(ev.t==='brew'){const r=brew(ev.l,ev.by);NET.emit({t:'res',r});show(r);}else if(ev.t==='unl'){unlock(ev.k);render();}}else if(ev.t==='res'){show(ev.r);}});},
+  stop(){if(online){online=false;S=window.__solo||KIT.get('zauber',null)||fresh();$('#onl').classList.add('hidden');render();}}});}
+setInterval(()=>{if(online&&!NET.isHost()){const h=NET.liveOf(NET.hostUid());if(h&&h.st){S=h.st;render();}}else if(online)NET.live({st:S});},700);
+applyTheme();render();
+<!--/js-->

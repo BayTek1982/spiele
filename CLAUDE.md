@@ -1,0 +1,31 @@
+# Bayazit Spiele – Übergabe für Claude Code
+
+Familien-Spieleseite von Tekin Bayazit und seinen Kindern (Alea, David, Elijah, Isajah) plus Freund Ilyas.
+Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`, Domain über `CNAME`).
+
+## Regeln für die Arbeit
+- **Immer auf Deutsch antworten** – Tekin kann kein Englisch. Auch Texte im Spiel nur auf Deutsch, korrekte Rechtschreibung.
+- Alles selbst bauen, testen, committen und pushen. Was Tekin selbst einstellen muss: Schritt-für-Schritt mit direkten Links.
+- Design „Kompass Dark“ mit Hell/Dunkel-Umschalter (steckt schon im Baukasten `kit.css`/`kit.js`).
+- Ideengeber auf der Startseite und im Spiel nennen (z. B. „💡 Idee von Isajah“). Keine geschützten Marken- oder Figurennamen.
+- Commit-Autor: `BayTek1982 <bayazit.tekin@gmail.com>`.
+
+## Aufbau
+- Jedes Spiel liegt fertig gebaut in einem eigenen Ordner (`/turbo-kart/index.html` usw.).
+- `index.html` = Startseite mit allen Kacheln (`<a class="tile" href="ordner/" data-cat="…" data-n="…">`).
+- `online/online.js` = Online-Mehrspieler (Räume, Einladungen, `NET.coop`, `NET.live`, `NET.emit`/`NET.evPump`, `NET.isHost`, `NET.seed` …). Mock-Backend zum Testen: `?mock=1`.
+- `_baukasten/` = **Quelltexte** (wird von GitHub Pages nicht ausgeliefert):
+  - `src/<name>.html` – Quelle eines Spiels mit Kopfzeilen `@title`, `@folder`, `@acc`, `@ink`, `@emoji`, `@h1` und den Abschnitten `<!--css-->`, `<!--body-->`, `<!--js-->`.
+  - `kit.css`, `kit.js` – gemeinsamer Rahmen (Kopfzeile, Hilfe, Ton, Design-Umschalter, `modal`, `infoBox`, `confirmBox`, `KIT.get/set`, `tone`, `sWin`, `confetti` …).
+  - Bauen: `python3 _baukasten/build.py <name>` → schreibt `/<folder>/index.html`.
+  - Hilfsskripte (`qgen/`, `slf_words.py`, `maze.py`) enthalten teils noch alte absolute Pfade `/home/claude/build/…` – vor Benutzung anpassen.
+
+## Spiele (Auswahl der neuesten)
+Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isajah), Die große Jagd (Läufer gegen Jäger),
+Turbo-Kart, Raumschiff-Verräter, Burg-Verteidigung, Mein Tierheim, Fußball-Kick, Zauber-Labor, Weltraum-Abenteuer, Parkour-Lauf.
+Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spieler).
+
+## Offene Punkte
+- Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.
+- Parkour-Lauf: Level 2–12 nur per Übersicht geprüft, nicht komplett durchgespielt. Eigene Baukasten-Level online noch nicht möglich.
+- Raumschiff-Verräter: online mindestens 3 Spieler.

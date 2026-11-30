@@ -1,0 +1,101 @@
+@title=Snake
+@folder=snake
+@acc=#2fd06e
+@emoji=🐍
+@h1=<b>Snake</b>
+<!--css-->
+.boardwrap{position:relative;width:min(92vw,480px);margin:0 auto}
+canvas{display:block;width:100%;aspect-ratio:1/1;border-radius:16px;border:1px solid var(--line);background:var(--cell);touch-action:none}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:16px;background:color-mix(in srgb,var(--bg2) 72%,transparent);backdrop-filter:blur(2px);text-align:center;padding:16px}
+.over h2{font-family:'JetBrains Mono',monospace;margin:0;font-size:22px}
+.over p{margin:0;color:var(--mut)}
+<!--/css-->
+<!--body-->
+  <div class="card opts">
+    <div><div class="lbl">Tempo</div><div class="seg" id="spdSeg"><button data-v="0">🐢 Langsam</button><button data-v="1">🐍 Normal</button><button data-v="2">⚡ Schnell</button></div></div>
+    <div><div class="lbl">Rand</div><div class="seg" id="wallSeg"><button data-v="1">🧱 Wände</button><button data-v="0">🌀 Durchgehen</button></div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Punkte</div><div class="v" id="sc">0</div></div>
+    <div class="stat"><div class="k">Rekord</div><div class="v" id="hi">0</div></div>
+    <div class="stat"><div class="k">Länge</div><div class="v" id="len">3</div></div>
+  </div>
+  <div class="boardwrap">
+    <canvas id="cv" width="600" height="600"></canvas>
+    <div class="over" id="over"><h2 id="ovT">🐍 Snake</h2><p id="ovP">Friss Äpfel und werde lang – aber beiß dich nicht selbst!</p><button class="primary" id="btnGo">Los geht's</button><p style="font-size:13px">Wischen, Pfeiltasten oder die Knöpfe unten</p></div>
+  </div>
+  <div class="pad"><button class="u" data-d="u">▲</button><button class="l" data-d="l">◀</button><button class="d" data-d="d">▼</button><button class="r" data-d="r">▶</button></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="small" id="btnPause">⏸ Pause</button></div>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🐍 So spielst du Snake</h2>
+<h3>Ziel</h3><p>Friss so viele Äpfel wie möglich. Mit jedem Apfel wird die Schlange länger.</p>
+<h3>Steuerung</h3><ul><li><b>Handy:</b> Auf dem Spielfeld in die gewünschte Richtung wischen oder die Pfeil-Knöpfe unten antippen.</li><li><b>Computer:</b> Pfeiltasten oder W A S D. Leertaste = Start/Pause.</li></ul>
+<h3>Regeln</h3><ul><li>🍎 Apfel = 10 Punkte</li><li>⭐ Stern = 50 Punkte – er verschwindet nach ein paar Sekunden wieder!</li><li>Beißt du dich selbst, ist das Spiel vorbei.</li><li><b>Wände:</b> Gegen den Rand fahren = vorbei. <b>Durchgehen:</b> Am Rand kommst du auf der anderen Seite wieder raus.</li><li>Je länger die Schlange, desto schneller wird sie.</li></ul>
+<div class="tip">💡 Tipp: Fahr am Anfang am Rand entlang und lass in der Mitte Platz – so kesselst du dich nicht selbst ein.</div>`;
+const N=20,cv=$('#cv'),ctx=cv.getContext('2d'),CS=cv.width/N;
+const SPEEDS=[170,115,75];
+let cfg=KIT.get('snake-cfg',{spd:1,walls:1});
+let snake,dir,queue,food,bonus,score,running=false,paused=false,timer=null,eatAnim=0;
+const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]},OPP={u:'d',d:'u',l:'r',r:'l'};
+const hiKey=()=>'snake-hi-'+cfg.spd+'-'+cfg.walls;
+function segs(){$$('#spdSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.spd));$$('#wallSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===cfg.walls));$('#hi').textContent=KIT.get(hiKey(),0);}
+$('#spdSeg').onclick=e=>{const b=e.target.closest('button');if(!b||running)return;cfg.spd=+b.dataset.v;KIT.set('snake-cfg',cfg);segs();};
+$('#wallSeg').onclick=e=>{const b=e.target.closest('button');if(!b||running)return;cfg.walls=+b.dataset.v;KIT.set('snake-cfg',cfg);segs();draw();};
+function free(){let p;do{p=[Math.random()*N|0,Math.random()*N|0];}while(snake.some(s=>s[0]===p[0]&&s[1]===p[1])||(food&&food[0]===p[0]&&food[1]===p[1]));return p;}
+function reset(){snake=[[8,10],[7,10],[6,10]];dir='r';queue=[];score=0;food=null;food=free();bonus=null;upd();}
+function upd(){$('#sc').textContent=score;$('#len').textContent=snake.length;}
+function start(){reset();running=true;paused=false;$('#over').classList.add('hidden');tick();}
+function turn(d){if(!running||paused)return;const last=queue.length?queue[queue.length-1]:dir;if(d===last||d===OPP[last])return;if(queue.length<2)queue.push(d);}
+function tick(){
+  clearTimeout(timer);if(!running||paused)return;
+  if(queue.length)dir=queue.shift();
+  const [dx,dy]=DIRS[dir];let h=[snake[0][0]+dx,snake[0][1]+dy];
+  if(!cfg.walls){h=[(h[0]+N)%N,(h[1]+N)%N];}
+  const hitWall=h[0]<0||h[1]<0||h[0]>=N||h[1]>=N;
+  const willEat=food&&h[0]===food[0]&&h[1]===food[1];
+  const body=willEat?snake:snake.slice(0,-1);
+  if(hitWall||body.some(s=>s[0]===h[0]&&s[1]===h[1]))return die();
+  snake.unshift(h);
+  if(willEat){score+=10;tone(660,.07);tone(880,.07,.06);food=free();eatAnim=6;if(!bonus&&Math.random()<.18)bonus={p:free(),t:45};}
+  else snake.pop();
+  if(bonus){if(h[0]===bonus.p[0]&&h[1]===bonus.p[1]){score+=50;snake.push(snake[snake.length-1]);[784,988,1175].forEach((f,k)=>tone(f,.08,k*.05));bonus=null;}else if(--bonus.t<=0)bonus=null;}
+  upd();draw();
+  const sp=Math.max(SPEEDS[cfg.spd]-Math.floor(snake.length/5)*3,SPEEDS[cfg.spd]*.6);
+  timer=setTimeout(tick,sp);
+}
+function die(){running=false;tone(200,.3,0,'sawtooth',.12);
+  const hk=hiKey(),old=KIT.get(hk,0),rec=score>old;if(rec){KIT.set(hk,score);}
+  segs();draw(true);
+  $('#ovT').textContent=rec&&score>0?'🏆 Neuer Rekord!':'💥 Autsch!';$('#ovP').textContent=`Du hast ${score} Punkte geschafft.`;$('#btnGo').textContent='Nochmal';
+  $('#over').classList.remove('hidden');if(rec&&score>0){confetti();sWin();}}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+function draw(dead){
+  const acc=cssv('--acc'),line=cssv('--line'),cell=cssv('--cell');
+  ctx.fillStyle=cell;ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle=line;ctx.globalAlpha=.35;for(let x=0;x<N;x++)for(let y=0;y<N;y++)if((x+y)%2)ctx.fillRect(x*CS,y*CS,CS,CS);ctx.globalAlpha=1;
+  if(cfg.walls){ctx.strokeStyle=acc;ctx.lineWidth=6;ctx.strokeRect(3,3,cv.width-6,cv.height-6);}
+  if(!snake)return;
+  if(food){const [x,y]=food;ctx.fillStyle='#e0453a';ctx.beginPath();ctx.arc(x*CS+CS/2,y*CS+CS/2+2,CS*.38,0,7);ctx.fill();ctx.fillStyle='#2fa35a';ctx.beginPath();ctx.ellipse(x*CS+CS*.62,y*CS+CS*.2,CS*.14,CS*.07,-.6,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(x*CS+CS*.38,y*CS+CS*.42,CS*.08,0,7);ctx.fill();}
+  if(bonus){const [x,y]=bonus.p,pul=1+Math.sin(Date.now()/120)*.08;ctx.font=`${CS*.85*pul}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=bonus.t<12?(bonus.t%2?.4:1):1;ctx.fillText('⭐',x*CS+CS/2,y*CS+CS/2+2);ctx.globalAlpha=1;}
+  snake.forEach(([x,y],i)=>{const t=i/snake.length;ctx.fillStyle=acc;ctx.globalAlpha=i===0?1:1-t*.5;
+    const pad=i===0?1:2+t*2;rr(x*CS+pad,y*CS+pad,CS-2*pad,CS-2*pad,CS*.32);ctx.fill();});ctx.globalAlpha=1;
+  // Augen
+  const [hx,hy]=snake[0],[dx,dy]=DIRS[dir],cx=hx*CS+CS/2,cy=hy*CS+CS/2;
+  for(const s of[-1,1]){const ex=cx+dx*CS*.15+(-dy)*s*CS*.2,ey=cy+dy*CS*.15+dx*s*CS*.2;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,CS*.14,0,7);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(ex+dx*CS*.05,ey+dy*CS*.05,dead?CS*.03:CS*.07,0,7);ctx.fill();}
+  if(eatAnim>0){eatAnim--;}
+}
+document.addEventListener('keydown',e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'}[e.key];
+  if(m){e.preventDefault();turn(m);}else if(e.key===' '){e.preventDefault();running?togglePause():start();}});
+onSwipe(cv,turn);
+$$('.pad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();turn(b.dataset.d);}));
+function togglePause(){if(!running)return;paused=!paused;$('#btnPause').textContent=paused?'▶ Weiter':'⏸ Pause';if(!paused)tick();}
+$('#btnPause').onclick=togglePause;
+$('#btnGo').onclick=start;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause();});
+window.onTheme=()=>draw();
+reset();segs();applyTheme();draw();
+setInterval(()=>{if(bonus&&running&&!paused)draw();},120);
+if(window.NET&&NET.supported()){NET.race({title:'Snake',unit:'Punkte',start:()=>start(),score:()=>score||0,ends:{die:()=>score}});}
+if(window.NET&&NET.supported()){NET.ghostify({ctx:()=>ctx,pos:()=>snake?{s:snake.slice(0,60).flat().join(',')}:null,paint:(c,o)=>{const a=String(o.s||'').split(',').map(Number);if(a.length<2)return;const col=['#4a9dff','#ff5aa8','#8e5cf0','#2fbf71'][o.seat%4];c.save();c.globalAlpha=.45;c.fillStyle=col;for(let i=0;i<a.length;i+=2)c.fillRect(a[i]*CS+3,a[i+1]*CS+3,CS-6,CS-6);c.restore();NET.drawGhost(c,o,[a[0]*CS+CS/2,a[1]*CS+CS/2],CS*1.1);}});}
+<!--/js-->

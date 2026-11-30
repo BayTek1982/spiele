@@ -1,0 +1,188 @@
+@title=Bingo
+@folder=bingo
+@acc=#f2c21b
+@emoji=🎱
+@h1=<b>Bingo</b>
+<!--css-->
+.card5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(92vw,400px);margin:0 auto}
+.card5 .hd{font-family:'JetBrains Mono',monospace;font-weight:800;text-align:center;font-size:22px;color:var(--acc);padding:2px 0}
+.card5 .n{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:900;font-size:clamp(17px,5.4vw,24px);cursor:pointer;position:relative;user-select:none}
+.card5 .n.free{font-size:13px;color:var(--mut)}
+.card5 .n.m::after{content:"";position:absolute;inset:12%;border-radius:50%;background:color-mix(in srgb,var(--acc) 55%,transparent);border:3px solid var(--acc);animation:dab .25s ease-out}
+.card5 .n.called:not(.m){box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 45%,transparent)}
+.card5 .n.win{background:color-mix(in srgb,var(--acc) 25%,var(--card))}
+.card5 .n.shake{animation:shk .3s}
+@keyframes dab{from{transform:scale(1.6);opacity:0}}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.ball{width:118px;height:118px;border-radius:50%;margin:4px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--acc) 60%,color-mix(in srgb,var(--acc) 60%,#000));box-shadow:0 8px 24px var(--shadow);color:#1d1606}
+.ball .l{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:20px;line-height:1}
+.ball .v{font-weight:900;font-size:46px;line-height:1}
+.ball.roll{animation:roll .5s ease-out}
+@keyframes roll{from{transform:rotate(-200deg) scale(.6)}}
+.ball.big{width:170px;height:170px}.ball.big .v{font-size:70px}.ball.big .l{font-size:28px}
+.board75{display:grid;grid-template-columns:28px repeat(15,1fr);gap:2px;font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:8px}
+.board75 span{text-align:center;padding:3px 0;border-radius:4px;color:var(--mut);background:var(--cell)}
+.board75 span.h{background:none;color:var(--acc);font-weight:800}
+.board75 span.c{background:var(--acc);color:#1d1606;font-weight:800}
+.bingoBtn{display:block;margin:12px auto 0;font-size:22px!important;padding:12px 40px!important;letter-spacing:2px;font-family:'JetBrains Mono',monospace}
+.cpus{display:flex;gap:6px;margin:10px 0}
+.cpu{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center;font-size:13px;font-weight:800}
+.cpu .bar{height:6px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}.cpu .bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.last5{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.last5 span{font-family:'JetBrains Mono',monospace;font-size:12px;padding:3px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+#status{text-align:center;font-weight:900;font-size:16px;min-height:24px;margin:2px 0 8px}
+.cardno{text-align:center;color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:13px;margin-bottom:8px}
+.checkrow{display:flex;gap:8px;margin-top:10px}
+.checkrow input{flex:1;min-width:0;font:inherit;font-weight:800;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.toggle{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mut);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--acc)}
+<!--/css-->
+<!--body-->
+  <div class="seg" id="modeSeg" style="margin-bottom:12px"><button data-v="cpu">🤖 Gegen Computer</button><button data-v="ans">📣 Ansager</button><button data-v="karte">🎟️ Meine Karte</button></div>
+
+  <section id="vCpu" class="hidden">
+    <div class="card opts">
+      <div><div class="lbl">Neue Kugel</div><div class="seg" id="spdSeg"><button data-v="3">alle 3 s</button><button data-v="5">alle 5 s</button><button data-v="8">alle 8 s</button><button data-v="0">von Hand</button></div></div>
+      <label class="toggle"><input type="checkbox" id="autoMark"> Zahlen automatisch markieren (für Kinder)</label>
+    </div>
+    <div class="ball" id="cBall"><span class="l">–</span><span class="v">?</span></div>
+    <div class="last5" id="cLast"></div>
+    <div id="status"></div>
+    <div class="card5" id="cCard"></div>
+    <button class="primary bingoBtn" id="btnBingo">BINGO!</button>
+    <div class="cpus" id="cpus"></div>
+    <div class="row" style="justify-content:center"><button class="small" id="btnDraw">Nächste Kugel</button><button class="small" id="btnNewC">Neues Spiel</button></div>
+  </section>
+
+  <section id="vAns" class="hidden">
+    <div class="card"><p>Dieses Gerät zieht die Kugeln und sagt sie an. Jeder in der Familie öffnet auf seinem Handy <b>„🎟️ Meine Karte“</b>.</p></div>
+    <div class="ball big" id="aBall"><span class="l">–</span><span class="v">?</span></div>
+    <div class="last5" id="aLast"></div>
+    <div class="row" style="justify-content:center"><button class="primary" id="btnNext">🎱 Nächste Kugel</button><button id="btnAuto">▶ Automatisch</button><button id="btnNewA">Neu</button></div>
+    <div class="board75" id="board75"></div>
+    <div class="card" style="margin-top:12px">
+      <div class="lbl">Bingo prüfen</div>
+      <div class="checkrow"><input id="chkNo" inputmode="numeric" placeholder="Kartennummer, z. B. 4711"><button class="primary" id="btnChk">Prüfen</button></div>
+      <div id="chkOut" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="vKarte" class="hidden">
+    <div class="cardno" id="kNo"></div>
+    <div class="card5" id="kCard"></div>
+    <button class="primary bingoBtn" id="btnKBingo">BINGO!</button>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="small" id="btnKClear">Markierungen löschen</button><button class="small" id="btnKNew">Neue Karte</button></div>
+    <div class="note" style="text-align:center">Tippe die Zahlen an, die der Ansager ruft. Hast du eine Reihe (waagrecht, senkrecht oder schräg) voll, ruf <b>BINGO!</b> Der Ansager kann deine Kartennummer prüfen.</div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🎱 So spielst du Bingo</h2>
+<h3>Ziel</h3><p>Hast du als Erster eine <b>volle Reihe</b> auf deiner Karte – waagrecht, senkrecht oder schräg – rufst du <b>BINGO!</b> Das Feld in der Mitte (FREI) zählt immer mit.</p>
+<h3>🤖 Gegen Computer</h3><ol><li>Es wird automatisch eine Kugel nach der anderen gezogen (oder „von Hand“ mit dem Knopf).</li><li>Steht die Zahl auf deiner Karte, tippe sie an. Für Kinder gibt es „automatisch markieren“.</li><li>Ist eine Reihe voll: schnell <b>BINGO!</b> drücken – bevor ein Computer-Spieler es ruft. Die Balken zeigen, wie nah die Computer dran sind.</li></ol>
+<h3>👨‍👩‍👧‍👦 Familien-Bingo</h3><ol><li>Ein Handy oder Tablet wählt <b>📣 Ansager</b>. Es zieht die Kugeln und sagt sie laut an.</li><li>Jeder andere öffnet auf seinem eigenen Handy <b>🎟️ Meine Karte</b> und markiert die angesagten Zahlen.</li><li>Wer eine volle Reihe hat, drückt BINGO und zeigt seine <b>Kartennummer</b>.</li><li>Der Ansager tippt die Nummer bei „Bingo prüfen“ ein und sieht sofort, ob es stimmt.</li></ol>
+<div class="tip">💡 Die Zahlen gehören zu Buchstaben: B = 1–15, I = 16–30, N = 31–45, G = 46–60, O = 61–75.</div>`;
+const L='BINGO';
+const letterOf=n=>L[Math.floor((n-1)/15)];
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function makeCard(no){const r=rng(no*2654435761%4294967296+no);const cols=[];
+  for(let c=0;c<5;c++){const pool=[];for(let k=1;k<=15;k++)pool.push(c*15+k);for(let k=pool.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]];}cols.push(pool.slice(0,5));}
+  const g=[];for(let row=0;row<5;row++)for(let c=0;c<5;c++)g.push(row===2&&c===2?0:cols[c][row]);return g;}
+const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(k=>i*5+k));LINES.push([0,1,2,3,4].map(k=>k*5+i));}LINES.push([0,6,12,18,24]);LINES.push([4,8,12,16,20]);
+function lineWin(marks){for(const l of LINES)if(l.every(i=>marks[i]))return l;return null;}
+function speak(n){if(!soundOn)return;try{const u=new SpeechSynthesisUtterance(`${letterOf(n)} ${n}`);u.lang='de-DE';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function setBall(id,n,anim=true){const b=$(id);b.querySelector('.l').textContent=n?letterOf(n):'–';b.querySelector('.v').textContent=n||'?';if(anim){b.classList.remove('roll');void b.offsetWidth;b.classList.add('roll');}}
+function last5(id,list){$(id).innerHTML=list.slice(-6,-1).reverse().map(n=>`<span>${letterOf(n)}-${n}</span>`).join('');}
+function drawCard(el,g,marks,called){
+  let h=[...L].map(c=>`<div class="hd">${c}</div>`).join('');
+  g.forEach((n,i)=>{h+=n===0?`<div class="n free m" data-i="${i}">FREI</div>`:`<div class="n${marks[i]?' m':''}${called&&called.has(n)?' called':''}" data-i="${i}">${n}</div>`;});
+  $(el).innerHTML=h;
+}
+let mode=KIT.get('bingo-mode','cpu');
+function showMode(){$$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===mode));$('#vCpu').classList.toggle('hidden',mode!=='cpu');$('#vAns').classList.toggle('hidden',mode!=='ans');$('#vKarte').classList.toggle('hidden',mode!=='karte');
+  if(mode!=='cpu')stopCpu();if(mode!=='ans')stopAuto();if(mode==='cpu'&&!C)newCpu();if(mode==='ans')renderAns();if(mode==='karte')renderK();}
+$('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;KIT.set('bingo-mode',mode);showMode();};
+const shuffled=()=>{const a=[];for(let i=1;i<=75;i++)a.push(i);for(let i=74;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ===== Gegen Computer ===== */
+let C=null,cTimer=null,spd=KIT.get('bingo-spd',5);
+$('#autoMark').checked=KIT.get('bingo-auto',false);$('#autoMark').onchange=e=>{KIT.set('bingo-auto',e.target.checked);if(C&&e.target.checked){C.g.forEach((n,i)=>{if(C.called.has(n))C.marks[i]=1;});renderC();}};
+function segSpd(){$$('#spdSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===spd));$('#btnDraw').classList.toggle('hidden',spd!==0);}
+$('#spdSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;spd=+b.dataset.v;KIT.set('bingo-spd',spd);segSpd();schedule();};
+function newCpu(){
+  stopCpu();const no=1+Math.floor(Math.random()*9999);
+  C={g:makeCard(no),marks:Array(25).fill(0),bag:shuffled(),called:new Set(),list:[],over:false,
+     cpus:['Oma Bot','Robo','Kiki'].map(n=>{const g=makeCard(1+Math.floor(Math.random()*9999));return {n,g,marks:g.map(x=>x===0?1:0),calling:false};})};
+  C.marks[12]=1;setBall('#cBall',0,false);$('#cLast').innerHTML='';$('#status').textContent=spd?'Gleich geht\'s los …':'Tippe auf „Nächste Kugel“';renderC();segSpd();schedule();
+}
+function stopCpu(){clearTimeout(cTimer);cTimer=null;}
+function schedule(){stopCpu();if(BON){if(NET.isHost()&&C&&!C.over)cTimer=setTimeout(()=>{if(C&&!C.over&&BON)NET.put('k',C.list.length+1);schedule();},(spd||5)*1000);return;}if(!C||C.over||!spd||mode!=='cpu')return;cTimer=setTimeout(()=>{drawC();schedule();},spd*1000);}
+function drawC(){
+  if(!C||C.over||!C.bag.length)return;const n=C.bag.pop();C.called.add(n);C.list.push(n);
+  setBall('#cBall',n);last5('#cLast',C.list);tone(880,.06);speak(n);
+  if($('#autoMark').checked){const i=C.g.indexOf(n);if(i>=0)C.marks[i]=1;}
+  $('#status').textContent=C.g.includes(n)?'Die Zahl hast du! Schnell markieren 👆':'';
+  C.cpus.forEach(cp=>{const i=cp.g.indexOf(n);if(i>=0)cp.marks[i]=1;
+    if(!cp.calling&&lineWin(cp.marks)){cp.calling=true;setTimeout(()=>{if(C.over)return;C.over=true;stopCpu();$('#status').textContent=`🤖 ${cp.n} ruft BINGO! Diesmal leider verloren.`;sLose();renderC();},1600+Math.random()*1800);}});
+  renderC();
+}
+function renderC(){
+  drawCard('#cCard',C.g,C.marks,C.called);
+  const w=lineWin(C.marks.map((m,i)=>m&&(C.g[i]===0||C.called.has(C.g[i]))));
+  $('#cpus').innerHTML=C.cpus.map(cp=>{const best=Math.max(...LINES.map(l=>l.filter(i=>cp.marks[i]).length));return `<div class="cpu">🤖 ${cp.n}<div class="bar"><i style="width:${best*20}%"></i></div></div>`;}).join('');
+  $('#btnBingo').disabled=C.over;
+}
+$('#cCard').onclick=e=>{const c=e.target.closest('.n');if(!c||!C||C.over)return;const i=+c.dataset.i,n=C.g[i];if(n===0)return;
+  if(!C.called.has(n)){c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),300);tone(200,.08);return;}
+  C.marks[i]=C.marks[i]?0:1;tone(660,.05);renderC();};
+$('#btnBingo').onclick=()=>{if(!C||C.over)return;const ok=C.marks.map((m,i)=>m&&(C.g[i]===0||C.called.has(C.g[i])));const l=lineWin(ok);
+  if(!l){$('#status').textContent='Noch kein Bingo – du brauchst eine volle Reihe!';tone(220,.12);return;}
+  if(BON){NET.put('win',{n:(NET.me()||{}).name,u:(NET.me()||{}).uid,l});return;}C.over=true;stopCpu();renderC();l.forEach(i=>$(`#cCard .n[data-i="${i}"]`).classList.add('win'));$('#status').textContent='🎉 BINGO! Du hast gewonnen!';confetti();sWin();};
+$('#btnDraw').onclick=()=>{if(BON){if(NET.isHost())NET.put('k',C.list.length+1);return;}drawC();};$('#btnNewC').onclick=()=>{if(BON)return;newCpu();};
+
+/* ===== Ansager ===== */
+let A=KIT.get('bingo-ans',null),aTimer=null;
+if(!A||!Array.isArray(A.list))A={list:[],bag:shuffled()};
+function saveA(){KIT.set('bingo-ans',A);}
+function renderAns(){
+  const set=new Set(A.list);let h='';for(let r=0;r<5;r++){h+=`<span class="h">${L[r]}</span>`;for(let k=1;k<=15;k++){const n=r*15+k;h+=`<span class="${set.has(n)?'c':''}">${n}</span>`;}}
+  $('#board75').innerHTML=h;setBall('#aBall',A.list[A.list.length-1]||0,false);last5('#aLast',A.list);
+  $('#btnNext').disabled=!A.bag.length;
+}
+function nextA(){if(!A.bag.length){stopAuto();return;}const n=A.bag.pop();A.list.push(n);saveA();renderAns();setBall('#aBall',n);tone(880,.06);speak(n);}
+function stopAuto(){clearInterval(aTimer);aTimer=null;$('#btnAuto').textContent='▶ Automatisch';}
+$('#btnNext').onclick=nextA;
+$('#btnAuto').onclick=()=>{if(aTimer){stopAuto();return;}nextA();aTimer=setInterval(nextA,6000);$('#btnAuto').textContent='⏸ Stopp';};
+$('#btnNewA').onclick=async()=>{if(A.list.length&&!(await confirmBox('Neues Spiel? Alle gezogenen Zahlen werden gelöscht.','Neu')))return;stopAuto();A={list:[],bag:shuffled()};saveA();renderAns();$('#chkOut').innerHTML='';};
+$('#btnChk').onclick=()=>{const no=parseInt($('#chkNo').value,10);if(!(no>=1&&no<=9999)){$('#chkOut').innerHTML='<p class="note">Bitte eine Kartennummer von 1 bis 9999 eingeben.</p>';return;}
+  const g=makeCard(no),set=new Set(A.list),marks=g.map(n=>n===0||set.has(n)?1:0),w=lineWin(marks);
+  $('#chkOut').innerHTML=`<div class="cardno">Karte Nr. ${no}</div><div class="card5" id="chkCard"></div><p style="text-align:center;font-weight:900;font-size:17px">${w?'✅ Echtes BINGO!':'❌ Noch kein Bingo'}</p>`;
+  drawCard('#chkCard',g,marks,null);if(w){w.forEach(i=>$(`#chkCard .n[data-i="${i}"]`).classList.add('win'));confetti();sWin();}};
+
+/* ===== Meine Karte ===== */
+let K=KIT.get('bingo-karte',null);if(!K||!K.no)K={no:1+Math.floor(Math.random()*9999),marks:Array(25).fill(0)};K.marks[12]=1;
+function saveK(){KIT.set('bingo-karte',K);}
+function renderK(){$('#kNo').textContent='Karte Nr. '+K.no;drawCard('#kCard',makeCard(K.no),K.marks,null);}
+$('#kCard').onclick=e=>{const c=e.target.closest('.n');if(!c)return;const i=+c.dataset.i;if(i===12)return;K.marks[i]=K.marks[i]?0:1;saveK();tone(660,.05);renderK();};
+$('#btnKBingo').onclick=()=>{const l=lineWin(K.marks);if(!l){tone(220,.12);infoBox('<h2>Noch kein Bingo</h2><p>Du brauchst eine volle Reihe – waagrecht, senkrecht oder schräg.</p>');return;}
+  renderK();l.forEach(i=>$(`#kCard .n[data-i="${i}"]`).classList.add('win'));confetti();sWin();
+  infoBox(`<div class="big">🎉</div><h2 style="text-align:center;font-size:30px">BINGO!</h2><p style="text-align:center">Zeig dem Ansager deine Kartennummer:<br><b style="font-size:28px;font-family:'JetBrains Mono',monospace">${K.no}</b></p>`,'Super!');};
+$('#btnKClear').onclick=()=>{K.marks=Array(25).fill(0);K.marks[12]=1;saveK();renderK();};
+$('#btnKNew').onclick=async()=>{if(!(await confirmBox('Neue Karte nehmen? Deine Markierungen gehen verloren.','Neue Karte')))return;K={no:1+Math.floor(Math.random()*9999),marks:Array(25).fill(0)};K.marks[12]=1;saveK();renderK();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopCpu();stopAuto();}else if(mode==='cpu')schedule();});
+window.onTheme=()=>{};applyTheme();showMode();
+/* ---------- Online: alle spielen mit denselben Kugeln ---------- */
+var BON=false,BOD={};
+function bOthers(){if(!BON||!C)return;const best=Math.max(...LINES.map(l=>l.filter(i=>C.marks[i]).length));NET.live({b:best});
+  $('#cpus').innerHTML=NET.others().map(o=>`<div class="cpu">${esc(o.av||'')} ${esc(o.name)}<div class="bar"><i style="width:${(o.b||0)*20}%"></i></div></div>`).join('')||'<div class="note">Warte auf Mitspieler …</div>';}
+setInterval(bOthers,700);
+if(window.NET&&NET.supported()){NET.coop({title:'Bingo',label:'Online zusammen spielen',note:'Alle hören dieselben Kugeln – jeder hat eine eigene Karte. Wer zuerst eine volle Reihe hat und BINGO drückt, gewinnt!',max:8,
+  start(room,seat){BON=true;BOD={};mode='cpu';showMode();newCpu();stopCpu();C.g=makeCard(1+((NET.seed()+seat*7919)%9999));C.marks=Array(25).fill(0);C.marks[12]=1;C.cpus=[];renderC();
+    $('#btnNewC').style.display='none';$('#btnDraw').classList.toggle('hidden',!NET.isHost());$('#status').textContent=NET.isHost()?'Du bist Ansager: Die Kugeln kommen automatisch.':'Der Gastgeber zieht die Kugeln …';schedule();},
+  onData(d){BOD=d||{};if(!BON||!C)return;const k=d.k||0;while(C.list.length<k&&!C.over)drawC();
+    if(d.win&&!C.over){C.over=true;stopCpu();renderC();const me=d.win.u===(NET.me()||{}).uid;if(me){(d.win.l||[]).forEach(i=>{const el=$(`#cCard .n[data-i="${i}"]`);if(el)el.classList.add('win');});confetti();sWin();}else sLose();
+      $('#status').textContent=me?'🎉 BINGO! Du hast gewonnen!':`📣 ${d.win.n} ruft BINGO und gewinnt!`;
+      setTimeout(()=>modal(`<div class="big">${me?'🏆':'🎱'}</div><h2 style="text-align:center">${me?'Du hast gewonnen!':esc(d.win.n)+' hat gewonnen!'}</h2><p style="text-align:center">nach ${C.list.length} Kugeln</p><div class="row">${NET.isHost()?'<button class="primary" data-v="a">🔄 Neue Runde</button>':''}<button data-v="l">Verlassen</button></div>`,null,false).then(v=>{if(v==='a')NET.clearData().then(()=>NET.again());else{NET.leave();bOff();}}),1500);}},
+  stop(){if(BON)bOff();}});}
+function bOff(){BON=false;stopCpu();$('#btnNewC').style.display='';segSpd();newCpu();}
+<!--/js-->

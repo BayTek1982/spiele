@@ -1,0 +1,191 @@
+@title=Weltraum-Abenteuer
+@folder=weltraum-abenteuer
+@acc=#7c9cff
+@ink=#060a2a
+@emoji=🚀
+@h1=Weltraum-<b>Abenteuer</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.cols{display:flex;gap:6px;flex-wrap:wrap}.cols span{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent}.cols span.on{border-color:var(--txt)}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:6px;left:8px;display:grid;gap:4px;z-index:5;pointer-events:none;width:170px}
+.box{background:#060a20c0;color:#fff;border-radius:12px;padding:5px 8px;font-weight:800;font-size:12.5px}
+.mbar{height:8px;border-radius:4px;background:#ffffff25;overflow:hidden;margin:2px 0}.mbar i{display:block;height:100%}
+.mis{font-size:12px;line-height:1.3}
+.hb{position:absolute;top:6px;right:8px;z-index:6;display:grid;gap:5px}
+.hb2{width:38px;height:38px;border-radius:11px;border:1px solid #ffffff33;background:#060a20c0;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.joyz{position:absolute;left:0;bottom:0;width:50%;height:62%;z-index:4;touch-action:none}
+.joy{position:absolute;width:110px;height:110px;border-radius:50%;border:2px solid #ffffff55;background:#ffffff14;transform:translate(-50%,-50%);pointer-events:none;z-index:4}.joy b{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:#ffffff70;transform:translate(-50%,-50%)}
+.ctrl{position:absolute;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:10px;align-items:flex-end}
+.cb{width:66px;height:66px;border-radius:50%;border:2px solid #ffffff66;background:#060a20a8;color:#fff;font-size:13px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;padding:0;line-height:1.1}.cb span{font-size:24px}
+.cb.big{width:84px;height:84px;background:#e0453ab8}.cb.dn{background:#ffffff50}.cb.land{background:#2fbf71c8;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.07)}}
+.toasts{position:absolute;top:60px;left:50%;transform:translateX(-50%);display:grid;gap:5px;z-index:7;pointer-events:none;width:min(80vw,380px)}
+.tst{background:#060a20ee;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:13.5px;text-align:center;animation:tin .25s}@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.st{display:grid;gap:8px}.sr{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px}.sr .e{font-size:26px}.sr div{flex:1;font-size:13.5px}.sr small{display:block;color:var(--mut)}
+.tabs2{display:flex;gap:5px;margin-bottom:8px}.tabs2 button{flex:1;font-size:13px;padding:8px 4px}.tabs2 button.on{background:var(--acc);color:var(--acc-ink)}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🚀 Ab ins All!</h2><p>Fliege mit deinem Raumschiff zu <b>7 Planeten</b>, schieße Asteroiden kaputt und sammle <b>Erze</b>, verkaufe sie an den Raumstationen und baue dein Schiff aus. Aber Vorsicht vor den <b>Weltraumpiraten</b> – und ihrem König! 🏴‍☠️</p>
+      <div class="opt" style="font-weight:800;margin:8px 0 4px">Schiffsfarbe</div><div class="cols" id="cols"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="btnGo">🚀 Losfliegen</button><button id="btnReset">🔄 Neu anfangen</button></div><p class="note" id="saveInfo"></p></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="joyz" id="joyz"></div><div class="joy hidden" id="joy"><b></b></div>
+    <div class="hud"><div class="box">💰 <span id="hCr">0</span> · 📦 <span id="hCg">0</span><div>🛡️<div class="mbar"><i id="hSh" style="background:#5ad1ff"></i></div>❤️<div class="mbar"><i id="hHp" style="background:#2fbf71"></i></div></div></div><div class="box mis" id="hMis"></div></div>
+    <div class="hb"><button class="hb2" id="gMenu">🏠</button><button class="hb2" id="gHelp">📖</button><button class="hb2" id="gSound">🔊</button></div>
+    <div class="toasts" id="toasts"></div>
+    <div class="ctrl"><button class="cb hidden" id="bLand"><span>🛬</span>Landen</button><button class="cb" id="bBoost"><span>💨</span>Turbo</button><button class="cb big" id="bFire"><span>🔫</span>Feuer</button></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🚀 Weltraum-Abenteuer</h2><ul><li><b>Fliegen:</b> linke Bildschirmhälfte – Daumen drauf und in die Richtung ziehen (oder WASD/Pfeiltasten).</li><li><b>🔫 Feuer</b> gedrückt halten (Leertaste). <b>💨 Turbo</b> macht kurz schnell (Shift).</li><li>Schieß <b>Asteroiden</b> kaputt und flieg über die Erze, um sie einzusammeln.</li><li>Flieg nah an einen <b>Planeten</b> und drück <b>🛬 Landen</b>: Erze verkaufen, Schiff ausbauen, reparieren, Aufträge holen.</li><li>Je weiter weg von <b>Terra Nova</b>, desto wertvoller die Erze – aber desto mehr Piraten!</li><li>Mit Laser Stufe 3 kannst du den <b>Piratenkönig</b> herausfordern. 👑</li></ul>`;
+const WW=6000,WH=6000,HOME={x:3000,y:3000};
+const PLAN=[{n:'Terra Nova',x:3000,y:3000,r:120,c:['#4aa3ff','#2fbf71'],buy:{eisen:1,kristall:1,gold:1,plasma:1}},{n:'Glutopia',x:4400,y:2200,r:95,c:['#ff6a1a','#8a1a0a'],buy:{eisen:1.6,kristall:.9,gold:1,plasma:1.1}},{n:'Eismond Kryo',x:1600,y:1800,r:80,c:['#e6f4ff','#7fb0e0'],buy:{eisen:.9,kristall:1.7,gold:1,plasma:1}},
+ {n:'Zebulon',x:4700,y:4400,r:150,c:['#e0b070','#a0703a'],ring:1,buy:{eisen:1,kristall:1.1,gold:1.6,plasma:1.2}},{n:'Sandor',x:1400,y:4300,r:90,c:['#ecd394','#b8904a'],buy:{eisen:1.2,kristall:1.2,gold:1.3,plasma:1}},{n:'Station Omega',x:5400,y:900,r:60,c:['#9aa3ad','#4a525c'],station:1,buy:{eisen:1,kristall:1.3,gold:1.3,plasma:1.8}},{n:'Prisma',x:700,y:700,r:100,c:['#c77dff','#5ad1ff'],buy:{eisen:.8,kristall:1.4,gold:1.5,plasma:1.6}}];
+const ORE={eisen:{n:'Eisen',e:'🪨',p:5,c:'#a0a0a8'},kristall:{n:'Kristall',e:'💎',p:15,c:'#5ad1ff'},gold:{n:'Gold',e:'✨',p:30,c:'#ffd23f'},plasma:{n:'Plasma',e:'🔮',p:60,c:'#c77dff'}};
+const UPC=[100,250,600,1200,2500];
+const UP={laser:['🔫','Laser','Mehr Schaden, ab Stufe 3 Doppelschuss'],schild:['🛡️','Schild','Stärkerer Schutzschild'],antrieb:['🚀','Antrieb','Schneller fliegen'],lager:['📦','Laderaum','Mehr Erze tragen']};
+const COLS=['#7c9cff','#e0453a','#2fbf71','#ffd23f','#ff7ab8','#ff8a1a','#22d3ee','#ffffff'];
+const BOSS={x:5600,y:5600};
+function defP(){return {cr:150,up:{laser:0,schild:0,antrieb:0,lager:0},cargo:{eisen:0,kristall:0,gold:0,plasma:0},hp:100,x:HOME.x,y:HOME.y-220,mis:null,col:'#7c9cff',lastP:0,kills:0,boss:0};}
+let P=KIT.get('space',null)||defP();const saveP=()=>KIT.set('space',P);
+function toast(t){const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+const cargoN=()=>Object.values(P.cargo).reduce((a,b)=>a+b,0);const cargoMax=()=>10+P.up.lager*10;
+const shMax=()=>20+P.up.schild*20;const vMax=()=>260+P.up.antrieb*50;
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+/* ======================= Welt ======================= */
+let G=null;
+function newWorld(online){const g={online,ship:{x:P.x,y:P.y,vx:0,vy:0,a:-Math.PI/2,sh:shMax(),hp:P.hp,inv:0,boost:0,bcd:0,fcd:0,dead:0},ast:[],pir:[],shots:[],eshots:[],picks:[],parts:[],id:1,pt:0,stars:[],boss:null,hitSet:new Set()};
+  const r=Math.random;for(let i=0;i<260;i++)g.stars.push([r()*WW,r()*WH,r()*1.6+.3,r()*.6+.2]);for(let i=0;i<90;i++)spawnAst(g);return g;}
+function spawnAst(g,x,y,sz){const r=Math.random;if(x==null){do{x=r()*WW;y=r()*WH;}while(PLAN.some(p=>Math.hypot(p.x-x,p.y-y)<p.r+200));}const s=sz||3;g.ast.push({id:g.id++,x,y,vx:(r()-.5)*40,vy:(r()-.5)*40,s,hp:s*3,rot:r()*6,vr:(r()-.5),seed:r()});}
+function oreAt(x,y){const d=Math.hypot(x-HOME.x,y-HOME.y);const q=Math.random();if(d>2500&&q<.25)return 'plasma';if(d>1800&&q<.4)return 'gold';if(d>1200&&q<.55)return 'kristall';return 'eisen';}
+function danger(x,y){return Math.max(0,(Math.hypot(x-HOME.x,y-HOME.y)-500)/2600);}
+const auth=()=>!G.online||NET.isHost();
+/* ======================= Steuerung ======================= */
+const K={u:0,d:0,l:0,r:0,f:0,b:0};let joy=null;
+addEventListener('keydown',e=>{if(!G)return;const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')K.u=1;else if(k==='s'||k==='arrowdown')K.d=1;else if(k==='a'||k==='arrowleft')K.l=1;else if(k==='d'||k==='arrowright')K.r=1;else if(k===' ')K.f=1;else if(k==='shift')K.b=1;else if(k==='e')$('#bLand').click();else return;e.preventDefault();});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')K.u=0;else if(k==='s'||k==='arrowdown')K.d=0;else if(k==='a'||k==='arrowleft')K.l=0;else if(k==='d'||k==='arrowright')K.r=0;else if(k===' ')K.f=0;else if(k==='shift')K.b=0;});
+const jz=$('#joyz'),jEl=$('#joy');
+jz.addEventListener('pointerdown',e=>{e.preventDefault();joy={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,dy:0};jEl.style.left=e.clientX+'px';jEl.style.top=e.clientY+'px';jEl.classList.remove('hidden');try{jz.setPointerCapture(e.pointerId);}catch(_){}});
+jz.addEventListener('pointermove',e=>{if(!joy||joy.id!==e.pointerId)return;let dx=e.clientX-joy.x0,dy=e.clientY-joy.y0;const d=Math.hypot(dx,dy);if(d>45){dx*=45/d;dy*=45/d;}joy.dx=dx/45;joy.dy=dy/45;jEl.querySelector('b').style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;});
+const jEnd=e=>{if(joy&&joy.id===e.pointerId){joy=null;jEl.classList.add('hidden');jEl.querySelector('b').style.transform='';}};jz.addEventListener('pointerup',jEnd);jz.addEventListener('pointercancel',jEnd);
+function hold(id,k){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();K[k]=1;b.classList.add('dn');try{b.setPointerCapture(e.pointerId);}catch(_){}});const off=()=>{K[k]=0;b.classList.remove('dn');};b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);}
+hold('#bFire','f');hold('#bBoost','b');
+/* ======================= Kampf ======================= */
+function fire(){const s=G.ship;const lv=P.up.laser;const dmg=1+lv;const ang=[0];if(lv>=3)ang.splice(0,1,-.06,.06);if(lv>=5)ang.push(0);for(const da of ang){const a=s.a+da;G.shots.push({x:s.x+Math.cos(a)*20,y:s.y+Math.sin(a)*20,vx:Math.cos(a)*900+s.vx,vy:Math.sin(a)*900+s.vy,life:.9,dmg});}tone(880,.03,0,'square',.03);}
+function hitAst(id,dmg){if(!auth()){NET.emit({t:'ha',id,d:dmg});return;}const a=G.ast.find(a=>a.id===id);if(!a)return;a.hp-=dmg;if(a.hp<=0){G.ast=G.ast.filter(x=>x!==a);boom(a.x,a.y,a.s*8,'#a08060');if(a.s>1){for(let i=0;i<2;i++)spawnAst(G,a.x+(Math.random()-.5)*20,a.y+(Math.random()-.5)*20,a.s-1);}const n=a.s===1?1:a.s===2?1:2;for(let i=0;i<n;i++)G.picks.push({id:G.id++,x:a.x+(Math.random()-.5)*30,y:a.y+(Math.random()-.5)*30,k:oreAt(a.x,a.y),t:40});if(G.ast.length<80&&Math.random()<.7)spawnAst(G);}}
+function hitPir(id,dmg,by){if(!auth()){NET.emit({t:'hp',id,d:dmg});return;}const p=G.pir.find(p=>p.id===id);if(!p)return;p.hp-=dmg;p.hurt=.12;if(p.hp<=0){G.pir=G.pir.filter(x=>x!==p);boom(p.x,p.y,p.boss?80:30,'#ff6a1a');const cr=p.boss?3000:20+p.tier*15;if(G.online&&by&&by!==NET.myUid())NET.emit({t:'kill',to:by,cr,boss:p.boss?1:0});else reward(cr,p.boss);if(Math.random()<.5)G.picks.push({id:G.id++,x:p.x,y:p.y,k:oreAt(p.x,p.y),t:40});}}
+function reward(cr,boss){P.cr+=cr;P.kills++;toast(`💥 Pirat besiegt! +${cr} 💰`);if(P.mis&&P.mis.k==='jagd'){P.mis.have++;if(P.mis.have>=P.mis.n)toast('✅ Kopfgeld-Auftrag erfüllt! Lande irgendwo zum Abholen.');}if(boss){P.boss=1;sWin();confetti();setTimeout(()=>infoBox('<div class="big">👑🏴‍☠️</div><h2 style="text-align:center">Der Piratenkönig ist besiegt!</h2><p style="text-align:center">Die Galaxis ist wieder sicher – du bist ein echter Weltraum-Held! +3000 💰</p>','Super!'),400);}saveP();}
+function boom(x,y,n,c){for(let i=0;i<n;i++)G.parts.push({x,y,vx:(Math.random()-.5)*300,vy:(Math.random()-.5)*300,life:.6+Math.random()*.4,c});tone(90,.15,0,'sawtooth',.06);}
+function hurtShip(d){const s=G.ship;if(s.inv>0||s.dead)return;if(s.sh>0){s.sh-=d;if(s.sh<0){s.hp+=s.sh;s.sh=0;}}else s.hp-=d;s.inv=.25;s.shT=3;tone(160,.08,0,'sawtooth',.06);if(s.hp<=0){s.hp=0;die();}}
+function die(){const s=G.ship;s.dead=3;boom(s.x,s.y,60,'#ffd23f');sLose();for(const k in P.cargo)P.cargo[k]=0;toast('💥 Dein Schiff wurde zerstört! Die Ladung ist weg – du startest am letzten Planeten neu.');}
+function respawn(){const s=G.ship;const pl=PLAN[P.lastP||0];s.x=pl.x;s.y=pl.y-pl.r-80;s.vx=s.vy=0;s.hp=60;s.sh=shMax();s.dead=0;s.inv=2;P.hp=s.hp;saveP();}
+/* ======================= Simulation ======================= */
+function update(dt){const s=G.ship;if(G.online)NET.evPump(onEv);
+  if(s.dead>0){s.dead-=dt;if(s.dead<=0)respawn();}
+  else{let mx=K.r-K.l,my=K.d-K.u;if(joy){mx=joy.dx;my=joy.dy;}const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}
+    if(m>.15){const ta=Math.atan2(my,mx);let d=ta-s.a;d=Math.atan2(Math.sin(d),Math.cos(d));s.a+=Math.max(-6*dt,Math.min(6*dt,d));const th=Math.min(1,m)*(500+P.up.antrieb*60);s.vx+=Math.cos(s.a)*th*dt;s.vy+=Math.sin(s.a)*th*dt;s.thr=Math.min(1,m);}else s.thr=0;
+    if(K.b&&s.bcd<=0){s.boost=1.2;s.bcd=4;tone(300,.2,0,'sawtooth',.05);}if(s.boost>0){s.boost-=dt;s.vx+=Math.cos(s.a)*900*dt;s.vy+=Math.sin(s.a)*900*dt;}s.bcd-=dt;
+    const vm=vMax()*(s.boost>0?1.8:1);const v=Math.hypot(s.vx,s.vy);if(v>vm){s.vx*=vm/v;s.vy*=vm/v;}s.vx*=Math.pow(.6,dt);s.vy*=Math.pow(.6,dt);s.x=Math.max(20,Math.min(WW-20,s.x+s.vx*dt));s.y=Math.max(20,Math.min(WH-20,s.y+s.vy*dt));
+    s.fcd-=dt;if(K.f&&s.fcd<=0){s.fcd=Math.max(.12,.3-P.up.laser*.03);fire();}s.inv-=dt;s.shT=(s.shT||0)-dt;if(s.shT<=0&&s.sh<shMax())s.sh=Math.min(shMax(),s.sh+dt*(4+P.up.schild*2));
+    for(const pl of PLAN){if(dist(s,pl)<pl.r+14){const a=Math.atan2(s.y-pl.y,s.x-pl.x);s.x=pl.x+Math.cos(a)*(pl.r+14);s.y=pl.y+Math.sin(a)*(pl.r+14);s.vx*=.3;s.vy*=.3;}}}
+  // Schüsse
+  const ast=auth()?G.ast:remoteList('as'),pir=auth()?G.pir:remoteList('pi');
+  for(const b of G.shots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(b.life<=0)continue;for(const a of ast){if(Math.hypot(a.x-b.x,a.y-b.y)<a.s*11){hitAst(a.id,b.dmg);b.life=0;G.parts.push({x:b.x,y:b.y,vx:0,vy:0,life:.2,c:'#ffd23f'});break;}}if(b.life<=0)continue;for(const p of pir){if(Math.hypot(p.x-b.x,p.y-b.y)<(p.boss?46:16)){hitPir(p.id,b.dmg,G.online?NET.myUid():null);b.life=0;G.parts.push({x:b.x,y:b.y,vx:0,vy:0,life:.2,c:'#ff6a1a'});break;}}}
+  G.shots=G.shots.filter(b=>b.life>0);
+  if(auth())simHost(dt);
+  // feindliche Schüsse treffen mich
+  const es=auth()?G.eshots:remoteList('es');for(const b of es){if(s.dead)break;if(Math.hypot(b.x-s.x,b.y-s.y)<16&&!G.hitSet.has(b.id)){G.hitSet.add(b.id);b.life=0;hurtShip(b.d||6);}}
+  for(const a of ast){if(!s.dead&&Math.hypot(a.x-s.x,a.y-s.y)<a.s*10+10&&s.inv<=0){hurtShip(a.s*3);const ang=Math.atan2(s.y-a.y,s.x-a.x);s.vx=Math.cos(ang)*200;s.vy=Math.sin(ang)*200;}}
+  // Erze einsammeln
+  const picks=auth()?G.picks:remoteList('pk');for(const p of picks){if(!s.dead&&Math.hypot(p.x-s.x,p.y-s.y)<30){if(cargoN()>=cargoMax()){if(!G.fullMsg||performance.now()-G.fullMsg>3000){G.fullMsg=performance.now();toast('📦 Laderaum voll! Lande und verkaufe die Erze.');}continue;}P.cargo[p.k]++;tone(1000,.04);G.parts.push({x:p.x,y:p.y,vx:0,vy:-60,life:.5,c:ORE[p.k].c});if(auth())G.picks=G.picks.filter(x=>x!==p);else{NET.emit({t:'pk',id:p.id});G.hitSet.add('p'+p.id);}}}
+  for(const q of G.parts){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}G.parts=G.parts.filter(q=>q.life>0);if(G.parts.length>500)G.parts.splice(0,G.parts.length-500);
+  const near=PLAN.findIndex(p=>dist(s,p)<p.r+110);$('#bLand').classList.toggle('hidden',near<0||s.dead>0);$('#bLand').classList.toggle('land',near>=0);G.near=near;
+  if(G.online)NET.live({x:Math.round(s.x),y:Math.round(s.y),a:+s.a.toFixed(2),th:s.thr>0?1:0,c:P.col,d:s.dead>0?1:0,...(auth()?hostPayload():{})});
+  G.save=(G.save||0)+dt;if(G.save>5){G.save=0;P.x=s.x;P.y=s.y;P.hp=s.hp;saveP();}}
+function simHost(dt){const ships=[G.ship.dead?null:G.ship];if(G.online)for(const o of NET.others())if(o.x!=null&&!o.d)ships.push({x:o.x,y:o.y,uid:o.uid});const live=ships.filter(Boolean);
+  for(const a of G.ast){a.x+=a.vx*dt;a.y+=a.vy*dt;a.rot+=a.vr*dt;if(a.x<0||a.x>WW)a.vx*=-1;if(a.y<0||a.y>WH)a.vy*=-1;}
+  for(const p of G.picks)p.t-=dt;G.picks=G.picks.filter(p=>p.t>0);
+  // Piraten erzeugen
+  G.pt-=dt;if(G.pt<=0&&live.length){G.pt=6;const sh=live[Math.floor(Math.random()*live.length)];const dg=danger(sh.x,sh.y);const max=Math.round(dg*5)+(dg>.2?1:0);if(G.pir.filter(p=>!p.boss&&dist(p,sh)<1400).length<max){const a=Math.random()*6.28;const tier=1+Math.floor(dg*3);G.pir.push({id:G.id++,x:sh.x+Math.cos(a)*900,y:sh.y+Math.sin(a)*900,vx:0,vy:0,a:0,hp:4+tier*5,tier,cd:2,hurt:0});}}
+  if(!G.boss&&live.some(sh=>Math.hypot(sh.x-BOSS.x,sh.y-BOSS.y)<900)&&!G.pir.some(p=>p.boss)){G.pir.push({id:G.id++,x:BOSS.x,y:BOSS.y,vx:0,vy:0,a:0,hp:400,max:400,tier:5,cd:1,boss:1,hurt:0});G.boss=1;toast('👑🏴‍☠️ Der <b>Piratenkönig</b> greift an!');}
+  if(G.boss&&!G.pir.some(p=>p.boss)&&!live.some(sh=>Math.hypot(sh.x-BOSS.x,sh.y-BOSS.y)<1400))G.boss=0;
+  for(const p of G.pir){let tg=null,bd=1e9;for(const sh of live){const d=dist(p,sh);if(d<bd){bd=d;tg=sh;}}if(!tg||bd>2200){if(!p.boss)p.gone=1;continue;}p.hurt-=dt;
+    const ang=Math.atan2(tg.y-p.y,tg.x-p.x);p.a=ang;const want=p.boss?260:200;const sp=p.boss?120:170+p.tier*20;const dir=bd>want?1:-.6;p.vx+=(Math.cos(ang)*sp*dir+Math.cos(ang+1.57)*60-p.vx)*dt*1.5;p.vy+=(Math.sin(ang)*sp*dir+Math.sin(ang+1.57)*60-p.vy)*dt*1.5;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    p.cd-=dt;if(p.cd<=0&&bd<700){p.cd=p.boss?.6:Math.max(.7,1.6-p.tier*.2);const n=p.boss?5:1;for(let i=0;i<n;i++){const a=ang+(i-(n-1)/2)*.18;G.eshots.push({id:G.id++,x:p.x,y:p.y,vx:Math.cos(a)*420,vy:Math.sin(a)*420,life:2,d:p.boss?10:4+p.tier*2});}}}
+  G.pir=G.pir.filter(p=>!p.gone);
+  for(const b of G.eshots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;}G.eshots=G.eshots.filter(b=>b.life>0);}
+function hostPayload(){const s=G.ship;const R=1800;const nearAny=o=>Math.abs(o.x-s.x)<R&&Math.abs(o.y-s.y)<R||(G.online&&NET.others().some(q=>q.x!=null&&Math.abs(o.x-q.x)<R&&Math.abs(o.y-q.y)<R));
+  return {as:G.ast.filter(nearAny).map(a=>[a.id,Math.round(a.x),Math.round(a.y),a.s,+a.rot.toFixed(1),+a.seed.toFixed(2)]),pi:G.pir.map(p=>[p.id,Math.round(p.x),Math.round(p.y),+p.a.toFixed(2),p.boss?1:0,Math.round(p.hp/(p.max||p.hp+1)*100)]),es:G.eshots.map(b=>[b.id,Math.round(b.x),Math.round(b.y)]),pk:G.picks.map(p=>[p.id,Math.round(p.x),Math.round(p.y),p.k])};}
+function remoteList(k){const h=NET.liveOf(NET.hostUid());if(!h||!h[k])return [];if(k==='as')return h.as.map(([id,x,y,s,rot,seed])=>({id,x,y,s,rot,seed}));if(k==='pi')return h.pi.map(([id,x,y,a,boss,hp])=>({id,x,y,a,boss,hpP:hp}));if(k==='es')return h.es.map(([id,x,y])=>({id,x,y}));if(k==='pk')return h.pk.filter(([id])=>!G.hitSet.has('p'+id)).map(([id,x,y,kk])=>({id,x,y,k:kk}));return [];}
+function onEv(ev){if(!G)return;if(auth()){if(ev.t==='ha')hitAst(ev.id,ev.d);else if(ev.t==='hp')hitPir(ev.id,ev.d,ev.by);else if(ev.t==='pk')G.picks=G.picks.filter(p=>p.id!==ev.id);}if(ev.t==='kill'&&ev.to===NET.myUid())reward(ev.cr,ev.boss);}
+/* ======================= Station ======================= */
+function missionFor(pi){const r=Math.random();const others=PLAN.map((p,i)=>i).filter(i=>i!==pi);if(r<.45){const t=others[Math.floor(Math.random()*others.length)];const d=dist(PLAN[pi],PLAN[t]);return {k:'liefer',to:t,cr:Math.round(60+d/12),txt:`📦 Bringe ein Paket nach <b>${PLAN[t].n}</b>`};}
+  if(r<.75){const n=2+Math.floor(Math.random()*3);return {k:'jagd',n,have:0,cr:n*60,txt:`🏴‍☠️ Besiege ${n} Piraten`};}const ks=Object.keys(ORE);const k=ks[Math.min(3,Math.floor(Math.random()*(1+P.up.lager)))];const n=3+Math.floor(Math.random()*4);return {k:'erz',ore:k,n,at:pi,cr:Math.round(n*ORE[k].p*2.2),txt:`${ORE[k].e} Bringe ${n}× ${ORE[k].n} nach <b>${PLAN[pi].n}</b>`};}
+function land(){const pi=G.near;if(pi<0)return;const pl=PLAN[pi];P.lastP=pi;const s=G.ship;s.vx=s.vy=0;let tab='markt';const offers=[missionFor(pi),missionFor(pi)];
+  // Auftrag abschließen
+  if(P.mis){const m=P.mis;let done=false;if(m.k==='liefer'&&m.to===pi)done=true;if(m.k==='jagd'&&m.have>=m.n)done=true;if(m.k==='erz'&&m.at===pi&&P.cargo[m.ore]>=m.n){P.cargo[m.ore]-=m.n;done=true;}if(done){P.cr+=m.cr;P.mis=null;sWin();toast(`✅ Auftrag erledigt! +${m.cr} 💰`);}}
+  if(!G.online)G.paused=true;
+  const draw=box=>{const c=box.querySelector('#stc');const sell=k=>Math.round(ORE[k].p*pl.buy[k]);let h='';
+    if(tab==='markt'){h=`<div class="st">${Object.keys(ORE).map(k=>`<div class="sr"><span class="e">${ORE[k].e}</span><div><b>${ORE[k].n}</b> – du hast ${P.cargo[k]}<small>${sell(k)} 💰 pro Stück${pl.buy[k]>1.2?' · 🔥 hier besonders wertvoll!':''}</small></div><button class="small primary" data-sell="${k}" ${P.cargo[k]?'':'disabled'}>Alle verkaufen</button></div>`).join('')}<div class="sr"><span class="e">🔧</span><div><b>Reparieren</b><small>Hülle ${Math.round(s.hp)}/100</small></div><button class="small" data-rep="1" ${s.hp>=100||P.cr<Math.ceil((100-s.hp)*1.5)?'disabled':''}>${Math.ceil((100-s.hp)*1.5)} 💰</button></div></div>`;}
+    else if(tab==='werft'){h=`<div class="st">${Object.entries(UP).map(([k,[e,n,d]])=>{const lv=P.up[k];const c=UPC[lv];return `<div class="sr"><span class="e">${e}</span><div><b>${n}</b> Stufe ${lv}/5<small>${d}</small></div>${lv>=5?'<b>MAX</b>':`<button class="small primary" data-up="${k}" ${P.cr<c?'disabled':''}>${c} 💰</button>`}</div>`;}).join('')}</div>`;}
+    else{h=`<div class="st">${P.mis?`<div class="sr"><span class="e">📋</span><div><b>Aktueller Auftrag:</b> ${P.mis.txt}${P.mis.k==='jagd'?` (${P.mis.have}/${P.mis.n})`:''}<small>Belohnung ${P.mis.cr} 💰</small></div><button class="small" data-drop="1">Abbrechen</button></div>`:offers.map((m,i)=>`<div class="sr"><span class="e">📋</span><div>${m.txt}<small>Belohnung ${m.cr} 💰</small></div><button class="small primary" data-take="${i}">Annehmen</button></div>`).join('')}
+      ${P.up.laser>=3&&!P.boss?'<div class="sr"><span class="e">👑</span><div><b>Großer Auftrag:</b> Besiege den Piratenkönig in seiner Festung (ganz unten rechts auf der Karte)!<small>Belohnung 3000 💰</small></div></div>':''}</div>`;}
+    c.innerHTML=h;box.querySelectorAll('.tabs2 button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));box.querySelector('#stCr').textContent=P.cr;};
+  modal(`<h2>🛬 ${pl.n}</h2><p class="note">💰 <b id="stCr"></b> · 📦 ${cargoN()}/${cargoMax()}</p><div class="tabs2"><button data-t="markt">🏪 Markt</button><button data-t="werft">🛠️ Werft</button><button data-t="auftrag">📋 Aufträge</button></div><div id="stc"></div><div class="row"><button class="primary" data-v="x">🚀 Abheben</button></div>`,box=>{draw(box);
+    box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw(box);return;}const sl=e.target.closest('[data-sell]');if(sl){const k=sl.dataset.sell;const c=Math.round(ORE[k].p*pl.buy[k])*P.cargo[k];P.cr+=c;P.cargo[k]=0;tone(900,.05);tone(1200,.06,.05);toast(`💰 +${c}`);draw(box);}
+      if(e.target.closest('[data-rep]')){const c=Math.ceil((100-s.hp)*1.5);if(P.cr>=c){P.cr-=c;s.hp=100;tone(700,.06);draw(box);}}
+      const u=e.target.closest('[data-up]');if(u){const k=u.dataset.up;const c=UPC[P.up[k]];if(P.cr>=c){P.cr-=c;P.up[k]++;sWin();if(k==='schild')s.sh=shMax();draw(box);}}
+      const tk=e.target.closest('[data-take]');if(tk){P.mis=offers[+tk.dataset.take];tone(700,.06);draw(box);}if(e.target.closest('[data-drop]')){P.mis=null;draw(box);}saveP();});}).then(()=>{G.paused=false;s.sh=shMax();saveP();});}
+$('#bLand').onclick=()=>land();
+/* ======================= Zeichnen ======================= */
+const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,raf=0,last=0;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;}addEventListener('resize',resize);
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;if(!G)return;if(!G.paused)update(dt);else if(G.online)update(dt);draw();hud();}
+function draw(){ctx.setTransform(DPR,0,0,DPR,0,0);const s=G.ship;const z=Math.min(1,Math.max(.6,VW/700));const cx=s.x,cy=s.y;ctx.fillStyle='#03040e';ctx.fillRect(0,0,VW,VH);
+  for(const [x,y,r,par] of G.stars){const px=((x-cx*par)%VW+VW*2)%VW,py=((y-cy*par)%VH+VH*2)%VH;ctx.fillStyle=`rgba(255,255,255,${.3+r/3})`;ctx.fillRect(px,py,r,r);}
+  ctx.save();ctx.translate(VW/2,VH/2);ctx.scale(z,z);ctx.translate(-cx,-cy);const tm=performance.now()/1000;
+  // Piratenfestung
+  ctx.fillStyle='#2a0a0a';ctx.beginPath();ctx.arc(BOSS.x,BOSS.y,140,0,7);ctx.fill();ctx.font='60px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🏴‍☠️',BOSS.x,BOSS.y);
+  for(const pl of PLAN){if(Math.abs(pl.x-cx)>VW/z+pl.r||Math.abs(pl.y-cy)>VH/z+pl.r)continue;const g=ctx.createRadialGradient(pl.x-pl.r*.3,pl.y-pl.r*.3,pl.r*.1,pl.x,pl.y,pl.r);g.addColorStop(0,pl.c[0]);g.addColorStop(1,pl.c[1]);
+    if(pl.ring){ctx.strokeStyle='#e0c09080';ctx.lineWidth=14;ctx.beginPath();ctx.ellipse(pl.x,pl.y,pl.r*1.7,pl.r*.45,-.3,0,7);ctx.stroke();}
+    if(pl.station){ctx.fillStyle='#9aa3ad';ctx.fillRect(pl.x-pl.r,pl.y-12,pl.r*2,24);ctx.fillRect(pl.x-12,pl.y-pl.r,24,pl.r*2);ctx.fillStyle='#4a525c';ctx.beginPath();ctx.arc(pl.x,pl.y,pl.r*.55,0,7);ctx.fill();}else{ctx.fillStyle=g;ctx.beginPath();ctx.arc(pl.x,pl.y,pl.r,0,7);ctx.fill();}
+    ctx.font='900 18px Nunito,sans-serif';ctx.fillStyle='#fff';ctx.fillText(pl.n,pl.x,pl.y-pl.r-22);ctx.strokeStyle='#ffffff20';ctx.setLineDash([8,8]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(pl.x,pl.y,pl.r+110,0,7);ctx.stroke();ctx.setLineDash([]);}
+  const ast=auth()?G.ast:remoteList('as');for(const a of ast){if(Math.abs(a.x-cx)>VW/z||Math.abs(a.y-cy)>VH/z)continue;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.rot);ctx.fillStyle='#7a6a5a';ctx.beginPath();const n=8,R=a.s*11;for(let i=0;i<n;i++){const rr=R*(.75+((a.seed*97*(i+1))%1)*.35);const an=i/n*6.283;i?ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr):ctx.moveTo(Math.cos(an)*rr,Math.sin(an)*rr);}ctx.closePath();ctx.fill();ctx.fillStyle='#5a4a3a';ctx.beginPath();ctx.arc(R*.2,-R*.2,R*.25,0,7);ctx.fill();ctx.restore();}
+  const picks=auth()?G.picks:remoteList('pk');ctx.font='18px sans-serif';for(const p of picks){ctx.fillStyle=ORE[p.k].c+'55';ctx.beginPath();ctx.arc(p.x,p.y,12+Math.sin(tm*5)*2,0,7);ctx.fill();ctx.fillText(ORE[p.k].e,p.x,p.y);}
+  const pir=auth()?G.pir:remoteList('pi');for(const p of pir){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);const sc=p.boss?3:1;ctx.scale(sc,sc);ctx.fillStyle=p.hurt>0?'#fff':'#c0392b';ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-12,-12);ctx.lineTo(-6,0);ctx.lineTo(-12,12);ctx.closePath();ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.fill();ctx.restore();ctx.font=(p.boss?36:14)+'px sans-serif';ctx.fillText(p.boss?'👑':'☠️',p.x,p.y-(p.boss?56:22));
+    const hp=p.hpP!=null?p.hpP/100:p.hp/(p.max||(4+p.tier*5));if(hp<1){ctx.fillStyle='#000a';ctx.fillRect(p.x-20*(p.boss?3:1),p.y+(p.boss?50:18),40*(p.boss?3:1),5);ctx.fillStyle='#e0453a';ctx.fillRect(p.x-20*(p.boss?3:1),p.y+(p.boss?50:18),40*(p.boss?3:1)*hp,5);}}
+  ctx.fillStyle='#ffe066';for(const b of G.shots){ctx.fillRect(b.x-2,b.y-2,4,4);}ctx.fillStyle='#ff5a5a';for(const b of (auth()?G.eshots:remoteList('es'))){ctx.beginPath();ctx.arc(b.x,b.y,4,0,7);ctx.fill();}
+  if(G.online)for(const o of NET.others()){if(o.x==null||o.d)continue;drawShip(o.x,o.y,o.a||0,o.c||'#aaa',o.th,0);ctx.font='900 12px Nunito';ctx.fillStyle='#fff';ctx.fillText(o.name,o.x,o.y-30);}
+  if(!s.dead){drawShip(s.x,s.y,s.a,P.col,s.thr>0||s.boost>0,s.sh>0?s.sh/shMax():0);}
+  for(const q of G.parts){ctx.globalAlpha=Math.min(1,q.life*2);ctx.fillStyle=q.c;ctx.fillRect(q.x-2,q.y-2,4,4);}ctx.globalAlpha=1;ctx.restore();
+  // Pfeil zum Auftrag
+  const m=P.mis;let tgt=null;if(m&&m.k==='liefer')tgt=PLAN[m.to];else if(m&&m.k==='erz'&&P.cargo[m.ore]>=m.n)tgt=PLAN[m.at];if(tgt){const ang=Math.atan2(tgt.y-s.y,tgt.x-s.x);const d=dist(s,tgt);if(d>tgt.r+200){const r=Math.min(VW,VH)*.38;const x=VW/2+Math.cos(ang)*r,y=VH/2+Math.sin(ang)*r;ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#2fbf71';ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-8,-9);ctx.lineTo(-8,9);ctx.fill();ctx.restore();}}
+  drawRadar(pir);}
+function drawShip(x,y,a,col,thr,sh){ctx.save();ctx.translate(x,y);ctx.rotate(a);if(thr){ctx.fillStyle='#ffb02e';ctx.beginPath();ctx.moveTo(-12,-5);ctx.lineTo(-24-Math.random()*10,0);ctx.lineTo(-12,5);ctx.fill();}ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(-12,-13);ctx.lineTo(-7,0);ctx.lineTo(-12,13);ctx.closePath();ctx.fill();ctx.fillStyle='#9fd8ff';ctx.beginPath();ctx.ellipse(4,0,6,4,0,0,7);ctx.fill();ctx.restore();
+  if(sh>0){ctx.strokeStyle=`rgba(90,209,255,${.2+sh*.4})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.stroke();}}
+function drawRadar(pir){const s=G.ship;const R=Math.min(110,VW*.26),x0=VW-R-52,y0=8;const sc=R/WW;ctx.fillStyle='#000b';ctx.fillRect(x0,y0,R,R);ctx.strokeStyle='#ffffff40';ctx.strokeRect(x0,y0,R,R);
+  for(const pl of PLAN){ctx.fillStyle=pl.c[0];ctx.beginPath();ctx.arc(x0+pl.x*sc,y0+pl.y*sc,Math.max(2.5,pl.r*sc*1.5),0,7);ctx.fill();}ctx.fillStyle='#e0453a';ctx.fillRect(x0+BOSS.x*sc-3,y0+BOSS.y*sc-3,6,6);
+  for(const p of pir){ctx.fillStyle='#ff5a5a';ctx.fillRect(x0+p.x*sc-1,y0+p.y*sc-1,2,2);}if(G.online)for(const o of NET.others())if(o.x!=null){ctx.fillStyle=o.c||'#fff';ctx.fillRect(x0+o.x*sc-2,y0+o.y*sc-2,4,4);}
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x0+s.x*sc,y0+s.y*sc,3,0,7);ctx.fill();}
+let hudT=0;function hud(){const n=performance.now();if(n-hudT<200)return;hudT=n;const s=G.ship;$('#hCr').textContent=P.cr;$('#hCg').textContent=cargoN()+'/'+cargoMax();$('#hSh').style.width=(s.sh/shMax()*100)+'%';$('#hHp').style.width=s.hp+'%';
+  const m=P.mis;$('#hMis').innerHTML=m?`📋 ${m.txt}${m.k==='jagd'?` (${m.have}/${m.n})`:''}`:'📋 Kein Auftrag – lande an einem Planeten!';}
+/* ======================= Menü ======================= */
+function enterGame(online){G=newWorld(online);document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+function showMenu(){cancelAnimationFrame(raf);if(G){P.x=G.ship.x;P.y=G.ship.y;P.hp=G.ship.hp;saveP();}G=null;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');
+  $('#cols').innerHTML=COLS.map(c=>`<span style="background:${c}" class="${P.col===c?'on':''}" data-c="${c}"></span>`).join('');$('#saveInfo').textContent=`💰 ${P.cr} · Laser ${P.up.laser} · Schild ${P.up.schild} · Antrieb ${P.up.antrieb} · Laderaum ${P.up.lager}${P.boss?' · 👑 Piratenkönig besiegt!':''}`;}
+$('#cols').onclick=e=>{const el=e.target.closest('[data-c]');if(!el)return;P.col=el.dataset.c;saveP();showMenu();};
+$('#btnGo').onclick=()=>{enterGame(false);if(!P.kills&&P.cr===150)setTimeout(()=>infoBox(`<div class="big">🚀</div><h2 style="text-align:center">Willkommen, Kapitän!</h2><ol><li>Flieg zu den grauen <b>Asteroiden</b> und schieße sie mit 🔫 kaputt.</li><li>Sammle die <b>Erze</b> ein (drüberfliegen).</li><li>Flieg zurück zu <b>Terra Nova</b> und drück 🛬 <b>Landen</b> – dort verkaufst du alles und holst dir Aufträge.</li></ol>`,'Los geht’s!'),300);};
+$('#btnReset').onclick=async()=>{if(!(await confirmBox('Wirklich ganz neu anfangen? Geld und Ausbau gehen verloren.','Neu anfangen','Abbrechen')))return;const col=P.col;P=defP();P.col=col;saveP();showMenu();};
+$('#gMenu').onclick=async()=>{if(!(await confirmBox('Zurück zum Menü? Dein Fortschritt ist gespeichert.','Menü','Weiterfliegen')))return;if(G&&G.online)NET.leave();showMenu();};
+$('#gHelp').onclick=()=>{const b=$('#btnHelp');if(b)b.click();};$('#gSound').onclick=()=>{const b=$('#btnSound');if(b){b.click();$('#gSound').textContent=b.textContent;}};
+if(window.NET&&NET.supported()){NET.coop({title:'Weltraum-Abenteuer',label:'Online als Flotte fliegen',note:'Bis zu 8 Kapitäne im selben Weltall – zusammen Asteroiden sprengen und Piraten jagen! Dein ausgebautes Schiff kommt mit.',min:2,max:8,
+  start(room,seat){NET.evReset();P.x=HOME.x+(seat%4-1.5)*60;P.y=HOME.y-240-Math.floor(seat/4)*60;enterGame(true);toast('👥 Ihr fliegt zusammen als Flotte!');},onData(){},stop(){if(G&&G.online){showMenu();}}});}
+applyTheme();showMenu();
+<!--/js-->
