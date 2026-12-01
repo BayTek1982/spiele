@@ -12,6 +12,8 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hb2{position:absolute;top:6px;right:8px;z-index:5;width:38px;height:38px;border-radius:11px;border:1px solid #ffffff33;background:#0b1018c0;color:#fff;font-size:18px;padding:0}
 .hb2.p{right:52px}
+.ctl{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;width:84px;height:84px;border-radius:50%;background:#ffffff1a;border:2px solid #ffffff60;color:#fff;font-size:32px;font-weight:900;padding:0;touch-action:none;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ctl.on{background:#3ee0ff55;border-color:#3ee0ff}#cL{left:12px}#cR{left:106px}#cF{right:12px;width:100px;height:100px;background:#e0453a99;border-color:#ffb3a8;font-size:30px}#cF small{font-size:12px}#cF.on{background:#e0453a}
 <!--/css-->
 <!--body-->
   <div class="idea">💡 Idee von <b>Tekin</b></div>
@@ -19,10 +21,10 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
     <div class="card"><h2>🛸 Die Erde wird angegriffen!</h2><p>Dein Raumschiff bleibt unten und fliegt nur nach <b>links und rechts</b>. Von oben kommen ganze Schwärme von Außerirdischen – manche stürzen sich im Sturzflug auf dich! Schieß sie alle ab, sammle Extras und besiege alle 5 Level das riesige <b>Mutterschiff</b>.</p>
       <div class="stats" id="recs"></div><div class="row" style="margin-top:10px"><button class="primary" id="bPlay">🚀 Start</button></div></div>
   </section>
-  <section id="gameScr" class="hidden"><canvas id="cv"></canvas><button class="hb2 p" id="gPause" style="font-weight:900;font-size:15px">II</button><button class="hb2" id="gMenu">🏠</button></section>
+  <section id="gameScr" class="hidden"><canvas id="cv"></canvas><button class="hb2 p" id="gPause" style="font-weight:900;font-size:15px">II</button><button class="hb2" id="gMenu">🏠</button><button class="ctl" id="cL">◀</button><button class="ctl" id="cR">▶</button><button class="ctl" id="cF">🔥<small>FEUER</small></button></section>
 <!--/body-->
 <!--js-->
-window.HELP=`<h2>🛸 Sternen-Abwehr</h2><p><b>Steuern:</b> Finger <b>irgendwo</b> auf den Bildschirm legen und nach links oder rechts ziehen – dein Schiff bewegt sich genauso weit mit, wie du den Finger schiebst. Wo du den Finger hinlegst, ist egal – auch neben dem Spielfeld. Solange der Finger liegt, <b>schießt es automatisch</b>. (Tastatur: Pfeiltasten und Leertaste)</p><p><b>Gegner:</b> 🟢 1 Treffer, 🔵 1 Treffer, 🔴 2 Treffer. Manche fliegen im Sturzflug auf dich zu – ausweichen!</p><p><b>Extras</b> fallen manchmal herunter: ✌️ Doppelschuss, ⚡ Schnellfeuer, 🛡️ Schutzschild, ❤️ ein Leben mehr.</p><p>Alle 5 Level kommt das <b>Mutterschiff</b>. Du hast 3 Leben.</p><p><b>Online:</b> Bis zu 4 Piloten verteidigen die Erde gemeinsam.</p>`;
+window.HELP=`<h2>🛸 Sternen-Abwehr</h2><p><b>Mit Knöpfen:</b> ◀ und ▶ gedrückt halten = nach links oder rechts fliegen. <b>🔥 FEUER</b> gedrückt halten = geradeaus nach oben schießen, ohne dass sich das Schiff bewegt. Du kannst beides gleichzeitig drücken.</p><p><b>Oder wischen:</b> Finger <b>irgendwo</b> auf den Bildschirm legen und nach links oder rechts ziehen – dein Schiff bewegt sich genauso weit mit, wie du den Finger schiebst. Wo du den Finger hinlegst, ist egal – auch neben dem Spielfeld. Solange der Finger liegt, <b>schießt es automatisch</b>. (Tastatur: Pfeiltasten und Leertaste)</p><p><b>Gegner:</b> 🟢 1 Treffer, 🔵 1 Treffer, 🔴 2 Treffer. Manche fliegen im Sturzflug auf dich zu – ausweichen!</p><p><b>Extras</b> fallen manchmal herunter: ✌️ Doppelschuss, ⚡ Schnellfeuer, 🛡️ Schutzschild, ❤️ ein Leben mehr.</p><p>Alle 5 Level kommt das <b>Mutterschiff</b>. Du hast 3 Leben.</p><p><b>Online:</b> Bis zu 4 Piloten verteidigen die Erde gemeinsam.</p>`;
 const W=400,H=700;let REC=KIT.get('abwehr-rec',{s:0,l:0});
 const PCOL=['#3ee0ff','#ffd23f','#ff6ad5','#7dff6a'];
 const SPR={a:{c:'#4ade80',p:10,hp:1,m:["..X....X..","...X..X...","..XXXXXX..",".XX.XX.XX.","XXXXXXXXXX","X.XXXXXX.X","X.X....X.X","...XX.XX.."]},
@@ -30,15 +32,17 @@ const SPR={a:{c:'#4ade80',p:10,hp:1,m:["..X....X..","...X..X...","..XXXXXX..",".
   c:{c:'#f87171',p:30,hp:2,m:["....XXXX....",".XXXXXXXXXX.","XXXXXXXXXXXX","XXX..XX..XXX","XXXXXXXXXXXX","...XX..XX...","..XX.XX.XX..","XX........XX"]}};
 let G=null,online=false;const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,SC=1,OX=0,OY=0,raf=0,last=0;
 const STARS=Array.from({length:120},()=>[Math.random(),Math.random(),Math.random()*1.6+.4]);
-function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;SC=Math.min(VW/W,VH/H);OX=(VW-W*SC)/2;OY=(VH-H*SC)/2;}addEventListener('resize',resize);
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;SC=Math.min(VW/W,VH/H);const side=(VW-W*SC)/2;const res=side>=120?0:120;SC=Math.min(VW/W,(VH-res)/H);OX=(VW-W*SC)/2;OY=(VH-res-H*SC)/2;}addEventListener('resize',resize);
 /* ---------- Eingabe ---------- */
-const IN={tx:-1,fire:false,kl:0,kr:0,ks:0};let touchId=null;
+const IN={tx:-1,fire:false,kl:0,kr:0,ks:0,bl:0,br:0,bf:0,sx:0,px:0};let touchId=null;
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(touchId!==null)return;touchId=e.pointerId;const m=me();IN.sx=e.clientX;IN.px=m?m.x:W/2;IN.tx=IN.px;IN.fire=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==touchId)return;let tx=IN.px+(e.clientX-IN.sx)/SC*1.3;if(tx<20||tx>W-20){tx=Math.max(20,Math.min(W-20,tx));IN.px=tx;IN.sx=e.clientX;}IN.tx=tx;});
 const pu=e=>{if(e.pointerId!==touchId)return;touchId=null;IN.fire=false;IN.tx=-1;};cv.addEventListener('pointerup',pu);cv.addEventListener('pointercancel',pu);
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')IN.kl=1;if(e.key==='ArrowRight'||e.key==='d')IN.kr=1;if(e.key===' '){IN.ks=1;e.preventDefault();}});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')IN.kl=0;if(e.key==='ArrowRight'||e.key==='d')IN.kr=0;if(e.key===' ')IN.ks=0;});
-function myInput(p){let tx=IN.tx;if(IN.kl||IN.kr)tx=p.x+(IN.kr-IN.kl)*60;return [tx<0?-1:Math.round(tx),IN.fire||IN.ks?1:0];}
+function myInput(p){let tx=IN.tx;const l=(IN.kl||IN.bl)?1:0,r=(IN.kr||IN.br)?1:0;if(l||r)tx=p.x+(r-l)*60;return [tx<0?-1:Math.round(tx),IN.fire||IN.ks||IN.bf?1:0];}
+function holdBtn(id,k){const b=$('#'+id);const on=e=>{e.preventDefault();e.stopPropagation();IN[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}};const off=()=>{IN[k]=0;b.classList.remove('on');};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);b.addEventListener('contextmenu',e=>e.preventDefault());}
+holdBtn('cL','bl');holdBtn('cR','br');holdBtn('cF','bf');
 /* ---------- Spielstart ---------- */
 function mkPlayer(id,name,i){return{id,name,ci:i,x:W/2+(i-1.5)*60,lives:3,inv:2,cd:0,dbl:0,fast:0,shield:0,dead:false,score:0,inp:[-1,0]};}
 function newGame(players){return{lvl:0,pl:players,en:[],pb:[],eb:[],pu:[],parts:[],ex:[],exn:0,t:0,st:'between',stT:1.5,diveT:3,boss:null,over:false,msg:''};}
