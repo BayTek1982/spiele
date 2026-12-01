@@ -16,6 +16,10 @@ canvas{display:block;width:100%;height:auto}
 .dpd button.on,.bomb.on{background:var(--acc);color:#fff}
 .bomb{width:110px;height:110px;border-radius:50%;font-size:46px}
 @media(min-width:900px) and (pointer:fine){.ctlpad{display:none}}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #raceBtn{display:none!important}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{padding-top:6px;padding-bottom:0}
+body.ingame .bar{margin-bottom:6px}body.ingame .ctlpad{margin-top:8px;grid-template-columns:auto 1fr auto;gap:8px}
+.ctlpad .mid{display:flex;justify-content:center}.ctlpad .mid button{white-space:nowrap}
 <!--/css-->
 <!--body-->
   <section id="setup">
@@ -30,8 +34,7 @@ canvas{display:block;width:100%;height:auto}
   <section id="game" class="hidden">
     <div class="bar" id="bar"></div>
     <div class="wrap"><canvas id="cv" width="624" height="528"></canvas></div>
-    <div class="ctlpad"><div class="dpd"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><span></span><button data-d="r">▶</button><span></span><button data-d="d">▼</button><span></span></div><button class="bomb" id="bBomb">💣</button></div>
-    <div class="row" style="justify-content:center;margin-top:10px"><button class="small" id="btnMenu">‹ Menü</button></div>
+    <div class="ctlpad"><div class="dpd"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><span></span><button data-d="r">▶</button><span></span><button data-d="d">▼</button><span></span></div><div class="mid"><button class="small" id="btnMenu">‹ Menü</button></div><button class="bomb" id="bBomb">💣</button></div>
   </section>
 <!--/body-->
 <!--js-->
@@ -50,7 +53,7 @@ function round(){const rr=BON?NET.rng(NET.seed()+(++bRound)*977):Math.random;con
   const starts=[[1,1],[C-2,R-2],[C-2,1],[1,R-2]];for(const [sx,sy] of starts)for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const x=sx+dx,y=sy+dy;if(map[y][x]===2)map[y][x]=0;}
   const names=BON?NET.players().map((p,i)=>({n:p.name,c:['#2f7de1','#e0453a','#2fa35a','#f2c21b'][i],e:p.av||'🙂'})):cfg.mode===2?[{n:'Spieler 1',c:'#2f7de1',e:'🙂'},{n:'Spieler 2',c:'#ff6ad5',e:'😎'},HEROES[2],HEROES[3]]:HEROES;
   G={map,items:{},bombs:[],flames:[],pl:starts.map(([x,y],i)=>({i,...names[i],x,y,tx:x,ty:y,mv:0,alive:true,bombs:1,range:2,speed:4.2,human:BON?i===bSeat:(i===0||(cfg.mode===2&&i===1)),remote:BON&&i!==bSeat,think:0,dir:null,face:'d',deadT:0})).filter((p,i)=>!BON||i<NET.players().length),t:0,state:'run',parts:[]};
-  $('#setup').classList.add('hidden');$('#game').classList.remove('hidden');bar();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+  $('#setup').classList.add('hidden');$('#game').classList.remove('hidden');document.body.classList.add('ingame');scrollTo(0,0);bar();fitArena();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function bar(){$('#bar').innerHTML=G.pl.map((p,i)=>`<div class="${p.alive?'':'dead'}" style="border-color:${p.c}">${p.e} ${p.n} ${'🏆'.repeat(wins[i])}</div>`).join('');}
 const solid=(x,y,ignoreBombAt)=>{if(x<0||y<0||x>=C||y>=R)return true;if(G.map[y][x])return true;return G.bombs.some(b=>b.x===x&&b.y===y&&!(ignoreBombAt&&ignoreBombAt[0]===x&&ignoreBombAt[1]===y));};
 const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
@@ -120,7 +123,11 @@ document.addEventListener('keydown',e=>{if(!G)return;const k=KM[e.key]||KM[e.key
 document.addEventListener('keyup',e=>{const k=KM[e.key]||KM[e.key.toLowerCase()];if(k)keys[k]=false;});
 $$('.dpd button').forEach(b=>{const d=b.dataset.d;const on=e=>{e.preventDefault();keys[d]=true;b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}};const off=()=>{keys[d]=false;b.classList.remove('on');};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.oncontextmenu=e=>e.preventDefault();});
 $('#bBomb').addEventListener('pointerdown',e=>{e.preventDefault();if(G)placeBomb(G.pl[BON?bSeat:0]);$('#bBomb').classList.add('on');setTimeout(()=>$('#bBomb').classList.remove('on'),120);});
-function menu(){cancelAnimationFrame(raf);G=null;$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');}
+function fitArena(){if(!document.body.classList.contains('ingame'))return;const w=$('.wrap');const ctl=$('.ctlpad');const touch=getComputedStyle(ctl).display!=='none';
+  const sz=Math.max(48,Math.min(64,Math.floor((innerHeight-120)/9),Math.floor((($('#game').clientWidth||innerWidth)-100)/4.6)));document.querySelector('.dpd').style.gridTemplateColumns=`repeat(3,${sz}px)`;document.querySelector('.dpd').style.gridTemplateRows=`repeat(3,${sz}px)`;$('#bBomb').style.width=$('#bBomb').style.height=Math.round(sz*1.6)+'px';
+  const used=$('#bar').offsetHeight+6+(touch?ctl.offsetHeight+8:40)+16;const availH=innerHeight-used;const maxW=Math.min($('#game').clientWidth||innerWidth,640);w.style.width=Math.max(200,Math.min(maxW,availH*624/528))+'px';}
+addEventListener('resize',fitArena);
+function menu(){cancelAnimationFrame(raf);G=null;document.body.classList.remove('ingame');$('.wrap').style.width='';$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');}
 $('#btnMenu').onclick=menu;$('#btnStart').onclick=newMatch;applyTheme();
 /* ---------- Online: alle in einer Arena ---------- */
 var BON=false,bSeat=0,bRound=0,bClose=null;
