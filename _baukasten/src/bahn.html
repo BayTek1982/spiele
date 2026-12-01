@@ -1,0 +1,169 @@
+@title=Eisenbahn-Bauer
+@folder=eisenbahn-bauer
+@acc=#2fbf71
+@ink=#002a14
+@emoji=🚂
+@h1=Eisenbahn-<b>Bauer</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px}
+.lb{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:900;padding:0}
+.lb b{font-size:20px;font-family:'JetBrains Mono',monospace}.lb small{font-size:10px;letter-spacing:-1px;min-height:12px}.lb.lock{opacity:.35;cursor:default}.lb.cur{border:2px solid var(--acc)}
+.cl{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.cl b{flex:1}.cl button{padding:6px 10px}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:#5a8a3a;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:absolute;top:6px;left:8px;right:8px;z-index:5;display:flex;gap:6px;align-items:center}
+.box{background:#0b1018c8;color:#fff;border-radius:12px;padding:5px 9px;font-weight:900;font-size:13.5px}.top .sp{flex:1}
+.hb2{width:38px;height:38px;border-radius:11px;border:1px solid #ffffff33;background:#0b1018c0;color:#fff;font-size:18px;padding:0}
+.bar{position:absolute;left:6px;right:6px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.bar button{background:#0b1018d8;color:#fff;border:2px solid #ffffff30;border-radius:12px;font-weight:900;font-size:13px;padding:8px 9px;min-height:44px}
+.bar button.on{border-color:#ffd23f;background:#3a3010e0}.bar button.go{background:#2fbf71;color:#002a14;border-color:#2fbf71}
+.queue{position:absolute;left:8px;right:8px;z-index:5;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;pointer-events:none}.queue span{width:22px;height:22px;border-radius:7px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}.queue span.done{opacity:.35}
+.big2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;pointer-events:none;color:#fff;font-weight:900;font-size:36px;text-shadow:0 4px 16px #000;text-align:center}.big2 small{font-size:17px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🚂 Baue die Strecke!</h2><p>Zieh mit dem Finger Gleise vom <b>Depot</b> zu den <b>Bahnhöfen</b>. Jeder Zug muss in den Bahnhof mit <b>seiner Farbe</b>. Mit <b>Weichen</b> lenkst du die Züge um – antippen schaltet sie um, auch während der Fahrt!</p><div class="lv" id="lv"></div></div>
+    <div class="card"><h2>🛠️ Baukasten</h2><p>Erfinde eigene Strecken mit Depots, Bahnhöfen und Felsen.</p><div id="custom"></div><div class="row" style="margin-top:8px"><button id="bNew">➕ Neue Strecke</button></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="top"><div class="box" id="hN">Level 1</div><div class="box" id="hS"></div><span class="sp"></span><button class="hb2" id="gHelp2">❓</button><button class="hb2" id="gMenu">🏠</button></div>
+    <div class="queue" id="queue"></div><div class="bar" id="bar"></div><div class="big2 hidden" id="big"></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🚂 Eisenbahn-Bauer</h2><p><b>Gleise bauen:</b> Wische mit dem Finger von Feld zu Feld – so entstehen gerade Gleise und Kurven. Mit dem <b>🧽 Radierer</b> entfernst du Gleise wieder.</p><p><b>Weichen:</b> Treffen sich <b>3 Gleise</b> in einem Feld, entsteht eine Weiche. Das <b>helle Gleis</b> zeigt, wohin der Zug fährt. <b>Antippen</b> schaltet um – auch während die Züge fahren! Kommt ein Zug von der Seite, stellt er die Weiche selbst passend.</p><p><b>Kreuzung:</b> 4 Gleise in einem Feld = die Züge fahren geradeaus drüber.</p><p><b>▶ Losfahren:</b> Die Züge starten nacheinander (oben siehst du die Reihenfolge). Jeder muss in den Bahnhof mit seiner Farbe – ohne Zusammenstoß und ohne zu entgleisen!</p>`;
+const COLS=['#e0453a','#2f80ed','#2fbf71','#ffd23f'],CN=['Rot','Blau','Grün','Gelb'];const DR=[-1,0,1,0],DC=[0,1,0,-1];const opp=d=>(d+2)%4;const pc=n=>((n&1)+((n>>1)&1)+((n>>2)&1)+((n>>3)&1));
+const LEVELS=[
+ {n:'Erste Fahrt',r:['.......','.D.....','.......','.......','.......','.......','.....a.','.......','.......'],t:[[0,0]]},
+ {n:'Zwei Depots',r:['.......','.D...D.','.......','.......','.......','.......','.b...a.','.......','.......'],t:[[0,0],[1,1]]},
+ {n:'Felsen im Weg',r:['.D.....','.......','###.###','.......','...#...','.......','.##.##.','.......','....a..'],t:[[0,0]]},
+ {n:'Die erste Weiche',r:['...D...','.......','.......','.......','.......','.......','.......','.......','.a...b.'],t:[[0,0],[0,1]],g:4.5},
+ {n:'Hin und her',r:['.......','D......','.......','..#.#..','..#.#..','..#.#..','.......','......a','b......'],t:[[0,0],[0,1],[0,0]],g:4.5},
+ {n:'Drei Farben',r:['...D...','.......','.......','.#...#.','.......','.......','.......','.......','a..b..c'],t:[[0,0],[0,1],[0,2]],g:4.5},
+ {n:'Über Kreuz',r:['D#...#D','.#...#.','.#...#.','.......','.#...#.','.......','.#...#.','.#...#.','b#...#a'],t:[[0,0],[1,1]],g:7},
+ {n:'Weichen-Profi',r:['.......','...D...','.......','..###..','.......','#.....#','.......','.......','a.....b'],t:[[0,0],[0,0],[0,1],[0,0]],g:4.5},
+ {n:'Zwei Depots, drei Ziele',r:['D.....D','.......','..#.#..','..#.#..','.......','.......','.#####.','.......','a..b..c'],t:[[0,0],[1,2],[0,1],[1,1]],g:5},
+ {n:'Labyrinth',r:['D......','#####..','.......','..#####','.......','#####..','.......','..#####','.....ab'],t:[[0,0],[0,1]],g:5},
+ {n:'Vier Farben',r:['...D...','.......','.#.#.#.','.......','.......','.......','.#.#.#.','.......','a.b.c.d'],t:[[0,0],[0,1],[0,2],[0,3]],g:4.5},
+ {n:'Großes Finale',r:['D.....D','.#...#.','.#.#.#.','...#...','##...##','...#...','.#.#.#.','.#...#.','b.d.c.a'],t:[[0,0],[1,1],[0,3],[1,2],[0,1]],g:5}];
+let PROG=KIT.get('bahn-prog',{});let CUSTOM=KIT.get('bahn-eigen',[]);
+/* ---------- Zustand ---------- */
+let G=null,online=false,MY='me';const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,raf=0,last=0,S=40,BX=0,BY=0;const Wd=7,Ht=9;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;S=Math.floor(Math.min((VW-12)/Wd,(VH-170)/Ht));BX=Math.round((VW-S*Wd)/2);BY=Math.round(84+Math.max(0,(VH-170-S*Ht)/2));$('#queue').style.top=(BY-30)+'px';}addEventListener('resize',resize);
+function parse(def){const kind=[],col=[],dep=[];for(let r=0;r<Ht;r++)for(let c=0;c<Wd;c++){const ch=(def.r[r]||'')[c]||'.';const i=r*Wd+c;if(ch==='#'){kind[i]='rock';}else if(ch==='D'){kind[i]='dep';col[i]=dep.length;dep.push(i);}else if(ch>='a'&&ch<='d'){kind[i]='st';col[i]=ch.charCodeAt(0)-97;}else kind[i]='';}return{kind,col,dep};}
+function newGame(def,idx,custom){const P=parse(def);return{def,idx,custom,...P,cn:Array(Wd*Ht).fill(0),sw:Array(Wd*Ht).fill(0),phase:'build',trains:[],next:0,nextT:0,time:0,done:0,msg:'',crash:-1,tries:0,speed:1,flash:{},tool:'draw',edit:false};}
+/* ---------- Gleis-Logik ---------- */
+const nb=(i,d)=>{const r=Math.floor(i/Wd)+DR[d],c=i%Wd+DC[d];return r>=0&&r<Ht&&c>=0&&c<Wd?r*Wd+c:-1;};
+function sides(i){const s=[];for(let d=0;d<4;d++)if(G.cn[i]&(1<<d))s.push(d);return s;}
+function pairs(i){const s=sides(i);return [[s[0],s[1]],[s[0],s[2]],[s[1],s[2]]];}
+function canAdd(i){const k=G.kind[i];if(k==='rock')return false;if(k==='dep'||k==='st')return pc(G.cn[i])===0;return true;}
+function connect(i,j){let d=-1;for(let q=0;q<4;q++)if(nb(i,q)===j)d=q;if(d<0)return false;if(G.cn[i]&(1<<d))return true;if(!canAdd(i)||!canAdd(j))return false;G.cn[i]|=1<<d;G.cn[j]|=1<<opp(d);for(const x of [i,j])if(pc(G.cn[x])===3)G.sw[x]=0;return true;}
+function erase(i){for(let d=0;d<4;d++)if(G.cn[i]&(1<<d)){const j=nb(i,d);if(j>=0)G.cn[j]&=~(1<<opp(d));}G.cn[i]=0;}
+function exitFor(i,from){const n=pc(G.cn[i]);const s=sides(i);if(n===2)return s[0]===from?s[1]:s[0];if(n===4)return opp(from);if(n===3){const P=pairs(i);const a=P[G.sw[i]];if(a[0]===from)return a[1];if(a[1]===from)return a[0];const to=a[0];G.sw[i]=P.findIndex(p=>p.includes(from)&&p.includes(to));return to;}return -1;}
+/* ---------- Befehle (lokal oder über den Host) ---------- */
+function apply(o){if(!G)return;
+  if(o.a==='c'&&G.phase==='build'){if(connect(o.i,o.j))tone(520+Math.random()*80,.03,0,'sine',.05);}
+  else if(o.a==='x'&&G.phase==='build'){erase(o.i);}
+  else if(o.a==='w'){if(pc(G.cn[o.i])===3){G.sw[o.i]=(G.sw[o.i]+1)%3;tone(800,.04,0,'square',.05);}}
+  else if(o.a==='clr'&&G.phase==='build'){G.cn.fill(0);G.sw.fill(0);}
+  else if(o.a==='go'&&G.phase==='build'){G.phase='run';G.tries++;G.trains=[];G.next=0;G.nextT=0;G.time=0;G.done=0;G.crash=-1;G.msg='';tone(392,.1);tone(523,.15,.1);}
+  else if(o.a==='stop'){if(G.phase!=='win'){G.phase='build';G.trains=[];G.crash=-1;G.msg='';}}
+  else if(o.a==='sp'){G.speed=G.speed===1?2:1;}}
+function op(o){if(!online||NET.isHost())apply(o);else NET.emit(o);}
+/* ---------- Fahren ---------- */
+function crash(i,m){if(G.phase!=='run')return;G.phase='crash';G.crash=i;G.msg=m;tone(90,.5,0,'sawtooth',.15);G.shake=.4;}
+function step(dt){if(G.phase!=='run')return;const sp=dt*G.speed;G.time+=sp;const gap=G.def.g||4;
+  if(G.next<G.def.t.length&&G.time>=G.nextT){const [d,c]=G.def.t[G.next];const di=G.dep[d%G.dep.length];if(di===undefined){crash(-1,'Hier gibt es kein Depot!');return;}if(!G.trains.some(t=>t.i===di)){const s=sides(di);if(!s.length){crash(di,'Am Depot fehlt das Gleis!');return;}G.trains.push({c,i:di,f:-1,to:s[0],p:.5});G.next++;G.nextT=G.time+gap;tone(660,.08);tone(880,.1,.1);}}
+  for(const t of G.trains){t.p+=sp*1.25;if(t.p<1)continue;t.p-=1;const j=nb(t.i,t.to);if(j<0||!(G.cn[j]&(1<<opp(t.to)))){crash(t.i,'Entgleist! Hier fehlt ein Gleis.');return;}
+    const k=G.kind[j];if(k==='st'){if(G.col[j]===t.c){t.gone=1;G.done++;G.flash[j]=1;tone(988,.08);tone(1319,.12,.08);}else{crash(j,`Falscher Bahnhof! Der ${CN[t.c].toLowerCase()}e Zug gehört nicht hierher.`);return;}continue;}
+    if(k==='dep'){crash(j,'Der Zug ist ins Depot gefahren!');return;}const f=opp(t.to);const to=exitFor(j,f);if(to<0){crash(j,'Sackgasse! Das Gleis hört hier auf.');return;}t.i=j;t.f=f;t.to=to;}
+  G.trains=G.trains.filter(t=>!t.gone);
+  for(let a=0;a<G.trains.length;a++)for(let b=a+1;b<G.trains.length;b++)if(G.trains[a].i===G.trains[b].i){crash(G.trains[a].i,'Zusammenstoß! Zwei Züge auf einem Feld.');return;}
+  if(G.done>=G.def.t.length){G.phase='win';}}
+/* ---------- Pfade ---------- */
+function mid(i,d){const r=Math.floor(i/Wd),c=i%Wd;const cx=BX+(c+.5)*S,cy=BY+(r+.5)*S;return d<0?[cx,cy]:[cx+DC[d]*S/2,cy+DR[d]*S/2];}
+function pathPt(i,f,to,p){const C=mid(i,-1);if(f<0){const M=mid(i,to);const q=Math.max(0,(p-.5)*2);return [C[0]+(M[0]-C[0])*q,C[1]+(M[1]-C[1])*q,Math.atan2(DR[to],DC[to])];}
+  const A=mid(i,f),B=mid(i,to);if(f===opp(to))return [A[0]+(B[0]-A[0])*p,A[1]+(B[1]-A[1])*p,Math.atan2(DR[to],DC[to])];
+  const K=[A[0]+B[0]-C[0],A[1]+B[1]-C[1]];const a0=Math.atan2(A[1]-K[1],A[0]-K[0]),a1=Math.atan2(B[1]-K[1],B[0]-K[0]);let d=a1-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const a=a0+d*p;return [K[0]+Math.cos(a)*S/2,K[1]+Math.sin(a)*S/2,a+Math.sign(d)*Math.PI/2];}
+function drawSeg(i,f,to,alpha,hl){const pts=[];for(let k=0;k<=8;k++)pts.push(pathPt(i,f,to,f<0?.5+k/16:k/8));ctx.globalAlpha=alpha;
+  ctx.strokeStyle='#7a5230';ctx.lineWidth=4;for(let k=0;k<pts.length;k+=2){const [x,y,a]=pts[k];const nx=-Math.sin(a),ny=Math.cos(a);ctx.beginPath();ctx.moveTo(x-nx*S*.22,y-ny*S*.22);ctx.lineTo(x+nx*S*.22,y+ny*S*.22);ctx.stroke();}
+  for(const o of [-1,1]){ctx.strokeStyle=hl?'#ffe680':'#c8ccd4';ctx.lineWidth=hl?3.5:3;ctx.beginPath();pts.forEach(([x,y,a],k)=>{const nx=-Math.sin(a),ny=Math.cos(a);const px=x+nx*S*.13*o,py=y+ny*S*.13*o;k?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();}ctx.globalAlpha=1;}
+/* ---------- Zeichnen ---------- */
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!G)return;
+  if(online){if(NET.isHost()){NET.evPump(ev=>apply(ev));const ph=G.phase;step(dt);sync(dt);if(ph!==G.phase)phaseFx();}else clientSync();}else{const ph=G.phase;step(dt);if(ph!==G.phase)phaseFx();}
+  ctx.setTransform(DPR,0,0,DPR,0,0);let sx=0,sy=0;if(G.shake>0){G.shake-=dt;sx=(Math.random()-.5)*10;sy=(Math.random()-.5)*10;}ctx.translate(sx,sy);
+  ctx.fillStyle='#5a8a3a';ctx.fillRect(-20,-20,VW+40,VH+40);
+  for(let r=0;r<Ht;r++)for(let c=0;c<Wd;c++){ctx.fillStyle=(r+c)%2?'#6a9a48':'#64944280';ctx.fillRect(BX+c*S,BY+r*S,S,S);}
+  ctx.strokeStyle='#00000018';ctx.lineWidth=1;for(let r=0;r<=Ht;r++){ctx.beginPath();ctx.moveTo(BX,BY+r*S);ctx.lineTo(BX+Wd*S,BY+r*S);ctx.stroke();}for(let c=0;c<=Wd;c++){ctx.beginPath();ctx.moveTo(BX+c*S,BY);ctx.lineTo(BX+c*S,BY+Ht*S);ctx.stroke();}
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<Wd*Ht;i++){const k=G.kind[i];const [cx,cy]=mid(i,-1);
+    if(k==='rock'){ctx.fillStyle='#000';ctx.font=(S*.7)+'px sans-serif';ctx.fillText(i%3===0?'🌲':i%3===1?'🪨':'🌳',cx,cy);continue;}
+    const n=pc(G.cn[i]);const s=sides(i);
+    if(n===1)drawSeg(i,-1,s[0],1,false);else if(n===2)drawSeg(i,s[0],s[1],1,false);else if(n===4){drawSeg(i,0,2,1,false);drawSeg(i,1,3,1,false);}
+    else if(n===3){const P=pairs(i);P.forEach((p,q)=>{if(q!==G.sw[i])drawSeg(i,p[0],p[1],.3,false);});const a=P[G.sw[i]];drawSeg(i,a[0],a[1],1,true);ctx.fillStyle='#ffd23f';ctx.strokeStyle='#0008';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,S*.12,0,7);ctx.fill();ctx.stroke();}
+    if(k==='dep'){ctx.fillStyle='#3a2a22';ctx.beginPath();ctx.roundRect(cx-S*.38,cy-S*.3,S*.76,S*.6,6);ctx.fill();ctx.fillStyle='#8a2a1a';ctx.beginPath();ctx.moveTo(cx-S*.44,cy-S*.26);ctx.lineTo(cx,cy-S*.48);ctx.lineTo(cx+S*.44,cy-S*.26);ctx.fill();ctx.fillStyle='#fff';ctx.font=`900 ${S*.3}px Nunito,sans-serif`;ctx.fillText(G.dep.length>1?(G.col[i]+1):'🚉',cx,cy+S*.04);}
+    if(k==='st'){const fl=G.flash[i]>0;ctx.fillStyle=COLS[G.col[i]];ctx.strokeStyle=fl?'#fff':'#0006';ctx.lineWidth=fl?4:2;ctx.beginPath();ctx.roundRect(cx-S*.36,cy-S*.36,S*.72,S*.72,S*.16);ctx.fill();ctx.stroke();ctx.fillStyle='#000';ctx.font=(S*.4)+'px sans-serif';ctx.fillText('🏁',cx,cy);if(fl)G.flash[i]-=dt;}}
+  for(const t of G.trains){const [x,y,a]=pathPt(t.i,t.f,t.to,t.p);ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#0005';ctx.beginPath();ctx.roundRect(-S*.3,-S*.17,S*.64,S*.38,6);ctx.fill();ctx.fillStyle=COLS[t.c];ctx.beginPath();ctx.roundRect(-S*.32,-S*.19,S*.64,S*.38,6);ctx.fill();ctx.fillStyle='#222';ctx.fillRect(S*.18,-S*.19,S*.08,S*.38);ctx.fillStyle='#fff';ctx.fillRect(-S*.2,-S*.11,S*.14,S*.22);ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(S*.3,0,S*.06,0,7);ctx.fill();ctx.restore();}
+  if(G.crash>=0){const [x,y]=mid(G.crash,-1);ctx.font=(S*.9)+'px sans-serif';ctx.fillStyle='#000';ctx.fillText('💥',x,y);}
+  ui();}
+function ui(){const total=G.def.t.length;$('#hN').textContent=G.edit?'🛠️ Baukasten':G.custom?'🛠️ '+(G.def.n||'Eigene Strecke'):`Level ${G.idx+1}: ${G.def.n}`;$('#hS').textContent=G.edit?'':`🚂 ${G.done}/${total}`;$('#hS').style.display=G.edit?'none':'';
+  const q=G.def.t.map(([d,c],k)=>`<span style="background:${COLS[c]}" class="${!G.edit&&k<G.next&&G.phase!=='build'?'done':''}">${G.dep.length>1?(d%Math.max(1,G.dep.length))+1:''}</span>`).join('');if(ui.q!==q){ui.q=q;$('#queue').innerHTML=q;}
+  let b='';if(G.edit){b=['dep:🚉 Depot','st0:🔴','st1:🔵','st2:🟢','st3:🟡','rock:🪨','empty:⬜'].map(x=>{const [k,l]=x.split(':');return `<button data-e="${k}" class="${G.etool===k?'on':''}">${l}</button>`;}).join('')+`<button data-z="tr">🚂 Züge</button><button data-z="save">💾</button><button data-z="test" class="go">▶ Testen</button>`;}
+  else if(G.phase==='build')b=`<button data-z="draw" class="${G.tool==='draw'?'on':''}">✏️ Bauen</button><button data-z="erase" class="${G.tool==='erase'?'on':''}">🧽 Radierer</button><button data-z="clr">🗑️</button>${G.custom&&!online?'<button data-z="ed">🛠️</button>':''}<button data-z="go" class="go">▶ Losfahren</button>`;
+  else b=`<button data-z="stop">⏹ Stopp</button><button data-z="sp" class="${G.speed>1?'on':''}">⏩ Schnell</button>`;
+  if(ui.b!==b){ui.b=b;$('#bar').innerHTML=b;}}
+function phaseFx(){if(G.phase==='crash'){const m=G.msg;setTimeout(()=>{if(!G||G.phase!=='crash')return;if(online&&!NET.isHost()){big('💥 Unfall!',m);return;}modal(`<div class="big">💥</div><h2 style="text-align:center">Unfall!</h2><p style="text-align:center">${esc(m)}</p><div class="row"><button class="primary" data-v="ok">🔧 Weiterbauen</button></div>`,null,false).then(()=>op({a:'stop'}));},700);}
+  if(G.phase==='win'){sWin();confetti();if(G.custom||G.edit){setTimeout(()=>infoBox(`<div class="big">🏆</div><p style="text-align:center">Alle Züge sind angekommen! Deine Strecke funktioniert.</p>`).then(()=>{if(G&&!online){G.phase='build';G.trains=[];}}),600);return;}
+    const st=G.tries<=1?3:G.tries<=2?2:1;if(!online){PROG[G.idx]=Math.max(PROG[G.idx]||0,st);KIT.set('bahn-prog',PROG);}
+    setTimeout(()=>{if(online&&!NET.isHost()){big('🏆 Geschafft!','Alle Züge sind angekommen');return;}const nx=G.idx+1<LEVELS.length;modal(`<div class="big">🏆</div><h2 style="text-align:center">Alle Züge angekommen!</h2><p style="text-align:center;font-size:30px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</p><p style="text-align:center">${st===3?'Beim ersten Versuch – super!':'Versuch es beim ersten Mal für 3 Sterne!'}</p><div class="row">${online?'':'<button data-v="menu">Levels</button>'}${nx?'<button class="primary" data-v="next">Weiter ▶</button>':online?'<button data-v="leave">Verlassen</button>':''}</div>`,null,false).then(v=>{if(v==='next'){if(online){G=newGame(LEVELS[G.idx+1],G.idx+1,false);}else play(G.idx+1);}else if(v==='leave'){NET.leave();showMenu();}else showMenu();});},700);}}
+function big(a,b){const e=$('#big');e.innerHTML=a+(b?`<small>${b}</small>`:'');e.classList.remove('hidden');clearTimeout(big.t);big.t=setTimeout(()=>e.classList.add('hidden'),2500);}
+/* ---------- Eingabe ---------- */
+let drag=null;
+function cellAt(x,y){const c=Math.floor((x-BX)/S),r=Math.floor((y-BY)/S);return r>=0&&r<Ht&&c>=0&&c<Wd?r*Wd+c:-1;}
+cv.addEventListener('pointerdown',e=>{if(!G)return;e.preventDefault();const i=cellAt(e.clientX,e.clientY);if(i<0)return;drag={i,cur:i,moved:false};
+  if(G.edit){editCell(i);return;}if(G.phase==='build'&&G.tool==='erase'){op({a:'x',i});drag.moved=true;}try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!drag||!G)return;const j=cellAt(e.clientX,e.clientY);if(j<0||j===drag.cur)return;
+  if(G.edit){drag.cur=j;editCell(j);return;}if(G.phase!=='build')return;const i=drag.cur;const adj=[0,1,2,3].some(d=>nb(i,d)===j);
+  if(G.tool==='erase'){op({a:'x',i:j});}else if(adj){op({a:'c',i,j});}drag.cur=j;drag.moved=true;});
+const up=()=>{if(drag&&G&&!drag.moved&&!G.edit){const i=drag.i;if(pc(G.cn[i])===3)op({a:'w',i});}drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>drag=null);
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!G)return;const z=b.dataset.z,ed=b.dataset.e;
+  if(ed){G.etool=ed;ui.b='';return;}
+  if(z==='draw'||z==='erase'){G.tool=z;ui.b='';return;}
+  if(z==='clr'){confirmBox('Alle Gleise entfernen?','Ja, alles weg','Nein').then(ok=>{if(ok)op({a:'clr'});});return;}
+  if(z==='go'){if(!G.dep.length){infoBox('Es gibt noch kein 🚉 Depot!');return;}op({a:'go'});return;}
+  if(z==='stop'||z==='sp'){op({a:z});return;}
+  if(z==='ed'){G.edit=true;G.etool=G.etool||'dep';G.phase='build';ui.b='';return;}
+  if(z==='test'){if(!G.dep.length){infoBox('Setze zuerst mindestens ein 🚉 Depot.');return;}if(!G.def.t.length){infoBox('Füge unter 🚂 Züge mindestens einen Zug hinzu.');return;}G.edit=false;ui.b='';return;}
+  if(z==='tr'){editTrains();return;}if(z==='save'){saveCustom();return;}});
+/* ---------- Baukasten ---------- */
+function editCell(i){const t=G.etool||'dep';const r=Math.floor(i/Wd),c=i%Wd;const row=G.def.r[r].split('');const old=row[c];const ch=t==='dep'?'D':t==='rock'?'#':t==='empty'?'.':String.fromCharCode(97+ +t.slice(2));if(old===ch)return;
+  if(ch==='D'&&G.dep.length>=4&&old!=='D'){infoBox('Höchstens 4 Depots.');return;}row[c]=ch;G.def.r[r]=row.join('');erase(i);const P=parse(G.def);G.kind=P.kind;G.col=P.col;G.dep=P.dep;tone(500,.03);}
+function editTrains(){const draw=()=>`<h2>🚂 Züge</h2><p style="color:var(--mut);font-size:13px">Die Züge fahren in dieser Reihenfolge los. Bei mehreren Depots startet Zug 1 aus Depot 1, Zug 2 aus Depot 2 und so weiter.</p><div class="queue" style="position:static;margin:10px 0;min-height:26px">${G.def.t.map(([d,c])=>`<span style="background:${COLS[c]}">${G.dep.length>1?(d%G.dep.length)+1:''}</span>`).join('')||'<i style="color:var(--mut)">noch keine</i>'}</div><div class="row">${COLS.map((c,k)=>`<button data-tc="${k}" style="background:${c};color:#fff;font-weight:900">+</button>`).join('')}<button data-tc="del">⌫</button></div><div class="row" style="margin-top:8px"><button class="primary" data-v="ok">Fertig</button></div>`;
+  modal(draw(),(box,close)=>{box.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;if(b.dataset.tc==='del')G.def.t.pop();else if(G.def.t.length<12)G.def.t.push([G.def.t.length,+b.dataset.tc]);box.innerHTML=draw();box.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>close(x.dataset.v));});});}
+function saveCustom(){const name=prompt('Name deiner Strecke:',G.def.n||'Meine Strecke');if(name===null)return;G.def.n=name.trim().slice(0,24)||'Meine Strecke';const d={n:G.def.n,r:G.def.r.slice(),t:G.def.t.map(x=>x.slice()),g:4.5};if(G.slot>=0&&CUSTOM[G.slot])CUSTOM[G.slot]=d;else{if(CUSTOM.length>=8){infoBox('Du hast schon 8 Strecken. Lösche erst eine.');return;}CUSTOM.push(d);G.slot=CUSTOM.length-1;}KIT.set('bahn-eigen',CUSTOM);toastMsg('💾 Gespeichert!');}
+function toastMsg(t){big(t);}
+/* ---------- Online ---------- */
+let netT=0;
+function sync(dt){netT-=dt;if(netT>0)return;netT=.1;NET.live({st:{idx:G.idx,cn:G.cn.map(v=>v.toString(16)).join(''),sw:G.sw.join(''),ph:G.phase,tr:G.trains.map(t=>[t.c,t.i,t.f,t.to,+t.p.toFixed(3)]),nx:G.next,dn:G.done,cr:G.crash,m:G.msg,sp:G.speed,tries:G.tries}});}
+function clientSync(){const h=NET.liveOf(NET.hostUid());if(!h||!h.st)return;const s=h.st;if(s.idx!==G.idx){G=newGame(LEVELS[s.idx],s.idx,false);}const ph=G.phase;
+  G.cn=s.cn.split('').map(x=>parseInt(x,16));G.sw=s.sw.split('').map(Number);G.phase=s.ph;G.trains=(s.tr?Object.values(s.tr):[]).map(t=>({c:t[0],i:t[1],f:t[2],to:t[3],p:t[4]}));if(s.dn>G.done&&G.done>=0)tone(988,.08);G.next=s.nx;G.done=s.dn;G.crash=s.cr;G.msg=s.m;G.speed=s.sp;G.tries=s.tries;if(ph!==G.phase)phaseFx();}
+/* ---------- Menü ---------- */
+function enter(){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');ui.b=null;ui.q=null;resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+function play(idx){online=false;G=newGame(LEVELS[idx],idx,false);enter();big(`Level ${idx+1}`,LEVELS[idx].n);}
+function playCustom(k,edit){online=false;const d=k>=0?JSON.parse(JSON.stringify(CUSTOM[k])):{n:'',r:Array(Ht).fill('.'.repeat(Wd)),t:[],g:4.5};G=newGame(d,0,true);G.slot=k;G.edit=edit;G.etool='dep';enter();}
+function showMenu(){cancelAnimationFrame(raf);G=null;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');let open=0;while(PROG[open])open++;
+  $('#lv').innerHTML=LEVELS.map((L,i)=>{const st=PROG[i]||0;const lock=i>open;return `<button class="lb ${lock?'lock':''} ${i===open?'cur':''}" data-i="${i}"><b>${i+1}</b><small>${st?'⭐'.repeat(st):lock?'🔒':''}</small></button>`;}).join('');
+  $('#custom').innerHTML=CUSTOM.length?CUSTOM.map((c,k)=>`<div class="cl"><b>🚂 ${esc(c.n)}</b><button data-cp="${k}">▶</button><button data-ce="${k}">✏️</button><button data-cd="${k}">🗑️</button></div>`).join(''):'<p style="color:var(--mut);font-size:13px">Noch keine eigenen Strecken.</p>';}
+$('#lv').onclick=e=>{const b=e.target.closest('.lb');if(!b||b.classList.contains('lock'))return;play(+b.dataset.i);};
+$('#custom').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cp)playCustom(+b.dataset.cp,false);else if(b.dataset.ce)playCustom(+b.dataset.ce,true);else if(b.dataset.cd&&await confirmBox(`„${CUSTOM[+b.dataset.cd].n}“ löschen?`,'Löschen','Behalten')){CUSTOM.splice(+b.dataset.cd,1);KIT.set('bahn-eigen',CUSTOM);showMenu();}};
+$('#bNew').onclick=()=>playCustom(-1,true);
+$('#gHelp2').onclick=()=>infoBox(window.HELP);
+$('#gMenu').onclick=async()=>{if(!(await confirmBox('Zurück zum Menü?','Ja','Weiterspielen')))return;if(online){NET.leave();online=false;}showMenu();};
+if(window.NET&&NET.supported()){NET.coop({title:'Eisenbahn-Bauer',label:'Gemeinsam bauen',note:'2 bis 8 Spieler bauen zusammen an derselben Strecke und stellen gemeinsam die Weichen. Ihr spielt die Level der Reihe nach.',min:2,max:8,start(){NET.evReset();online=true;MY=NET.myUid();G=newGame(LEVELS[0],0,false);enter();big('🚂 Gemeinsam bauen!','Alle können Gleise legen und Weichen stellen');},onData(){},stop(){if(online){online=false;showMenu();}}});}
+applyTheme();showMenu();
+<!--/js-->

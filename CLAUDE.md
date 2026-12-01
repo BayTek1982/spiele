@@ -21,6 +21,7 @@ Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`
   - Hilfsskripte (`qgen/`, `slf_words.py`, `maze.py`) enthalten teils noch alte absolute Pfade `/home/claude/build/…` – vor Benutzung anpassen.
 
 ## Spiele (Auswahl der neuesten)
+Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten).
 Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isajah), Die große Jagd (Läufer gegen Jäger),
 Turbo-Kart, Raumschiff-Verräter, Burg-Verteidigung, Mein Tierheim, Fußball-Kick, Zauber-Labor, Weltraum-Abenteuer, Parkour-Lauf.
 Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spieler).
@@ -29,3 +30,5 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.
 - Parkour-Lauf: Level 2–12 nur per Übersicht geprüft, nicht komplett durchgespielt. Eigene Baukasten-Level online noch nicht möglich.
 - Raumschiff-Verräter: online mindestens 3 Spieler.
+- Achtung bei `modal()`: Wird `box.innerHTML` neu gesetzt, müssen die `[data-v]`-Knöpfe neu mit `close` verbunden werden.
+- Eisenbahn-Bauer: eigene Baukasten-Strecken online noch nicht spielbar (online laufen die 12 Level der Reihe nach).
