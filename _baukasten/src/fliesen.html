@@ -1,0 +1,163 @@
+@title=Fliesen-Puzzle
+@folder=fliesen-puzzle
+@acc=#a855f7
+@ink=#1a0030
+@emoji=🧩
+@h1=Fliesen-<b>Puzzle</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px}
+.lb{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:900;padding:0}
+.lb b{font-size:19px;font-family:'JetBrains Mono',monospace}.lb small{font-size:10px;letter-spacing:-1px;min-height:12px}.lb.lock{opacity:.35;cursor:default}.lb.cur{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card2))}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#2a1a4a,#0d0820);touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:absolute;top:6px;left:8px;right:8px;z-index:5;display:flex;gap:6px;align-items:stretch}
+.tb{background:#0b1018c8;color:#fff;border-radius:12px;padding:5px 9px;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tb .k{font-size:10px;opacity:.7;font-weight:800}.tb .v{font-size:20px;font-family:'JetBrains Mono',monospace}
+.goals{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.gl{display:flex;align-items:center;gap:4px;font-size:17px}.gl i{display:inline-block;width:20px;height:20px;border-radius:6px}.gl.ok{opacity:.5}
+.hb2{width:38px;border-radius:11px;border:1px solid #ffffff33;background:#0b1018c0;color:#fff;font-size:18px;padding:0}
+.sbar{position:absolute;left:12px;right:12px;z-index:5;height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}.sbar b{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff8a3d);width:0;transition:width .3s}
+.sbar span{position:absolute;top:-3px;font-size:13px;transform:translateX(-50%)}
+.opp{position:absolute;left:8px;right:8px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.opp span{background:#0b1018c8;color:#fff;border-radius:10px;padding:3px 8px;font-weight:800;font-size:12.5px}
+.big2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;pointer-events:none;color:#fff;font-weight:900;font-size:40px;text-shadow:0 4px 16px #000;text-align:center}.big2 small{font-size:18px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🧩 Fliesen tauschen</h2><p>Tausche zwei Fliesen, sodass <b>3 oder mehr gleiche</b> in einer Reihe liegen. Aus 4 gleichen wird eine <b>Linienbombe</b>, aus einem L oder T eine <b>Flächenbombe</b> und aus 5 in einer Reihe eine <b>Farbbombe</b>!</p><div class="lv" id="lv"></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="top"><div class="tb"><span class="k">ZÜGE</span><span class="v" id="hM">0</span></div><div class="tb goals" id="hG"></div><div class="tb"><span class="k">PUNKTE</span><span class="v" id="hS">0</span></div><button class="hb2" id="gMenu">🏠</button></div>
+    <div class="sbar" id="sbar"><b id="sfill"></b></div><div class="opp" id="opp"></div><div class="big2 hidden" id="big"></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🧩 Fliesen-Puzzle</h2><p>Wische eine Fliese zur Nachbarfliese (oder tippe beide nacheinander an), um sie zu tauschen. Es zählt nur, wenn danach <b>3 oder mehr gleiche</b> in einer Reihe liegen.</p><h3>Spezial-Fliesen</h3><p>➖ <b>4 in einer Reihe</b> → Linienbombe: räumt eine ganze Reihe oder Spalte.<br>💣 <b>L- oder T-Form</b> → Flächenbombe: sprengt alles drumherum.<br>🌈 <b>5 in einer Reihe</b> → Farbbombe: tausche sie mit einer Fliese, dann verschwinden alle Fliesen dieser Farbe!</p><h3>Ziele</h3><p>Oben siehst du dein Ziel: genug Punkte, bestimmte Farben sammeln oder alle 🧊 Eisfelder aufbrechen – bevor die Züge ausgehen.</p>`;
+const N=8,NLV=60;const COL=['#e0453a','#2f80ed','#2fbf71','#ffd23f','#a855f7','#ff8a3d'];const CNAME=['Rot','Blau','Grün','Gelb','Lila','Orange'];
+let PROG=KIT.get('fliesen-prog',{});
+function rng(s){s=s||1;return()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};}
+function levelCfg(n){const r=rng(n*7919+13);const colors=n<=25?5:6;const type=n===1?'score':['score','collect','ice'][n%3];const cfg={n,colors,type,moves:Math.max(18,28-Math.floor(n/8)),seed:n*104729};
+  const base=1600+n*90;cfg.target=Math.min(6500,base);cfg.stars=[cfg.target,Math.round(cfg.target*1.5),cfg.target*2];
+  if(type==='collect'){const a=Math.floor(r()*colors);let b=(a+1+Math.floor(r()*(colors-1)))%colors;const cnt=Math.min(22,8+Math.floor(n/4));cfg.collect={[a]:cnt,[b]:cnt};cfg.moves+=3;cfg.stars=[1200,2400,3600].map(x=>x+n*40);}
+  if(type==='ice'){const ice=[];const pats=[(i,j)=>i>=3&&i<=4,(i,j)=>j>=3&&j<=4,(i,j)=>i===j||i+j===7,(i,j)=>i>=5,(i,j)=>(i+j)%2===0&&i>=2&&i<=5,(i,j)=>i<2||i>5||j<2||j>5,(i,j)=>Math.abs(i-3.5)+Math.abs(j-3.5)<=3];const p=pats[Math.floor(n/3)%pats.length];for(let i=0;i<N;i++){ice.push([]);for(let j=0;j<N;j++)ice[i].push(p(i,j)?(n>20&&(i+j)%3===0?2:1):0);}cfg.ice=ice;cfg.moves+=6;cfg.stars=[1200,2400,3600].map(x=>x+n*40);}
+  return cfg;}
+
+/* ---------- Spielzustand ---------- */
+let G=null;const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,raf=0,last=0,S=40,BX=0,BY=0;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;S=Math.floor(Math.min((VW-16)/N,(VH-190)/N,64));BX=Math.round((VW-S*N)/2);BY=Math.round(Math.max(120,(VH-S*N)/2+20));$('#sbar').style.top=(BY-30)+'px';$('#opp').style.top=(BY+S*N+12)+'px';}addEventListener('resize',resize);
+let TID=1;const mk=k=>({k,sp:0,ox:0,oy:0,id:TID++});
+function start(cfg,online){G={cfg,online,rnd:rng(cfg.seed),g:[],ice:cfg.ice?cfg.ice.map(r=>r.slice()):null,score:0,moves:cfg.moves,busy:false,over:false,sel:null,pop:[],parts:[],coll:{},idle:0,hint:null,combo:0};
+  for(const k in cfg.collect||{})G.coll[k]=cfg.collect[k];
+  do{G.g=[];for(let r=0;r<N;r++){G.g.push([]);for(let c=0;c<N;c++){let k;do{k=Math.floor(G.rnd()*cfg.colors);}while((c>=2&&G.g[r][c-1].k===k&&G.g[r][c-2].k===k)||(r>=2&&G.g[r-1][c].k===k&&G.g[r-2][c].k===k));const t=mk(k);t.oy=-(N+2)+r*.3;G.g[r].push(t);}}}while(!findMove());
+  document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();hud();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  if(!online)big(`Level ${cfg.n}`,goalText(cfg));}
+function goalText(c){return c.type==='score'?`Erreiche ${c.target} Punkte`:c.type==='collect'?'Sammle '+Object.entries(c.collect).map(([k,v])=>`${v}× ${CNAME[k]}`).join(' und '):'Brich alle 🧊 Eisfelder auf';}
+const at=(r,c)=>r>=0&&r<N&&c>=0&&c<N?G.g[r][c]:null;
+function same(a,b){return a&&b&&a.k>=0&&a.k===b.k;}
+function runAt(r,c){const t=at(r,c);if(!t||t.k<0)return false;let h=1,v=1;for(let x=c-1;same(at(r,x),t);x--)h++;for(let x=c+1;same(at(r,x),t);x++)h++;for(let y=r-1;same(at(y,c),t);y--)v++;for(let y=r+1;same(at(y,c),t);y++)v++;return h>=3||v>=3;}
+function sw(r1,c1,r2,c2){const t=G.g[r1][c1];G.g[r1][c1]=G.g[r2][c2];G.g[r2][c2]=t;}
+function findMove(){for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const [dr,dc] of [[0,1],[1,0]]){const r2=r+dr,c2=c+dc;if(r2>=N||c2>=N)continue;const a=G.g[r][c],b=G.g[r2][c2];if(a.sp==='c'||b.sp==='c'||(a.sp&&b.sp))return [r,c,r2,c2];sw(r,c,r2,c2);const ok=runAt(r,c)||runAt(r2,c2);sw(r,c,r2,c2);if(ok)return [r,c,r2,c2];}return null;}
+function findRuns(){const runs=[];for(let r=0;r<N;r++){let c=0;while(c<N){let e=c;while(e+1<N&&same(G.g[r][e+1],G.g[r][c]))e++;if(e-c>=2&&G.g[r][c].k>=0){const cells=[];for(let x=c;x<=e;x++)cells.push([r,x]);runs.push({h:1,cells});}c=e+1;}}
+  for(let c=0;c<N;c++){let r=0;while(r<N){let e=r;while(e+1<N&&same(G.g[e+1][c],G.g[r][c]))e++;if(e-r>=2&&G.g[r][c].k>=0){const cells=[];for(let y=r;y<=e;y++)cells.push([y,c]);runs.push({h:0,cells});}r=e+1;}}return runs;}
+/* ---------- Eingabe ---------- */
+let pd=null;
+function cellAt(x,y){const c=Math.floor((x-BX)/S),r=Math.floor((y-BY)/S);return r>=0&&r<N&&c>=0&&c<N?[r,c]:null;}
+cv.addEventListener('pointerdown',e=>{if(!G||G.busy||G.over)return;e.preventDefault();const p=cellAt(e.clientX,e.clientY);if(!p)return;G.idle=0;G.hint=null;
+  if(G.sel&&Math.abs(G.sel[0]-p[0])+Math.abs(G.sel[1]-p[1])===1){const s=G.sel;G.sel=null;trySwap(s[0],s[1],p[0],p[1]);return;}pd={x:e.clientX,y:e.clientY,p,done:false};G.sel=p;tone(500,.03,0,'sine',.05);});
+cv.addEventListener('pointermove',e=>{if(!pd||pd.done||!G||G.busy)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(Math.hypot(dx,dy)<S*.35)return;pd.done=true;const [r,c]=pd.p;let r2=r,c2=c;if(Math.abs(dx)>Math.abs(dy))c2+=Math.sign(dx);else r2+=Math.sign(dy);if(r2<0||r2>=N||c2<0||c2>=N)return;G.sel=null;trySwap(r,c,r2,c2);});
+addEventListener('pointerup',()=>{pd=null;});
+/* ---------- Ablauf ---------- */
+const ABORT={};async function nap(ms,g){await sleep(ms);if(G!==g)throw ABORT;}
+async function trySwap(r1,c1,r2,c2){try{await trySwap2(r1,c1,r2,c2);}catch(e){if(e!==ABORT)throw e;}}
+async function trySwap2(r1,c1,r2,c2){if(G.busy||G.over||G.moves<=0)return;const g=G;G.busy=true;G.idle=0;G.hint=null;const a=G.g[r1][c1],b=G.g[r2][c2];sw(r1,c1,r2,c2);a.ox+=c1-c2;a.oy+=r1-r2;b.ox+=c2-c1;b.oy+=r2-r1;tone(420,.05);await nap(170,g);
+  let pre=null;
+  if(a.sp==='c'||b.sp==='c'){const bomb=a.sp==='c'?a:b,other=bomb===a?b:a;pre=new Set();const bp=bomb===a?[r2,c2]:[r1,c1],op=bomb===a?[r1,c1]:[r2,c2];pre.add(bp.join(','));
+    if(other.sp==='c'){for(let r=0;r<N;r++)for(let c=0;c<N;c++)pre.add(r+','+c);}
+    else{const k=other.k;const sp=other.sp;for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(G.g[r][c].k===k){if(sp&&!G.g[r][c].sp)G.g[r][c].sp=sp==='a'?'a':(Math.random()<.5?'h':'v');pre.add(r+','+c);}pre.add(op.join(','));}
+    bomb.sp=0;bomb.k=-2;tone(880,.3,0,'triangle',.1);}
+  else if(a.sp&&b.sp){pre=new Set([r1+','+c1,r2+','+c2]);if(a.sp==='a'&&b.sp==='a'){for(let r=r2-2;r<=r2+2;r++)for(let c=c2-2;c<=c2+2;c++)if(at(r,c))pre.add(r+','+c);}else if((a.sp==='a')!==(b.sp==='a')){for(let d=-1;d<=1;d++){for(let x=0;x<N;x++){if(at(r2+d,x))pre.add((r2+d)+','+x);if(at(x,c2+d))pre.add(x+','+(c2+d));}}}else{for(let x=0;x<N;x++){pre.add(r2+','+x);pre.add(x+','+c2);}}}
+  else if(!runAt(r1,c1)&&!runAt(r2,c2)){sw(r1,c1,r2,c2);a.ox+=c2-c1;a.oy+=r2-r1;b.ox+=c1-c2;b.oy+=r1-r2;tone(200,.08,0,'square',.05);await nap(170,g);G.busy=false;return;}
+  G.moves--;G.combo=0;await resolve(pre,[r2,c2],[r1,c1]);G.busy=false;await afterMove2();}
+async function resolve(pre,p1,p2){let first=true;const g=G;
+  while(true){const runs=pre?[]:findRuns();const clear=new Set(pre||[]);const create=[];
+    if(!pre){const inH=new Map(),inV=new Map();for(const run of runs)for(const [r,c] of run.cells){clear.add(r+','+c);(run.h?inH:inV).set(r+','+c,run);}
+      const used=new Set();
+      for(const run of runs){if(run.cells.length>=5){const pos=pick(run,first,p1,p2);create.push([pos,'c']);run.cells.forEach(x=>used.add(x.join(',')));}}
+      for(const [key,rh] of inH){if(inV.has(key)&&!used.has(key)){const [r,c]=key.split(',').map(Number);create.push([[r,c],'a']);rh.cells.forEach(x=>used.add(x.join(',')));inV.get(key).cells.forEach(x=>used.add(x.join(',')));}}
+      for(const run of runs){if(run.cells.length===4&&!run.cells.some(x=>used.has(x.join(',')))){const pos=pick(run,first,p1,p2);create.push([pos,run.h?'v':'h']);}}}
+    if(!clear.size)break;
+    const keep=new Set();for(const [[r,c]] of create)keep.add(r+','+c);
+    const queue=[...clear];const seen=new Set();while(queue.length){const key=queue.pop();if(seen.has(key))continue;seen.add(key);const [r,c]=key.split(',').map(Number);const t=at(r,c);if(!t||keep.has(key))continue;
+      if(t.sp==='h'||t.sp==='v'){for(let x=0;x<N;x++){const k2=t.sp==='h'?r+','+x:x+','+c;if(!clear.has(k2)){clear.add(k2);queue.push(k2);}}G.parts.push({x:t.sp==='h'?BX+S*N/2:BX+(c+.5)*S,y:t.sp==='h'?BY+(r+.5)*S:BY+S*N/2,life:.35,beam:t.sp});tone(1200,.15,0,'sawtooth',.05);}
+      if(t.sp==='a'){for(let y=r-1;y<=r+1;y++)for(let x=c-1;x<=c+1;x++){if(!at(y,x))continue;const k2=y+','+x;if(!clear.has(k2)){clear.add(k2);queue.push(k2);}}tone(90,.3,0,'sawtooth',.12);G.shake=.25;}
+      if(t.sp==='c'){const ks=G.g.flat().filter(q=>q.k>=0).map(q=>q.k);const k=ks[Math.floor(Math.random()*ks.length)];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(G.g[y][x].k===k){const k2=y+','+x;if(!clear.has(k2)){clear.add(k2);queue.push(k2);}}}}
+    G.combo++;let n=0;
+    for(const key of clear){if(keep.has(key))continue;const [r,c]=key.split(',').map(Number);const t=G.g[r][c];if(!t)continue;n++;if(G.ice&&G.ice[r][c]>0){G.ice[r][c]--;G.parts.push({x:BX+(c+.5)*S,y:BY+(r+.5)*S,life:.5,ice:1});}
+      if(G.coll[t.k]>0)G.coll[t.k]--;G.pop.push({x:c,y:r,k:t.k,sp:t.sp,life:.22});for(let i=0;i<4;i++)G.parts.push({x:BX+(c+.5)*S,y:BY+(r+.5)*S,vx:(Math.random()-.5)*240,vy:(Math.random()-.5)*240,life:.45,col:t.k>=0?COL[t.k]:'#fff'});G.g[r][c]=null;}
+    for(const [[r,c],sp] of create){const t=G.g[r][c];if(t){t.sp=sp;if(sp==='c')t.k=-1;}}
+    const pts=n*60*Math.min(5,G.combo);G.score+=pts;if(n){const cx=[...clear][0].split(',').map(Number);G.parts.push({x:BX+(cx[1]+.5)*S,y:BY+(cx[0]+.5)*S,vx:0,vy:-50,life:.9,txt:'+'+pts});}
+    tone(520+G.combo*90,.09,0,'triangle',.08);if(G.combo>=3&&G.combo<=5)big(['','','','Super! ✨','Toll! 🌟','Wahnsinn! 🎆'][G.combo]);hud();
+    await nap(230,g);
+    for(let c=0;c<N;c++){let w=N-1;for(let r=N-1;r>=0;r--){const t=G.g[r][c];if(t){if(w!==r){G.g[w][c]=t;G.g[r][c]=null;t.oy-=(w-r);}w--;}}let k=0;for(let r=w;r>=0;r--){k++;const t=mk(Math.floor(G.rnd()*G.cfg.colors));t.oy=-(w+1)-.3*k+0;t.oy=-(w+1);G.g[r][c]=t;}}
+    await nap(320,g);pre=null;first=false;}}
+function pick(run,first,p1,p2){if(first){for(const p of [p1,p2])if(p&&run.cells.some(x=>x[0]===p[0]&&x[1]===p[1]))return p;}return run.cells[Math.floor(run.cells.length/2)];}
+function goalDone(){const c=G.cfg;if(c.type==='score')return G.score>=c.target;if(c.type==='collect')return Object.values(G.coll).every(v=>v<=0);return G.ice.every(r=>r.every(v=>v<=0));}
+async function afterMove2(){const g=G;hud();if(G.online){NET.live({s:G.score,m:G.moves,d:G.moves<=0?1:0});if(G.moves<=0)onlineEnd();}
+  else{if(goalDone()){G.goalScore=G.score;G.over=true;G.busy=true;await nap(300,g);
+      while(G.moves>0){const cand=G.g.flat().filter(t=>t&&!t.sp&&t.k>=0);if(!cand.length)break;G.moves--;const t=cand[Math.floor(Math.random()*cand.length)];t.sp=Math.random()<.5?'h':'v';hud();tone(700,.05);await nap(120,g);}
+      const sp=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(G.g[r][c].sp)sp.push(r+','+c);if(sp.length)await resolve(new Set(sp));await resolve(null);
+      return win();}
+    if(G.moves<=0){G.over=true;return lose();}}
+  if(!findMove()){big('🔀 Neu mischen');await nap(600,g);shuffle();}}
+function shuffle(){const all=G.g.flat();do{for(let i=all.length-1;i>0;i--){const j=Math.floor(G.rnd()*(i+1));[all[i],all[j]]=[all[j],all[i]];}for(let r=0;r<N;r++)for(let c=0;c<N;c++){G.g[r][c]=all[r*N+c];G.g[r][c].oy=-1;}}while(findRuns().length||!findMove());}
+function stars(){const s=G.cfg.stars,v=G.goalScore??G.score;return v>=s[2]?3:v>=s[1]?2:1;}
+function win(){const st=stars();const n=G.cfg.n;PROG[n]=Math.max(PROG[n]||0,st);KIT.set('fliesen-prog',PROG);sWin();confetti();
+  setTimeout(()=>modal(`<div class="big">🏆</div><h2 style="text-align:center">Level ${n} geschafft!</h2><p style="text-align:center;font-size:30px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</p><p style="text-align:center">${G.score} Punkte</p><div class="row"><button data-v="menu">Levels</button>${n<NLV?'<button class="primary" data-v="next">Weiter ▶</button>':''}</div>`,null,false).then(v=>{if(v==='next')start(levelCfg(n+1));else showMenu();}),600);}
+function lose(){sLose();setTimeout(()=>modal(`<div class="big">😕</div><h2 style="text-align:center">Keine Züge mehr!</h2><p style="text-align:center">${goalText(G.cfg)} – das hat leider nicht gereicht.</p><div class="row"><button data-v="menu">Levels</button><button class="primary" data-v="again">🔄 Nochmal</button></div>`,null,false).then(v=>{if(v==='again')start(levelCfg(G.cfg.n));else showMenu();}),500);}
+/* ---------- Online-Duell ---------- */
+function onlineEnd(){if(G.over)return;G.over=true;big('⏳ Fertig!','Warte auf die anderen …');const tick=()=>{if(!G||!G.online)return;if((NET.others().length>=NET.players().length-1&&NET.others().every(o=>o.d))||Date.now()-G.endT>60000)return onlineResults();setTimeout(tick,500);};G.endT=Date.now();tick();}
+function onlineResults(){const L=[{n:'Du',s:G.score}];for(const o of NET.others())L.push({n:o.name,s:o.s||0});L.sort((a,b)=>b.s-a.s);if(L[0].n==='Du'){sWin();confetti();}else sLose();
+  modal(`<div class="big">🏆</div><h2 style="text-align:center">Ergebnis</h2>${L.map((r,i)=>`<p style="text-align:center;font-weight:800">${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${esc(r.n)} – ${r.s}</p>`).join('')}<div class="row">${NET.isHost()?'<button class="primary" data-v="again">🔄 Nochmal</button>':''}<button data-v="leave">Verlassen</button></div>`,null,false).then(async v=>{if(v==='again'){await NET.clearData();NET.again();}else{NET.leave();showMenu();}});}
+/* ---------- Zeichnen ---------- */
+function shape(i,x,y,r){ctx.beginPath();if(i===0)ctx.arc(x,y,r,0,7);else if(i===1)ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);else if(i===2){ctx.moveTo(x,y-r);ctx.lineTo(x+r,y+r*.8);ctx.lineTo(x-r,y+r*.8);}else if(i===3){for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r*1.05;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}}else if(i===4){ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);}else{for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}}ctx.closePath();ctx.fill();}
+function drawTile(t,x,y,sz,al){const p=sz*.06,w=sz-p*2;ctx.globalAlpha=al;
+  if(t.k===-1||t.k===-2){const g=ctx.createConicGradient?ctx.createConicGradient(G.t*2,x+sz/2,y+sz/2):null;if(g){COL.forEach((c,i)=>g.addColorStop(i/6,c));g.addColorStop(1,COL[0]);ctx.fillStyle=g;}else ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+sz/2,y+sz/2,w/2,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+sz/2,y+sz/2,w/5,0,7);ctx.fill();ctx.globalAlpha=1;return;}
+  const g=ctx.createLinearGradient(x,y,x,y+sz);g.addColorStop(0,COL[t.k]);g.addColorStop(1,shade(COL[t.k]));ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x+p,y+p,w,w,sz*.2);ctx.fill();ctx.fillStyle='#ffffff40';ctx.beginPath();ctx.roundRect(x+p+3,y+p+3,w-6,w*.35,sz*.15);ctx.fill();
+  ctx.fillStyle='#ffffffe0';shape(t.k,x+sz/2,y+sz/2+1,sz*.2);
+  if(t.sp==='h'||t.sp==='v'){ctx.fillStyle='#ffffffb0';for(let k=-1;k<=1;k++){if(t.sp==='h')ctx.fillRect(x+p+2,y+sz/2+k*sz*.2-2,w-4,4);else ctx.fillRect(x+sz/2+k*sz*.2-2,y+p+2,4,w-4);}}
+  if(t.sp==='a'){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+p+3,y+p+3,w-6,w-6,sz*.18);ctx.stroke();ctx.fillStyle='#000';ctx.font=(sz*.34)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('💣',x+sz*.72,y+sz*.28);}
+  ctx.globalAlpha=1;}
+function shade(h){const n=parseInt(h.slice(1),16);const f=.65;return `rgb(${(n>>16)*f|0},${((n>>8)&255)*f|0},${(n&255)*f|0})`;}
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;if(!G)return;G.t=(G.t||0)+dt;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,VW,VH);
+  let sx=0,sy=0;if(G.shake>0){G.shake-=dt;sx=(Math.random()-.5)*8;sy=(Math.random()-.5)*8;}ctx.translate(sx,sy);
+  ctx.fillStyle='#ffffff10';ctx.beginPath();ctx.roundRect(BX-6,BY-6,S*N+12,S*N+12,14);ctx.fill();
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){ctx.fillStyle=(r+c)%2?'#ffffff0c':'#ffffff16';ctx.fillRect(BX+c*S,BY+r*S,S,S);}
+  if(G.ice)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=G.ice[r][c];if(v>0){ctx.fillStyle=v>1?'#7fd8ffb0':'#bfeaff80';ctx.fillRect(BX+c*S+1,BY+r*S+1,S-2,S-2);}}
+  if(!G.busy&&!G.over){G.idle+=dt;if(G.idle>6&&!G.hint)G.hint=findMove();}
+  ctx.save();ctx.beginPath();ctx.rect(BX,BY,S*N,S*N);ctx.clip();
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const t=G.g[r][c];if(!t)continue;const sp=10*dt;if(t.ox){t.ox=Math.abs(t.ox)<sp?0:t.ox-Math.sign(t.ox)*sp;}if(t.oy){const fs=(t.oy<0?14:10)*dt;t.oy=Math.abs(t.oy)<fs?0:t.oy-Math.sign(t.oy)*fs;}
+    let x=BX+(c+t.ox)*S,y=BY+(r+t.oy)*S,sz=S;const hn=G.hint&&((G.hint[0]===r&&G.hint[1]===c)||(G.hint[2]===r&&G.hint[3]===c));if(hn){const k=1+Math.sin(G.t*8)*.07;x-=S*(k-1)/2;y-=S*(k-1)/2;sz=S*k;}
+    drawTile(t,x,y,sz,1);if(G.sel&&G.sel[0]===r&&G.sel[1]===c){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(x+2,y+2,S-4,S-4);}}
+  if(G.ice)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=G.ice[r][c];if(v>0){ctx.strokeStyle=v>1?'#e8f8ff':'#e8f8ffa0';ctx.lineWidth=v>1?3:2;ctx.strokeRect(BX+c*S+3,BY+r*S+3,S-6,S-6);}}
+  for(const p of G.pop){p.life-=dt;const k=Math.max(0,p.life/.22);const sz=S*(1+(1-k)*.4);drawTile({k:p.k,sp:p.sp},BX+p.x*S-(sz-S)/2,BY+p.y*S-(sz-S)/2,sz,k);}G.pop=G.pop.filter(p=>p.life>0);
+  ctx.restore();
+  for(const p of G.parts){p.life-=dt;if(p.vx!==undefined){p.x+=p.vx*dt;p.y+=p.vy*dt;}ctx.globalAlpha=Math.min(1,p.life*2.5);
+    if(p.beam){ctx.fillStyle='#ffffffd0';if(p.beam==='h')ctx.fillRect(BX,p.y-S*.2,S*N,S*.4);else ctx.fillRect(p.x-S*.2,BY,S*.4,S*N);}
+    else if(p.ice){ctx.fillStyle='#000';ctx.font=(S*.5)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🧊',p.x,p.y-(.5-p.life)*60);}
+    else if(p.txt){ctx.fillStyle='#ffd23f';ctx.font='900 20px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText(p.txt,p.x,p.y);}
+    else{ctx.fillStyle=p.col;ctx.fillRect(p.x-3,p.y-3,6,6);}}ctx.globalAlpha=1;G.parts=G.parts.filter(p=>p.life>0);
+  if(G.online){const h=NET.others().map(o=>`<span>${esc(o.name)}: ${o.s||0} ${o.d?'✅':`(${o.m??'–'} Züge)`}</span>`).join('');if(h!==loop.oh){loop.oh=h;$('#opp').innerHTML=h;}}}
+function hud(){if(!G)return;$('#hM').textContent=G.moves;$('#hS').textContent=G.score;const c=G.cfg;let gh='';
+  if(G.online)gh='<div class="gl">⚔️ Duell: die meisten Punkte!</div>';else if(c.type==='score')gh=`<div class="gl ${G.score>=c.target?'ok':''}">🎯 ${Math.min(G.score,c.target)}/${c.target}</div>`;else if(c.type==='collect')gh=Object.entries(G.coll).map(([k,v])=>`<div class="gl ${v<=0?'ok':''}"><i style="background:${COL[k]}"></i>${v<=0?'✅':v}</div>`).join('');else{const n=G.ice.flat().filter(v=>v>0).length;gh=`<div class="gl ${n?'':'ok'}">🧊 ${n||'✅'}</div>`;}
+  $('#hG').innerHTML=gh;const mx=c.stars[2];$('#sfill').style.width=Math.min(100,G.score/mx*100)+'%';$('#sbar').innerHTML=`<b id="sfill" style="width:${Math.min(100,G.score/mx*100)}%"></b>`+c.stars.map((s,i)=>`<span style="left:${s/mx*100-(i===2?3:0)}%">${G.score>=s?'⭐':'☆'}</span>`).join('');}
+function big(a,b){const e=$('#big');e.innerHTML=a+(b?`<small>${b}</small>`:'');e.classList.remove('hidden');clearTimeout(big.t);big.t=setTimeout(()=>e.classList.add('hidden'),1600);}
+function showMenu(){cancelAnimationFrame(raf);G=null;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');let open=1;while(PROG[open])open++;
+  $('#lv').innerHTML=Array.from({length:NLV},(_,i)=>i+1).map(n=>{const st=PROG[n]||0;const lock=n>open;const t=levelCfg(n).type;return `<button class="lb ${lock?'lock':''} ${n===open?'cur':''}" data-n="${n}"><b>${n}</b><small>${st?'⭐'.repeat(st):lock?'🔒':t==='ice'?'🧊':t==='collect'?'🎨':'🎯'}</small></button>`;}).join('');}
+$('#lv').onclick=e=>{const b=e.target.closest('.lb');if(!b||b.classList.contains('lock'))return;start(levelCfg(+b.dataset.n));};
+$('#gMenu').onclick=async()=>{if(!(await confirmBox('Level abbrechen?','Abbrechen','Weiterspielen')))return;if(G&&G.online)NET.leave();showMenu();};
+if(window.NET&&NET.supported()){NET.coop({title:'Fliesen-Puzzle',label:'Online-Duell',note:'2 bis 8 Spieler bekommen genau das gleiche Spielfeld und 20 Züge. Wer holt die meisten Punkte?',min:2,max:8,start(){NET.evReset();const sd=NET.seed();start({n:0,colors:5,type:'score',moves:20,seed:sd,target:99999,stars:[3000,4500,6000]},true);NET.live({s:0,m:20,d:0});big('⚔️ Duell!','Gleiches Feld, 20 Züge');},onData(){},stop(){if(G&&G.online)showMenu();}});}
+applyTheme();showMenu();
+<!--/js-->
