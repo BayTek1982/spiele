@@ -1,0 +1,69 @@
+@title=Fass-Kletterer
+@folder=fass-kletterer
+@acc=#e0453a
+@ink=#2a0000
+@emoji=🛢️
+@h1=Fass-<b>Kletterer</b>
+<!--css-->
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Idee von <b>Tekin</b> – nach einem Spielhallen-Klassiker von 1981</div>
+  <section id="menuScr"><div class="card"><h2>🦍 Rette das Kätzchen!</h2><p>Ganz oben auf der Baustelle hält ein wütender Gorilla ein Kätzchen fest und rollt Fässer nach unten. Klettere die Leitern hoch, spring über die Fässer und schnapp dir den Hammer!</p><div class="stats" id="recs"></div><div class="row" style="margin-top:10px"><button class="primary" id="bPlay">▶ Start</button></div></div></section>
+  <section id="gameScr" class="hidden"></section>
+<!--/body-->
+<!--js-->
+/*@arcade*/
+window.HELP=`<h2>🛢️ Fass-Kletterer</h2><p><b>◀ ▶</b> laufen, <b>▲ ▼</b> an einer Leiter klettern, <b>⤴️ SPRUNG</b> springt über Fässer (+100 Punkte).</p><p>Die Fässer rollen die schrägen Träger hinunter und manchmal auch die Leitern herab. Mit dem 🔨 <b>Hammer</b> kannst du 8 Sekunden lang Fässer zerschlagen (+300) – aber dabei nicht klettern oder springen.</p><p>Erreiche ganz oben das 🐱 Kätzchen! Je schneller, desto mehr Bonuspunkte.</p>`;
+const W=400,H=640;let G=null;
+const GR=[{x0:0,x1:400,yL:612,yR:602},{x0:0,x1:360,yL:500,yR:522},{x0:40,x1:400,yL:430,yR:408},{x0:0,x1:360,yL:318,yR:340},{x0:40,x1:400,yL:248,yR:226},{x0:0,x1:360,yL:136,yR:158},{x0:150,x1:250,yL:72,yR:72}];
+const LAD=[{x:300,lo:0,hi:1},{x:80,lo:0,hi:1},{x:120,lo:1,hi:2},{x:330,lo:1,hi:2},{x:70,lo:2,hi:3},{x:250,lo:2,hi:3},{x:300,lo:3,hi:4},{x:140,lo:3,hi:4},{x:90,lo:4,hi:5},{x:330,lo:4,hi:5},{x:205,lo:5,hi:6}];
+const gy=(g,x)=>{const a=GR[g];return a.yL+(a.yR-a.yL)*(x-a.x0)/(a.x1-a.x0);};
+function newGame(){G={lvl:0,score:0,lives:3};nextLevel();}
+function nextLevel(){G.lvl++;resetLevel();ARC.big(`Level ${G.lvl}`,'Rette das Kätzchen!');}
+function resetLevel(){G.p={x:50,y:gy(0,50),g:0,vy:0,air:false,lad:null,face:1,dead:0,ham:0,jumped:new Set()};G.barrels=[];G.throwT=1.5;G.bonus=5000;G.parts=[];G.hammers=[{x:300,g:1},{x:100,g:3}];G.won=false;G.gorT=0;}
+function ladAt(x,g,up){return LAD.find(l=>Math.abs(l.x-x)<10&&(up?l.lo===g:l.hi===g));}
+function die(){const p=G.p;if(p.dead)return;p.dead=1;G.lives--;tone(300,.15,0,'square',.08);tone(200,.2,.15,'square',.08);tone(100,.5,.35,'sawtooth',.1);
+  setTimeout(()=>{if(!G)return;if(G.lives<=0)ARC.over({score:G.score,rec:'fass-rec',text:`Du hast Level ${G.lvl} erreicht.`,again:()=>play()});else resetLevel();},1600);}
+function update(dt){if(!G)return;const K=ARC.k,p=G.p,L=G.lvl;
+  for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=400*dt;q.life-=dt;}G.parts=G.parts.filter(q=>q.life>0);
+  if(p.dead||G.won)return;G.bonus=Math.max(0,G.bonus-dt*40);if(G.bonus<=0){die();ARC.big('Zeit um!','',1200);return;}
+  p.ham-=dt;
+  if(p.lad){const l=p.lad;const top=gy(l.hi,l.x),bot=gy(l.lo,l.x);if(K.u)p.y-=70*dt;if(K.d)p.y+=70*dt;if(p.y<=top){p.y=top;p.lad=null;p.g=l.hi;}else if(p.y>=bot){p.y=bot;p.lad=null;p.g=l.lo;}}
+  else{if(!p.air){if(K.u&&p.ham<=0){const l=ladAt(p.x,p.g,true);if(l){p.lad=l;p.x=l.x;}}if(K.d&&p.ham<=0&&!p.lad){const l=ladAt(p.x,p.g,false);if(l){p.lad=l;p.x=l.x;p.y+=2;}}}
+    if(!p.lad){let mv=(K.r?1:0)-(K.l?1:0);if(mv)p.face=mv;p.x+=mv*105*dt;const a=GR[p.g];p.x=Math.max(a.x0+8,Math.min(a.x1-8,p.x));
+      if(ARC.kp.go&&!p.air&&p.ham<=0){p.air=true;p.vy=-250;p.jumped=new Set();tone(600,.06,0,'square',.04);}
+      if(p.air){p.vy+=780*dt;p.y+=p.vy*dt;const fy=gy(p.g,p.x);if(p.y>=fy&&p.vy>0){p.y=fy;p.air=false;}}else p.y=gy(p.g,p.x);}}
+  for(const h of G.hammers){if(!h.got&&!p.lad&&p.g===h.g&&Math.abs(p.x-h.x)<14){h.got=1;p.ham=8;tone(800,.08);tone(1000,.1,.08);ARC.big('🔨 Hammer!','',900);}}
+  G.throwT-=dt;G.gorT-=dt;if(G.throwT<=0){G.throwT=Math.max(1.1,2.8-L*.25)*(.7+Math.random()*.6);G.barrels.push({x:62,y:gy(5,62),g:5,dir:1,st:'roll',vy:0,rot:0});G.gorT=.4;tone(150,.1,0,'triangle',.08);}
+  const sp=95+Math.min(90,L*14);
+  for(const b of G.barrels){b.rot+=dt*8*b.dir;
+    if(b.st==='roll'){b.x+=b.dir*sp*dt;b.y=gy(b.g,b.x);const a=GR[b.g];
+      const l=b.g>0&&LAD.find(l=>l.hi===b.g&&Math.abs(l.x-b.x)<3);if(l&&!b.skip&&Math.random()<.35+L*.03&&l.lo<b.g){b.st='lad';b.x=l.x;b.lad=l;b.skip=true;}else if(l)b.skip=true;else b.skip=false;
+      if(b.x>a.x1+6||b.x<a.x0-6){b.st='fall';b.vy=0;}}
+    else if(b.st==='lad'){b.y+=90*dt;const bot=gy(b.lad.lo,b.x);if(b.y>=bot){b.g=b.lad.lo;b.y=bot;b.st='roll';b.dir=GR[b.g].yL>GR[b.g].yR?-1:1;if(b.g===0)b.dir=-1;}}
+    else if(b.st==='fall'){b.vy+=700*dt;b.y+=b.vy*dt;const ng=b.g-1;if(ng<0){b.dead=1;continue;}if(b.y>=gy(ng,Math.max(GR[ng].x0,Math.min(GR[ng].x1,b.x)))){b.g=ng;b.st='roll';b.dir=-b.dir;b.y=gy(ng,b.x);if(ng===0)b.dir=-1;}}
+    if(b.g===0&&b.x<10)b.dead=1;
+    const bx=b.x,by=b.y-9;if(p.ham>0&&!p.dead&&Math.abs(bx-(p.x+p.face*16))<18&&Math.abs(by-(p.y-14))<22){b.dead=1;G.score+=300;fx(bx,by);tone(200,.15,0,'square',.08);continue;}
+    if(!p.dead&&Math.abs(bx-p.x)<13&&Math.abs(by-(p.y-12))<16)die();
+    if(p.air&&!b.dead&&!p.jumped.has(b)&&Math.abs(bx-p.x)<10&&p.y<by-8&&b.g===p.g){p.jumped.add(b);G.score+=100;G.parts.push({x:p.x,y:p.y-30,vx:0,vy:-30,life:.8,t:'+100'});tone(900,.05);}}
+  G.barrels=G.barrels.filter(b=>!b.dead);
+  if(p.g===6&&!p.lad){G.won=true;const bon=Math.floor(G.bonus/100)*100;G.score+=bon;sWin();confetti();ARC.big('🐱 Gerettet!',`+${bon} Bonus`,2200);setTimeout(()=>{if(G)nextLevel();},2400);}}
+function fx(x,y){for(let i=0;i<14;i++){const a=Math.random()*7;G.parts.push({x,y,vx:Math.cos(a)*120,vy:Math.sin(a)*120-60,life:.6,c:['#8a5a2a','#ffd23f'][i%2]});}}
+function draw(c){c.fillStyle='#05060c';c.fillRect(0,0,W,H);
+  c.strokeStyle='#3ee0ff';c.lineWidth=2.5;for(const l of LAD){const t=gy(l.hi,l.x),b=gy(l.lo,l.x);c.beginPath();c.moveTo(l.x-8,t);c.lineTo(l.x-8,b);c.moveTo(l.x+8,t);c.lineTo(l.x+8,b);for(let y=t+8;y<b;y+=10){c.moveTo(l.x-8,y);c.lineTo(l.x+8,y);}c.stroke();}
+  GR.forEach((g,i)=>{c.save();c.beginPath();c.moveTo(g.x0,g.yL);c.lineTo(g.x1,g.yR);c.lineTo(g.x1,g.yR+10);c.lineTo(g.x0,g.yL+10);c.closePath();c.fillStyle='#e0453a';c.fill();c.strokeStyle='#ff9a8a';c.lineWidth=1;c.stroke();
+    c.strokeStyle='#8a1a1a';c.beginPath();for(let x=g.x0;x<g.x1;x+=14){const y=gy(i,x);c.moveTo(x,y+1);c.lineTo(x+7,gy(i,x+7)+9);c.lineTo(x+14,gy(i,Math.min(g.x1,x+14))+1);}c.stroke();c.restore();});
+  c.fillStyle='#ff6a1a';c.fillRect(4,gy(0,4)-26,22,26);ARC.emoji(c,'🔥',15,gy(0,15)-32+Math.sin(ARC.t*10)*2,18);
+  ARC.emoji(c,'🐱',200,52,30);if(Math.floor(ARC.t*2)%2&&!G.won)ARC.text(c,'Hilfe!',236,46,13,'#ff6ad5');
+  ARC.emoji(c,'🦍',34,gy(5,34)-24-(G.gorT>0?6:0),46);c.fillStyle='#8a5a2a';c.fillRect(30,gy(5,30)-12,10,8);
+  for(const h of G.hammers)if(!h.got)ARC.emoji(c,'🔨',h.x,gy(h.g,h.x)-28+Math.sin(ARC.t*4)*3,22);
+  for(const b of G.barrels){c.save();c.translate(b.x,b.y-9);c.rotate(b.st==='lad'?0:b.rot);c.fillStyle='#b5753a';c.beginPath();c.ellipse(0,0,10,9,0,0,7);c.fill();c.strokeStyle='#5a3a1a';c.lineWidth=2;c.beginPath();c.moveTo(-10,0);c.lineTo(10,0);c.moveTo(0,-9);c.lineTo(0,9);c.stroke();c.restore();}
+  const p=G.p;c.save();c.translate(p.x,p.y-14);if(p.face<0)c.scale(-1,1);if(p.dead)c.rotate(ARC.t*10);ARC.emoji(c,'🧑‍🔧',0,0,26);if(p.ham>0){c.rotate(Math.sin(ARC.t*14)*.8);ARC.emoji(c,'🔨',16,-8,20);}c.restore();
+  for(const q of G.parts){c.globalAlpha=Math.min(1,q.life*2);if(q.t)ARC.text(c,q.t,q.x,q.y,14,'#ffd23f','center');else{c.fillStyle=q.c;c.fillRect(q.x-3,q.y-3,6,6);}}c.globalAlpha=1;
+  ARC.text(c,`${G.score}`,10,24,18);ARC.text(c,`Bonus ${Math.floor(G.bonus/100)*100}`,10,44,13,'#ffd23f');ARC.text(c,`Level ${G.lvl}`,290,24,13,'#e0453a','center');c.font='13px sans-serif';c.textAlign='left';c.fillStyle='#000';c.fillText('🧑‍🔧'.repeat(Math.max(0,G.lives)),8,H-6);}
+function play(){newGame();ARC.start();}
+function showMenu(){$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Rekord</div><div class="v">${KIT.get('fass-rec',0)}</div></div>`;}
+ARC.setup({W,H,ctl:'dpad',act:[{id:'go',t:'⤴️',sub:'SPRUNG',keys:[' ']}],update,draw,menu:showMenu,score:()=>G?G.score:0});
+ARC.duel({title:'Fass-Kletterer',note:'2 bis 8 Spieler klettern gleichzeitig. Wer hat am Ende die meisten Punkte?',start(){play();}});
+$('#bPlay').onclick=()=>play();applyTheme();showMenu();
+<!--/js-->

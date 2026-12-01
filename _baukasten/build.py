@@ -37,7 +37,7 @@ def build(name):
     meta=dict(re.findall(r'^@(\w+)=(.*)$',src,re.M))
     part=lambda tag: re.search(rf'<!--{tag}-->(.*?)<!--/{tag}-->',src,re.S).group(1)
     out=TPL.format(title=meta['title'],acc=meta['acc'],ink=meta.get('ink','#14181e'),kcss=KCSS,css=part('css'),emoji=meta['emoji'],h1=meta['h1'],
-        extra=meta.get('extra',''),body=part('body'),kjs=KJS,js=part('js')+"\ninitHelp('"+meta['folder']+"');")
+        extra=meta.get('extra',''),body=part('body'),kjs=KJS,js=part('js').replace('/*@arcade*/',open(_os.path.join(HERE,'arcade.js')).read())+"\ninitHelp('"+meta['folder']+"');")
     d=_os.path.join(ROOT,meta['folder']);os.makedirs(d,exist_ok=True)
     open(d+'/index.html','w').write(out);print('built',d)
 for n in sys.argv[1:]: build(n)

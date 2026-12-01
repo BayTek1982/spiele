@@ -1,0 +1,59 @@
+@title=Raupen-Jagd
+@folder=raupen-jagd
+@acc=#a3e635
+@ink=#142a00
+@emoji=🐛
+@h1=Raupen-<b>Jagd</b>
+<!--css-->
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Idee von <b>Tekin</b> – nach einem Spielhallen-Klassiker von 1981</div>
+  <section id="menuScr"><div class="card"><h2>🐛 Die Riesenraupe kommt!</h2><p>Eine lange Raupe schlängelt sich durch den Pilzwald nach unten. Schieß sie Stück für Stück ab – jedes getroffene Teil wird zum Pilz, und die Raupe zerfällt in mehrere kleine Raupen. Achtung vor der hüpfenden Spinne!</p><div class="stats" id="recs"></div><div class="row" style="margin-top:10px"><button class="primary" id="bPlay">▶ Start</button></div></div></section>
+  <section id="gameScr" class="hidden"></section>
+<!--/body-->
+<!--js-->
+/*@arcade*/
+window.HELP=`<h2>🐛 Raupen-Jagd</h2><p><b>◀ ▶</b> bewegen deinen Zauberstab, <b>🔥 FEUER</b> gedrückt halten schießt nach oben. Du kannst auch mit dem Finger auf dem Spielfeld wischen – dann bewegst du dich auch ein Stück nach oben und unten.</p><p>Jedes getroffene Raupenteil wird zu einem 🍄 Pilz. Pilze brauchen 3 Treffer. Trifft die Raupe auf einen Pilz oder den Rand, kriecht sie eine Reihe nach unten und dreht um.</p><p>Der Kopf bringt 100 Punkte, jedes andere Teil 10. Die 🕷️ Spinne bringt bis zu 600 Punkte!</p>`;
+const CS=25,COLN=16,ROWN=26,W=CS*COLN,H=CS*ROWN,PZ=20;let G=null,drag=null;
+function newGame(seed){G={rnd:ARC.rng(seed),lvl:0,score:0,lives:3,mush:{},seg:[],shot:null,spider:null,spT:6,parts:[],p:{x:W/2,y:H-CS*1.5,inv:1.5,dead:0},chain:1,next:10000};
+  for(let i=0;i<45;i++){const c=Math.floor(G.rnd()*COLN),r=1+Math.floor(G.rnd()*(ROWN-4));G.mush[c+','+r]=3;}nextLevel();}
+function nextLevel(){G.lvl++;const n=Math.min(14,9+G.lvl);const sp=5.5+Math.min(6,G.lvl*.5);G.chain++;for(let i=0;i<n;i++)G.seg.push({c:7-i,r:0,dir:1,vd:1,p:0,sp,head:i===0,ch:G.chain,x:0,y:0,on:i});
+  if(G.lvl>=3){G.seg.push({c:COLN-1,r:0,dir:-1,vd:1,p:0,sp:sp*1.2,head:true,ch:++G.chain,on:0});}ARC.big(`Welle ${G.lvl}`,'');}
+const M=(c,r)=>G.mush[c+','+r];
+function segStep(s){if((s.c<0&&s.dir>0)||(s.c>=COLN&&s.dir<0)){s.c+=s.dir;return;}let nc=s.c+s.dir;if(nc<0||nc>=COLN||M(nc,s.r)||(s.r>=PZ&&false)){s.r+=s.vd;s.dir*=-1;if(s.r>=ROWN-1){s.r=ROWN-1;s.vd=-1;}else if(s.r<PZ&&s.vd<0){s.vd=1;}if(s.r<0)s.r=0;return;}s.c=nc;}
+function update(dt){if(!G)return;const K=ARC.k,p=G.p;
+  if(!p.dead){if(K.l)p.x-=300*dt;if(K.r)p.x+=300*dt;p.x=Math.max(CS/2,Math.min(W-CS/2,p.x));p.y=Math.max(PZ*CS+CS/2,Math.min(H-CS/2,p.y));p.inv-=dt;
+    if((K.go||drag)&&!G.shot){G.shot={x:p.x,y:p.y-12};tone(1000,.02,0,'square',.025);}}
+  if(G.shot){const s=G.shot;s.y-=900*dt;let hit=false;
+    for(const g of G.seg){const gx=(g.px??g.c*CS+CS/2),gy=(g.py??g.r*CS+CS/2);if(Math.abs(gx-s.x)<12&&Math.abs(gy-s.y)<13){g.dead=1;hit=true;G.score+=g.head?100:10;G.mush[g.c+','+g.r]=3;fx(gx,gy,'#a3e635',10);tone(g.head?300:500,.08,0,'square',.05);
+        const nx=G.seg.find(o=>o.ch===g.ch&&o.on===g.on+1);if(nx){nx.head=true;const nc=++G.chain;for(const o of G.seg)if(o.ch===g.ch&&o.on>g.on)o.ch=nc;}break;}}
+    if(!hit){const c=Math.floor(s.x/CS),r=Math.floor(s.y/CS);if(M(c,r)){G.mush[c+','+r]--;if(G.mush[c+','+r]<=0){delete G.mush[c+','+r];G.score+=1;}hit=true;tone(250,.03,0,'square',.03);}}
+    if(!hit&&G.spider&&Math.hypot(G.spider.x-s.x,G.spider.y-s.y)<16){const d=Math.abs(G.spider.y-p.y);const pts=d<50?600:d<100?300:100;G.score+=pts;fx(G.spider.x,G.spider.y,'#fff',20);G.parts.push({x:G.spider.x,y:G.spider.y,vx:0,vy:-40,life:1.2,t:'+'+pts});G.spider=null;hit=true;tone(200,.3,0,'sawtooth',.08);}
+    if(hit||s.y<0)G.shot=null;}
+  G.seg=G.seg.filter(g=>!g.dead);
+  for(const g of G.seg){g.p+=g.sp*dt;while(g.p>=1){g.p-=1;g.pc=g.c;g.pr=g.r;segStep(g);}const fc=g.pc??g.c,fr=g.pr??g.r;g.px=(fc+(g.c-fc)*g.p)*CS+CS/2;g.py=(fr+(g.r-fr)*g.p)*CS+CS/2;}
+  G.spT-=dt;if(!G.spider&&G.spT<=0&&G.lvl>=1){const L=G.rnd()<.5;G.spider={x:L?-10:W+10,y:PZ*CS+G.rnd()*CS*4,vx:(L?1:-1)*(80+G.lvl*8),vy:120,t:0};}
+  if(G.spider){const s=G.spider;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y<PZ*CS-20||s.y>H-10)s.vy*=-1;if(Math.random()<dt*.8)s.vy*=-1;const c=Math.floor(s.x/CS),r=Math.floor(s.y/CS);if(M(c,r)&&Math.random()<.3)delete G.mush[c+','+r];if(s.x<-30||s.x>W+30){G.spider=null;G.spT=4+G.rnd()*5;}}
+  if(!p.dead&&p.inv<=0){const hit=G.seg.some(g=>Math.hypot(g.px-p.x,g.py-p.y)<18)||(G.spider&&Math.hypot(G.spider.x-p.x,G.spider.y-p.y)<20);if(hit){p.dead=1;G.lives--;fx(p.x,p.y,'#ffd23f',30);tone(80,.7,0,'sawtooth',.15);
+    setTimeout(()=>{if(!G)return;if(G.lives<=0){ARC.over({score:G.score,rec:'raupe-rec',text:`Du hast Welle ${G.lvl} erreicht.`,again:()=>play()});return;}for(const k in G.mush)if(G.mush[k]<3)G.mush[k]=3;G.seg.forEach(g=>{if(g.r>=PZ-2){g.r=Math.max(0,g.r-8);g.pr=g.r;g.vd=1;}});G.spider=null;Object.assign(p,{x:W/2,y:H-CS*1.5,dead:0,inv:2});},1300);}}
+  if(G.score>=G.next){G.next+=10000;G.lives++;ARC.big('❤️ Extra-Leben!','',1200);}
+  for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;}G.parts=G.parts.filter(q=>q.life>0);
+  if(!G.seg.length&&!p.dead){G.score+=200*G.lvl;sWin();nextLevel();}}
+function fx(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*7,s=30+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.5,c});}}
+function draw(c){c.fillStyle='#0a0f06';c.fillRect(0,0,W,H);c.fillStyle='#ffffff08';c.fillRect(0,PZ*CS,W,H-PZ*CS);
+  for(const k in G.mush){const [mc,mr]=k.split(',').map(Number);const hp=G.mush[k];const x=mc*CS+CS/2,y=mr*CS+CS/2;c.fillStyle=['#000','#8a3a2a','#c0502a','#e0453a'][hp];c.beginPath();c.arc(x,y-1,10*(hp/3*.4+.6),Math.PI,0);c.fill();c.fillStyle='#f4e8d0';c.fillRect(x-3,y-1,6,8);c.fillStyle='#fff';if(hp===3){c.fillRect(x-5,y-6,2,2);c.fillRect(x+3,y-5,2,2);}}
+  const sorted=G.seg.slice().sort((a,b)=>b.on-a.on);for(const g of sorted){c.fillStyle=g.head?'#ffd23f':(g.on%2?'#65a30d':'#84cc16');c.beginPath();c.arc(g.px,g.py,11,0,7);c.fill();c.strokeStyle='#1a2a06';c.lineWidth=2;c.stroke();
+    if(g.head){const fx2=(g.c-(g.pc??g.c))||g.dir;c.fillStyle='#000';c.beginPath();c.arc(g.px+fx2*4,g.py-3,2.5,0,7);c.arc(g.px+fx2*4,g.py+4,2.5,0,7);c.fill();c.strokeStyle='#ffd23f';c.beginPath();c.moveTo(g.px+fx2*6,g.py-8);c.lineTo(g.px+fx2*12,g.py-14);c.stroke();}
+    else{c.strokeStyle='#1a2a06';const leg=Math.sin(ARC.t*14+g.on)*3;c.beginPath();c.moveTo(g.px-5,g.py+10);c.lineTo(g.px-7,g.py+14+leg);c.moveTo(g.px+5,g.py+10);c.lineTo(g.px+7,g.py+14-leg);c.stroke();}}
+  if(G.spider)ARC.emoji(c,'🕷️',G.spider.x,G.spider.y,26);
+  if(G.shot){c.fillStyle='#ffe680';c.fillRect(G.shot.x-2,G.shot.y-8,4,12);}
+  const p=G.p;if(!p.dead&&!(p.inv>0&&Math.floor(ARC.t*10)%2)){c.fillStyle='#3ee0ff';c.beginPath();c.moveTo(p.x,p.y-12);c.lineTo(p.x+9,p.y+10);c.lineTo(p.x-9,p.y+10);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(p.x,p.y-12,3.5,0,7);c.fill();}
+  for(const q of G.parts){c.globalAlpha=Math.min(1,q.life*2);if(q.t){ARC.text(c,q.t,q.x,q.y,16,'#ffd23f','center');}else{c.fillStyle=q.c;c.fillRect(q.x-2,q.y-2,4,4);}}c.globalAlpha=1;
+  ARC.text(c,`${G.score}`,10,22,18);ARC.text(c,`Welle ${G.lvl}`,W/2,22,14,'#a3e635','center');ARC.text(c,'▲'.repeat(Math.max(0,G.lives)),W-100,22,14,'#3ee0ff','right');}
+function play(seed){newGame(seed||Math.floor(Math.random()*1e9));ARC.start();}
+function showMenu(){$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Rekord</div><div class="v">${KIT.get('raupe-rec',0)}</div></div>`;}
+ARC.setup({W,H,ctl:'lr',act:[{id:'go',t:'🔥',sub:'FEUER',keys:[' ','ArrowUp']}],update,draw,menu:showMenu,score:()=>G?G.score:0,
+  down(x,y,id){if(G)drag={id,sx:x,sy:y,px:G.p.x,py:G.p.y};},move(x,y,id){if(drag&&drag.id===id&&G){G.p.x=drag.px+(x-drag.sx)*1.3;G.p.y=drag.py+(y-drag.sy)*1.3;}},up(){drag=null;}});
+ARC.duel({title:'Raupen-Jagd',note:'2 bis 8 Spieler jagen gleichzeitig die gleiche Raupe. Wer holt die meisten Punkte?',start(seed){play(seed);}});
+$('#bPlay').onclick=()=>play();applyTheme();showMenu();
+<!--/js-->

@@ -17,11 +17,13 @@ Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`
 - `_baukasten/` = **Quelltexte** (wird von GitHub Pages nicht ausgeliefert):
   - `src/<name>.html` – Quelle eines Spiels mit Kopfzeilen `@title`, `@folder`, `@acc`, `@ink`, `@emoji`, `@h1` und den Abschnitten `<!--css-->`, `<!--body-->`, `<!--js-->`.
   - `kit.css`, `kit.js` – gemeinsamer Rahmen (Kopfzeile, Hilfe, Ton, Design-Umschalter, `modal`, `infoBox`, `confirmBox`, `KIT.get/set`, `tone`, `sWin`, `confetti` …).
+  - `arcade.js` – Arcade-Rahmen (Canvas, Knöpfe ◀▶/Steuerkreuz, Pause, Rekord, Online-Wettkampf `ARC.duel`). Wird per `/*@arcade*/` im js-Abschnitt eingefügt.
   - Bauen: `python3 _baukasten/build.py <name>` → schreibt `/<folder>/index.html`.
   - Hilfsskripte (`qgen/`, `slf_words.py`, `maze.py`) enthalten teils noch alte absolute Pfade `/home/claude/build/…` – vor Benutzung anpassen.
 
 ## Spiele (Auswahl der neuesten)
 Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten). Sternen-Abwehr (Weltraum-Schießspiel wie früher, Idee von Tekin).
+Spielhallen-Klassiker (Idee von Tekin, alle mit `_baukasten/arcade.js`): Ping-Pong-Duell, Mauerbrecher, Asteroiden-Sturm, Raketen-Schild, Fass-Kletterer, Frosch-Hüpfer, Raupen-Jagd, Buddel-Held, Block-Regen.
 Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isajah), Die große Jagd (Läufer gegen Jäger),
 Turbo-Kart, Raumschiff-Verräter, Burg-Verteidigung, Mein Tierheim, Fußball-Kick, Zauber-Labor, Weltraum-Abenteuer, Parkour-Lauf.
 Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spieler).

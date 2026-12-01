@@ -1,0 +1,50 @@
+@title=Ping-Pong-Duell
+@folder=ping-pong-duell
+@acc=#ffffff
+@ink=#14181e
+@emoji=🏓
+@h1=Ping-Pong-<b>Duell</b>
+<!--css-->
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Idee von <b>Tekin</b> – nach dem allerersten Spielhallen-Hit von 1972</div>
+  <section id="menuScr"><div class="card"><h2>🏓 Wer verpasst den Ball zuerst?</h2><p>Zwei Schläger, ein Ball – das allererste Videospiel-Tennis! Wer zuerst <b>7 Punkte</b> hat, gewinnt.</p>
+    <h3 style="margin:10px 0 6px">🤖 Gegen den Computer</h3><div class="row"><button data-m="1">😊 Leicht</button><button data-m="2">😐 Mittel</button><button data-m="3">😈 Schwer</button></div>
+    <h3 style="margin:14px 0 6px">👥 Zu zweit an einem Gerät</h3><div class="row"><button class="primary" data-m="2p">▶ 2 Spieler</button></div><p style="font-size:13px;color:var(--mut)">Legt das Handy flach zwischen euch: Jeder wischt auf seiner Hälfte.</p></div></section>
+  <section id="gameScr" class="hidden"></section>
+<!--/body-->
+<!--js-->
+/*@arcade*/
+window.HELP=`<h2>🏓 Ping-Pong-Duell</h2><p><b>Steuern:</b> Mit dem Finger auf <b>deiner Hälfte</b> nach links und rechts wischen – oder ◀ ▶ gedrückt halten.</p><p>Wo der Ball den Schläger trifft, bestimmt die Richtung: am Rand getroffen fliegt er schräg weg. Mit jedem Schlag wird der Ball etwas schneller.</p><p>Wer zuerst 7 Punkte hat, gewinnt. Online spielt ihr zu zweit gegeneinander – jeder sieht seinen eigenen Schläger unten.</p>`;
+const W=400,H=640,PW=76,PH=12;let G=null,flip=false;const drags=new Map();
+function newGame(mode){G={mode,p:[{x:W/2,y:H-36},{x:W/2,y:36}],sc:[0,0],ball:null,serve:0,wait:1.2,over:false,hits:0,ai:{err:0,t:0}};resetBall(0);}
+function resetBall(to){G.ball={x:W/2,y:H/2,vx:0,vy:0};G.wait=1.2;G.serveTo=to;}
+function launch(){const sp=300+(G.mode==='3'?40:0);const a=(Math.random()-.5)*.8;const d=G.serveTo===0?1:-1;G.ball.vx=Math.sin(a)*sp;G.ball.vy=Math.cos(a)*sp*d;G.hits=0;}
+function update(dt){if(!G)return;if(G.over){if(G.mode==='on')NET.live({gs:{p0:Math.round(G.p[0].x),bx:W/2,by:H/2,sc:G.sc,hit:G.hitN||0,ov:G.winner}});return;}const K=ARC.k;const me=flip?1:0;
+  if(K.l)G.p[0].x-=380*dt;if(K.r)G.p[0].x+=380*dt;
+  if(ARC.online&&!NET.isHost()){NET.live({px:Math.round(W-G.p[0].x)});const h=NET.liveOf(NET.hostUid());if(h&&h.gs){const g=h.gs;G.p[1].x+=((W-g.p0)-G.p[1].x)*Math.min(1,dt*20);G.ball.x=W-g.bx;G.ball.y=H-g.by;if(g.sc[0]!==G.sc[1]||g.sc[1]!==G.sc[0]){const mine=g.sc[1]>G.sc[0];G.sc=[g.sc[1],g.sc[0]];pointFx(mine);}if(g.hit!==G.hitN){G.hitN=g.hit;tone(440,.05,0,'square',.06);}if(g.ov>=0&&!G.over){G.over=true;finish(g.ov===1);}}return;}
+  if(G.mode==='on'){const l=NET.others()[0];if(l&&l.px!==undefined)G.p[1].x=l.px;}
+  else if(G.mode!=='2p'){const b=G.ball;const lv=+G.mode;const sp=[0,170,260,420][lv];G.ai.t-=dt;if(G.ai.t<=0){G.ai.t=.5;G.ai.err=(Math.random()-.5)*[0,90,50,22][lv];}let tx=W/2;if(b.vy<0){let px=b.x,py=b.y,vx=b.vx;const t=(py-G.p[1].y)/-b.vy;px+=vx*t;while(px<0||px>W){if(px<0)px=-px;if(px>W)px=2*W-px;}tx=px+G.ai.err;}const d=tx-G.p[1].x;G.p[1].x+=Math.max(-sp*dt,Math.min(sp*dt,d));}
+  for(const p of G.p)p.x=Math.max(PW/2,Math.min(W-PW/2,p.x));
+  const b=G.ball;if(G.wait>0){G.wait-=dt;if(G.wait<=0)launch();}else{const n=3;for(let i=0;i<n;i++){b.x+=b.vx*dt/n;b.y+=b.vy*dt/n;if(b.x<8){b.x=8;b.vx=Math.abs(b.vx);tone(300,.03);}if(b.x>W-8){b.x=W-8;b.vx=-Math.abs(b.vx);tone(300,.03);}
+    for(const [k,p] of G.p.entries()){const dir=k===0?1:-1;if(b.vy*dir>0&&Math.abs(b.y-p.y)<PH/2+8&&Math.abs(b.x-p.x)<PW/2+8){const off=(b.x-p.x)/(PW/2);const sp=Math.min(720,Math.hypot(b.vx,b.vy)*1.06);const a=off*1.0;b.vx=Math.sin(a)*sp;b.vy=-dir*Math.cos(a)*sp;b.y=p.y-dir*(PH/2+8);G.hits++;G.hitN=(G.hitN||0)+1;tone(440,.05,0,'square',.06);}}}
+    if(b.y>H+10){point(1);}else if(b.y<-10){point(0);}}
+  if(G.mode==='on'){NET.live({gs:{p0:Math.round(G.p[0].x),bx:Math.round(b.x),by:Math.round(b.y),sc:G.sc,hit:G.hitN||0,ov:G.over?G.winner:-1}});}}
+function point(who){G.sc[who]++;pointFx(who===0||G.mode==='2p');if(G.sc[who]>=7){G.over=true;G.winner=who;if(G.mode==='on')NET.live({gs:{p0:Math.round(G.p[0].x),bx:W/2,by:H/2,sc:G.sc,hit:G.hitN||0,ov:who}});finish(who===0);return;}resetBall(who===0?1:0);}
+function pointFx(good){if(good){tone(660,.08);tone(880,.1,.08);}else tone(200,.25,0,'sawtooth',.07);}
+function finish(iWon){const s=G.sc;const two=G.mode==='2p';if(two||iWon){sWin();confetti();}else sLose();
+  const title=two?(G.winner===0?'Unten gewinnt! 🎉':'Oben gewinnt! 🎉'):iWon?'Du hast gewonnen! 🏆':'Leider verloren …';
+  setTimeout(()=>modal(`<div class="big">🏓</div><h2 style="text-align:center">${title}</h2><p style="text-align:center;font-size:28px;font-weight:900">${s[0]} : ${s[1]}</p><div class="row">${ARC.online?(NET.isHost()?'<button class="primary" data-v="again">🔄 Nochmal</button>':'')+'<button data-v="leave">Verlassen</button>':'<button data-v="menu">Menü</button><button class="primary" data-v="again">🔄 Nochmal</button>'}</div>`,null,false).then(async v=>{if(ARC.online){if(v==='again'){await NET.clearData();NET.again();}else{NET.leave();ARC.online=false;ARC.exit();}}else if(v==='again'){newGame(G.mode);ARC.start();}else ARC.exit();}),700);}
+function draw(c){c.fillStyle='#0a1a12';c.fillRect(0,0,W,H);c.strokeStyle='#ffffff30';c.lineWidth=3;c.setLineDash([12,12]);c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();c.setLineDash([]);
+  c.font='900 64px JetBrains Mono,monospace';c.textAlign='center';c.fillStyle='#ffffff20';c.fillText(G.sc[1],W/2,H/2-40);c.fillText(G.sc[0],W/2,H/2+90);
+  G.p.forEach((p,k)=>{c.fillStyle=k===0?'#3ee0ff':'#ff6ad5';c.beginPath();c.roundRect(p.x-PW/2,p.y-PH/2,PW,PH,6);c.fill();});
+  c.fillStyle='#fff';c.beginPath();c.arc(G.ball.x,G.ball.y,8,0,7);c.fill();
+  if(G.mode==='2p'){ARC.text(c,'Unten',10,H-8,12,'#3ee0ff');c.save();c.translate(W-10,8);c.rotate(Math.PI);ARC.text(c,'Oben',0,0,12,'#ff6ad5');c.restore();}
+  else{ARC.text(c,ARC.online?'Du':'Du',10,H-8,12,'#3ee0ff');ARC.text(c,ARC.online?(NET.others()[0]?.name||'Gegner'):['','😊 Computer','😐 Computer','😈 Computer'][+G.mode],10,20,12,'#ff6ad5');}}
+function start(mode){newGame(mode);flip=false;ARC.start();}
+ARC.setup({W,H,ctl:'lr',act:[],update,draw,menu(){},
+  down(x,y,id){const k=(G.mode==='2p'&&y<H/2)?1:0;drags.set(id,{k,sx:x,px:G.p[k].x});},move(x,y,id){const d=drags.get(id);if(d&&G)G.p[d.k].x=Math.max(PW/2,Math.min(W-PW/2,d.px+(x-d.sx)*1.3));},up(x,y,id){drags.delete(id);}});
+$('#menuScr').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)start(b.dataset.m);});
+if(window.NET&&NET.supported()){NET.coop({title:'Ping-Pong-Duell',label:'Online-Duell',note:'Genau 2 Spieler: Jeder sieht seinen eigenen Schläger unten. Wer zuerst 7 Punkte hat, gewinnt.',min:2,max:2,start(){NET.evReset();ARC.online=true;ARC.ended=false;newGame(NET.isHost()?'on':'cl');ARC.start();},onData(){},stop(){if(ARC.online){ARC.online=false;ARC.exit();}}});}
+applyTheme();
+<!--/js-->

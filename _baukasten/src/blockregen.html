@@ -1,0 +1,54 @@
+@title=Block-Regen
+@folder=block-regen
+@acc=#a855f7
+@ink=#1a0030
+@emoji=🟪
+@h1=Block-<b>Regen</b>
+<!--css-->
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Idee von <b>Tekin</b> – nach einem Klassiker von 1984</div>
+  <section id="menuScr"><div class="card"><h2>🟪 Stapel die fallenden Steine!</h2><p>Von oben fallen Steine aus vier Kästchen. Drehe und schiebe sie so, dass <b>volle Reihen</b> entstehen – die verschwinden dann. Je mehr Reihen auf einmal, desto mehr Punkte! Alle 10 Reihen wird es schneller.</p><div class="stats" id="recs"></div><div class="row" style="margin-top:10px"><button class="primary" id="bPlay">▶ Start</button></div></div></section>
+  <section id="gameScr" class="hidden"></section>
+<!--/body-->
+<!--js-->
+/*@arcade*/
+window.HELP=`<h2>🟪 Block-Regen</h2><p><b>◀ ▶</b> schieben, <b>▲</b> drehen, <b>▼</b> schneller fallen lassen, <b>⏬ FALLEN</b> lässt den Stein sofort ganz nach unten fallen.</p><p><b>Mit dem Finger:</b> auf dem Spielfeld kurz tippen = drehen, nach links/rechts wischen = schieben, schnell nach unten wischen = fallen lassen.</p><p>Der helle Umriss zeigt, wo der Stein landen wird. Rechts oben siehst du den nächsten Stein.</p><p><b>Punkte:</b> 1 Reihe = 100, 2 = 300, 3 = 500, 4 auf einmal = 800 – mal das Level!</p>`;
+const CW=10,CHN=20,CS=30,BX=10,BY=50,W=BX*2+CW*CS+110,H=BY+CHN*CS+14;let G=null;
+const SH={I:[[0,1],[1,1],[2,1],[3,1]],O:[[1,0],[2,0],[1,1],[2,1]],T:[[1,0],[0,1],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],Z:[[0,0],[1,0],[1,1],[2,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]]};
+const COL={I:'#3ee0ff',O:'#ffd23f',T:'#a855f7',S:'#2fbf71',Z:'#e0453a',J:'#2f80ed',L:'#ff8a3d'};
+function newGame(seed){G={rnd:ARC.rng(seed),grid:Array.from({length:CHN},()=>Array(CW).fill(0)),bag:[],score:0,lines:0,lvl:1,fall:0,cur:null,next:null,clear:null,parts:[],rep:{l:0,r:0,d:0}};G.next=take();spawn();}
+function take(){if(!G.bag.length){G.bag=Object.keys(SH);for(let i=G.bag.length-1;i>0;i--){const j=Math.floor(G.rnd()*(i+1));[G.bag[i],G.bag[j]]=[G.bag[j],G.bag[i]];}}return G.bag.pop();}
+function cells(p){const s=p.k==='O'?SH.O:SH[p.k];const n=p.k==='I'?4:3;return s.map(([x,y])=>{let a=x,b=y;for(let i=0;i<p.r;i++){if(p.k==='O')break;const t=a;a=n-1-b;b=t;}return[p.x+a,p.y+b];});}
+const fits=p=>cells(p).every(([x,y])=>x>=0&&x<CW&&y<CHN&&(y<0||!G.grid[y][x]));
+function spawn(){G.cur={k:G.next,r:0,x:3,y:-1};G.next=take();if(!fits(G.cur)){G.cur.y=-2;if(!fits(G.cur)){G.dead=true;tone(100,.8,0,'sawtooth',.12);ARC.over({score:G.score,rec:'block-rec',text:`${G.lines} Reihen, Level ${G.lvl}.`,again:()=>play()});}}}
+function tryMove(dx,dy,dr){if(!G.cur||G.clear||G.dead)return false;const p={...G.cur,x:G.cur.x+dx,y:G.cur.y+dy,r:(G.cur.r+(dr||0)+4)%4};if(fits(p)){G.cur=p;return true;}if(dr){for(const k of [-1,1,-2,2]){const q={...p,x:p.x+k};if(fits(q)){G.cur=q;return true;}}}return false;}
+function lock(){for(const [x,y] of cells(G.cur)){if(y<0){G.dead=true;ARC.over({score:G.score,rec:'block-rec',text:`${G.lines} Reihen, Level ${G.lvl}.`,again:()=>play()});return;}G.grid[y][x]=G.cur.k;}tone(180,.05,0,'square',.04);G.cur=null;
+  const full=[];G.grid.forEach((row,y)=>{if(row.every(v=>v))full.push(y);});if(full.length){G.clear={rows:full,t:.3};const pts=[0,100,300,500,800][full.length]*G.lvl;G.score+=pts;G.lines+=full.length;tone(600+full.length*150,.15,0,'triangle',.08);if(full.length===4)ARC.big('🎉 VIER REIHEN!','+'+pts,1400);
+    for(const y of full)for(let x=0;x<CW;x++)G.parts.push({x:BX+x*CS+CS/2,y:BY+y*CS+CS/2,vx:(Math.random()-.5)*300,vy:-Math.random()*250,life:.7,c:COL[G.grid[y][x]]});
+    const nl=1+Math.floor(G.lines/10);if(nl>G.lvl){G.lvl=nl;ARC.big(`Level ${G.lvl}`,'Jetzt geht es schneller!',1400);sWin();}}else spawn();}
+function drop(){if(!G.cur||G.clear)return;let n=0;while(tryMove(0,1))n++;G.score+=n*2;lock();}
+function update(dt){if(!G||G.dead)return;const K=ARC.k,KP=ARC.kp;
+  for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=600*dt;q.life-=dt;}G.parts=G.parts.filter(q=>q.life>0);
+  if(G.clear){G.clear.t-=dt;if(G.clear.t<=0){G.grid=G.grid.filter((r,y)=>!G.clear.rows.includes(y));while(G.grid.length<CHN)G.grid.unshift(Array(CW).fill(0));G.clear=null;spawn();}return;}
+  if(!G.cur)return;
+  if(KP.u)tryMove(0,0,1)&&tone(500,.03,0,'square',.03);if(KP.go){drop();return;}
+  for(const [k,dx] of [['l',-1],['r',1]]){if(KP[k]){tryMove(dx,0);G.rep[k]=.17;}else if(K[k]){G.rep[k]-=dt;if(G.rep[k]<=0){G.rep[k]=.06;tryMove(dx,0);}}}
+  const spd=Math.max(.06,.8*Math.pow(.84,G.lvl-1));G.fall+=dt;const st=K.d?Math.min(.04,spd):spd;if(G.fall>=st){G.fall=0;if(!tryMove(0,1)){lock();}else if(K.d)G.score+=1;}}
+function block(c,x,y,col,a){c.globalAlpha=a??1;c.fillStyle=col;c.fillRect(x+1,y+1,CS-2,CS-2);c.fillStyle='#ffffff50';c.fillRect(x+3,y+3,CS-6,5);c.fillStyle='#00000040';c.fillRect(x+3,y+CS-7,CS-6,4);c.globalAlpha=1;}
+function draw(c){c.fillStyle='#0c0a1a';c.fillRect(0,0,W,H);c.fillStyle='#16132a';c.fillRect(BX,BY,CW*CS,CHN*CS);c.strokeStyle='#ffffff0c';c.lineWidth=1;for(let x=0;x<=CW;x++){c.beginPath();c.moveTo(BX+x*CS,BY);c.lineTo(BX+x*CS,BY+CHN*CS);c.stroke();}for(let y=0;y<=CHN;y++){c.beginPath();c.moveTo(BX,BY+y*CS);c.lineTo(BX+CW*CS,BY+y*CS);c.stroke();}
+  G.grid.forEach((row,y)=>row.forEach((v,x)=>{if(v){const fl=G.clear&&G.clear.rows.includes(y);block(c,BX+x*CS,BY+y*CS,fl?'#ffffff':COL[v]);}}));
+  if(G.cur){const g={...G.cur};while(fits({...g,y:g.y+1}))g.y++;for(const [x,y] of cells(g))if(y>=0){c.strokeStyle=COL[g.k];c.globalAlpha=.5;c.lineWidth=2;c.strokeRect(BX+x*CS+3,BY+y*CS+3,CS-6,CS-6);c.globalAlpha=1;}for(const [x,y] of cells(G.cur))if(y>=0)block(c,BX+x*CS,BY+y*CS,COL[G.cur.k]);}
+  const sx=BX*2+CW*CS;ARC.text(c,'NÄCHSTER',sx,BY+14,12,'#a8a0c8');c.fillStyle='#16132a';c.fillRect(sx,BY+22,96,70);const nk=G.next;const ns=SH[nk];for(const [x,y] of ns){c.save();c.translate(sx+12+(nk==='I'?-6:nk==='O'?-4:6),BY+34+(nk==='I'?-8:0));c.scale(.7,.7);block(c,x*CS,y*CS,COL[nk]);c.restore();}
+  ARC.text(c,'PUNKTE',sx,BY+124,12,'#a8a0c8');ARC.text(c,`${G.score}`,sx,BY+146,18);ARC.text(c,'REIHEN',sx,BY+180,12,'#a8a0c8');ARC.text(c,`${G.lines}`,sx,BY+202,18);ARC.text(c,'LEVEL',sx,BY+236,12,'#a8a0c8');ARC.text(c,`${G.lvl}`,sx,BY+258,18,'#a855f7');
+  for(const q of G.parts){c.globalAlpha=Math.min(1,q.life*2);c.fillStyle=q.c;c.fillRect(q.x-4,q.y-4,8,8);}c.globalAlpha=1;}
+function play(seed){newGame(seed||Math.floor(Math.random()*1e9));ARC.start();}
+function showMenu(){$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Rekord</div><div class="v">${KIT.get('block-rec',0)}</div></div>`;}
+let sw=null;
+ARC.setup({W,H,ctl:'dpad',act:[{id:'go',t:'⏬',sub:'FALLEN',keys:[' ']}],update,draw,menu:showMenu,score:()=>G?G.score:0,
+  down(x,y,id){sw={id,x,y,lx:x,t:performance.now(),moved:false};},
+  move(x,y,id){if(!sw||sw.id!==id||!G)return;while(x-sw.lx>26){tryMove(1,0);sw.lx+=26;sw.moved=true;}while(sw.lx-x>26){tryMove(-1,0);sw.lx-=26;sw.moved=true;}},
+  up(x,y,id){if(!sw||sw.id!==id||!G)return;const dy=y-sw.y,dt=performance.now()-sw.t;if(!sw.moved&&dy>60&&dt<400)drop();else if(!sw.moved&&Math.abs(dy)<15&&Math.abs(x-sw.x)<15)tryMove(0,0,1);sw=null;}});
+ARC.duel({title:'Block-Regen',note:'2 bis 8 Spieler bekommen die gleichen Steine. Wer hat am Ende die meisten Punkte?',start(seed){play(seed);}});
+$('#bPlay').onclick=()=>play();applyTheme();showMenu();
+<!--/js-->

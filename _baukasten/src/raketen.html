@@ -1,0 +1,53 @@
+@title=Raketen-Schild
+@folder=raketen-schild
+@acc=#e0453a
+@ink=#2a0000
+@emoji=🎯
+@h1=Raketen-<b>Schild</b>
+<!--css-->
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Idee von <b>Tekin</b> – nach einem Spielhallen-Klassiker von 1980</div>
+  <section id="menuScr"><div class="card"><h2>🎯 Beschütze die Städte!</h2><p>Von oben fallen feindliche Raketen auf deine 6 Städte. Tippe in den Himmel – dort explodiert deine Abwehrrakete und zerstört alles im Feuerball. Aber pass auf: Deine 3 Abschussrampen haben nur begrenzt Munition!</p><div class="stats" id="recs"></div><div class="row" style="margin-top:10px"><button class="primary" id="bPlay">▶ Start</button></div></div></section>
+  <section id="gameScr" class="hidden"></section>
+<!--/body-->
+<!--js-->
+/*@arcade*/
+window.HELP=`<h2>🎯 Raketen-Schild</h2><p><b>Tippe in den Himmel:</b> Von der nächsten Rampe fliegt eine Abwehrrakete genau dorthin und explodiert. Alles, was den Feuerball berührt, wird zerstört.</p><p><b>Tipp:</b> Ziele ein Stück <b>vor</b> die feindliche Rakete, dorthin, wo sie gleich sein wird!</p><p>Jede Rampe hat 10 Schuss pro Welle. Nach jeder Welle gibt es Bonuspunkte für jede gerettete Stadt und jeden übrigen Schuss. Sind alle Städte zerstört, ist das Spiel vorbei.</p>`;
+const W=400,H=640,GY=H-46;let G=null;
+const BASES=[30,200,370],CITIES=[78,118,158,242,282,322];
+function newGame(seed){G={rnd:ARC.rng(seed),wave:0,score:0,cities:CITIES.map(x=>({x,alive:1})),bases:BASES.map(x=>({x,ammo:10,alive:1})),em:[],my:[],ex:[],parts:[],toSpawn:0,spT:0,st:'play'};nextWave();}
+function nextWave(){G.wave++;G.bases.forEach(b=>{b.ammo=10;b.alive=1;});G.toSpawn=8+G.wave*3;G.spT=1;G.st='play';ARC.big(`Welle ${G.wave}`,'Beschütze die Städte!');}
+function targets(){return [...G.cities.filter(c=>c.alive).map(c=>c.x),...G.bases.filter(b=>b.alive).map(b=>b.x)];}
+function spawn(x0,y0){const T=targets();if(!T.length)return;const tx=T[Math.floor(G.rnd()*T.length)]+(G.rnd()-.5)*10;const sx=x0??G.rnd()*W;const sy=y0??0;const sp=(46+G.wave*6)*(.85+G.rnd()*.3);const d=Math.hypot(tx-sx,GY-sy);G.em.push({sx,sy,x:sx,y:sy,vx:(tx-sx)/d*sp,vy:(GY-sy)/d*sp,split:G.wave>=2&&G.rnd()<.25?(80+G.rnd()*200):0});}
+function fire(x,y){if(G.st!=='play'||y>GY-30)return;let best=null;for(const b of G.bases){if(!b.alive||b.ammo<=0)continue;if(!best||Math.abs(b.x-x)<Math.abs(best.x-x))best=b;}if(!best){tone(150,.08,0,'square',.04);ARC.big('Keine Munition!','',700);return;}
+  best.ammo--;const sp=best===G.bases[1]?520:380;const d=Math.hypot(x-best.x,y-(GY-10));G.my.push({sx:best.x,sy:GY-10,x:best.x,y:GY-10,tx:x,ty:y,vx:(x-best.x)/d*sp,vy:(y-GY+10)/d*sp,left:d/sp});tone(700,.06,0,'triangle',.06);}
+function explode(x,y,mine){G.ex.push({x,y,r:0,t:0,mine});tone(mine?160:110,.3,0,'sawtooth',.07);}
+function update(dt){if(!G)return;
+  if(G.st==='play'){G.spT-=dt;if(G.spT<=0&&G.toSpawn>0){const n=Math.min(G.toSpawn,1+Math.floor(G.rnd()*Math.min(4,1+G.wave/2)));for(let i=0;i<n;i++)spawn();G.toSpawn-=n;G.spT=Math.max(.8,3-G.wave*.15)*(.6+G.rnd()*.8);}}
+  for(const m of G.my){m.x+=m.vx*dt;m.y+=m.vy*dt;m.left-=dt;if(m.left<=0){m.done=1;explode(m.tx,m.ty,true);}}G.my=G.my.filter(m=>!m.done);
+  for(const e of G.ex){e.t+=dt;e.r=e.t<.6?e.t/.6*34:e.t<1?34:34*(1-(e.t-1)/.5);}G.ex=G.ex.filter(e=>e.t<1.5);
+  for(const m of G.em){m.x+=m.vx*dt;m.y+=m.vy*dt;if(m.split&&m.y>m.split&&m.y<GY-200){m.split=0;for(let k=0;k<2;k++)spawn(m.x,m.y);}
+    for(const e of G.ex){if(e.r>2&&Math.hypot(m.x-e.x,m.y-e.y)<e.r){m.dead=1;G.score+=25*Math.min(5,G.wave);explode(m.x,m.y,false);break;}}
+    if(!m.dead&&m.y>=GY){m.dead=1;explode(m.x,GY,false);for(const c of [...G.cities,...G.bases])if(c.alive&&Math.abs(c.x-m.x)<20){c.alive=0;if(c.ammo!==undefined)c.ammo=0;for(let i=0;i<20;i++)G.parts.push({x:c.x,y:GY-8,vx:(Math.random()-.5)*160,vy:-Math.random()*200,life:.9,c:'#ffb03b'});tone(60,.8,0,'sawtooth',.15);}}}
+  G.em=G.em.filter(m=>!m.dead);
+  for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.life-=dt;}G.parts=G.parts.filter(p=>p.life>0);
+  if(G.st==='play'){if(!G.cities.some(c=>c.alive)){G.st='over';setTimeout(()=>ARC.over({score:G.score,rec:'raketen-rec',text:`Alle Städte sind zerstört. Du hast ${G.wave-1} Wellen überstanden.`,again:()=>play(),emoji:'💥'}),1200);return;}
+    if(G.toSpawn<=0&&!G.em.length&&!G.my.length&&!G.ex.length){G.st='bonus';const cs=G.cities.filter(c=>c.alive).length,am=G.bases.reduce((s,b)=>s+b.ammo,0);const bonus=cs*100+am*5;G.score+=bonus;ARC.big(`Welle ${G.wave} geschafft!`,`${cs} Städte × 100 + ${am} Schuss × 5 = ${bonus}`,2600);sWin();
+      if(G.wave%3===0){const dead=G.cities.find(c=>!c.alive);if(dead){dead.alive=1;setTimeout(()=>ARC.big('🏙️ Eine Stadt wurde wieder aufgebaut!','',1500),2600);}}setTimeout(()=>{if(G&&G.st==='bonus')nextWave();},3000);}}}
+function draw(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05030f');g.addColorStop(1,'#2a1040');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#ffffff40';for(let i=0;i<50;i++)c.fillRect((i*89)%W,(i*137)%(GY-80),1.5,1.5);
+  c.fillStyle='#c9a24a';c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=10){const bh=BASES.some(b=>Math.abs(b-x)<22)?14:0;c.lineTo(x,GY-bh);}c.lineTo(W,H);c.lineTo(0,H);c.fill();
+  for(const ci of G.cities){if(ci.alive){c.fillStyle='#3ee0ff';c.fillRect(ci.x-14,GY-10,8,10);c.fillRect(ci.x-5,GY-18,9,18);c.fillRect(ci.x+6,GY-13,8,13);c.fillStyle='#ffd23f';c.fillRect(ci.x-3,GY-15,2,2);c.fillRect(ci.x+1,GY-11,2,2);}else{c.fillStyle='#5a3a2a';c.fillRect(ci.x-14,GY-4,28,4);}}
+  for(const b of G.bases){if(!b.alive){c.fillStyle='#5a3a2a';c.fillRect(b.x-12,GY-16,24,4);continue;}c.fillStyle='#fff';for(let i=0;i<b.ammo;i++){const row=i<4?0:i<7?1:i<9?2:3;const k=[0,4,7,9][row];const n=[4,3,2,1][row];c.fillRect(b.x-(n*6)/2+(i-k)*6+1,GY-4-row*5,3,4);}}
+  c.lineWidth=1.5;for(const m of G.em){c.strokeStyle='#ff5a5a90';c.beginPath();c.moveTo(m.sx,m.sy);c.lineTo(m.x,m.y);c.stroke();c.fillStyle='#fff';c.fillRect(m.x-1.5,m.y-1.5,3,3);}
+  for(const m of G.my){c.strokeStyle='#3ee0ff90';c.beginPath();c.moveTo(m.sx,m.sy);c.lineTo(m.x,m.y);c.stroke();c.strokeStyle='#fff';c.beginPath();c.moveTo(m.tx-5,m.ty-5);c.lineTo(m.tx+5,m.ty+5);c.moveTo(m.tx+5,m.ty-5);c.lineTo(m.tx-5,m.ty+5);c.stroke();}
+  for(const e of G.ex){const col=Math.floor(ARC.t*20)%3;c.fillStyle=['#ffffff','#ffd23f','#ff6a3d'][col];c.globalAlpha=.85;c.beginPath();c.arc(e.x,e.y,Math.max(0,e.r),0,7);c.fill();c.globalAlpha=1;}
+  for(const p of G.parts){c.globalAlpha=Math.min(1,p.life*2);c.fillStyle=p.c;c.fillRect(p.x-2,p.y-2,4,4);}c.globalAlpha=1;
+  ARC.text(c,`${G.score}`,10,26,18);ARC.text(c,`Welle ${G.wave}`,W/2,26,14,'#ff8a80','center');}
+function play(seed){newGame(seed||Math.floor(Math.random()*1e9));ARC.start();}
+function showMenu(){$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Rekord</div><div class="v">${KIT.get('raketen-rec',0)}</div></div>`;}
+ARC.setup({W,H,ctl:'none',update,draw,menu:showMenu,score:()=>G?G.score:0,down(x,y){if(G)fire(x,y);}});
+ARC.duel({title:'Raketen-Schild',note:'2 bis 8 Spieler verteidigen gleichzeitig ihre Städte gegen die gleichen Angriffe. Wer hat die meisten Punkte?',start(seed){play(seed);}});
+$('#bPlay').onclick=()=>play();applyTheme();showMenu();
+<!--/js-->
