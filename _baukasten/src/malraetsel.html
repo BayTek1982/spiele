@@ -1,0 +1,113 @@
+@title=Mal-Rätsel
+@folder=mal-raetsel
+@acc=#ff7ab8
+@ink=#2a0018
+@emoji=🎨
+@h1=Mal-<b>Rätsel</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.pl{display:grid;gap:6px;margin:8px 0}.pl .r{display:flex;gap:6px;align-items:center}.pl input{flex:1;font:inherit;font-weight:800;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)}
+.board{position:relative;background:#fff;border-radius:16px;overflow:hidden;border:3px solid var(--line);touch-action:none}
+#cv{width:100%;aspect-ratio:4/3;display:block;touch-action:none;cursor:crosshair}
+.tools{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;align-items:center}.tools .c{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer}.tools .c.on{border-color:var(--txt)}
+.tools button{padding:6px 9px;font-size:14px}.tools button.on{background:var(--acc);color:var(--acc-ink)}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.word{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:900;letter-spacing:4px;flex:1}
+.timer{font-family:'JetBrains Mono',monospace;font-weight:900;font-size:22px;background:var(--card2);border-radius:10px;padding:4px 10px}
+.chat{height:170px;overflow:auto;background:var(--card2);border-radius:12px;padding:6px 9px;font-size:14px;line-height:1.45;margin:8px 0}
+.chat .ok{color:#2fbf71;font-weight:900}.chat .close{color:#ffb02e;font-weight:800}
+.gin{display:flex;gap:6px}.gin input{flex:1;font:inherit;font-size:17px;font-weight:800;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)}
+.sc{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.sc span{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-weight:800;font-size:13px}.sc span.dr{border-color:var(--acc)}
+.pick{display:grid;gap:8px;margin:10px 0}.pick button{font-size:18px;padding:12px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <section id="menu">
+    <div class="card"><h2>🎨 Malen und Raten</h2><p>Einer malt einen Begriff – die anderen müssen raten, was es ist! Online mit Freunden oder hier zusammen auf einem Handy.</p></div>
+    <div class="card"><h2>👨‍👩‍👧‍👦 Zusammen auf einem Handy</h2><p class="note">Der Maler sieht das geheime Wort und malt. Die anderen rufen ihre Antworten laut – der Maler tippt an, wer es zuerst erraten hat.</p><div class="pl" id="names"></div><div class="row"><button id="addN">➕ Spieler</button><button class="primary" id="goLocal">▶ Spiel starten</button></div></div>
+    <div class="card"><h2>✏️ Einfach nur malen</h2><p>Ohne Raten – einfach drauflos malen.</p><div class="row"><button id="goFree">🖌️ Freies Malen</button></div></div>
+  </section>
+  <section id="game" class="hidden">
+    <div class="top"><span class="word" id="word">_ _ _</span><span class="timer" id="timer">80</span><button class="small" id="gExit">🏠</button></div>
+    <div class="sc" id="scores"></div>
+    <div class="board"><canvas id="cv" width="800" height="600"></canvas></div>
+    <div class="tools" id="tools"></div>
+    <div id="local" class="hidden"><div class="row" id="whoBtns"></div></div>
+    <div id="onl" class="hidden"><div class="chat" id="chat"></div><div class="gin" id="gin"><input id="guess" placeholder="Deine Antwort …" maxlength="30" autocomplete="off"><button class="primary" id="send">Raten</button></div></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🎨 Mal-Rätsel</h2><p>Ein Spieler malt, die anderen raten. Wer schnell rät, bekommt mehr Punkte – und der Maler bekommt auch Punkte, wenn jemand sein Bild errät!</p><ul><li><b>Online:</b> Schreibt eure Antworten unten in das Feld. Nach und nach erscheinen Buchstaben als Tipp.</li><li><b>Auf einem Handy:</b> Ruft eure Antworten laut! Der Maler tippt an, wer richtig lag.</li><li>Mit 🪣 kannst du Flächen füllen, mit 🧽 radieren.</li></ul>`;
+const WORDS=('Haus Baum Sonne Auto Hund Katze Fisch Blume Schiff Flugzeug Rakete Pizza Eis Apfel Banane Brille Schuh Ball Fahrrad Zug Wolke Regen Schneemann Herz Stern Mond Burg Drache Krone Kuchen Geburtstag Gitarre Trommel Brücke Leuchtturm Pinguin Giraffe Elefant Schlange Spinne Biene Schmetterling Schildkröte Hase Maus Löwe Affe Krokodil Wal Hai Oktopus Vulkan Berg Insel Palme Kaktus Pilz Regenbogen Blitz Feuer Zelt Lagerfeuer Uhr Handy Computer Fernseher Lampe Bett Tisch Stuhl Schlüssel Tür Fenster Kerze Geschenk Weihnachtsbaum Osterei Kürbis Gespenst Hexe Zauberer Ritter Prinzessin Pirat Roboter Alien Ufo Astronaut Polizei Feuerwehr Krankenwagen Traktor Bagger Kran Ampel Fußball Tor Pokal Medaille Schwimmbad Rutsche Schaukel Sandburg Muschel Anker Koffer Ballon Drachen Kamera Buch Stift Schere Pinsel Zahnbürste Seife Dusche Toilette Badewanne Brot Käse Wurst Ei Tomate Karotte Erdbeere Kirsche Zitrone Ananas Hamburger Pommes Spaghetti Suppe Popcorn Bonbon Lolli Schokolade Milch Tasse Teller Gabel Löffel Messer Topf Kühlschrank Mütze Schal Handschuh Hose Kleid Socke Regenschirm Sonnenbrille Rucksack Zahn Auge Nase Ohr Hand Fuß Bart Haare Schnecke Frosch Eule Igel Fuchs Bär Pferd Kuh Schwein Huhn Ente Schaf Ziege Einhorn Dinosaurier Meerjungfrau Mumie Vampir Skelett Schatzkiste Karte Kompass Thermometer Magnet Glühbirne Batterie Würfel Puzzle Teddy Puppe Schnuller Kinderwagen Windmühle Kirche Pyramide Iglu Wüste Wasserfall Fluss Wald Nest Spinnennetz Schneeflocke Tornado Erdbeben').split(' ');
+const COLS=['#111111','#ffffff','#e0453a','#ff8a1a','#ffd23f','#2fbf71','#2f80ed','#a855f7','#ff7ab8','#8b5a2b','#9aa0a6','#22d3ee'];
+let names=KIT.get('mal-names',['Spieler 1','Spieler 2','Spieler 3']);
+const cv=$('#cv'),ctx=cv.getContext('2d');let col='#111111',size=8,tool='pen',drawing=false,canDraw=false,last=null,strokes=[],buf=[];
+function clearCv(){ctx.fillStyle='#fff';ctx.fillRect(0,0,800,600);}
+function seg(a,b,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0]*800,a[1]*600);ctx.lineTo(b[0]*800,b[1]*600);ctx.stroke();}
+function fill(px,py,c){const x0=Math.floor(px*800),y0=Math.floor(py*600);const img=ctx.getImageData(0,0,800,600),d=img.data;const at=(x,y)=>(y*800+x)*4;const t=at(x0,y0);const tr=d[t],tg=d[t+1],tb=d[t+2];const v=parseInt(c.slice(1),16);const nr=v>>16,ng=v>>8&255,nb=v&255;if(Math.abs(tr-nr)+Math.abs(tg-ng)+Math.abs(tb-nb)<10)return;
+  const st=[[x0,y0]];const same=i=>Math.abs(d[i]-tr)+Math.abs(d[i+1]-tg)+Math.abs(d[i+2]-tb)<60;let n=0;while(st.length&&n<600000){const [x,y]=st.pop();if(x<0||y<0||x>=800||y>=600)continue;const i=at(x,y);if(!same(i))continue;d[i]=nr;d[i+1]=ng;d[i+2]=nb;d[i+3]=255;n++;st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);}ctx.putImageData(img,0,0);}
+function apply(op){if(op.t==='s')seg(op.a,op.b,op.c,op.w);else if(op.t==='f')fill(op.x,op.y,op.c);else if(op.t==='c')clearCv();}
+function pos(e){const r=cv.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];}
+function doOp(op){apply(op);strokes.push(op);if(mode==='online')buf.push(op);}
+cv.addEventListener('pointerdown',e=>{if(!canDraw)return;e.preventDefault();const p=pos(e);if(tool==='fill'){doOp({t:'f',x:+p[0].toFixed(4),y:+p[1].toFixed(4),c:col});return;}drawing=true;last=p;doOp({t:'s',a:p,b:[p[0]+.0001,p[1]],c:tool==='erase'?'#ffffff':col,w:tool==='erase'?size*3:size});try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);if(Math.hypot(p[0]-last[0],p[1]-last[1])<.004)return;doOp({t:'s',a:last.map(v=>+v.toFixed(4)),b:p.map(v=>+v.toFixed(4)),c:tool==='erase'?'#ffffff':col,w:tool==='erase'?size*3:size});last=p;});
+const up=()=>drawing=false;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function renderTools(){$('#tools').innerHTML=COLS.map(c=>`<span class="c ${col===c&&tool!=='erase'?'on':''}" style="background:${c};${c==='#ffffff'?'box-shadow:inset 0 0 0 1px #999':''}" data-c="${c}"></span>`).join('')+`<button data-s="4" class="${size===4?'on':''}">•</button><button data-s="8" class="${size===8?'on':''}">●</button><button data-s="18" class="${size===18?'on':''}">⬤</button><button data-t="fill" class="${tool==='fill'?'on':''}">🪣</button><button data-t="erase" class="${tool==='erase'?'on':''}">🧽</button><button data-t="clear">🗑️</button>`;$('#tools').classList.toggle('hidden',!canDraw);}
+$('#tools').onclick=e=>{const c=e.target.closest('[data-c]');if(c){col=c.dataset.c;if(tool==='erase')tool='pen';}const s=e.target.closest('[data-s]');if(s)size=+s.dataset.s;const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='clear')doOp({t:'c'});else tool=tool===t.dataset.t?'pen':t.dataset.t;}renderTools();};
+/* ======================= Lokal ======================= */
+let mode=null,L=null,tmr=null;
+function renderNames(){$('#names').innerHTML=names.map((n,i)=>`<div class="r"><input value="${esc(n)}" data-i="${i}" maxlength="14">${names.length>2?`<button class="small" data-x="${i}">✕</button>`:''}</div>`).join('');}
+$('#names').oninput=e=>{const i=e.target.dataset.i;if(i!=null){names[+i]=e.target.value;KIT.set('mal-names',names);}};$('#names').onclick=e=>{const x=e.target.closest('[data-x]');if(x){names.splice(+x.dataset.x,1);KIT.set('mal-names',names);renderNames();}};
+$('#addN').onclick=()=>{if(names.length<8){names.push('Spieler '+(names.length+1));KIT.set('mal-names',names);renderNames();}};
+function show(id){$('#menu').classList.toggle('hidden',id!=='menu');$('#game').classList.toggle('hidden',id!=='game');}
+const rndWords=n=>{const s=new Set();while(s.size<n)s.add(WORDS[Math.floor(Math.random()*WORDS.length)]);return [...s];};
+$('#goLocal').onclick=()=>{names=names.map(n=>n.trim()||'Spieler');mode='local';L={sc:names.map(()=>0),dr:0,round:1,rounds:names.length*2};show('game');localTurn();};
+async function localTurn(){clearInterval(tmr);canDraw=false;renderTools();clearCv();strokes=[];$('#local').classList.add('hidden');$('#onl').classList.add('hidden');renderScores();
+  if(L.round>L.rounds){const best=Math.max(...L.sc);const win=names.filter((n,i)=>L.sc[i]===best);sWin();confetti();await infoBox(`<div class="big">🏆</div><h2 style="text-align:center">${win.map(esc).join(' & ')} gewinnt!</h2>${names.map((n,i)=>`<p style="text-align:center">${esc(n)}: <b>${L.sc[i]}</b> Punkte</p>`).join('')}`,'Super!');show('menu');return;}
+  const dr=names[L.dr];await infoBox(`<div class="big">🎨</div><h2 style="text-align:center">${esc(dr)} malt!</h2><p style="text-align:center">Gib das Handy an <b>${esc(dr)}</b> – die anderen dürfen nicht aufs Display schauen! 🙈</p>`,'Ich bin bereit');
+  const opts=rndWords(3);const w=await modal(`<h2>🤫 Wähle ein Wort zum Malen</h2><div class="pick">${opts.map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div>`,null,false);
+  L.word=w;$('#word').textContent='🤫 '+w;canDraw=true;tool='pen';renderTools();let t=80;$('#timer').textContent=t;
+  $('#whoBtns').innerHTML='<b style="width:100%">Wer hat es erraten?</b>'+names.map((n,i)=>i===L.dr?'':`<button data-w="${i}">✅ ${esc(n)}</button>`).join('')+'<button data-w="-1">❌ Keiner</button>';$('#local').classList.remove('hidden');
+  tmr=setInterval(()=>{t--;$('#timer').textContent=t;if(t<=10&&t>0)tone(880,.05);if(t<=0){clearInterval(tmr);localEnd(-1,0);}},1000);L.t0=Date.now();}
+$('#whoBtns').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=+b.dataset.w;const secs=(Date.now()-L.t0)/1000;localEnd(w,secs);};
+async function localEnd(w,secs){clearInterval(tmr);canDraw=false;renderTools();$('#local').classList.add('hidden');let txt;if(w>=0){const pts=Math.max(20,100-Math.round(secs));L.sc[w]+=pts;L.sc[L.dr]+=40;sWin();txt=`✅ <b>${esc(names[w])}</b> hat es erraten! +${pts}<br>🎨 ${esc(names[L.dr])} bekommt +40`;}else{sLose();txt='Diesmal hat es keiner erraten.';}
+  await infoBox(`<div class="big">🖼️</div><h2 style="text-align:center">Es war: ${esc(L.word)}</h2><p style="text-align:center">${txt}</p>`,'Weiter');L.dr=(L.dr+1)%names.length;L.round++;localTurn();}
+function renderScores(){if(mode==='local')$('#scores').innerHTML=names.map((n,i)=>`<span class="${i===L.dr?'dr':''}">${i===L.dr?'🎨 ':''}${esc(n)}: ${L.sc[i]}</span>`).join('');}
+$('#goFree').onclick=()=>{mode='free';show('game');canDraw=true;clearCv();renderTools();$('#word').textContent='🖌️ Freies Malen';$('#timer').textContent='∞';$('#scores').innerHTML='';$('#local').classList.add('hidden');$('#onl').classList.add('hidden');};
+$('#gExit').onclick=async()=>{if(mode!=='free'&&!(await confirmBox('Spiel beenden?','Beenden','Weiterspielen')))return;clearInterval(tmr);if(mode==='online')NET.leave();mode=null;show('menu');};
+/* ======================= Online ======================= */
+let O=null;const ROUNDS=2,TIME=80;
+function chat(h){const c=$('#chat');c.insertAdjacentHTML('beforeend',`<div>${h}</div>`);c.scrollTop=1e5;}
+const norm=s=>s.toLowerCase().trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z]/g,'');
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length];}
+const nm=uid=>uid===NET.myUid()?'Du':((NET.players().find(p=>p.uid===uid)||{}).name||'?');
+function onlineStart(){mode='online';O={order:NET.players().map(p=>p.uid),turn:-1,sc:{},word:null,end:0,guessed:{},phase:'wait'};for(const u of O.order)O.sc[u]=0;show('game');$('#onl').classList.remove('hidden');$('#local').classList.add('hidden');$('#chat').innerHTML='';clearCv();chat('🎨 Willkommen beim Mal-Rätsel!');if(NET.isHost())setTimeout(nextTurn,800);}
+function nextTurn(){O.turn++;if(O.turn>=O.order.length*ROUNDS){NET.emit({t:'over',sc:O.sc});over(O.sc);return;}const dr=O.order[O.turn%O.order.length];NET.emit({t:'turn',dr,n:O.turn,opts:rndWords(3)});onTurn(dr,O.turn);}
+let myOpts=null;
+function onTurn(dr,n,opts){O.dr=dr;O.word=null;O.guessed={};O.phase='pick';clearCv();strokes=[];canDraw=false;renderTools();$('#word').textContent='…';$('#timer').textContent='–';renderOScores();chat(dr===NET.myUid()?'<b>🎨 Du bist dran</b> und wählst ein Wort …':`<b>🎨 ${esc(nm(dr))}</b> ist dran und wählt ein Wort …`);
+  if(dr===NET.myUid())setTimeout(async()=>{const o=opts||rndWords(3);const w=await modal(`<h2>🤫 Du malst! Wähle ein Wort</h2><div class="pick">${o.map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div>`,null,false);NET.emit({t:'pick',w,len:w.length});startDraw(dr,w);},300);}
+function startDraw(dr,w){O.word=w;O.phase='draw';O.end=Date.now()+TIME*1000;O.reveal=[];const me=dr===NET.myUid();canDraw=me;tool='pen';renderTools();$('#gin').classList.toggle('hidden',me);updWord();if(me)chat(`🤫 Dein Wort: <b>${esc(w)}</b> – los, malen!`);}
+function updWord(){if(!O.word){return;}const me=O.dr===NET.myUid()||O.guessed[NET.myUid()];$('#word').textContent=me?O.word:O.word.split('').map((c,i)=>O.reveal.includes(i)?c:'_').join(' ');}
+function renderOScores(){$('#scores').innerHTML=O.order.map(u=>`<span class="${u===O.dr?'dr':''}">${u===O.dr?'🎨 ':O.guessed[u]?'✅ ':''}${esc(nm(u))}: ${O.sc[u]||0}</span>`).join('');}
+function onEv(ev){if(mode!=='online')return;switch(ev.t){
+  case 'turn':onTurn(ev.dr,ev.n,ev.opts);break;
+  case 'pick':startDraw(ev.by,ev.w);break;
+  case 'd':for(const op of ev.o){apply(op);}break;
+  case 'g':if(NET.isHost())judge(ev.by,ev.txt);break;
+  case 'msg':chat(ev.h);break;
+  case 'ok':O.guessed[ev.who]=1;O.sc[ev.who]=(O.sc[ev.who]||0)+ev.pts;O.sc[O.dr]=(O.sc[O.dr]||0)+20;chat(`<span class="ok">✅ ${esc(nm(ev.who))} hat es erraten! +${ev.pts}</span>`);if(ev.who===NET.myUid()){sWin();$('#gin').classList.add('hidden');}else tone(880,.06);renderOScores();updWord();break;
+  case 'rev':O.reveal=ev.r;updWord();break;
+  case 'endt':endTurn(ev.w);break;
+  case 'over':over(ev.sc);break;}}
+function judge(by,txt){if(O.phase!=='draw'||!O.word||by===O.dr||O.guessed[by])return;const a=norm(txt),b=norm(O.word);if(a===b){const left=Math.max(0,(O.end-Date.now())/1000);const pts=Math.round(30+left*1.2);NET.emit({t:'ok',who:by,pts});onEv({t:'ok',who:by,pts});if(O.order.filter(u=>u!==O.dr).every(u=>O.guessed[u]))setTimeout(()=>hostEnd(),900);}
+  else{const pn=(NET.players().find(p=>p.uid===by)||{}).name||'?';const close=b.length>3&&lev(a,b)<=1;const h=close?`<span class="close">${esc(pn)}: ${esc(txt)} – ganz knapp!</span>`:`<b>${esc(pn)}:</b> ${esc(txt)}`;NET.emit({t:'msg',h});chat(h);}}
+function hostEnd(){if(O.phase!=='draw')return;O.phase='end';NET.emit({t:'endt',w:O.word});endTurn(O.word);setTimeout(nextTurn,4500);}
+function endTurn(w){O.phase='end';canDraw=false;renderTools();$('#gin').classList.remove('hidden');$('#word').textContent=w;chat(`🖼️ Das Wort war: <b>${esc(w)}</b>`);tone(523,.1);tone(392,.15,.1);}
+function over(sc){O.phase='over';const arr=Object.entries(sc).sort((a,b)=>b[1]-a[1]);const meWin=arr[0]&&arr[0][0]===NET.myUid();if(meWin){sWin();confetti();}
+  modal(`<div class="big">🏆</div><h2 style="text-align:center">Ergebnis</h2>${arr.map(([u,s],i)=>`<p style="text-align:center;font-weight:800">${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${esc(nm(u))} – ${s} Punkte</p>`).join('')}<div class="row">${NET.isHost()?'<button class="primary" data-v="again">🔄 Nochmal</button>':''}<button data-v="leave">Verlassen</button></div>`,null,false).then(async v=>{if(v==='again'){await NET.clearData();NET.again();}else{NET.leave();mode=null;show('menu');}});}
+$('#send').onclick=()=>sendGuess();$('#guess').addEventListener('keydown',e=>{if(e.key==='Enter')sendGuess();});
+function sendGuess(){const v=$('#guess').value.trim();if(!v||mode!=='online')return;$('#guess').value='';if(NET.isHost())judge(NET.myUid(),v);else NET.emit({t:'g',txt:v});}
+setInterval(()=>{if(mode!=='online'||!O)return;if(buf.length){NET.emit({t:'d',o:buf.splice(0,buf.length)});}if(O.phase==='draw'){const left=Math.max(0,Math.ceil((O.end-Date.now())/1000));$('#timer').textContent=left;
+  if(NET.isHost()){const want=left<=TIME*.5?(left<=TIME*.25?2:1):0;if(O.word&&(O.reveal||[]).length<Math.min(want,O.word.length-2)){const free=[...O.word].map((c,i)=>i).filter(i=>!O.reveal.includes(i));const r=[...O.reveal,free[Math.floor(Math.random()*free.length)]];NET.emit({t:'rev',r});O.reveal=r;updWord();}if(left<=0)hostEnd();}}},200);
+if(window.NET&&NET.supported()){NET.coop({title:'Mal-Rätsel',label:'Online malen und raten',note:'2 bis 8 Spieler: Jeder malt abwechselnd, die anderen raten im Chat.',min:2,max:8,start(){NET.evReset();onlineStart();},onData(){NET.evPump(onEv);},stop(){if(mode==='online'){mode=null;show('menu');}}});}
+renderNames();applyTheme();
+<!--/js-->
