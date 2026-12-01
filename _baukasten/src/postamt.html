@@ -1,0 +1,104 @@
+@title=Weihnachts-Postamt
+@folder=weihnachts-postamt
+@acc=#e0453a
+@ink=#2a0000
+@emoji=🎅
+@h1=Weihnachts-<b>Postamt</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px}
+.dy{aspect-ratio:1/1;border-radius:14px;border:2px solid #ffd23f55;background:linear-gradient(135deg,#7a1a1a,#b8302a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:900;position:relative}
+.dy b{font-size:24px;font-family:'JetBrains Mono',monospace}.dy small{font-size:10px;letter-spacing:-1px}.dy.lock{filter:grayscale(.8) brightness(.6);cursor:default}.dy.d24{background:linear-gradient(135deg,#1a5a2a,#2fbf71);border-color:#ffd23f}
+.dy .ic{position:absolute;top:3px;right:5px;font-size:13px}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:#0a1a3a;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:6px;left:8px;right:8px;display:flex;gap:6px;z-index:5;pointer-events:none;align-items:center}.hud>*{pointer-events:auto}
+.box{background:#0b1018c8;color:#fff;border-radius:12px;padding:5px 9px;font-weight:900;font-size:14px}.hud .sp{flex:1}
+.hb2{width:38px;height:38px;border-radius:11px;border:1px solid #ffffff33;background:#0b1018c0;color:#fff;font-size:18px;padding:0}
+.drop{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:92px;height:92px;border-radius:50%;border:3px solid #ffd23f;background:#e0453ad0;color:#fff;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;padding:0}.drop span{font-size:34px}
+.tipb{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:12px;z-index:5;background:#0b1018c0;color:#fff;border-radius:12px;padding:6px 10px;font-weight:800;font-size:12.5px;max-width:52%;pointer-events:none}
+.big2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;pointer-events:none;color:#fff;font-weight:900;font-size:40px;text-shadow:0 4px 16px #000;text-align:center}.big2 small{font-size:18px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🎄 Der Weihnachtsmann braucht Hilfe!</h2><p>Jeden Tag bis Weihnachten öffnet sich ein neues Türchen mit einer Aufgabe im Postamt des Weihnachtsmanns: <b>🛷 Geschenke ausliefern</b> oder <b>📦 Geschenke sortieren</b>. Am 24. wartet das große Finale!</p><div class="cal" id="cal"></div></div>
+    <div class="card"><h2>🎮 Endlos spielen</h2><p>Immer wieder spielen, so lange du willst:</p><div class="row"><button id="endA">🛷 Schlitten-Lieferung</button><button id="endB">📦 Sortieren</button></div><div class="stats" id="recs" style="margin-top:8px"></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud"><div class="box" id="hS">🎁 0</div><div class="box" id="hL">❤️❤️❤️</div><span class="sp"></span><div class="box" id="hT"></div><button class="hb2" id="gMenu">🏠</button></div>
+    <button class="drop hidden" id="bDrop"><span>🎁</span>Abwerfen</button><div class="tipb" id="tip"></div><div class="big2 hidden" id="big"></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🎅 Weihnachts-Postamt</h2><h3>🛷 Schlitten-Lieferung</h3><p>Tippe und halte irgendwo auf den Himmel, damit der Schlitten <b>steigt</b> – loslassen, dann sinkt er. Mit <b>🎁 Abwerfen</b> lässt du ein Geschenk fallen – es muss in einen <b>Schornstein</b>! Weiche den Vögeln und Schneewolken aus.</p><h3>📦 Geschenke sortieren</h3><p>Die Geschenke kommen auf dem Fließband. Tippe auf den <b>Sack mit der passenden Farbe</b>, bevor das Geschenk vom Band fällt.</p><p>Jeden Tag im Dezember öffnet sich ein neues Türchen – bis Weihnachten! 🎄</p>`;
+let PROG=KIT.get('post-prog',{});let REC=KIT.get('post-rec',{a:0,b:0});
+const today=new Date();const openUntil=today.getMonth()===11?today.getDate():24;
+const dayType=d=>d===24?'A':d%2?'A':'B';
+function dayCfg(d){return dayType(d)==='A'?{type:'A',goal:Math.min(30,4+d),speed:150+d*5,hazards:.25+d*.04,len:45+d*1.5}:{type:'B',goal:Math.min(40,8+d),speed:60+d*4,bins:d<6?3:d<14?4:5};}
+/* ======================= Spiel ======================= */
+let G=null;const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,raf=0,last=0;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;}addEventListener('resize',resize);
+function start(cfg,day,online,endless){G={cfg,day,online,endless,score:0,lives:3,t:0,over:false,parts:[],snow:[],cd:2.5};for(let i=0;i<80;i++)G.snow.push([Math.random(),Math.random(),Math.random()*2+1]);
+  if(cfg.type==='A'){G.sl={y:.3,vy:0};G.houses=[];G.nextH=0;G.gifts=[];G.haz=[];G.x=0;}else{G.belt=[];G.spawnT=0;G.bins=['#e0453a','#2f80ed','#2fbf71','#ffd23f','#a855f7'].slice(0,cfg.bins);G.binE=['🔴','🔵','🟢','🟡','🟣'];G.flashBin=-1;}
+  document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');$('#bDrop').classList.toggle('hidden',cfg.type!=='A');$('#tip').style.bottom=cfg.type==='A'?'':'auto';$('#tip').style.top=cfg.type==='A'?'':'52px';$('#tip').textContent=cfg.type==='A'?'👆 Halten = steigen · 🎁 = abwerfen':'👆 Tippe auf den passenden Sack!';resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+let hold=false;
+cv.addEventListener('pointerdown',e=>{if(!G||G.over)return;e.preventDefault();if(G.cfg.type==='A')hold=true;else tapBin(e.clientX,e.clientY);});addEventListener('pointerup',()=>hold=false);addEventListener('pointercancel',()=>hold=false);
+$('#bDrop').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();dropGift();});
+addEventListener('keydown',e=>{if(!G)return;if(e.key===' '||e.key==='ArrowUp'){hold=true;e.preventDefault();}if(e.key==='Enter'||e.key.toLowerCase()==='g'){dropGift();}if(G.cfg.type==='B'&&e.key>='1'&&e.key<='5')sortTo(+e.key-1);});addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp')hold=false;});
+/* ---------- A: Schlitten ---------- */
+const GROUND=()=>VH*.72;
+function dropGift(){if(!G||G.cfg.type!=='A'||G.over||G.cd>0)return;if(G.dropCd>0)return;G.dropCd=.35;G.gifts.push({x:VW*.28,y:G.sl.y*VH+18,vx:0,vy:200,e:['🎁','🎀','📦'][Math.floor(Math.random()*3)]});tone(600,.05);}
+function stepA(dt){const c=G.cfg;const s=G.sl;s.vy+=(hold?-900:650)*dt;s.vy=Math.max(-320,Math.min(320,s.vy));s.y+=s.vy*dt/VH;if(s.y<.08){s.y=.08;s.vy=0;}const ymax=(GROUND()-230)/VH;if(s.y>ymax){s.y=ymax;s.vy=0;}
+  const sp=c.speed*(G.endless?1+G.t/60:1);G.x+=sp*dt;G.dropCd-=dt;
+  if(G.x>=G.nextH){const w=90+Math.random()*80;const h=60+Math.random()*90;G.houses.push({x:VW+40,w,h,cx:20+Math.random()*(w-50),hit:false,col:['#b5553a','#7a4a24','#5a7a9a','#9a6a6a','#6a8a6a'][Math.floor(Math.random()*5)]});G.nextH=G.x+w+30+Math.random()*90;}
+  for(const h of G.houses)h.x-=sp*dt;G.houses=G.houses.filter(h=>h.x+h.w>-50);
+  if(Math.random()<dt*c.hazards){const y=(.1+Math.random()*.45)*VH;G.haz.push({x:VW+30,y,k:Math.random()<.6?'🦅':'🌨️',vy:(Math.random()-.5)*40});}for(const h of G.haz){h.x-=(sp+(h.k==='🦅'?80:20))*dt;h.y+=h.vy*dt;}G.haz=G.haz.filter(h=>h.x>-40);
+  const sx=VW*.28,sy=s.y*VH;for(const h of G.haz){if(!h.hit&&Math.hypot(h.x-sx,h.y-sy)<34){h.hit=1;G.lives--;tone(150,.2,0,'sawtooth',.1);for(let i=0;i<12;i++)G.parts.push({x:sx,y:sy,vx:(Math.random()-.5)*200,vy:(Math.random()-.5)*200,life:.5,c:'#fff'});if(G.lives<=0)end(false);}}
+  const gy=GROUND();for(const g of G.gifts){g.vy+=1400*dt;g.y+=g.vy*dt;for(const h of G.houses){const chx=h.x+h.cx,chy=gy-h.h-26;if(!g.done&&g.x>chx-16&&g.x<chx+44&&g.y>chy&&g.y<chy+30){g.done=1;if(!h.hit){h.hit=true;G.score++;tone(880,.06);tone(1175,.08,.07);G.parts.push({x:chx+14,y:chy,vx:0,vy:-60,life:1,c:'txt',t:'+1 🎁'});if(!G.endless&&G.score>=c.goal)end(true);}}}if(g.y>gy)g.done=1;}G.gifts=G.gifts.filter(g=>!g.done);
+  if(!G.endless&&G.t>c.len&&!G.over)end(G.score>=c.goal);}
+function drawA(){const gy=GROUND();const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#0a1a3a');g.addColorStop(1,'#2a4a7a');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);ctx.fillStyle='#fff8d0';ctx.beginPath();ctx.arc(VW*.82,VH*.12,26,0,7);ctx.fill();
+  ctx.fillStyle='#ffffff';for(const [x,y,r] of G.snow){ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(((x*VW-G.t*20*r)%VW+VW)%VW,((y*VH+G.t*30*r)%VH),r,0,7);ctx.fill();}ctx.globalAlpha=1;
+  for(const h of G.houses){const y=gy-h.h;ctx.fillStyle=h.col;ctx.fillRect(h.x,y,h.w,h.h);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(h.x-8,y);ctx.lineTo(h.x+h.w/2,y-34);ctx.lineTo(h.x+h.w+8,y);ctx.fill();ctx.fillStyle='#7a2a1a';ctx.fillRect(h.x+h.cx,y-34,28,30);ctx.fillStyle='#fff';ctx.fillRect(h.x+h.cx-3,y-38,34,8);if(h.hit){ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText('✅',h.x+h.cx+14,y-50);}
+    ctx.fillStyle='#ffd23f';for(let wy=y+14;wy<gy-20;wy+=34)for(let wx=h.x+12;wx<h.x+h.w-24;wx+=32)ctx.fillRect(wx,wy,16,16);}
+  ctx.fillStyle='#f4f8ff';ctx.fillRect(0,gy,VW,VH-gy);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='30px sans-serif';for(const h of G.haz)ctx.fillText(h.k,h.x,h.y);ctx.font='22px sans-serif';for(const gf of G.gifts)ctx.fillText(gf.e,gf.x,gf.y);
+  const sx=VW*.28,sy=G.sl.y*VH;{const H=gy-140-(sy+18);const t=(-200+Math.sqrt(40000+2*1400*Math.max(0,H)))/1400;const sp=G.cfg.speed*(G.endless?1+G.t/60:1);ctx.strokeStyle='#ffd23f60';ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,sy+24);ctx.lineTo(sx,gy-140);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffd23f90';ctx.font='18px sans-serif';ctx.fillText('⬇',sx,gy-128);}
+  ctx.save();ctx.translate(sx,sy);ctx.rotate(G.sl.vy/1500);ctx.font='38px sans-serif';ctx.fillText('🛷',0,8);ctx.font='28px sans-serif';ctx.fillText('🎅',4,-14);ctx.font='26px sans-serif';ctx.fillText('🦌',-46,4);ctx.fillText('🦌',-82,4);ctx.restore();}
+/* ---------- B: Sortieren ---------- */
+function tapBin(x,y){const n=G.bins.length;if(y<VH*.68)return;const i=Math.floor(x/(VW/n));sortTo(i);}
+function sortTo(i){if(!G.belt.length||G.over||G.cd>0)return;const g=G.belt.reduce((a,b)=>a.x>b.x?a:b);G.belt=G.belt.filter(x=>x!==g);G.flashBin=i;G.flashT=.25;if(g.c===i){G.score++;tone(700,.05);tone(940,.06,.06);G.parts.push({x:(i+.5)*VW/G.bins.length,y:VH*.74,vx:0,vy:-60,life:.8,c:'txt',t:'+1'});if(!G.endless&&G.score>=G.cfg.goal)end(true);}else{G.lives--;tone(150,.2,0,'sawtooth',.1);if(G.lives<=0)end(false);}}
+function stepB(dt){const c=G.cfg;const sp=c.speed*(G.endless?1+G.t/45:1);G.spawnT-=dt;if(G.spawnT<=0){G.spawnT=Math.max(.7,170/sp);G.belt.push({x:-40,c:Math.floor(Math.random()*G.bins.length),e:['🎁','📦','🧸','🎀','⚽','🚂','🪀'][Math.floor(Math.random()*7)]});}
+  for(const g of G.belt)g.x+=sp*dt;const miss=G.belt.filter(g=>g.x>VW+20);if(miss.length){G.belt=G.belt.filter(g=>g.x<=VW+20);G.lives-=miss.length;tone(150,.2,0,'sawtooth',.1);if(G.lives<=0)end(false);}if(G.flashT>0)G.flashT-=dt;}
+function drawB(){ctx.fillStyle='#3a2a1e';ctx.fillRect(0,0,VW,VH);ctx.fillStyle='#4a3626';for(let x=0;x<VW;x+=60)ctx.fillRect(x,0,2,VH);ctx.font='26px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🎄',40,VH*.15);ctx.fillText('🧝',VW-40,VH*.15);ctx.fillText('⭐',VW/2,VH*.1);
+  const by=VH*.42;ctx.fillStyle='#222';ctx.fillRect(0,by-10,VW,46);ctx.fillStyle='#444';for(let x=-(G.t*G.cfg.speed%30);x<VW;x+=30)ctx.fillRect(x,by-10,4,46);
+  for(const g of G.belt){ctx.fillStyle=G.bins[g.c];ctx.beginPath();ctx.roundRect(g.x-26,by-48,52,52,10);ctx.fill();ctx.fillStyle='#ffffffd0';ctx.fillRect(g.x-4,by-48,8,52);ctx.fillStyle='#000';ctx.font='26px sans-serif';ctx.fillText(g.e,g.x,by-22);}
+  const n=G.bins.length,w=VW/n;for(let i=0;i<n;i++){const x=i*w;ctx.fillStyle=G.flashBin===i&&G.flashT>0?'#ffffff':G.bins[i];ctx.beginPath();ctx.roundRect(x+8,VH*.7,w-16,VH*.24,18);ctx.fill();ctx.fillStyle='#0003';ctx.fillRect(x+8,VH*.7,w-16,14);ctx.fillStyle='#000';ctx.font=Math.min(48,w*.5)+'px sans-serif';ctx.fillText('🛍️',x+w/2,VH*.82);}}
+/* ---------- gemeinsam ---------- */
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;if(!G)return;ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(G.cd>0){G.cd-=dt;}else if(!G.over){G.t+=dt;if(G.cfg.type==='A')stepA(dt);else stepB(dt);}
+  if(G.cfg.type==='A')drawA();else drawB();
+  for(const p of G.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}G.parts=G.parts.filter(p=>p.life>0);for(const p of G.parts){ctx.globalAlpha=Math.min(1,p.life*2);if(p.c==='txt'){ctx.font='900 20px Nunito';ctx.fillStyle='#ffd23f';ctx.fillText(p.t,p.x,p.y);}else{ctx.fillStyle=p.c;ctx.fillRect(p.x-3,p.y-3,6,6);}}ctx.globalAlpha=1;
+  if(G.cd>0){ctx.fillStyle='#0008';ctx.fillRect(0,0,VW,VH);ctx.fillStyle='#fff';ctx.font='900 60px JetBrains Mono,monospace';ctx.textAlign='center';ctx.fillText(Math.ceil(G.cd),VW/2,VH/2);}
+  $('#hS').textContent=`🎁 ${G.score}${G.endless?'':'/'+G.cfg.goal}`;$('#hL').textContent='❤️'.repeat(Math.max(0,G.lives))+'🖤'.repeat(3-Math.max(0,G.lives));$('#hT').textContent=G.online?`⏱ ${Math.max(0,Math.ceil(60-G.t))}`:G.endless?'∞':(G.cfg.type==='A'?`⏱ ${Math.max(0,Math.ceil(G.cfg.len-G.t))}`:`Tag ${G.day}`);
+  if(G.online){NET.live({s:G.score,o:G.over?1:0});if(G.t>=60&&!G.over)end(true);if(G.over&&!G.shown&&NET.others().every(o=>o.o)){G.shown=1;onlineResults();}}}
+function end(win){if(G.over)return;G.over=true;if(G.online){big('⏱ Fertig!',`${G.score} Punkte – warte auf die anderen …`);setTimeout(()=>{if(!G.shown&&G){G.shown=1;onlineResults();}},20000);return;}
+  if(G.endless){const k=G.cfg.type==='A'?'a':'b';if(G.score>REC[k]){REC[k]=G.score;KIT.set('post-rec',REC);}}
+  if(!G.endless&&win){const st=G.lives>=3?3:G.lives>=2?2:1;PROG[G.day]=Math.max(PROG[G.day]||0,st);KIT.set('post-prog',PROG);}
+  if(win){sWin();confetti();}else sLose();const stars=PROG[G.day]||0;
+  setTimeout(()=>modal(`<div class="big">${win?'🎄':'❄️'}</div><h2 style="text-align:center">${G.endless?`${G.score} Punkte!`:win?(G.day===24?'Frohe Weihnachten! 🎅':'Geschafft!'):'Oh nein!'}</h2><p style="text-align:center">${G.endless?`Rekord: ${REC[G.cfg.type==='A'?'a':'b']}`:win?`${'⭐'.repeat(stars)}<br>Der Weihnachtsmann sagt Danke! Morgen öffnet sich das nächste Türchen.`:'Versuch es gleich nochmal!'}</p><div class="row"><button data-v="again">🔄 Nochmal</button><button class="primary" data-v="menu">Kalender</button></div>`,null,false).then(v=>{const g=G;if(v==='again')start(g.cfg,g.day,false,g.endless);else showMenu();}),700);}
+function big(a,b){const e=$('#big');e.innerHTML=a+(b?`<small>${b}</small>`:'');e.classList.remove('hidden');clearTimeout(big.t);big.t=setTimeout(()=>e.classList.add('hidden'),2500);}
+function onlineResults(){const L=[{n:'Du',s:G.score}];for(const o of NET.others())L.push({n:o.name,s:o.s||0});L.sort((a,b)=>b.s-a.s);if(L[0].n==='Du'){sWin();confetti();}
+  modal(`<div class="big">🏆</div><h2 style="text-align:center">Ergebnis</h2>${L.map((r,i)=>`<p style="text-align:center;font-weight:800">${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${esc(r.n)} – ${r.s}</p>`).join('')}<div class="row">${NET.isHost()?'<button class="primary" data-v="again">🔄 Nochmal</button>':''}<button data-v="leave">Verlassen</button></div>`,null,false).then(async v=>{if(v==='again'){await NET.clearData();NET.again();}else{NET.leave();showMenu();}});}
+function showMenu(){cancelAnimationFrame(raf);G=null;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');
+  $('#cal').innerHTML=Array.from({length:24},(_,i)=>i+1).map(d=>{const lock=d>openUntil;const st=PROG[d]||0;return `<div class="dy ${lock?'lock':''} ${d===24?'d24':''}" data-d="${d}"><span class="ic">${lock?'🔒':dayType(d)==='A'?'🛷':'📦'}</span><b>${d}</b><small>${st?'⭐'.repeat(st):lock?'':'neu!'}</small></div>`;}).join('');
+  $('#recs').innerHTML=`<div class="stat"><div class="k">🛷 Rekord</div><div class="v">${REC.a}</div></div><div class="stat"><div class="k">📦 Rekord</div><div class="v">${REC.b}</div></div>`;}
+$('#cal').onclick=e=>{const el=e.target.closest('.dy');if(!el)return;const d=+el.dataset.d;if(d>openUntil){infoBox(`<div class="big">🔒</div><p style="text-align:center">Dieses Türchen öffnet sich erst am <b>${d}. Dezember</b>. Geduld! 🎄</p>`);return;}const c=dayCfg(d);infoBox(`<div class="big">${c.type==='A'?'🛷':'📦'}</div><h2 style="text-align:center">Türchen ${d}</h2><p style="text-align:center">${c.type==='A'?`Liefere <b>${c.goal} Geschenke</b> in die Schornsteine!`:`Sortiere <b>${c.goal} Geschenke</b> in die richtigen Säcke!`}</p>`,'Los geht’s!').then(()=>start(c,d,false,false));};
+$('#endA').onclick=()=>start({type:'A',goal:999,speed:170,hazards:.4,len:9999},0,false,true);$('#endB').onclick=()=>start({type:'B',goal:999,speed:80,bins:4},0,false,true);
+$('#gMenu').onclick=async()=>{if(!(await confirmBox('Aufgabe abbrechen?','Abbrechen','Weiterspielen')))return;if(G&&G.online)NET.leave();showMenu();};
+if(window.NET&&NET.supported()){NET.coop({title:'Weihnachts-Postamt',label:'Online-Wettbewerb',note:'2 bis 8 Elfen treten gegeneinander an: Wer schafft in 60 Sekunden die meisten Geschenke?',min:2,max:8,start(){NET.evReset();const A=NET.seed()%2===0;start(A?{type:'A',goal:999,speed:170,hazards:.4,len:9999}:{type:'B',goal:999,speed:80,bins:4},0,true,true);},onData(){},stop(){if(G&&G.online)showMenu();}});}
+applyTheme();showMenu();
+<!--/js-->
