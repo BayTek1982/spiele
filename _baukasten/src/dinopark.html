@@ -1,0 +1,108 @@
+@title=Dino-Park
+@folder=dino-park
+@acc=#7ed957
+@ink=#0d2600
+@emoji=🦖
+@h1=Dino-<b>Park</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bar .pill{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:900}.bar small{color:var(--mut);font-weight:700}
+.vis{background:linear-gradient(90deg,#2a5a2a,#3a7a3a);border-radius:14px;padding:8px 10px;margin-bottom:10px;color:#fff;font-weight:800;overflow:hidden;position:relative;height:58px}
+.vis .w{position:absolute;bottom:6px;font-size:22px;animation:walk linear infinite}@keyframes walk{from{left:-30px}to{left:100%}}
+.vis b{position:relative;z-index:2;text-shadow:0 1px 3px #000}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.tabs button{padding:9px 4px;font-size:13.5px}.tabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dn{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px;position:relative}.dn.happy{border-color:#2fbf71}.dn.sad{border-color:#e0453a}
+.dn .hd{display:flex;gap:10px;align-items:center}.dn .em{font-size:52px;line-height:1;display:inline-block;transition:transform .3s}.dn .em.baby{font-size:30px}.dn .em.jung{font-size:40px}.dn .em.bnc{animation:bnc .5s}@keyframes bnc{40%{transform:translateY(-14px) scale(1.1)}}
+.dn .nm{flex:1}.dn .nm b{cursor:pointer}.dn .nm small{display:block;color:var(--mut)}
+.needs{display:grid;grid-template-columns:auto 1fr;gap:3px 6px;align-items:center;margin:8px 0;font-size:13px}.nb{height:9px;border-radius:5px;background:var(--bg2);overflow:hidden}.nb i{display:block;height:100%;border-radius:5px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.acts button{padding:7px 0;font-size:14px}
+.egg{display:flex;gap:10px;align-items:center;background:var(--card2);border:2px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:8px}.egg .e{font-size:40px;animation:wob 1.2s infinite}@keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}.egg div{flex:1}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.si{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:8px;align-items:center}.si .e{font-size:32px}.si div{flex:1;font-size:13px}.si small{color:var(--mut);display:block}.si.own{border-color:#2fbf71}
+.onl{background:#2f80ed22;border:1px solid #2f80ed;border-radius:12px;padding:6px 10px;margin-bottom:8px;font-weight:800;font-size:13px}
+.lvl{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden;width:110px;display:inline-block;vertical-align:middle}.lvl i{display:block;height:100%;background:#ffd23f}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
+  <div id="onl" class="onl hidden"></div>
+  <div class="bar"><span class="pill">💶 <span id="hM">0</span> €</span><span class="pill">⭐ <span id="hR">0</span> <small id="hT"></small></span><span class="pill"><span class="lvl"><i id="hL"></i></span></span><span class="pill">🦖 <span id="hD"></span></span></div>
+  <div class="vis" id="vis"><b id="hV"></b></div>
+  <div class="tabs" id="tabs"><button data-t="park" class="on">🦖 Park</button><button data-t="brut">🥚 Brutstation</button><button data-t="laden">🛒 Laden</button><button data-t="bau">🏗️ Ausbau</button></div>
+  <div id="view"></div>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🦖 Dino-Park</h2><ul><li>Kaufe <b>Dino-Eier</b> im Laden und lege sie in die <b>Brutstation</b>. Nach einer Weile schlüpft ein Baby-Dino! 🥚➡️🦕</li><li>Füttere deine Dinos (🌿 Pflanzen oder 🍖 Fleisch – je nach Art), spiel mit ihnen und bring sie zum Tierarzt.</li><li>Glückliche Dinos <b>wachsen</b>: Baby → Jungtier → Ausgewachsen.</li><li>Je mehr und größere Dinos, desto mehr <b>Besucher</b> kommen – und die bringen Geld 💶 (auch wenn das Spiel zu ist).</li><li>Mit <b>Ausbau</b> bekommst du mehr Platz, Shops und Helfer.</li></ul>`;
+const SP={
+ brachio:{n:'Brachiosaurus',e:'🦕',h:0,f:'pflanzen',egg:150,time:60,attr:3,d:'Riesig und freundlich'},
+ trex:{n:'T-Rex',e:'🦖',h:0,f:'fleisch',egg:400,time:120,attr:7,d:'Der König der Dinos!'},
+ trice:{n:'Triceratops',e:'🦕',h:110,f:'pflanzen',egg:220,time:80,attr:4,d:'Hat drei Hörner'},
+ stego:{n:'Stegosaurus',e:'🦕',h:200,f:'pflanzen',egg:260,time:90,attr:4,d:'Mit Platten auf dem Rücken'},
+ raptor:{n:'Velociraptor',e:'🦖',h:240,f:'fleisch',egg:320,time:100,attr:5,d:'Schnell und schlau'},
+ spino:{n:'Spinosaurus',e:'🦖',h:30,f:'fleisch',egg:600,time:150,attr:8,d:'Großer Segel-Rücken',rep:15},
+ ankylo:{n:'Ankylosaurus',e:'🦕',h:300,f:'pflanzen',egg:450,time:130,attr:6,d:'Wie ein Panzer',rep:8},
+ ptera:{n:'Pteranodon',e:'🦅',h:0,f:'fleisch',egg:500,time:120,attr:6,d:'Kann fliegen!',rep:10,need:'voliere'},
+ gold:{n:'Gold-Dino',e:'🦖',h:0,gold:1,f:'fleisch',egg:3000,time:300,attr:25,d:'Super selten und glänzend!',rep:40}};
+const NAMES=['Rexi','Dino','Fritzi','Zacki','Brummi','Stampfi','Krümel','Rocky','Luna','Toto','Kiki','Bruno','Mimi','Fauchi','Zahni','Hörnchen','Plattfuß','Schuppi','Wackel','Donner','Blitz','Sonja','Gusti','Klopfer'];
+const UPG=[{k:'gehege',e:'🏞️',n:'Gehege erweitern',d:'+2 Plätze für Dinos',cost:s=>200*s.cap/2,rep:1,max:20},{k:'brut',e:'🔥',n:'Größere Brutstation',d:'+1 Ei gleichzeitig',cost:s=>300*s.slots,rep:1,max:5},{k:'automat',e:'🤖',n:'Futterautomat',d:'Dinos werden langsamer hungrig',cost:()=>400},{k:'spiel',e:'🪵',n:'Kletterfelsen',d:'Dinos langweilen sich langsamer',cost:()=>450},{k:'arzt',e:'🏥',n:'Dino-Klinik',d:'Dinos werden seltener krank',cost:()=>500},
+ {k:'shop',e:'🧸',n:'Souvenirladen',d:'+25 % Einnahmen',cost:()=>600},{k:'imbiss',e:'🍔',n:'Dino-Imbiss',d:'+25 % Einnahmen',cost:()=>900},{k:'voliere',e:'🪺',n:'Riesen-Voliere',d:'Jetzt können Pteranodons schlüpfen',cost:()=>800},{k:'bahn',e:'🚡',n:'Seilbahn',d:'+50 % Besucher',cost:()=>2000},{k:'helfer',e:'🧑‍🌾',n:'Tierpfleger',d:'Kümmert sich alle 15 s um den traurigsten Dino',cost:s=>700*((s.up.helfer||0)+1),rep:1,max:3}];
+const TITLES=[[0,'Kleiner Dino-Garten'],[10,'Dino-Zoo'],[30,'Dino-Park'],[60,'Großer Dino-Park'],[110,'Dino-Abenteuerland'],[180,'Dino-Welt'],[280,'Jurassic-Paradies']];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function fresh(m){return {v:1,money:m||400,cap:4,slots:1,up:{},food:{pflanzen:15,fleisch:10},dinos:[],eggs:[],nid:1,rep:0,hatched:0,t:Date.now(),helpT:0,earned:0};}
+let S=KIT.get('dinopark',null)||fresh();let online=false,tab='park';
+const save=()=>{if(!online){S.t=Date.now();KIT.set('dinopark',S);}};
+const stage=d=>d.grow>=100?2:d.grow>=45?1:0;const STN=['Baby','Jungtier','Ausgewachsen'];
+const happy=d=>Math.round((d.n.h+d.n.f+d.n.g)/3);
+function attr(){let a=0;for(const d of S.dinos){a+=SP[d.sp].attr*[.4,.7,1][stage(d)]*(.5+happy(d)/200);}return a;}
+function visitors(){return Math.round(attr()*4*(S.up.bahn?1.5:1));}
+function income(){return visitors()*.06*(1+(S.up.shop?.25:0)+(S.up.imbiss?.25:0));}
+const level=()=>{let i=0;TITLES.forEach((t,j)=>{if(S.rep>=t[0])i=j;});return i;};
+/* ======================= Ablauf ======================= */
+function tick(dt){for(const d of S.dinos){d.n.h-=.22*dt*(S.up.automat?.6:1);d.n.f-=.18*dt*(S.up.spiel?.6:1);if(d.n.h<25)d.n.g-=.2*dt*(S.up.arzt?.5:1);else d.n.g+=.02*dt;for(const k in d.n)d.n[k]=Math.max(0,Math.min(100,d.n[k]));if(happy(d)>45&&d.grow<100){const before=stage(d);d.grow=Math.min(100,d.grow+dt*.35);if(stage(d)>before){S.rep+=stage(d)===2?3:1;note(`🎉 <b>${d.name}</b> ist jetzt ${STN[stage(d)]}!`);}}}
+  for(const e of S.eggs){e.left-=dt;}const ready=S.eggs.filter(e=>e.left<=0);for(const e of ready){if(S.dinos.length>=S.cap){e.left=0;continue;}S.eggs=S.eggs.filter(x=>x!==e);const d={id:S.nid++,sp:e.sp,name:rnd(NAMES),grow:0,n:{h:70,f:70,g:90}};S.dinos.push(d);S.hatched++;S.rep+=SP[e.sp].gold?10:2;note(`🥚💥 Ein <b>${SP[e.sp].n}</b> ist geschlüpft! Er heißt <b>${d.name}</b>.`);if(typeof sWin==='function')sWin();}
+  const inc=income()*dt;S.money+=inc;S.earned+=inc;
+  if(S.up.helfer){S.helpT-=dt*S.up.helfer;if(S.helpT<=0){S.helpT=15;const d=S.dinos.slice().sort((a,b)=>happy(a)-happy(b))[0];if(d){const k=Object.entries(d.n).sort((a,b)=>a[1]-b[1])[0][0];d.n[k]=Math.min(100,d.n[k]+30);}}}}
+function note(t){if(window.ONLINE&&ONLINE.toast)ONLINE.toast(t);}
+/* ======================= Aktionen ======================= */
+function op(o){const d=o.id&&S.dinos.find(x=>x.id===o.id);
+  if(o.o==='feed'){if(!d)return false;const f=SP[d.sp].f;if((S.food[f]||0)<=0)return `Kein ${f==='fleisch'?'Fleisch':'Grünfutter'} mehr – kauf welches im Laden!`;S.food[f]--;d.n.h=Math.min(100,d.n.h+35);return true;}
+  if(o.o==='play'){if(!d)return false;d.n.f=Math.min(100,d.n.f+30);d.n.h=Math.max(0,d.n.h-5);return true;}
+  if(o.o==='vet'){if(!d)return false;if(S.money<25)return 'Der Tierarzt kostet 25 €.';S.money-=25;d.n.g=Math.min(100,d.n.g+60);return true;}
+  if(o.o==='egg'){const sp=SP[o.sp];if(!sp||S.money<sp.egg)return false;if(sp.need&&!S.up[sp.need])return false;if((sp.rep||0)>S.rep)return false;if(S.eggs.length>=S.slots)return 'Die Brutstation ist voll!';S.money-=sp.egg;S.eggs.push({sp:o.sp,left:sp.time,tot:sp.time});return true;}
+  if(o.o==='food'){const c=o.k==='fleisch'?30:20;if(S.money<c)return false;S.money-=c;S.food[o.k]=(S.food[o.k]||0)+10;return true;}
+  if(o.o==='up'){const u=UPG.find(x=>x.k===o.k);const c=u.cost(S);if(S.money<c)return false;if(!u.rep&&S.up[o.k])return false;if(o.k==='gehege'){if(S.cap>=u.max)return false;S.cap+=2;}else if(o.k==='brut'){if(S.slots>=u.max)return false;S.slots++;}else{if(u.max&&(S.up[o.k]||0)>=u.max)return false;S.up[o.k]=(S.up[o.k]||0)+1;}S.rep+=2;return true;}
+  if(o.o==='ren'){if(d&&o.nm)d.name=o.nm.slice(0,14);return true;}
+  if(o.o==='sell'){if(!d)return false;const v=Math.round(SP[d.sp].egg*[.3,.6,1.2][stage(d)]);S.money+=v;S.dinos=S.dinos.filter(x=>x!==d);return v;}return false;}
+function request(o){if(online&&!NET.isHost()){NET.emit({t:'op',o});return 'wait';}const r=op(o);save();return r;}
+/* ======================= Anzeige ======================= */
+const bc=v=>v>=70?'#2fbf71':v>=40?'#ffd23f':'#e0453a';const fmt=v=>Math.floor(v).toLocaleString('de-DE');
+const dEm=d=>{const s=SP[d.sp];return `<span class="em ${['baby','jung',''][stage(d)]}" id="e${d.id}" style="filter:${s.gold?'sepia(1) saturate(4) brightness(1.2)':`hue-rotate(${s.h}deg)`}">${s.e}</span>`;};
+let lastVis=-1;
+function render(){const lv=level();$('#hM').textContent=fmt(S.money);$('#hR').textContent=S.rep;$('#hT').textContent=TITLES[lv][1];const nx=TITLES[lv+1];$('#hL').style.width=(nx?(S.rep-TITLES[lv][0])/(nx[0]-TITLES[lv][0])*100:100)+'%';$('#hD').textContent=`${S.dinos.length}/${S.cap} Dinos`;
+  const v=visitors();$('#hV').textContent=`👨‍👩‍👧 ${v} Besucher · 💶 +${income().toFixed(1)} € pro Sekunde`;const nv=Math.min(12,Math.ceil(v/6));if(nv!==lastVis){lastVis=nv;$('#vis').querySelectorAll('.w').forEach(x=>x.remove());const P=['🚶','🧍‍♀️','👨‍👧','👩‍👦','🧑‍🦽','👴','👵','🧒','🚶‍♀️'];for(let i=0;i<nv;i++){const s=document.createElement('span');s.className='w';s.textContent=rnd(P);s.style.animationDuration=(8+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*16)+'s';$('#vis').appendChild(s);}}
+  let h='';
+  if(tab==='park'){h=S.dinos.length?'<div class="dg">'+S.dinos.map(d=>{const hp=happy(d),sp=SP[d.sp];return `<div class="dn ${hp>=70?'happy':hp<35?'sad':''}" data-d="${d.id}"><div class="hd">${dEm(d)}<div class="nm"><b data-ren="${d.id}">${esc(d.name)} ✏️</b><small>${sp.n} · ${STN[stage(d)]}${stage(d)<2?` (${Math.floor(d.grow)} %)`:''}</small><small>${hp>=85?'😍 superglücklich':hp>=65?'😊 glücklich':hp>=40?'😐 geht so':'😢 traurig'} · frisst ${sp.f==='fleisch'?'🍖':'🌿'}</small></div></div>
+      <div class="needs"><span>${sp.f==='fleisch'?'🍖':'🌿'}</span><div class="nb"><i style="width:${d.n.h}%;background:${bc(d.n.h)}"></i></div><span>🎾</span><div class="nb"><i style="width:${d.n.f}%;background:${bc(d.n.f)}"></i></div><span>❤️‍🩹</span><div class="nb"><i style="width:${d.n.g}%;background:${bc(d.n.g)}"></i></div></div>
+      <div class="acts"><button data-a="feed">${sp.f==='fleisch'?'🍖':'🌿'} Füttern (${S.food[sp.f]})</button><button data-a="play">🎾 Spielen</button><button data-a="vet">🩺 25 €</button></div></div>`;}).join('')+'</div>':'<p class="note">Noch keine Dinos – kauf im 🛒 Laden ein Ei und brüte es in der 🥚 Brutstation aus!</p>';}
+  else if(tab==='brut'){h=`<p class="note">Brutstation: ${S.eggs.length}/${S.slots} Eier</p>`+(S.eggs.map(e=>{const sp=SP[e.sp];const p=Math.min(100,(1-e.left/e.tot)*100);return `<div class="egg"><span class="e">🥚</span><div><b>${sp.n}-Ei</b><div class="nb" style="margin:6px 0"><i style="width:${p}%;background:#ffd23f"></i></div><small>${e.left>0?`schlüpft in ${Math.ceil(e.left)} s`:'⚠️ Kein Platz im Gehege! Erweitere das Gehege.'}</small></div></div>`;}).join('')||'<p class="note">Keine Eier – im Laden gibt es welche.</p>');}
+  else if(tab==='laden'){h=`<h3>🥚 Dino-Eier</h3><div class="shop">${Object.entries(SP).map(([k,s])=>{const lock=(s.rep||0)>S.rep||(s.need&&!S.up[s.need]);return `<div class="si"><span class="e" style="filter:${s.gold?'sepia(1) saturate(4)':`hue-rotate(${s.h}deg)`}">${s.e}</span><div><b>${s.n}</b><small>${s.d} · frisst ${s.f==='fleisch'?'🍖':'🌿'} · ⏱ ${s.time} s</small>${lock?`<small>🔒 ${s.need&&!S.up[s.need]?'braucht Riesen-Voliere':'ab '+s.rep+' ⭐'}</small>`:''}</div><button class="small primary" data-egg="${k}" ${lock||S.money<s.egg?'disabled':''}>${fmt(s.egg)} €</button></div>`;}).join('')}</div>
+    <h3>🍽️ Futter</h3><div class="shop"><div class="si"><span class="e">🌿</span><div><b>10× Grünfutter</b><small>Vorrat: ${S.food.pflanzen}</small></div><button class="small primary" data-food="pflanzen" ${S.money<20?'disabled':''}>20 €</button></div><div class="si"><span class="e">🍖</span><div><b>10× Fleisch</b><small>Vorrat: ${S.food.fleisch}</small></div><button class="small primary" data-food="fleisch" ${S.money<30?'disabled':''}>30 €</button></div></div>`;}
+  else{h=`<div class="shop">${UPG.map(u=>{const c=u.cost(S);const own=!u.rep&&S.up[u.k];const max=u.k==='gehege'?S.cap>=u.max:u.k==='brut'?S.slots>=u.max:u.max&&(S.up[u.k]||0)>=u.max;return `<div class="si ${own?'own':''}"><span class="e">${u.e}</span><div><b>${u.n}</b><small>${u.d}</small></div>${own?'✅':max?'<b>MAX</b>':`<button class="small primary" data-up="${u.k}" ${S.money<c?'disabled':''}>${fmt(c)} €</button>`}</div>`;}).join('')}</div><p class="note">💶 Insgesamt verdient: ${fmt(S.earned)} € · 🥚 ${S.hatched} Dinos geschlüpft</p>`;}
+  $('#view').innerHTML=h;}
+function bounce(id){const e=$('#e'+id);if(e){e.classList.remove('bnc');void e.offsetWidth;e.classList.add('bnc');}}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));tone(500,.04);render();};
+$('#view').addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(a){const id=+a.closest('[data-d]').dataset.d;const r=request({o:a.dataset.a,id});if(r===true||r==='wait'){render();bounce(id);tone(a.dataset.a==='play'?700:500,.05);tone(800,.06,.06);}else if(typeof r==='string')note('⚠️ '+r);return;}
+  const rn=e.target.closest('[data-ren]');if(rn){const id=+rn.dataset.ren;const d=S.dinos.find(x=>x.id===id);let nm=null;const v=await modal(`<h2>✏️ ${esc(d.name)}</h2><input id="rn" maxlength="14" value="${esc(d.name)}" style="width:100%;font:inherit;font-size:18px;font-weight:800;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)"><div class="row"><button data-v="sell">💰 In einen anderen Park abgeben</button></div><div class="row"><button data-v="x">Abbrechen</button><button class="primary" id="rnOk">Speichern</button></div>`,(box,close)=>{box.querySelector('#rnOk').onclick=()=>{nm=box.querySelector('#rn').value.trim();close();};});
+    if(nm){request({o:'ren',id,nm});render();}else if(v==='sell'&&await confirmBox(`${esc(d.name)} wirklich abgeben? Du bekommst etwas Geld dafür.`,'Abgeben','Behalten')){request({o:'sell',id});render();}return;}
+  const eg=e.target.closest('[data-egg]');if(eg){const r=request({o:'egg',sp:eg.dataset.egg});if(r===true||r==='wait'){sWin();note('🥚 Das Ei liegt in der Brutstation!');}else if(typeof r==='string')note('⚠️ '+r);render();return;}
+  const f=e.target.closest('[data-food]');if(f){request({o:'food',k:f.dataset.food});tone(800,.05);render();return;}
+  const u=e.target.closest('[data-up]');if(u){if(request({o:'up',k:u.dataset.up}))sWin();render();}});
+let pdown=false;addEventListener('pointerdown',()=>pdown=true);addEventListener('pointerup',()=>setTimeout(()=>pdown=false,50));
+let lt=Date.now();setInterval(()=>{const n=Date.now(),dt=Math.min(5,(n-lt)/1000);lt=n;if(online&&!NET.isHost()){const h=NET.liveOf(NET.hostUid());if(h&&h.st)S=h.st;}else{tick(dt);if(online)NET.live({st:S});else if(Math.random()<.2)save();}if(!pdown&&$('#modal').classList.contains('hidden'))render();},1000);
+(function offline(){const away=Math.min(4*3600,(Date.now()-(S.t||Date.now()))/1000);if(away>30){const inc=income()*away*.5;S.money+=inc;S.earned+=inc;for(const e of S.eggs)e.left=Math.max(0,e.left-away);tick(Math.min(away,200));if(inc>5)setTimeout(()=>infoBox(`<div class="big">🦖</div><h2 style="text-align:center">Willkommen zurück!</h2><p style="text-align:center">Während du weg warst, haben Besucher <b>${fmt(inc)} €</b> bezahlt.</p>`,'Super!'),400);}})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+if(window.NET&&NET.supported()){NET.coop({title:'Dino-Park',label:'Online: Ein Park zusammen',note:'Bis zu 8 Spieler bauen gemeinsam einen Dino-Park.',min:2,max:8,
+  start(){NET.evReset();online=true;window.__solo=S;S=fresh(600);tab='park';$('#onl').classList.remove('hidden');$('#onl').innerHTML='👥 Ihr baut <b>zusammen</b> einen Dino-Park! <button class="small" id="onLeave">Verlassen</button>';$('#onLeave').onclick=()=>NET.leave();render();},
+  onData(){if(online)NET.evPump(ev=>{if(ev.t==='op'&&NET.isHost())op(ev.o);});},stop(){if(online){online=false;S=window.__solo||KIT.get('dinopark',null)||fresh();$('#onl').classList.add('hidden');render();}}});}
+if(!S.dinos.length&&!S.eggs.length&&!S.hatched){S.eggs.push({sp:'brachio',left:20,tot:20});setTimeout(()=>infoBox('<div class="big">🥚</div><h2 style="text-align:center">Dein erstes Dino-Ei!</h2><p style="text-align:center">In der 🥚 Brutstation liegt schon ein Ei – in 20 Sekunden schlüpft dein erster Dino!</p>','Juhu!'),500);}
+applyTheme();render();
+<!--/js-->
