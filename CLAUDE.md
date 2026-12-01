@@ -21,7 +21,7 @@ Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`
   - Hilfsskripte (`qgen/`, `slf_words.py`, `maze.py`) enthalten teils noch alte absolute Pfade `/home/claude/build/…` – vor Benutzung anpassen.
 
 ## Spiele (Auswahl der neuesten)
-Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten).
+Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten). Sternen-Abwehr (Weltraum-Schießspiel wie früher, Idee von Tekin).
 Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isajah), Die große Jagd (Läufer gegen Jäger),
 Turbo-Kart, Raumschiff-Verräter, Burg-Verteidigung, Mein Tierheim, Fußball-Kick, Zauber-Labor, Weltraum-Abenteuer, Parkour-Lauf.
 Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spieler).
