@@ -1,0 +1,551 @@
+@title=U-Bahn-Manager
+@folder=u-bahn-manager
+@acc=#3ea0ff
+@ink=#001a33
+@emoji=🚇
+@h1=U-Bahn-<b>Manager</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.cl{display:grid;gap:8px}.cl .p{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:pointer}.cl .p .e{font-size:28px}.cl .p div{flex:1}.cl .p small{color:var(--mut)}.cl .p.empty{border-style:dashed}
+.inp{width:100%;font:inherit;font-weight:800;font-size:17px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:#101820;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:6px;left:6px;right:6px;z-index:5;display:flex;flex-wrap:wrap;gap:5px;align-items:center;pointer-events:none}.hud>*{pointer-events:auto}
+.hc{background:#0f1a26e0;color:#fff;border:1px solid #ffffff22;border-radius:11px;padding:5px 9px;font-weight:900;font-size:12.5px;white-space:nowrap;backdrop-filter:blur(6px)}
+.hc.neg{color:#ff8a80}.hc .logo{display:inline-block;border-radius:6px;padding:0 4px;margin-right:5px}
+.hb{width:36px;height:36px;border-radius:11px;border:1px solid #ffffff33;background:#0f1a26e0;color:#fff;font-size:16px;padding:0;font-weight:900}
+.spd{display:flex;gap:3px}.spd button{height:32px;min-width:32px;padding:0 6px;border-radius:9px;font-size:11px;background:#0f1a26e0;color:#fff;border:1px solid #ffffff33}.spd button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.hsp{flex:1}
+.evb{position:absolute;top:134px;left:6px;right:6px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}.evb span{background:#ffd23fe8;color:#2a1a00;border-radius:10px;padding:3px 8px;font-weight:900;font-size:12px}.evb span.bad2{background:#e0453ae8;color:#fff}
+.mission{position:absolute;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:5;background:#0f1a26ee;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.35;cursor:pointer}.mission small{color:#ffd23f}
+.toasts{position:absolute;top:162px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:9;pointer-events:none;width:min(92vw,440px)}
+.tst{background:#0f1a26f0;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;box-shadow:0 6px 20px #0006;animation:tin .25s}@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;gap:3px;overflow-x:auto;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--acc);scrollbar-width:none}
+.tabs button{flex:0 0 auto;width:62px;height:56px;border-radius:12px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.tabs button span{font-size:22px;line-height:1}.tabs button small{font-size:9.5px;font-weight:800;color:var(--mut)}.tabs button.on{background:var(--acc);border-color:var(--acc)}.tabs button.on small{color:var(--acc-ink)}
+.sheet{position:absolute;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;max-height:68vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0008;padding:6px 12px 14px;color:var(--txt)}
+.shh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--card);padding:6px 0;z-index:2}.shh b{font-size:16px}
+.lcard{border:1px solid var(--line);border-radius:14px;padding:9px;margin-bottom:8px;background:var(--card2)}.lcard.lock{opacity:.55}.lh{display:flex;gap:8px;align-items:center}.lh b{flex:1;font-size:13px}
+.lb{display:inline-block;min-width:34px;text-align:center;color:#fff;font-weight:900;border-radius:7px;padding:3px 6px;font-size:13px;font-family:'JetBrains Mono',monospace}
+.row.wrap{flex-wrap:wrap}.row .small,.small{font-size:12.5px;padding:7px 10px}.tiny{padding:3px 8px;font-size:13px;min-width:30px}
+.shop{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.tcard{flex:0 0 190px;border:1px solid var(--line);border-radius:14px;padding:9px;background:var(--card2);display:flex;flex-direction:column;gap:4px}.tcard.lock{opacity:.5}.tcard .te{font-size:34px}.tcard small{color:var(--mut);font-size:11.5px;line-height:1.3}.tcard .ts{font-size:11px;line-height:1.45}
+.lst{display:grid;gap:6px}.lst .li{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--line);cursor:pointer}.lst .li .e{font-size:22px}.lst .li div{flex:1;min-width:0}.lst .li small{color:var(--mut)}.lst .li.done{opacity:.55}.lst .li.cur{border-color:var(--acc)}
+.li .bar{width:60px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.li .bar i{display:block;height:100%}
+.li .col{display:flex;gap:3px}.li select{font:inherit;font-size:12px;padding:4px;border-radius:8px;background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:8px 0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.kp3{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:8px}.kp3 .stat .v{font-size:14px}
+.view{width:100%;height:170px;border-radius:12px;display:block;background:#000}
+.eqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px}.eq{display:flex;flex-direction:column;align-items:center;padding:6px 3px;border-radius:10px;font-size:11px;line-height:1.2;text-align:center}.eq span{font-size:22px}.eq.on{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 14%,var(--card2))}.eq small{color:var(--mut)}
+.chipc{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid var(--line)}.chipc.on{outline:3px solid var(--acc)}.chipc.big{font-size:20px;background:var(--card2)}
+.pbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0}.pbar i{display:block;height:100%}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}.ach{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;opacity:.5;background:var(--card2)}.ach.on{opacity:1;border-color:#ffd23f}.ach span{font-size:26px;display:block}.ach small{font-size:11px}
+.chart{width:100%;height:70px;display:block;background:var(--card2);border-radius:10px}
+.bad{color:#e0453a;font-weight:800}.good{color:#2fbf71;font-weight:800}.lbl{font-weight:900;font-size:13px;margin:10px 0 5px}
+h3{font-size:14px;margin:12px 0 6px}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Idee von <b>Tekin</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🚇 U-Bahn-Manager – Mega Edition</h2><p>Werde Chef deines eigenen U-Bahn-Unternehmens! Baue in <b>München</b> alle 8 echten U-Bahn-Linien – mit Marienplatz, Hauptbahnhof, Fröttmaning und über 90 weiteren Bahnhöfen. Kaufe Züge, sorge für Strom, stelle Personal ein und meistere Oktoberfest, Fußball und Weihnachtsmarkt. Später kommen Berlin, Wien, Paris, London, New York und mehr dazu!</p>
+      <div class="cl" id="slots"></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc" id="hCo"></div><div class="hc" id="hMoney">0 €</div><div class="hc" id="hLv">⭐ 1</div><span class="hsp"></span><button class="hb" id="gHelp">📖</button>
+      <div class="hc" id="hCity"></div><div class="hc" id="hTime"></div><div class="hc" id="hWeather"></div><span class="hsp"></span><div class="spd"><button id="sp0">❚❚</button><button id="sp1">▶</button><button id="sp2">▶▶</button><button id="sp3">▶▶▶</button></div><button class="hb" id="zOut">－</button><button class="hb" id="zIn">＋</button><button class="hb" id="gCenter">🎯</button></div>
+    <div class="evb" id="hEv"></div>
+    <div class="toasts" id="toasts"></div>
+    <div class="mission hidden" id="mission"></div>
+    <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
+    <div class="tabs" id="tabs"></div>
+  </section>
+<!--/body-->
+<!--js-->
+/* ======================= DATEN ======================= */
+const fmtN=n=>Math.round(n).toLocaleString('de-DE');const fmtE=n=>{const a=Math.abs(n);return (n<0?'−':'')+(a>=1e6?(a/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mio. €':fmtN(a)+' €');};
+const MUC_ST=`Marienplatz|0|0|10|markt
+Odeonsplatz|0|-1.6|7|
+Karlsplatz (Stachus)|-1.6|-0.2|8|
+Hauptbahnhof|-3.2|0|10|hbf
+Sendlinger Tor|-1.6|1.6|8|
+Universität|0.4|-3.4|6|uni
+Giselastraße|0.7|-5|4|
+Münchner Freiheit|1|-6.5|6|
+Lehel|1.6|-0.6|3|
+Max-Weber-Platz|3|0|5|
+Prinzregentenplatz|4.2|-1.4|3|
+Böhmerwaldplatz|5.2|-2.4|2|
+Richard-Strauss-Straße|6.2|-3|3|
+Arabellapark|7.2|-3.6|4|
+Ostbahnhof|3.6|1.8|7|
+Innsbrucker Ring|6|4|5|
+Michaelibad|7|5.2|3|
+Quiddestraße|8|6.2|2|
+Neuperlach Zentrum|9|7.2|5|
+Therese-Giehse-Allee|9.6|8.6|2|
+Neuperlach Süd|10.2|10|3|
+Josephsburg|7|3|2|
+Kreillerstraße|8.2|2.6|2|
+Trudering|10|3|3|
+Moosfeld|11.8|2.6|2|
+Messestadt West|13.4|2.2|3|messe
+Messestadt Ost|15|2|3|messe
+Fraunhoferstraße|-0.6|2.6|3|
+Kolumbusplatz|0.6|3.6|4|
+Candidplatz|0.6|5|2|
+Wettersteinplatz|1|6.2|2|
+St.-Quirin-Platz|1.6|7.2|2|
+Mangfallplatz|2.6|8.2|3|
+Silberhornstraße|1.6|4.2|2|
+Untersbergstraße|2.6|4.6|2|
+Giesing|3.6|4.6|4|
+Karl-Preis-Platz|4.8|4.4|2|
+Goetheplatz|-2|3|4|
+Poccistraße|-3|4|3|
+Implerstraße|-3.2|5.2|3|
+Brudermühlstraße|-2.6|6.6|2|
+Thalkirchen|-2|8|3|
+Obersendling|-3|9.4|2|
+Aidenbachstraße|-4|10.4|2|
+Machtlfinger Straße|-5|11|2|
+Forstenrieder Allee|-6|11.4|2|
+Basler Straße|-7|12|2|
+Fürstenried West|-8|12.4|3|
+Harras|-4.6|6.2|4|
+Partnachplatz|-5.6|6.6|2|
+Westpark|-6.6|6.6|3|
+Holzapfelkreuth|-7.6|7|2|
+Haderner Stern|-8.6|7.4|2|
+Großhadern|-9.6|8|2|
+Klinikum Großhadern|-10.6|8.6|4|klinik
+Theresienwiese|-4|2|4|wiesn
+Schwanthalerhöhe|-5.4|1.4|3|
+Heimeranplatz|-6.6|2.4|3|
+Westendstraße|-8|2.6|2|
+Friedenheimer Straße|-9.4|1.6|2|
+Laimer Platz|-11|1|3|
+Stiglmaierplatz|-4|-1.2|3|
+Maillingerstraße|-5.2|-2|2|
+Rotkreuzplatz|-6.6|-2.6|4|
+Gern|-7.6|-4|2|
+Westfriedhof|-8|-5.6|3|
+Georg-Brauchle-Ring|-8.6|-7|2|
+Olympia-Einkaufszentrum|-9|-8.6|5|
+Moosacher St.-Martins-Platz|-10|-9.2|2|
+Moosach|-11|-9.6|3|
+Oberwiesenfeld|-7|-8.2|2|
+Olympiazentrum|-5.4|-8.6|4|olymp
+Petuelring|-4|-8.6|2|
+Scheidplatz|-2.6|-8|5|
+Bonner Platz|-1|-7.4|2|
+Königsplatz|-2.6|-2|3|
+Theresienstraße|-2.2|-3.6|3|
+Josephsplatz|-2.6|-5|2|
+Hohenzollernplatz|-2.6|-6.4|3|
+Milbertshofen|-2.2|-10|2|
+Frankfurter Ring|-2.2|-11.6|2|
+Am Hart|-2.6|-13|2|
+Harthof|-3|-14.2|2|
+Dülferstraße|-3.6|-15.4|2|
+Hasenbergl|-4.2|-16.4|2|
+Feldmoching|-5.2|-17.4|3|
+Dietlindenstraße|1.6|-8|2|
+Nordfriedhof|2|-9.6|2|
+Alte Heide|2.4|-11|2|
+Studentenstadt|3|-12.6|3|uni
+Freimann|3.4|-14|2|
+Kieferngarten|3.6|-15.6|3|
+Fröttmaning|4|-17.2|2|stadion
+Garching-Hochbrück|5|-19.4|2|
+Garching|6|-21.4|3|
+Garching-Forschungszentrum|7|-23.4|4|uni`;
+const MUC_LINES=[
+ ['U1','#52822f','',['Olympia-Einkaufszentrum','Georg-Brauchle-Ring','Westfriedhof','Gern','Rotkreuzplatz','Maillingerstraße','Stiglmaierplatz','Hauptbahnhof','Sendlinger Tor','Fraunhoferstraße','Kolumbusplatz','Candidplatz','Wettersteinplatz','St.-Quirin-Platz','Mangfallplatz']],
+ ['U2','#c20831','',['Feldmoching','Hasenbergl','Dülferstraße','Harthof','Am Hart','Frankfurter Ring','Milbertshofen','Scheidplatz','Hohenzollernplatz','Josephsplatz','Theresienstraße','Königsplatz','Hauptbahnhof','Sendlinger Tor','Fraunhoferstraße','Kolumbusplatz','Silberhornstraße','Untersbergstraße','Giesing','Karl-Preis-Platz','Innsbrucker Ring','Josephsburg','Kreillerstraße','Trudering','Moosfeld','Messestadt West','Messestadt Ost']],
+ ['U3','#ec6726','',['Moosach','Moosacher St.-Martins-Platz','Olympia-Einkaufszentrum','Oberwiesenfeld','Olympiazentrum','Petuelring','Scheidplatz','Bonner Platz','Münchner Freiheit','Giselastraße','Universität','Odeonsplatz','Marienplatz','Sendlinger Tor','Goetheplatz','Poccistraße','Implerstraße','Brudermühlstraße','Thalkirchen','Obersendling','Aidenbachstraße','Machtlfinger Straße','Forstenrieder Allee','Basler Straße','Fürstenried West']],
+ ['U4','#00a984','',['Westendstraße','Heimeranplatz','Schwanthalerhöhe','Theresienwiese','Hauptbahnhof','Karlsplatz (Stachus)','Odeonsplatz','Lehel','Max-Weber-Platz','Prinzregentenplatz','Böhmerwaldplatz','Richard-Strauss-Straße','Arabellapark']],
+ ['U5','#bc7a00','',['Laimer Platz','Friedenheimer Straße','Westendstraße','Heimeranplatz','Schwanthalerhöhe','Theresienwiese','Hauptbahnhof','Karlsplatz (Stachus)','Odeonsplatz','Lehel','Max-Weber-Platz','Ostbahnhof','Innsbrucker Ring','Michaelibad','Quiddestraße','Neuperlach Zentrum','Therese-Giehse-Allee','Neuperlach Süd']],
+ ['U6','#0065ae','',['Garching-Forschungszentrum','Garching','Garching-Hochbrück','Fröttmaning','Kieferngarten','Freimann','Studentenstadt','Alte Heide','Nordfriedhof','Dietlindenstraße','Münchner Freiheit','Giselastraße','Universität','Odeonsplatz','Marienplatz','Sendlinger Tor','Goetheplatz','Poccistraße','Implerstraße','Harras','Partnachplatz','Westpark','Holzapfelkreuth','Haderner Stern','Großhadern','Klinikum Großhadern']],
+ ['U7','#52822f','#c20831',['Westfriedhof','Gern','Rotkreuzplatz','Maillingerstraße','Stiglmaierplatz','Hauptbahnhof','Sendlinger Tor','Fraunhoferstraße','Kolumbusplatz','Silberhornstraße','Untersbergstraße','Giesing','Karl-Preis-Platz','Innsbrucker Ring','Michaelibad','Quiddestraße','Neuperlach Zentrum']],
+ ['U8','#c20831','#ec6726',['Olympiazentrum','Petuelring','Scheidplatz','Hohenzollernplatz','Josephsplatz','Theresienstraße','Königsplatz','Hauptbahnhof','Sendlinger Tor','Fraunhoferstraße','Kolumbusplatz','Silberhornstraße','Untersbergstraße','Giesing','Karl-Preis-Platz','Innsbrucker Ring','Michaelibad','Quiddestraße','Neuperlach Zentrum']]];
+const MUC_LV={U3:1,U6:1,U1:2,U2:2,U4:4,U5:4,U7:6,U8:6};
+/* Weitere Städte: Namen echter Stationen, das Netz wird daraus erzeugt */
+const CITIES=[
+ {id:'muc',n:'München',e:'🥨',lv:1,size:'Riesig – 8 Linien',muc:1},
+ {id:'nue',n:'Nürnberg',e:'🏰',lv:3,lines:3,pre:'U',size:'Klein – 3 Linien',names:['Hauptbahnhof','Plärrer','Lorenzkirche','Weißer Turm','Opernhaus','Aufseßplatz','Frankenstraße','Messe','Langwasser Mitte','Langwasser Süd','Gostenhof','Bärenschanze','Fürth Hauptbahnhof','Rathenauplatz','Wöhrder Wiese','Nordostbahnhof','Flughafen','Röthenbach','Gustav-Adolf-Straße','Friedrich-Ebert-Platz','Maxfeld','Kaulbachplatz','Rennweg','Scharfreiterring']},
+ {id:'ber',n:'Berlin',e:'🐻',lv:5,lines:6,pre:'U',size:'Groß – 6 Linien',names:['Alexanderplatz','Zoologischer Garten','Potsdamer Platz','Friedrichstraße','Hermannplatz','Kottbusser Tor','Wittenbergplatz','Nollendorfplatz','Gesundbrunnen','Hallesches Tor','Mehringdamm','Stadtmitte','Mohrenstraße','Spittelmarkt','Jannowitzbrücke','Warschauer Straße','Schlesisches Tor','Rathaus Spandau','Osloer Straße','Leopoldplatz','Wedding','Rudow','Krumme Lanke','Pankow','Hönow','Hauptbahnhof','Bundestag','Brandenburger Tor','Unter den Linden','Olympia-Stadion']},
+ {id:'ham',n:'Hamburg',e:'⚓',lv:6,lines:4,pre:'U',size:'Mittel – 4 Linien',names:['Hauptbahnhof Süd','Hauptbahnhof Nord','Jungfernstieg','Rathaus','Landungsbrücken','St. Pauli','Baumwall','Rödingsmarkt','Berliner Tor','Barmbek','Ohlsdorf','Kellinghusenstraße','Hagenbecks Tierpark','Niendorf Markt','Billstedt','Mümmelmannsberg','Wandsbek Markt','HafenCity Universität','Überseequartier','Elbbrücken','Sternschanze','Schlump','Messehallen','Volksdorf']},
+ {id:'fra',n:'Frankfurt',e:'🏦',lv:7,lines:5,pre:'U',size:'Mittel – 5 Linien',names:['Hauptwache','Konstablerwache','Willy-Brandt-Platz','Hauptbahnhof','Dom/Römer','Festhalle/Messe','Bockenheimer Warte','Westend','Alte Oper','Zoo','Ostbahnhof','Südbahnhof','Bornheim Mitte','Seckbacher Landstraße','Nordwestzentrum','Riedberg','Heddernheim','Hausen','Industriehof','Enkheim','Preungesheim','Ginnheim','Schweizer Platz','Messe']},
+ {id:'stu',n:'Stuttgart',e:'🚗',lv:8,lines:5,pre:'U',size:'Mittel – 5 Linien',names:['Hauptbahnhof','Schlossplatz','Charlottenplatz','Rathaus','Berliner Platz','Stadtmitte','Marienplatz','Bad Cannstatt','Neckarpark','Killesberg','Pragsattel','Feuerbach','Vaihingen','Möhringen','Degerloch','Fernsehturm','Ruhbank','Zuffenhausen','Mercedesstraße','Hölderlinplatz','Wilhelmsplatz','Fellbach','Ostheim','Bopser']},
+ {id:'koe',n:'Köln',e:'⛪',lv:9,lines:5,pre:'Linie ',size:'Mittel – 5 Linien',names:['Dom/Hauptbahnhof','Neumarkt','Appellhofplatz','Heumarkt','Friesenplatz','Rudolfplatz','Barbarossaplatz','Ebertplatz','Zülpicher Platz','Ehrenfeld','Deutz','Messe','Lanxess Arena','Kalk','Rheinenergie-Stadion','Universität','Chlodwigplatz','Mülheim','Nippes','Sülz','Lindenthal','Poststraße','Hansaring','Porz']},
+ {id:'wie',n:'Wien',e:'🎻',lv:10,lines:5,pre:'U',size:'Groß – 5 Linien',names:['Stephansplatz','Karlsplatz','Schwedenplatz','Praterstern','Westbahnhof','Schottenring','Volkstheater','Museumsquartier','Hauptbahnhof','Schönbrunn','Hütteldorf','Floridsdorf','Seestadt','Ernst-Happel-Stadion','Donauinsel','Kaisermühlen','Oberlaa','Ottakring','Simmering','Längenfeldgasse','Spittelau','Siebenhirten','Rathaus','Stadion']},
+ {id:'par',n:'Paris',e:'🗼',lv:12,lines:7,pre:'Ligne ',size:'Riesig – 7 Linien',names:['Châtelet','Gare du Nord','Gare de Lyon','Montparnasse','Concorde','Charles de Gaulle–Étoile','Bastille','Opéra','République','Saint-Lazare','Trocadéro','Louvre–Rivoli','Nation','La Défense','Bir-Hakeim','Place d’Italie','Gare de l’Est','Pigalle','Abbesses','Invalides','Odéon','Bercy','Porte Maillot','Belleville','Denfert-Rochereau','Montmartre','Stade de France','Hôtel de Ville']},
+ {id:'lon',n:'London',e:'💂',lv:14,lines:7,pre:'Line ',size:'Riesig – 7 Linien',names:['King’s Cross','Oxford Circus','Piccadilly Circus','Bank','Waterloo','Victoria','Paddington','Liverpool Street','Baker Street','Westminster','London Bridge','Tower Hill','Leicester Square','Green Park','Euston','Camden Town','Notting Hill Gate','South Kensington','Canary Wharf','Stratford','Wembley Park','Heathrow','Covent Garden','Holborn','Bond Street','Angel','Brixton','Greenwich']},
+ {id:'nyc',n:'New York',e:'🗽',lv:16,lines:8,pre:'Line ',size:'Gigantisch – 8 Linien',names:['Times Square','Grand Central','Union Square','Penn Station','Fulton Street','Columbus Circle','Herald Square','Wall Street','Canal Street','Brooklyn Bridge','Central Park North','Harlem 125th St','Yankee Stadium','Coney Island','Jamaica','Flushing','Atlantic Avenue','Bowling Green','Rockefeller Center','Lincoln Center','Bryant Park','Chambers Street','World Trade Center','Lexington Av','Queensboro Plaza','Astoria','Bronx Zoo','JFK Airport','Battery Park','Washington Square']}];
+const LCOL=['#e3000f','#f39200','#ffd500','#00963f','#0098d4','#2a3a9a','#a2195b','#8a5a2a','#7a7a7a','#00b3b8'];
+/* Züge */
+const TT={
+ hist:{n:'Historische U-Bahn',e:'🚃',p:400000,v:60,wag:2,seat:80,cap:220,mw:.6,run:1800,acc:1,brk:1,rel:.9,lv:1,d:'Alt, aber günstig – Fans lieben sie (+Zufriedenheit)',bonus:{sat:3}},
+ klein:{n:'Kleine U-Bahn',e:'🚇',p:600000,v:70,wag:2,seat:90,cap:260,mw:.7,run:2000,acc:1.2,brk:1.2,rel:.95,lv:1,d:'Der perfekte Einstieg'},
+ mittel:{n:'Mittlere U-Bahn',e:'🚇',p:1200000,v:75,wag:4,seat:180,cap:520,mw:1.2,run:3200,acc:1.2,brk:1.2,rel:.96,lv:2,d:'Gutes Allround-Modell'},
+ gelenk:{n:'Gelenk-U-Bahn',e:'🚇',p:1600000,v:75,wag:4,seat:200,cap:620,mw:1.3,run:3500,acc:1.3,brk:1.3,rel:.96,lv:3,d:'Durchgehend begehbar – mehr Platz'},
+ lang:{n:'Lange U-Bahn',e:'🚇',p:2000000,v:80,wag:6,seat:270,cap:800,mw:1.8,run:4500,acc:1.1,brk:1.1,rel:.95,lv:4,d:'Sechs Wagen für volle Linien'},
+ nacht:{n:'Nacht-U-Bahn',e:'🌙',p:1800000,v:80,wag:4,seat:200,cap:560,mw:1.2,run:3600,acc:1.3,brk:1.3,rel:.97,lv:5,d:'Nachts doppelt so viele Fahrgäste',bonus:{night:1}},
+ modern:{n:'Moderne U-Bahn',e:'🚇',p:2600000,v:90,wag:6,seat:260,cap:900,mw:1.6,run:4200,acc:1.6,brk:1.6,rel:.98,lv:6,d:'Leise, schnell, stromsparend'},
+ pano:{n:'Panorama-U-Bahn',e:'🌅',p:3000000,v:80,wag:4,seat:220,cap:600,mw:1.4,run:4400,acc:1.3,brk:1.3,rel:.97,lv:7,d:'Große Fenster – Touristen zahlen mehr',bonus:{fare:.2,sat:4}},
+ doppel:{n:'Doppelstock-U-Bahn',e:'🚆',p:3200000,v:80,wag:6,seat:420,cap:1200,mw:2.2,run:5200,acc:1.2,brk:1.2,rel:.96,lv:8,d:'Zwei Stockwerke voller Fahrgäste'},
+ express:{n:'Express-U-Bahn',e:'⚡',p:3500000,v:110,wag:6,seat:300,cap:850,mw:2.4,run:5600,acc:1.8,brk:1.8,rel:.97,lv:9,d:'Die Schnellste unter der Erde'},
+ flug:{n:'Flughafen-U-Bahn',e:'✈️',p:3800000,v:100,wag:6,seat:320,cap:820,mw:2,run:5400,acc:1.6,brk:1.6,rel:.98,lv:10,d:'Platz für Koffer: +50 % am Flughafen',bonus:{air:.5}},
+ auto:{n:'Automatische U-Bahn',e:'🤖',p:4000000,v:90,wag:6,seat:280,cap:950,mw:1.7,run:3800,acc:1.7,brk:1.7,rel:.99,lv:11,d:'Fährt ohne Lokführer!',bonus:{auto:1}},
+ luxus:{n:'Luxus-U-Bahn',e:'💎',p:4500000,v:90,wag:4,seat:160,cap:400,mw:1.6,run:5000,acc:1.6,brk:1.6,rel:.99,lv:12,d:'Ledersitze: +40 % Fahrpreis',bonus:{fare:.4,sat:6}},
+ hoch:{n:'Hochkapazitäts-U-Bahn',e:'🚄',p:5500000,v:85,wag:8,seat:480,cap:1600,mw:2.8,run:7000,acc:1.3,brk:1.3,rel:.97,lv:13,d:'Die Riesin: 1.600 Fahrgäste'}};
+const PAINTS=[['Standard',null],['Himmelblau','#4a9dff'],['Silber','#c8ccd4'],['Feuerrot','#e0453a'],['Gold','#d9a441'],['Waldgrün','#2f8f4f'],['Lila','#8a4ad0'],['Schwarz','#2a2a2a'],['Pink','#ff6ad5'],['Firmenfarbe','co']];
+const UPS={klima:{n:'Klimaanlage',e:'❄️',p:150000,d:'Bei Hitze bleiben alle zufrieden'},sitze:{n:'Neue Sitze',e:'💺',p:80000,d:'+Zufriedenheit'},licht:{n:'LED-Beleuchtung',e:'💡',p:50000,d:'−10 % Strom'},wlan:{n:'WLAN im Zug',e:'📶',p:60000,d:'+Zufriedenheit'},wagen:{n:'Zusätzlicher Wagen',e:'➕',p:300000,d:'+25 % Plätze'}};
+/* Bahnhöfe */
+const STYPES=[['Kleine Station','🚏',1,0,0],['Große Station','🚉',1.4,600000,2],['Hauptbahnhof','🏛️',2,2500000,5]];
+const SPECIAL={markt:['Marktplatz-Bahnhof','🎄'],hbf:['Hauptbahnhof','🏛️'],stadion:['Stadionbahnhof','⚽'],messe:['Messebahnhof','🏢'],wiesn:['Festwiesen-Bahnhof','🎡'],uni:['Uni-Bahnhof','🎓'],olymp:['Olympia-Bahnhof','🏟️'],klinik:['Klinik-Bahnhof','🏥'],air:['Flughafenbahnhof','✈️']};
+const EQUIP=[['rolltreppe','Rolltreppen','↗️',120000,{cap:.25,sat:2}],['aufzug','Aufzüge','🛗',150000,{sat:3,cap:.1}],['barriere','Barrierefreier Zugang','♿',90000,{sat:3,gen:.03}],['bank','Sitzbänke','🪑',8000,{sat:1}],['wc','Toiletten','🚻',40000,{sat:3}],['automat','Ticketautomaten','🎫',30000,{rev:.05}],['laden','Geschäfte','🛍️',180000,{income:400}],['baecker','Bäckerei','🥨',60000,{income:250,sat:2}],['getraenk','Getränkeautomaten','🥤',12000,{income:80}],['licht','Beleuchtung','💡',20000,{sat:1}],['uhr','Uhren','🕐',6000,{sat:1}],['anzeige','Fahrgastanzeigen','📺',50000,{sat:3}],['laut','Lautsprecher','📢',20000,{sat:1}],['wlan','WLAN','📶',30000,{sat:2,gen:.02}],['kamera','Kameras','📹',40000,{sat:2}],['muell','Mülleimer','🗑️',4000,{sat:1}],['klima','Klimaanlage','❄️',120000,{sat:2,heat:1}],['heizung','Heizung','🔥',80000,{sat:2,cold:1}],['bahnsteig','Extra-Bahnsteig','🛤️',400000,{cap:.4,trains:1}],['halle','Große Bahnhofshalle','🏟️',900000,{cap:.5,sat:5,gen:.1}]];
+/* Strom */
+const PWR=[['kohle','Kohlekraftwerk','🏭',2500000,40,6000,'Viel Strom, aber schmutzig'],['gas','Gaskraftwerk','🔥',1800000,25,4500,'Mittel'],['wind','Windkraftanlage','🌬️',900000,8,600,'Sauber, kein Brennstoff'],['solar','Solaranlage','☀️',700000,6,300,'Sauber – nur tagsüber voll'],['wasser','Wasserkraftwerk','💧',3000000,30,2500,'Sauber und stark'],['speicher','Stromspeicher','🔋',800000,0,400,'Verhindert Stromausfälle'],['notstrom','Notstromanlage','🆘',500000,0,300,'Züge fahren bei Ausfall weiter'],['umspann','Umspannwerk','🔌',600000,0,500,'+10 % mehr nutzbarer Strom'],['zaehler','Stromzähler','📟',50000,0,0,'Zeigt den Verbrauch genau an']];
+const CONTRACTS=[['Kein Vertrag',0,0],['Ökostrom klein',10,1800],['Stadtwerke Standard',25,4000],['Großkunde',60,8500]];
+/* Personal */
+const STAFF=[['fahrer','Lokführer','🧑‍✈️',220,'Jeder Zug braucht einen (außer automatische)'],['tech','Techniker','🧑‍🔧',260,'Züge gehen langsamer kaputt'],['elek','Elektriker','⚡',260,'Weniger Stromausfälle, sparsamer'],['reinig','Reinigungskräfte','🧹',160,'Züge und Bahnhöfe bleiben sauber'],['sicher','Sicherheitsleute','🛡️',200,'Fahrgäste fühlen sich sicher'],['kontr','Fahrkartenkontrolleure','🎫',190,'Weniger Schwarzfahrer = mehr Geld'],['werk','Werkstattmitarbeiter','🔧',240,'Werkstatt-Arbeiten günstiger'],['bau','Bauarbeiter','👷',230,'Tunnel und Bahnhöfe billiger'],['leit','Verkehrsleiter','🚦',300,'Weniger Verspätungen'],['bpers','Bahnhofspersonal','🧑‍💼',180,'Zufriedenere Fahrgäste'],['kunde','Kundenservice','☎️',170,'Zufriedenere Fahrgäste'],['mgr','Manager','👔',500,'Mehr Einnahmen überall']];
+/* Tickets */
+const TICKETS=[['einzel','Einzelfahrschein','🎟️',1,0,true],['tag','Tageskarte','📅',.85,.05],['woche','Wochenkarte','🗓️',.8,.06],['monat','Monatskarte','📆',.7,.1],['jahr','Jahreskarte','🎫',.6,.12],['schueler','Schülerkarte','🎒',.5,.08],['gruppe','Gruppenkarte','👨‍👩‍👧‍👦',.8,.03],['familie','Familienkarte','👪',.75,.04],['tourist','Touristenticket','📸',1.1,.06]];
+/* Level & Erfolge */
+const LVXP=[0,0,400,1200,3000,6500,12000,20000,32000,50000,75000,105000,145000,195000,260000,340000,440000,560000,700000,860000,1050000];
+const ACH=[['first_seg','Erster Tunnel gegraben','⛏️',s=>s.stat.segs>=1],['first_st','Erster Bahnhof eröffnet','🚉',s=>s.stat.stations>=1],['first_tr','Erster Zug gekauft','🚇',s=>s.stat.trains>=1],['first_line','Erste Linie eröffnet','🗺️',s=>s.stat.linesOpen>=1],['pax1k','1.000 Fahrgäste','🧍',s=>s.pax>=1000],['pax100k','100.000 Fahrgäste','👥',s=>s.pax>=100000],['pax1m','1 Million Fahrgäste','🌟',s=>s.pax>=1e6],['st10','10 Bahnhöfe','🏙️',s=>s.stat.stations>=10],['st50','50 Bahnhöfe','🌆',s=>s.stat.stations>=50],['earn100k','100.000 € verdient','💶',s=>s.earned>=100000],['earn10m','10 Mio. € verdient','💰',s=>s.earned>=1e7],['depot','Erstes Depot gebaut','🏚️',s=>s.depots>=1],['leit','Eigene Leitstelle eröffnet','🚦',s=>s.leit],['allmuc','Alle 8 Münchner Linien eröffnet','🥨',s=>s.stat.mucLines>=8],['wiesn','Oktoberfest-Profi (5.000 Wiesn-Gäste)','🎡',s=>(s.ev.wiesn||0)>=5000],['fan','Stadionverkehr gemeistert (3.000 Fans)','⚽',s=>(s.ev.fussball||0)>=3000],['city2','Zweite Stadt eröffnet','🌍',s=>s.stat.cities>=2],['air','Flughafen angebunden','✈️',s=>s.cities.muc&&s.cities.muc.air],['staff50','50 Mitarbeiter','👷',s=>s.stat.staff>=50],['tr20','20 Züge im Einsatz','🚆',s=>s.stat.trains>=20],['big','Größtes U-Bahn-Netz (150 Bahnhöfe)','🏆',s=>s.stat.stations>=150]];
+const MISSIONS=[['Grabe deinen ersten Tunnel: Öffne unter 🗺️ Netz die U3 oder U6 und baue das erste Teilstück.',s=>s.stat.segs>=1,100000],['Kaufe im 🚆 Zug-Shop deine erste U-Bahn.',s=>s.stat.trains>=1,50000],['Setze den Zug auf eine Linie (Zug antippen → Linie wählen).',s=>s.stat.assigned>=1,50000],['Verlängere die Linie auf mindestens 4 Bahnhöfe.',s=>s.stat.stations>=4,150000],['Stelle unter 👷 Personal einen Techniker ein.',s=>(s.staff.tech||{n:0}).n>=1,50000],['Baue unter 🔧 Werkstatt ein Depot.',s=>s.depots>=1,200000],['Baue unter ⚡ Strom dein erstes eigenes Kraftwerk.',s=>PWR.some(p=>p[4]>0&&(s.power[p[0]]||0)>0),150000],['Baue einen Bahnhof aus (z. B. Rolltreppen).',s=>s.stat.equip>=1,100000],['Transportiere 5.000 Fahrgäste.',s=>s.pax>=5000,300000],['Eröffne eine zweite Linie.',s=>s.stat.linesOpen>=2,400000],['Eröffne die Leitstelle (🚦).',s=>s.leit,300000],['Habe 10 Züge gleichzeitig im Einsatz.',s=>s.stat.trains>=10,800000],['Transportiere 100.000 Fahrgäste.',s=>s.pax>=100000,1500000],['Eröffne alle 8 Münchner Linien.',s=>s.stat.mucLines>=8,5000000],['Bau die Flughafen-Anbindung.',s=>s.cities.muc&&s.cities.muc.air,5000000]];
+const WEATHER={sonne:['☀️','Sonnig',1,1],wolken:['⛅','Bewölkt',1,1],regen:['🌧️','Regen',1.15,.97],schnee:['❄️','Schnee',1.25,.85],gewitter:['⛈️','Gewitter',1.1,.9],hitze:['🥵','Hitze',.9,1],nebel:['🌫️','Nebel',1.05,.92]};
+const SEASONS=['Winter','Winter','Frühling','Frühling','Frühling','Sommer','Sommer','Sommer','Herbst','Herbst','Herbst','Winter'];
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const DIFF={leicht:['😊 Leicht',6e6,.7,1.3],normal:['🙂 Normal',3e6,1,1],schwer:['😎 Schwer',1.5e6,1.35,.85]};
+/* ======================= STADTNETZE ======================= */
+const U=46;const CITY={};
+function hashS(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function rngOf(s){s=(s>>>0)||1;return()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};}
+const skey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+function tagOf(n){const l=n.toLowerCase();if(/stadion|stade|arena|olymp|yankee|wembley/.test(l))return 'stadion';if(/messe|festhalle/.test(l))return 'messe';if(/flughafen|airport|heathrow|jfk/.test(l))return 'air';if(/hauptbahnhof|gare du nord|grand central|king’s cross|penn station|dom\/hbf/.test(l))return 'hbf';if(/uni/.test(l))return 'uni';return '';}
+function buildCity(id){if(CITY[id])return CITY[id];const c=CITIES.find(x=>x.id===id);const C={id,n:c.n,st:{},lines:[],segs:{}};
+  if(c.muc){for(const row of MUC_ST.split('\n')){const [n,x,y,w,sp]=row.split('|');C.st[n]={n,x:+x,y:+y,w:+w,sp:sp||''};}C.st['Flughafen München']={n:'Flughafen München',x:10.5,y:-28,w:7,sp:'air',air:1};
+    for(const [lid,col,c2,st] of MUC_LINES)C.lines.push({id:lid,c:col,c2,st:st.slice(),lv:MUC_LV[lid]});}
+  else{const R=rngOf(hashS(id));const names=c.names.slice();const pts=[];const L=c.lines;const pool=[];
+    for(let i=0;i<L;i++){const a=i*Math.PI/L+R()*.3;const off=[(R()-.5)*2.4,(R()-.5)*2.4];const len=6+R()*6;const n=Math.round(len*2/1.7);const st=[];
+      for(let k=0;k<=n;k++){const t=-len+k*(2*len/n);const bend=Math.sin(t*.35+i)*1.2;let x=off[0]+Math.cos(a)*t-Math.sin(a)*bend,y=off[1]+Math.sin(a)*t+Math.cos(a)*bend;
+        let ex=pool.find(p=>Math.hypot(p.x-x,p.y-y)<1.1);if(!ex){ex={x,y,lines:0};pool.push(ex);}ex.lines++;if(!st.includes(ex))st.push(ex);}
+      C.lines.push({id:c.pre+(i+1),c:LCOL[i%LCOL.length],c2:'',st,lv:1+Math.floor(i/2)*2});}
+    pool.sort((a,b)=>(b.lines-a.lines)||(Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y)));const gen=['Nordpark','Südring','Am Markt','Rathausplatz','Bergstraße','Seeufer','Lindenallee','Westend','Ostpark','Gartenstadt','Mühlweg','Kirchplatz','Schlossgarten','Brunnenstraße','Hafenstraße','Industriepark','Waldfriedhof','Sonnenhof','Neustadt','Altstadt','Feldweg','Wiesengrund','Kastanienallee','Talblick','Bahnhofsplatz','Turmstraße','Schulzentrum','Sportpark','Eichendorffplatz','Rosengarten','Hochhausviertel','Ringstraße','Uferweg','Hügelplatz','Musikviertel','Fischmarkt','Kaiserplatz','Blumenau','Am Kanal','Neue Mitte'];
+    pool.forEach((p,i)=>{let n=i<names.length?names[i]:gen[(i-names.length)%gen.length]+(i-names.length>=gen.length?' '+Math.floor((i-names.length)/gen.length+1):'');while(C.st[n])n+=' II';p.n=n;C.st[n]={n,x:p.x,y:p.y,w:Math.max(2,Math.min(9,(p.lines>1?4:2)+(i<6?4:i<names.length?1:0))),sp:tagOf(n)};});
+    for(const l of C.lines)l.st=l.st.map(p=>p.n);}
+  for(const l of C.lines)for(let i=0;i<l.st.length-1;i++){const a=l.st[i],b=l.st[i+1];const k=skey(a,b);if(!C.segs[k]){const A=C.st[a],B=C.st[b];C.segs[k]={a,b,len:Math.hypot(A.x-B.x,A.y-B.y)};}}
+  if(c.muc){const k=skey('Garching-Forschungszentrum','Flughafen München');const A=C.st['Garching-Forschungszentrum'],B=C.st['Flughafen München'];C.segs[k]={a:A.n,b:B.n,len:Math.hypot(A.x-B.x,A.y-B.y),air:1};}
+  CITY[id]=C;return C;}
+function lineSt(C,cs,l){if(C.id==='muc'&&l.id==='U6'&&cs.air)return ['Flughafen München',...l.st];return l.st;}
+/* ======================= ZUSTAND ======================= */
+let S=null,SLOT=0;const CACHE={};
+function newCityState(){return{built:{},stn:{},trains:[],wait:{},lcol:{},lname:{},air:0,pax:0,rev:0,lrev:{}};}
+function newGame(co){const d=DIFF[co.diff];const t={};for(const [k,n,e,f,dm,def] of TICKETS)t[k]={on:!!def,pr:k==='einzel'?3.5:+(3.5*f*({tag:3,woche:12,monat:40,jahr:400,schueler:25,gruppe:6,familie:7,tourist:4}[k]||1)).toFixed(2)};
+  const staff={};for(const [k] of STAFF)staff[k]={n:k==='fahrer'?2:0,lv:1};
+  return{v:1,co,money:d[1],day:0,min:6*60,speed:1,cities:{muc:newCityState()},cur:'muc',pax:0,earned:0,xp:0,lvl:1,staff,power:{},contract:1,spar:false,tickets:t,depots:0,werk:0,parts:0,leit:false,weather:'sonne',temp:12,ev:{},events:[],achDone:{},mis:0,hist:[],dayInc:0,dayExp:0,dayPax:0,settings:{say:true},tid:1,last:Date.now(),outage:0};}
+const T=()=>S.day*1440+S.min;
+const staffEff=k=>{const s=S.staff[k];return s?s.n*(0.6+s.lv*.4):0;};
+function totalPower(s){s=s||S;let mw=0;for(const p of PWR)mw+=(s.power[p[0]]||0)*p[4]*(p[0]==='solar'&&(s.min<6*60||s.min>20*60)?.15:1);mw+=CONTRACTS[s.contract][1];return mw*(1+.1*(s.power.umspann||0));}
+function cityRuns(id){const C=buildCity(id),cs=S.cities[id];const runs={};const served=new Set();const lineAt={};
+  for(const l of C.lines){const st=lineSt(C,cs,l);let best=null,cur=null;for(let i=0;i<st.length-1;i++){if(cs.built[skey(st[i],st[i+1])]){if(!cur)cur=[i,i+1];else cur[1]=i+1;if(!best||cur[1]-cur[0]>best[1]-best[0])best=cur.slice();}else cur=null;}
+    runs[l.id]=best?st.slice(best[0],best[1]+1):[];if(best)for(const n of runs[l.id]){served.add(n);(lineAt[n]=lineAt[n]||[]).push(l.id);}}
+  CACHE[id]={runs,served,lineAt};return CACHE[id];}
+function invalidate(){for(const k in CACHE)delete CACHE[k];}
+function runsOf(id){return CACHE[id]||cityRuns(id);}
+function stOpen(cs,n){return !!cs.stn[n];}
+function stCap(C,cs,n){const s=C.st[n],o=cs.stn[n];if(!o)return 0;let cap=250+s.w*60;cap*=STYPES[o.t||0][2];let e=0;for(const q of EQUIP)if(o.eq&&o.eq[q[0]]&&q[4].cap)e+=q[4].cap;return Math.round(cap*(1+e));}
+function eqSum(o,key){let e=0;if(!o||!o.eq)return 0;for(const q of EQUIP)if(o.eq[q[0]]&&q[4][key])e+=q[4][key];return e;}
+/* ======================= KOSTEN ======================= */
+const costMul=()=>DIFF[S.co.diff][2]*(1-Math.min(.3,staffEff('bau')*.03));
+function stOpenCost(s){return Math.round((80000+s.w*15000)*costMul());}
+function segCost(C,cs,k){const g=C.segs[k];let c=g.len*0.5*300000*costMul();for(const n of [g.a,g.b])if(!cs.stn[n])c+=stOpenCost(C.st[n]);return Math.round(c/1000)*1000;}
+function lineUnlocked(l){return S.lvl>=(l.lv||1);}
+function buildSeg(id,k,silent){const C=buildCity(id),cs=S.cities[id];if(cs.built[k])return false;const c=segCost(C,cs,k);if(S.money<c){toast('💶 Nicht genug Geld!');return false;}
+  S.money-=c;S.dayExp+=c;cs.built[k]=1;const g=C.segs[k];const neu=[];for(const n of [g.a,g.b])if(!cs.stn[n]){cs.stn[n]={t:0,eq:{}};cs.wait[n]=0;neu.push(n);}invalidate();tone(200,.2,0,'sawtooth',.06);tone(400,.1,.2);
+  if(!silent)toast(`⛏️ Tunnel ${esc(g.a)} – ${esc(g.b)} fertig!${neu.length?' 🚉 Neu eröffnet: '+neu.map(esc).join(', '):''}`);checkAll();return true;}
+/* ======================= SIMULATION ======================= */
+function timeMul(){const h=S.min/60;const wd=S.day%7;let m=h<5?.15:h<7?.6:h<9?1.9:h<16?1:h<19?1.8:h<22?.8:.35;if(wd>=5)m*=h>=7&&h<=19?.75:1;if(Math.floor((S.day%360)/30)===7)m*=.8;return m;}
+function eventMul(cityId,n,sp){let m=1;for(const e of S.events){if(e.city!==cityId)continue;if(e.st.includes(n)&&S.min>=e.h0&&S.min<=e.h1)m=Math.max(m,e.mul);}return m;}
+function ticketInfo(){let share=0.4,rev=0.4*S.tickets.einzel.pr,dem=1;for(const [k,n,e,f,dm] of TICKETS){if(k==='einzel')continue;const t=S.tickets[k];if(!t.on)continue;share+=.075;rev+=.075*3.5*f*(t.pr/defPrice(k));dem+=dm*Math.max(.3,Math.min(1.4,2-(t.pr/defPrice(k))));}
+  const avg=rev/share;const pe=S.tickets.einzel.pr/3.5;dem*=Math.max(.35,Math.min(1.5,1.6-pe*.6));const evasion=Math.max(.02,.14-staffEff('kontr')*.012);return{avg:avg*(1-evasion)*(1+Math.min(.2,staffEff('mgr')*.02)),dem,evasion};}
+function defPrice(k){const f=TICKETS.find(t=>t[0]===k)[3];return k==='einzel'?3.5:+(3.5*f*({tag:3,woche:12,monat:40,jahr:400,schueler:25,gruppe:6,familie:7,tourist:4}[k]||1)).toFixed(2);}
+let SIM={sat:60,demand:0,cap:0,short:false,punct:100,tinfo:{avg:3,dem:1}};
+function step(gm){if(!S)return;let left=gm;while(left>0){const d=Math.min(1,left);left-=d;tick(d);}}
+function tick(dm){const prevDay=S.day;S.min+=dm;if(S.min>=1440){S.min-=1440;S.day++;newDay();}
+  if(Math.floor(S.min/60)!==Math.floor((S.min-dm)/60))hourly();
+  const W=WEATHER[S.weather];const tm=timeMul();const ti=SIM.tinfo;const dif=DIFF[S.co.diff][3];const satMul=.6+SIM.sat/100*.7;
+  let demand=0,trainsMoving=0,delayed=0,totalTr=0;const drivers=S.staff.fahrer.n;let needDrv=0;
+  for(const [cid,cs] of Object.entries(S.cities)){const C=buildCity(cid);const R=runsOf(cid);
+    for(const n of Object.keys(cs.stn)){const o=cs.stn[n],s=C.st[n];demand+=.05+eqSum(o,'sat')*.004;if(!R.served.has(n)){cs.wait[n]=Math.min(cs.wait[n]||0,20);continue;}
+      const g=s.w*1.2*tm*W[2]*eventMul(cid,n,s.sp)*satMul*ti.dem*STYPES[o.t||0][2]*(1+eqSum(o,'gen'))*dif;cs.wait[n]=Math.min(stCap(C,cs,n),(cs.wait[n]||0)+g*dm);}
+    for(const t of cs.trains){totalTr++;const d=TT[t.ty];if(!d.bonus||!d.bonus.auto){needDrv++;t.nodrv=needDrv>drivers;}else t.nodrv=false;
+      const run=t.line?R.runs[t.line]:null;if(!run||run.length<2||t.nodrv||t.inDepot){t.state=t.nodrv?'nodrv':'depot';continue;}
+      if(t.i==null||t.i>=run.length||t.run!==run.join()){t.i=0;t.p=0;t.dir=1;t.dw=1;t.run=run.join();t.pax=0;}
+      if(t.brk>0){t.brk-=dm;t.state='stoer';delayed++;if(t.brk<=0)t.delay=(t.delay||0)+1;continue;}
+      if(S.outage>0&&!(S.power.notstrom>0)){t.state='strom';delayed++;continue;}
+      if(t.dw>0){t.dw-=dm;t.state='halt';if(t.dw<=0){if(t.i+t.dir<0||t.i+t.dir>=run.length)t.dir*=-1;}continue;}
+      t.state='faehrt';trainsMoving++;demand+=d.mw*(t.up&&t.up.licht?.9:1)*(S.spar?.85:1);
+      const a=C.st[run[t.i]],b=C.st[run[t.i+t.dir]];const km=Math.hypot(a.x-b.x,a.y-b.y)*.5;let v=d.v*W[3]*(t.cond<40?.8:1)*(SIM.short?.6:1)*(S.spar?.95:1);
+      const mins=km/v*60+.35/d.acc;t.p+=dm/mins;
+      if(t.p>=1){t.p=0;t.i+=t.dir;arrive(cid,C,cs,t,run);}
+      if(Math.random()<dm/60*(1-d.rel)*.35*(t.cond<50?2.5:1)*Math.max(.3,1-staffEff('tech')*.05)*(S.partsT>T()?.6:1)*(S.weather==='gewitter'?1.6:1)){t.brk=15+Math.random()*25;if(cid===S.cur)toast(`⚠️ Störung: ${esc(t.name)} steht – Techniker sind unterwegs.`);}}}
+  SIM.demand=demand;SIM.cap=totalPower();SIM.short=demand>SIM.cap+.01;SIM.moving=trainsMoving;SIM.punct=totalTr?Math.round(100-delayed/totalTr*100):100;SIM.needDrv=needDrv;
+  if(S.outage>0)S.outage-=dm;else if(SIM.short&&Math.random()<dm/60*.25*Math.max(.2,1-staffEff('elek')*.08)*(S.power.speicher?.3:1)){S.outage=20+Math.random()*30;toast('⚡❌ Stromausfall! Baue mehr Kraftwerke, Stromspeicher oder eine Notstromanlage.');tone(90,.6,0,'sawtooth',.12);}}
+function arrive(cid,C,cs,t,run){const n=run[t.i];const d=TT[t.ty];const s=C.st[n];const term=t.i===0||t.i===run.length-1;
+  let off=term?t.pax:Math.round(t.pax*Math.min(.7,.18+s.w/30));if(off>0){let fare=SIM.tinfo.avg*(1+(d.bonus&&d.bonus.fare||0));if(d.bonus&&d.bonus.night&&(S.min<5*60||S.min>21*60))fare*=2;if(d.bonus&&d.bonus.air&&s.sp==='air')fare*=1.5;if(s.sp==='air')fare*=1.6;
+    const rv=Math.round(off*fare);t.pax-=off;S.money+=rv;S.earned+=rv;S.dayInc+=rv;S.pax+=off;S.dayPax+=off;cs.pax+=off;cs.rev+=rv;cs.lrev[t.line]=(cs.lrev[t.line]||0)+rv;t.earn=(t.earn||0)+rv;
+    for(const e of S.events)if(e.city===cid&&e.st.includes(n)&&S.min>=e.h0&&S.min<=e.h1)S.ev[e.k]=(S.ev[e.k]||0)+off;
+    if(cid===S.cur&&rv>=100&&flies.length<12)flyAt(s,'+'+fmtN(rv)+' €');}
+  const capT=Math.round(d.cap*(t.up&&t.up.wagen?1.25:1));const take=Math.min(capT-t.pax,Math.floor(cs.wait[n]||0));if(take>0){t.pax+=take;cs.wait[n]-=take;}
+  t.dw=.6+(take+off)/900;}
+function hourly(){S.events=S.events.filter(e=>e.day>=S.day);const h=Math.floor(S.min/60);for(const e of S.events)if(e.day===S.day&&Math.floor(e.h0/60)===h&&e.city===S.cur)toast(`${e.e} ${esc(e.txt)} – jetzt geht’s los!`);}
+function newDay(){let exp=0;for(const cs of Object.values(S.cities)){for(const t of cs.trains){const d=TT[t.ty];exp+=d.run*(t.inDepot?.3:1);t.age=(t.age||0)+1;t.cond=Math.max(0,t.cond-(1.1-Math.min(.6,staffEff('tech')*.05))*(t.age>365?1.4:1));t.clean=Math.max(0,(t.clean??100)-(5-Math.min(4,staffEff('reinig')*.4)));}
+    for(const o of Object.values(cs.stn)){exp+=400+(o.t||0)*900;let inc=0;for(const q of EQUIP)if(o.eq&&o.eq[q[0]]&&q[4].income)inc+=q[4].income;S.money+=inc*2;S.dayInc+=inc*2;}}
+  for(const [k,n,e,sal] of STAFF)exp+=S.staff[k].n*sal*(1+(S.staff[k].lv-1)*.15);
+  for(const p of PWR)exp+=(S.power[p[0]]||0)*p[5];exp+=CONTRACTS[S.contract][2];exp+=S.depots*1500+S.werk*2500+(S.leit?3000:0);
+  exp=Math.round(exp);S.money-=exp;S.dayExp+=exp;
+  S.hist.push({i:S.dayInc,e:S.dayExp,p:S.dayPax});if(S.hist.length>60)S.hist.shift();S.lastDay={i:S.dayInc,e:S.dayExp,p:S.dayPax};S.dayInc=0;S.dayExp=0;S.dayPax=0;
+  rollWeather();planEvents();checkAll();if(S.money<0&&S.day%3===0)toast('⚠️ Du hast Schulden! Erhöhe die Preise, setze mehr Züge ein oder entlasse Personal.');save();}
+function rollWeather(){const m=Math.floor((S.day%360)/30);const se=SEASONS[m];const r=Math.random();const T0={Winter:[0,-2],Frühling:[12,4],Sommer:[25,6],Herbst:[11,4]}[se];S.temp=Math.round(T0[0]+(Math.random()-.5)*2*T0[1]);
+  const P={Winter:[['sonne',.2],['wolken',.3],['schnee',.3],['nebel',.2]],Frühling:[['sonne',.35],['wolken',.3],['regen',.3],['gewitter',.05]],Sommer:[['sonne',.45],['hitze',.2],['gewitter',.15],['wolken',.1],['regen',.1]],Herbst:[['wolken',.3],['regen',.35],['nebel',.2],['sonne',.15]]}[se];
+  let a=0;for(const [k,p] of P){a+=p;if(r<a){S.weather=k;break;}}if(S.weather==='hitze')S.temp=Math.max(S.temp,31);}
+function planEvents(){const doy=S.day%360;for(const [cid,cs] of Object.entries(S.cities)){const C=buildCity(cid);const has=n=>cs.stn[n];const tagged=sp=>Object.values(C.st).filter(s=>s.sp===sp&&has(s.n)).map(s=>s.n);const add=(k,e,txt,st,mul,h0,h1)=>{if(st.length)S.events.push({k,e,txt,st,mul,h0:h0*60,h1:h1*60,day:S.day,city:cid});};
+    if(cid==='muc'){if(doy>=263&&doy<=278)add('wiesn','🎡','Oktoberfest auf der Theresienwiese',['Theresienwiese','Goetheplatz','Schwanthalerhöhe'].filter(has),5,10,23);if(doy>=330&&doy<=358)add('markt','🎄','Weihnachtsmarkt am Marienplatz',['Marienplatz','Odeonsplatz','Karlsplatz (Stachus)'].filter(has),2.5,13,21);}
+    else if(doy>=330&&doy<=358)add('markt','🎄','Weihnachtsmarkt',tagged('hbf').slice(0,2),2,13,21);
+    const R=Math.random;if(R()<.22)add('fussball','⚽','Fußballspiel im Stadion',tagged('stadion').concat(cid==='muc'&&has('Kieferngarten')?['Kieferngarten']:[]),7,14,20);
+    if(R()<.12)add('messe','🏢','Große Messe',tagged('messe'),4,8,18);if(R()<.12)add('konzert','🎸','Konzert im Olympiapark',tagged('olymp').concat(tagged('stadion')).slice(0,2),5,17,23);
+    if(R()<.08){const big=Object.values(C.st).filter(s=>has(s.n)&&s.w>=6);if(big.length){const b=big[Math.floor(R()*big.length)];add('gross','🎉','Großveranstaltung an '+b.n,[b.n],4,10,22);}}}
+  const today=S.events.filter(e=>e.day===S.day&&e.city===S.cur);if(today.length)toast('📅 Heute: '+today.map(e=>e.e+' '+esc(e.txt)).join(' · '));}
+function levelFor(xp){let l=1;while(l<LVXP.length-1&&xp>=LVXP[l+1])l++;return l;}
+function stats(){const st={segs:0,stations:0,trains:0,assigned:0,linesOpen:0,mucLines:0,cities:0,equip:0,staff:0};for(const [cid,cs] of Object.entries(S.cities)){st.cities++;st.segs+=Object.keys(cs.built).length;st.stations+=Object.keys(cs.stn).length;st.trains+=cs.trains.length;st.assigned+=cs.trains.filter(t=>t.line).length;const R=runsOf(cid);const lo=Object.values(R.runs).filter(r=>r.length>=2).length;st.linesOpen+=lo;if(cid==='muc')st.mucLines=lo;for(const o of Object.values(cs.stn))st.equip+=Object.keys(o.eq||{}).length+(o.t||0);}
+  for(const k in S.staff)st.staff+=S.staff[k].n;return st;}
+function checkAll(){if(!S)return;S.stat=stats();const before=S.lvl;S.xp=Math.floor(S.pax/100)+Object.keys(S.achDone).length*600+S.mis*400;S.lvl=levelFor(S.xp);
+  for(const [k,n,e,f] of ACH)if(!S.achDone[k]&&f(S)){S.achDone[k]=S.day+1;toast(`🏆 Erfolg: ${e} ${n}!`);sWin();}
+  while(S.mis<MISSIONS.length&&MISSIONS[S.mis][1](S)){const r=MISSIONS[S.mis][2];S.money+=r;toast(`✅ Aufgabe geschafft! +${fmtE(r)}`);S.mis++;confetti();}
+  if(S.lvl>before){const nw=[];for(const id of Object.keys(TT))if(TT[id].lv===S.lvl)nw.push(TT[id].e+' '+TT[id].n);const C=buildCity(S.cur);for(const l of C.lines)if(l.lv===S.lvl)nw.push('🗺️ Linie '+l.id);for(const c of CITIES)if(c.lv===S.lvl)nw.push(c.e+' Stadt '+c.n);if(S.lvl===8)nw.push('✈️ Flughafen-Anbindung');
+    sWin();confetti();modal(`<div class="big">⭐</div><h2 style="text-align:center">Level ${S.lvl}!</h2>${nw.length?`<p style="text-align:center">Neu freigeschaltet:<br><b>${nw.join('<br>')}</b></p>`:'<p style="text-align:center">Weiter so!</p>'}<div class="row"><button class="primary" data-v="ok">Super! 🎉</button></div>`);}
+  updMission();}
+/* ======================= SPEICHERN ======================= */
+const SLOTS=3;
+function slotKey(i){return 'ubm-slot-'+i;}
+function save(manual){if(!S)return;S.last=Date.now();try{KIT.set(slotKey(SLOT),S);if(manual)toast('💾 Gespeichert!');}catch(e){toast('⚠️ Speichern fehlgeschlagen: '+e.message);}}
+setInterval(()=>{if(S)save();},20000);addEventListener('visibilitychange',()=>{if(document.hidden&&S)save();});addEventListener('pagehide',()=>{if(S)save();});
+function loadSlot(i){const o=KIT.get(slotKey(i),null);if(!o)return null;for(const k of Object.keys(newGame({name:'',color:'#000',logo:'',diff:'normal'})))if(o[k]===undefined)o[k]=newGame({name:'',color:'#000',logo:'',diff:o.co.diff})[k];for(const cs of Object.values(o.cities))for(const k of Object.keys(newCityState()))if(cs[k]===undefined)cs[k]=newCityState()[k];return o;}
+/* ======================= KARTE ======================= */
+const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,camX=0,camY=0,zoom=1,raf=0,last=0;const flies=[];const drops=[];
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;}addEventListener('resize',resize);
+const w2s=(x,y)=>[(x*U-camX)*zoom+VW/2,(y*U-camY)*zoom+VH/2];const s2w=(sx,sy)=>[((sx-VW/2)/zoom+camX)/U,((sy-VH/2)/zoom+camY)/U];
+function flyAt(s,t){if(flies.length<40)flies.push({x:s.x,y:s.y,t,l:1.4});}
+function segLines(C,cs,k){const out=[];for(const l of C.lines){const st=lineSt(C,cs,l);for(let i=0;i<st.length-1;i++)if(skey(st[i],st[i+1])===k){out.push(l);break;}}return out;}
+function lcol(C,cs,l){return cs.lcol[l.id]||l.c;}
+function draw(dt){const c=ctx;const C=buildCity(S.cur),cs=S.cities[S.cur];const R=runsOf(S.cur);
+  c.setTransform(DPR,0,0,DPR,0,0);const h=S.min/60;const night=h<5||h>22?1:h<7?(7-h)/2:h>19?(h-19)/3:0;
+  const bg=S.co.dark===false?'#eef2f6':'#101820';c.fillStyle=bg;c.fillRect(0,0,VW,VH);
+  c.setTransform(DPR*zoom,0,0,DPR*zoom,DPR*(VW/2-camX*zoom),DPR*(VH/2-camY*zoom));
+  c.strokeStyle='#ffffff08';c.lineWidth=1/zoom;const gx0=Math.floor((camX-VW/2/zoom)/U),gx1=Math.ceil((camX+VW/2/zoom)/U),gy0=Math.floor((camY-VH/2/zoom)/U),gy1=Math.ceil((camY+VH/2/zoom)/U);for(let x=gx0;x<=gx1;x++){c.beginPath();c.moveTo(x*U,gy0*U);c.lineTo(x*U,gy1*U);c.stroke();}for(let y=gy0;y<=gy1;y++){c.beginPath();c.moveTo(gx0*U,y*U);c.lineTo(gx1*U,y*U);c.stroke();}
+  if(S.cur==='muc'){c.strokeStyle='#2a6aa040';c.lineWidth=18;c.lineCap='round';c.beginPath();[[3,-28],[3.5,-20],[2.6,-12],[2,-6],[1.8,-2],[2.2,2],[1.2,6],[-1,9],[-1.8,14]].forEach(([x,y],i)=>i?c.lineTo(x*U,y*U):c.moveTo(x*U,y*U));c.stroke();c.fillStyle='#4a9dff60';c.font='italic 900 12px Nunito,sans-serif';c.save();c.translate(2.9*U,-4*U);c.rotate(1.45);c.fillText('Isar',0,0);c.restore();}
+  for(const [k,g] of Object.entries(C.segs)){if(g.air&&!cs.air&&S.lvl<8)continue;const A=C.st[g.a],B=C.st[g.b];const ls=segLines(C,cs,k);const built=cs.built[k];const n=ls.length;const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+    ls.forEach((l,i)=>{const off=(i-(n-1)/2)*(built?7:4);const x1=A.x*U+nx*off,y1=A.y*U+ny*off,x2=B.x*U+nx*off,y2=B.y*U+ny*off;const col=lcol(C,cs,l);
+      if(built){c.setLineDash([]);c.lineWidth=6;c.strokeStyle=col;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();if(l.c2){c.lineWidth=2.5;c.strokeStyle=l.c2;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}}
+      else{const ok=lineUnlocked(l);c.setLineDash([6,6]);c.lineWidth=3;c.strokeStyle=ok?col+'80':'#8a8a8a30';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);}});
+    if(g.air&&!cs.air){const mx=(A.x+B.x)/2*U,my=(A.y+B.y)/2*U;c.font='18px sans-serif';c.textAlign='center';c.fillStyle='#000';c.fillText('🚧',mx,my);}}
+  c.textAlign='center';c.textBaseline='middle';const showAll=zoom>.75;
+  for(const s of Object.values(C.st)){if(s.air&&!cs.air&&S.lvl<8)continue;const open=!!cs.stn[s.n];const ls=(R.lineAt[s.n]||[]);const X=s.x*U,Y=s.y*U;
+    if(open){const r=ls.length>1?10:7;c.fillStyle='#fff';c.strokeStyle='#1b2430';c.lineWidth=3;c.beginPath();c.arc(X,Y,r,0,7);c.fill();c.stroke();const o=cs.stn[s.n];if(o.t){c.fillStyle='#ffd23f';c.beginPath();c.arc(X,Y,3.5,0,7);c.fill();}
+      const wt=Math.floor(cs.wait[s.n]||0);if(wt>20&&zoom>.5){const cap=stCap(C,cs,s.n);c.fillStyle=wt>cap*.9?'#e0453a':'#2f80ed';const lbl=fmtN(wt);c.font='900 9px Nunito,sans-serif';const w=c.measureText(lbl).width+8;c.beginPath();c.roundRect(X+8,Y-18,w,13,6);c.fill();c.fillStyle='#fff';c.fillText(lbl,X+8+w/2,Y-11.5);}}
+    else{c.fillStyle='#5a6575';c.beginPath();c.arc(X,Y,4,0,7);c.fill();}
+    if(showAll||s.w>=6||(open&&zoom>.5)){c.font=`${open?900:700} ${s.w>=8?12:10}px Nunito,sans-serif`;c.lineWidth=3;c.strokeStyle=bg;c.strokeText(s.n,X,Y+(open?18:12));c.fillStyle=open?(S.co.dark===false?'#1b2430':'#fff'):'#7a8595';c.fillText(s.n,X,Y+(open?18:12));
+      const ev=S.events.find(e=>e.city===S.cur&&e.st.includes(s.n)&&S.min>=e.h0&&S.min<=e.h1);if(ev){c.font='16px sans-serif';c.fillStyle='#000';c.fillText(ev.e,X-14,Y-14);}if(s.sp&&SPECIAL[s.sp]&&zoom>.6&&!ev){c.font='12px sans-serif';c.fillStyle='#000';c.fillText(SPECIAL[s.sp][1],X-13,Y-12);}}}
+  for(const t of cs.trains){const run=t.line&&R.runs[t.line];if(!run||t.i==null||!run[t.i]||t.state==='depot'||t.state==='nodrv')continue;const a=C.st[run[t.i]],b=C.st[run[t.i+t.dir]]||a;const p=t.state==='faehrt'?t.p:0;const x=(a.x+(b.x-a.x)*p)*U,y=(a.y+(b.y-a.y)*p)*U;const ang=Math.atan2(b.y-a.y,b.x-a.x);
+    const l=C.lines.find(q=>q.id===t.line);const ls=segLines(C,cs,skey(a.n,b.n));const ii=Math.max(0,ls.indexOf(l));const off=(ii-(ls.length-1)/2)*7;
+    c.save();c.translate(x-Math.sin(ang)*off,y+Math.cos(ang)*off);c.rotate(ang);c.fillStyle=paintOf(t)||'#e8eef6';c.strokeStyle=lcol(C,cs,l);c.lineWidth=2;c.beginPath();c.roundRect(-11,-5,22,10,4);c.fill();c.stroke();c.fillStyle='#bfe8ff';c.fillRect(t.dir>0?5:-9,-3,4,6);c.restore();
+    if(t.state==='stoer'||t.state==='strom'){c.font='14px sans-serif';c.fillText(t.state==='strom'?'⚡':'⚠️',x,y-14);}}
+  for(const f of flies){f.l-=dt;c.globalAlpha=Math.min(1,f.l*2);c.font='900 11px Nunito,sans-serif';c.lineWidth=3;c.strokeStyle='#000a';const yy=f.y*U-12-(1.4-f.l)*20;c.strokeText(f.t,f.x*U,yy);c.fillStyle='#ffd23f';c.fillText(f.t,f.x*U,yy);c.globalAlpha=1;}for(let i=flies.length-1;i>=0;i--)if(flies[i].l<=0)flies.splice(i,1);
+  c.setTransform(DPR,0,0,DPR,0,0);if(night>0){c.fillStyle=`rgba(5,10,40,${night*.35})`;c.fillRect(0,0,VW,VH);}
+  const wk=S.weather;if(wk==='regen'||wk==='gewitter'||wk==='schnee'){while(drops.length<90)drops.push({x:Math.random()*VW,y:Math.random()*VH,v:wk==='schnee'?40+Math.random()*30:500+Math.random()*200});c.strokeStyle=wk==='schnee'?'#ffffffb0':'#9ad0ff60';c.fillStyle='#ffffffc0';c.lineWidth=1.2;for(const d of drops){d.y+=d.v*dt;d.x+=(wk==='schnee'?Math.sin(d.y*.02)*20:-40)*dt;if(d.y>VH){d.y=-10;d.x=Math.random()*VW;}if(wk==='schnee'){c.beginPath();c.arc(d.x,d.y,2,0,7);c.fill();}else{c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x-3,d.y+10);c.stroke();}}
+    if(wk==='gewitter'&&Math.random()<.004){c.fillStyle='#ffffff60';c.fillRect(0,0,VW,VH);}}else drops.length=0;
+  if(wk==='nebel'){c.fillStyle='#c8d0d830';c.fillRect(0,0,VW,VH);}}
+function paintOf(t){if(!t.paint)return null;if(t.paint==='co')return S.co.color;return t.paint;}
+/* ======================= Ansichten: Zug & Bahnhof ======================= */
+let viewAnim=null;
+function trainView(canvas,t){const d=TT[t.ty];const x=canvas.getContext('2d');let off=0;const col=paintOf(t)||'#e8eef6';const C=buildCity(S.cur);const l=C.lines.find(q=>q.id===t.line);const lc=l?lcol(C,S.cities[S.cur],l):'#888';
+  const draw=()=>{const w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;x.fillStyle='#1a1f28';x.fillRect(0,0,w,h);off=(off+(t.state==='faehrt'?14:1))%200;
+    x.fillStyle='#2a3240';x.fillRect(0,h*.15,w,h*.55);for(let i=-1;i<w/200+1;i++){const lx=i*200-off;x.fillStyle='#ffe680';x.beginPath();x.arc(lx+100,h*.22,6,0,7);x.fill();}x.fillStyle='#555';x.fillRect(0,h*.82,w,6);
+    const wag=d.wag+(t.up&&t.up.wagen?1:0);const ww=Math.min(170,(w-40)/wag);for(let i=0;i<wag;i++){const X=20+i*ww,Y=h*.3,H=h*.48;x.fillStyle=col;x.beginPath();x.roundRect(X,Y,ww-6,H,i===0?[22,8,8,8]:8);x.fill();x.fillStyle=lc;x.fillRect(X,Y+H*.72,ww-6,H*.12);x.fillStyle='#bfe8ff';for(let k=0;k<3;k++)x.fillRect(X+10+k*(ww-26)/3,Y+H*.15,(ww-26)/3-8,H*.35);x.fillStyle='#222';x.beginPath();x.arc(X+22,Y+H+4,9,0,7);x.arc(X+ww-28,Y+H+4,9,0,7);x.fill();}
+    x.fillStyle='#fff';x.font='900 30px Nunito,sans-serif';x.fillText((t.line||'—')+'  '+t.name,24,48);viewAnim=requestAnimationFrame(draw);};cancelAnimationFrame(viewAnim);draw();}
+function stationView(canvas,n){const C=buildCity(S.cur),cs=S.cities[S.cur];const s=C.st[n];const o=cs.stn[n]||{};const x=canvas.getContext('2d');const hue=hashS(n)%360;const wall=o.wall||`hsl(${hue},55%,45%)`;let tt=0;
+  const draw=()=>{const w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2;tt+=.016;x.fillStyle=wall;x.fillRect(0,0,w,h*.62);x.fillStyle='#ffffff18';for(let i=0;i<w;i+=40)for(let j=0;j<h*.62;j+=40)if((i+j)/40%2)x.fillRect(i,j,40,40);
+    x.fillStyle='#d8d4cc';x.fillRect(0,h*.62,w,h*.18);x.fillStyle='#ffd23f';x.fillRect(0,h*.62,w,6);x.fillStyle='#2a2a2a';x.fillRect(0,h*.8,w,h*.2);
+    x.fillStyle='#0065ae';x.beginPath();x.roundRect(w*.08,h*.12,w*.84,h*.16,10);x.fill();x.fillStyle='#fff';x.font=`900 ${Math.min(44,w/n.length*1.3)}px Nunito,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,w/2,h*.2);
+    x.fillStyle='#fff';x.beginPath();x.roundRect(w*.1,h*.13,h*.14,h*.14,6);x.fill();x.fillStyle='#0065ae';x.font=`900 ${h*.11}px Nunito,sans-serif`;x.fillText('U',w*.1+h*.07,h*.205);
+    const R=runsOf(S.cur);const ls=R.lineAt[n]||[];const arr=cs.trains.filter(t=>t.line&&ls.includes(t.line)&&t.state!=='depot');x.fillStyle='#111';x.beginPath();x.roundRect(w*.55,h*.33,w*.4,h*.24,8);x.fill();x.font=`800 ${h*.045}px JetBrains Mono,monospace`;x.textAlign='left';
+    const lines=arr.slice(0,3).map(t=>{const run=R.runs[t.line];const ti=run.indexOf(n);const dist=Math.abs(ti-t.i);const ziel=run[t.dir>0?run.length-1:0];return [t.line,ziel,Math.max(0,Math.round(dist*2-(t.p||0)*2))];}).sort((a,b)=>a[2]-b[2]);
+    if(!lines.length){x.fillStyle='#ffd23f';x.fillText('Kein Zugverkehr',w*.57,h*.45);}lines.forEach(([li,z,m],i)=>{const L=C.lines.find(q=>q.id===li);x.fillStyle=lcol(C,cs,L);x.fillRect(w*.57,h*.36+i*h*.065,h*.07,h*.05);x.fillStyle='#fff';x.fillText(li,w*.575,h*.385+i*h*.065);x.fillStyle='#ffd23f';x.fillText(z.slice(0,16),w*.57+h*.09,h*.385+i*h*.065);x.textAlign='right';x.fillText(m?m+' min':'jetzt',w*.94,h*.385+i*h*.065);x.textAlign='left';});
+    const crowd=Math.min(40,Math.floor((cs.wait[n]||0)/30));for(let i=0;i<crowd;i++){const px=(i*97)%w,py=h*.66+(i*37)%(h*.1);x.fillStyle=['#e0453a','#2f80ed','#2fbf71','#ffd23f','#a855f7'][i%5];x.beginPath();x.arc(px,py-12+Math.sin(tt*3+i)*1,7,0,7);x.fill();x.fillRect(px-6,py-6,12,16);}
+    if(o.eq&&o.eq.rolltreppe){x.fillStyle='#888';x.save();x.translate(w*.05,h*.6);x.rotate(-.6);x.fillRect(0,0,h*.3,10);x.restore();}if(o.eq&&o.eq.uhr){x.fillStyle='#fff';x.beginPath();x.arc(w*.45,h*.4,22,0,7);x.fill();x.strokeStyle='#000';x.lineWidth=3;x.beginPath();x.moveTo(w*.45,h*.4);x.lineTo(w*.45+Math.cos(S.min/720*Math.PI*2-Math.PI/2)*12,h*.4+Math.sin(S.min/720*Math.PI*2-Math.PI/2)*12);x.stroke();}
+    viewAnim=requestAnimationFrame(draw);};cancelAnimationFrame(viewAnim);draw();}
+function say(t){if(!S.settings.say||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(_){}}
+/* ======================= SCHLEIFE ======================= */
+const SPEEDS=[0,1,5,20];
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!S)return;const sp=SPEEDS[S.speed];if(sp){SIM.tinfo=ticketInfo();satCalc();step(dt*4*sp);}draw(dt);hudT-=dt;if(hudT<=0){hudT=.5;hud();}}
+let hudT=0;
+function satCalc(){let sat=55;let n=0,eq=0,crowd=0;for(const [cid,cs] of Object.entries(S.cities)){const C=buildCity(cid);for(const [k,o] of Object.entries(cs.stn)){n++;eq+=eqSum(o,'sat');if((cs.wait[k]||0)>stCap(C,cs,k)*.9)crowd++;}}
+  if(n)sat+=Math.min(20,eq/n);sat+=Math.min(10,(staffEff('sicher')+staffEff('bpers')+staffEff('kunde'))*.6);sat+=(SIM.punct-90)*.4;if(n)sat-=crowd/n*25;if(S.outage>0)sat-=15;
+  let tr=0,ts=0;for(const cs of Object.values(S.cities))for(const t of cs.trains){tr++;const d=TT[t.ty];ts+=(t.clean??100)/10-5+(t.up&&t.up.sitze?3:0)+(t.up&&t.up.wlan?2:0)+(d.bonus&&d.bonus.sat||0)+(S.weather==='hitze'&&!(t.up&&t.up.klima)?-8:0);}if(tr)sat+=ts/tr;
+  SIM.sat=Math.max(0,Math.min(100,sat));}
+function hud(){const d=S.day,m=S.min;const mo=Math.floor((d%360)/30);const W=WEATHER[S.weather];const wd=['Mo','Di','Mi','Do','Fr','Sa','So'][d%7];
+  $('#hCo').innerHTML=`<span class="logo" style="background:${S.co.color}">${S.co.logo}</span>${esc(S.co.name)}`;$('#hMoney').textContent=fmtE(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
+  $('#hTime').textContent=`${wd} ${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')} · ${(d%30)+1}. ${MONTHS[mo]} J${Math.floor(d/360)+1}`;$('#hWeather').textContent=`${W[0]} ${S.temp}°`;
+  $('#hCity').textContent=CITIES.find(c=>c.id===S.cur).e+' '+CITIES.find(c=>c.id===S.cur).n;$('#hLv').textContent='⭐ '+S.lvl;[0,1,2,3].forEach(i=>$('#sp'+i).classList.toggle('on',S.speed===i));
+  const ev=S.events.filter(e=>e.city===S.cur&&e.day===S.day&&S.min>=e.h0&&S.min<=e.h1);$('#hEv').innerHTML=ev.map(e=>`<span>${e.e} ${esc(e.txt)}</span>`).join('')+(S.outage>0?'<span class="bad2">⚡ Stromausfall!</span>':'')+(SIM.short&&!(S.outage>0)?'<span class="bad2">⚡ Zu wenig Strom</span>':'')+(SIM.needDrv>S.staff.fahrer.n?'<span class="bad2">🧑‍✈️ Lokführer fehlen</span>':'');
+  if(sheet&&sheetLive[sheet])sheetLive[sheet]();}
+/* ======================= OBERFLÄCHE ======================= */
+let sheet=null,sheetArg=null;const sheetLive={};
+const TABS=[['netz','🗺️','Netz & Linien'],['zuege','🚆','Zug-Shop'],['bhf','🏗️','Bahnhöfe'],['strom','⚡','Strom'],['leit','🚦','Leitstelle'],['werk','🔧','Werkstatt & Depot'],['personal','👷','Personal'],['tickets','🎫','Tickets'],['stats','📊','Statistik'],['erfolge','🏆','Erfolge & Aufgaben'],['staedte','🌍','Städte'],['menu','⚙️','Menü']];
+function toast(t){const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),4500);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+function updMission(){const b=$('#mission');if(!S||S.mis>=MISSIONS.length||S.hideMis){b.classList.add('hidden');return;}b.classList.remove('hidden');b.innerHTML=`<b>📋 Aufgabe ${S.mis+1}/${MISSIONS.length}:</b> ${MISSIONS[S.mis][0]} <small>(+${fmtE(MISSIONS[S.mis][2])})</small>`;}
+$('#mission').onclick=()=>{S.hideMis=true;updMission();toast('📋 Die Aufgaben findest du unter 🏆 Erfolge.');};
+$('#tabs').innerHTML=TABS.map(([k,e,n])=>`<button data-tab="${k}" title="${n}"><span>${e}</span><small>${n.split(' ')[0]}</small></button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tone(500,.04);openSheet(sheet===b.dataset.tab?null:b.dataset.tab);};
+function openSheet(k,arg){cancelAnimationFrame(viewAnim);sheet=k;sheetArg=arg;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===k||(k==='train'&&b.dataset.tab==='zuege')||(k==='station'&&b.dataset.tab==='bhf')));const sh=$('#sheet');if(!k){sh.classList.add('hidden');return;}sh.classList.remove('hidden');renderSheet();}
+function renderSheet(){const k=sheet;const t=TABS.find(x=>x[0]===k);const title=k==='train'?'🚇 Zug':k==='station'?'🚉 Bahnhof':t[1]+' '+t[2];$('#shTitle').innerHTML=title;const f=SHEETS[k];$('#shBody').innerHTML=f?f(sheetArg):'';if(AFTER[k])AFTER[k](sheetArg);}
+$('#shClose').onclick=()=>openSheet(null);
+const AFTER={};const C_=()=>buildCity(S.cur),CS_=()=>S.cities[S.cur];
+const badge=(C,cs,l)=>`<span class="lb" style="background:${lcol(C,cs,l)}${l.c2?`;box-shadow:inset 0 -6px 0 ${l.c2}`:''}">${esc(cs.lname[l.id]||l.id)}</span>`;
+const SHEETS={
+netz(){const C=C_(),cs=CS_(),R=runsOf(S.cur);return `<p class="note">Baue die Linien Stück für Stück. Jedes Teilstück ist ein Tunnel zwischen zwei Bahnhöfen – neue Bahnhöfe werden dabei automatisch eröffnet. Du kannst auch auf eine gestrichelte Linie in der Karte tippen.</p>`+C.lines.map(l=>{const st=lineSt(C,cs,l);const run=R.runs[l.id];const ok=lineUnlocked(l);const nb=st.slice(0,-1).filter((a,i)=>cs.built[skey(a,st[i+1])]).length;const trs=cs.trains.filter(t=>t.line===l.id).length;
+  let btn='';if(!ok)btn=`<div class="note">🔒 Ab Level ${l.lv}</div>`;else if(!run.length){let best=0,bi=0;for(let i=0;i<st.length-1;i++){const v=C.st[st[i]].w+C.st[st[i+1]].w;if(v>best){best=v;bi=i;}}const k=skey(st[bi],st[bi+1]);btn=`<button class="primary small" data-build="${k}">⛏️ Erstes Stück: ${esc(st[bi])} – ${esc(st[bi+1])} · ${fmtE(segCost(C,cs,k))}</button>`;}
+  else{const i0=st.indexOf(run[0]),i1=st.indexOf(run[run.length-1]);const parts=[];if(i0>0){const k=skey(st[i0-1],st[i0]);parts.push(`<button class="small" data-build="${k}">◀ ${esc(st[i0-1])} · ${fmtE(segCost(C,cs,k))}</button>`);}if(i1<st.length-1){const k=skey(st[i1],st[i1+1]);parts.push(`<button class="small" data-build="${k}">${esc(st[i1+1])} ▶ · ${fmtE(segCost(C,cs,k))}</button>`);}btn=parts.length?parts.join(''):'<div class="note good">✅ Komplett gebaut!</div>';}
+  return `<div class="lcard ${ok?'':'lock'}"><div class="lh">${badge(C,cs,l)}<b>${esc(st[0])} ⇄ ${esc(st[st.length-1])}</b><button class="tiny" data-lren="${l.id}">✏️</button></div><div class="note">${nb}/${st.length-1} Teilstücke · ${run.length} Bahnhöfe in Betrieb · 🚇 ${trs} Züge${cs.lrev[l.id]?` · 💶 ${fmtE(cs.lrev[l.id])}`:''}</div><div class="row wrap">${btn}</div></div>`;}).join('')+(S.cur==='muc'?`<div class="lcard"><div class="lh"><span class="lb" style="background:#7a7a7a">✈️</span><b>Erweiterungsprojekt: Flughafen-Anbindung</b></div><div class="note">Verlängert die U6 von Garching-Forschungszentrum bis zum Flughafen München. Fluggäste zahlen mehr!</div><div class="row">${cs.air?'<span class="good">✅ Fertig gebaut</span>':S.lvl<8?'🔒 Ab Level 8':`<button class="primary small" data-air="1" ${cs.built[skey('Garching','Garching-Forschungszentrum')]?'':'disabled'}>🚧 Bauen · ${fmtE(6e6*costMul())}</button>${cs.built[skey('Garching','Garching-Forschungszentrum')]?'':'<div class="note">Zuerst muss die U6 bis Garching-Forschungszentrum fahren.</div>'}`}</div></div>`:'');},
+zuege(){const C=C_(),cs=CS_();const tot=Object.values(S.cities).reduce((a,c)=>a+c.trains.length,0);const cap=3+S.depots*8;
+  return `<div class="note">🏚️ Abstellplätze: ${tot}/${cap} ${tot>=cap?'<span class="bad">– baue unter 🔧 ein Depot für mehr Platz!</span>':''}</div><div class="shop">${Object.entries(TT).map(([k,d])=>{const lk=S.lvl<d.lv;return `<div class="tcard ${lk?'lock':''}"><div class="te">${d.e}</div><b>${d.n}</b><small>${d.d}</small><div class="ts">🚀 ${d.v} km/h · 🚃 ${d.wag} Wagen<br>💺 ${d.seat} Sitze · 🧍 ${fmtN(d.cap)} max.<br>⚡ ${d.mw} MW · 🔧 ${fmtE(d.run)}/Tag<br>Beschl. ${'▮'.repeat(Math.round(d.acc*3))} · Bremse ${'▮'.repeat(Math.round(d.brk*3))}<br>Zuverlässig ${Math.round(d.rel*100)} %</div>${lk?`<div class="note">🔒 Level ${d.lv}</div>`:`<button class="primary small" data-buy="${k}" ${tot>=cap||S.money<d.p?'disabled':''}>${fmtE(d.p)}</button>`}</div>`;}).join('')}</div><h3 style="margin:12px 0 6px">🚇 Deine Züge in ${esc(C.n)}</h3><div class="lst">${trainRows(cs)}</div>`;},
+train(id){const cs=CS_(),C=C_();const t=cs.trains.find(x=>x.id===id);if(!t)return '<p>Zug nicht gefunden.</p>';const d=TT[t.ty];const R=runsOf(S.cur);const openL=C.lines.filter(l=>R.runs[l.id].length>=2);const wd=1-Math.min(.3,staffEff('werk')*.03);const rep=Math.round((100-t.cond)*d.p*.002*wd);
+  return `<canvas id="tview" class="view"></canvas><div class="kv"><span>Typ</span><b>${d.e} ${d.n}</b><span>Linie</span><b>${t.line?badge(C,cs,C.lines.find(l=>l.id===t.line)):'—'} ${stateTxt(t)}</b><span>Geschwindigkeit</span><b>${d.v} km/h</b><span>Wagen</span><b>${d.wag+(t.up&&t.up.wagen?1:0)}</b><span>Sitzplätze / max.</span><b>${d.seat} / ${fmtN(Math.round(d.cap*(t.up&&t.up.wagen?1.25:1)))}</b><span>Gerade an Bord</span><b>${fmtN(t.pax||0)}</b><span>Stromverbrauch</span><b>${d.mw} MW</b><span>Wartungskosten</span><b>${fmtE(d.run)}/Tag</b><span>Beschleunigung / Bremse</span><b>${d.acc} / ${d.brk}</b><span>Alter</span><b>${t.age||0} Tage</b><span>Zustand</span><b class="${t.cond<40?'bad':''}">${Math.round(t.cond)} %</b><span>Sauberkeit</span><b>${Math.round(t.clean??100)} %</b><span>Zuverlässigkeit</span><b>${Math.round(d.rel*100)} %</b><span>Verdient</span><b>${fmtE(t.earn||0)}</b></div>
+  <h3>🗺️ Linie zuweisen</h3><div class="row wrap">${openL.length?openL.map(l=>`<button class="small ${t.line===l.id?'primary':''}" data-assign="${l.id}">${esc(cs.lname[l.id]||l.id)}</button>`).join(''):'<span class="note">Noch keine Linie gebaut (mindestens 2 Bahnhöfe).</span>'}<button class="small" data-assign="">🏚️ Ins Depot</button></div>
+  <h3>🔧 Werkstatt</h3>${S.werk<1?'<p class="note">Baue unter 🔧 eine Werkstatt, um Züge zu reparieren, zu lackieren und zu verbessern.</p>':`<div class="row wrap"><button class="small" data-wa="clean">🧽 Reinigen (${fmtE(5000*wd)})</button><button class="small" data-wa="maint">🛠️ Warten (${fmtE(20000*wd)})</button><button class="small" data-wa="repair" ${t.cond>=99?'disabled':''}>🔧 Reparieren (${fmtE(rep)})</button><button class="small" data-wa="wheel">⚙️ Räder prüfen (${fmtE(8000*wd)})</button></div>
+  <div class="lbl">🎨 Lackieren (${fmtE(25000*wd)})</div><div class="row wrap">${PAINTS.map(([n,c])=>`<button class="chipc ${(t.paint||null)===c?'on':''}" data-paint="${c||''}" style="background:${c==='co'?S.co.color:c||'#e8eef6'}" title="${n}"></button>`).join('')}</div>
+  <div class="lbl">⬆️ Verbessern</div><div class="row wrap">${Object.entries(UPS).map(([k,u])=>`<button class="small" data-up="${k}" ${t.up&&t.up[k]?'disabled':''}>${u.e} ${u.n}${t.up&&t.up[k]?' ✅':` (${fmtE(u.p*wd)})`}</button>`).join('')}</div>`}
+  <div class="row" style="margin-top:10px"><button class="small" data-sell="1">💶 Verkaufen (${fmtE(Math.round(d.p*.5*(t.cond/100*.6+.4)))})</button><button class="small" data-rename="1">✏️ Name</button></div>`;},
+bhf(){const C=C_(),cs=CS_();const list=Object.keys(cs.stn).sort((a,b)=>(cs.wait[b]||0)-(cs.wait[a]||0));if(!list.length)return '<p class="note">Noch keine Bahnhöfe. Baue unter 🗺️ Netz das erste Teilstück einer Linie.</p>';
+  return `<p class="note">Tippe einen Bahnhof an, um ihn auszubauen.</p><div class="lst">${list.map(n=>{const o=cs.stn[n];const cap=stCap(C,cs,n);const w=Math.floor(cs.wait[n]||0);return `<div class="li" data-st="${esc(n)}"><span class="e">${STYPES[o.t||0][1]}</span><div><b>${esc(n)}</b><br><small>🧍 ${fmtN(w)}/${fmtN(cap)} warten · ${Object.keys(o.eq||{}).length} Ausstattungen</small></div><div class="bar"><i style="width:${Math.min(100,w/cap*100)}%;background:${w>cap*.9?'#e0453a':'#2fbf71'}"></i></div></div>`;}).join('')}</div>`;},
+station(n){const C=C_(),cs=CS_();const s=C.st[n],o=cs.stn[n];if(!o)return `<p>${esc(n)} ist noch nicht eröffnet. Baue ein Tunnelstück hierher!</p>`;const R=runsOf(S.cur);const ls=(R.lineAt[n]||[]).map(id=>C.lines.find(l=>l.id===id));const ty=STYPES[o.t||0];const nx=STYPES[(o.t||0)+1];const sp=s.sp&&SPECIAL[s.sp];
+  return `<canvas id="sview" class="view"></canvas><div class="row wrap" style="margin:6px 0">${ls.map(l=>badge(C,cs,l)).join(' ')}${ls.length>1?'<span class="note">🔄 Umsteigebahnhof</span>':''}</div><div class="kv"><span>Typ</span><b>${ty[1]} ${ty[0]}${sp?` · ${sp[1]} ${sp[0]}`:''}</b><span>Wartende</span><b>${fmtN(cs.wait[n]||0)} / ${fmtN(stCap(C,cs,n))}</b><span>Bedeutung</span><b>${'⭐'.repeat(Math.ceil(s.w/2))}</b></div>
+  <div class="row wrap">${nx?`<button class="primary small" data-stup="1" ${S.lvl<nx[4]?'disabled':''}>⬆️ Zum ${nx[0]} (${fmtE(nx[3]*costMul())})${S.lvl<nx[4]?` 🔒 Level ${nx[4]}`:''}</button>`:''}<button class="small" data-say="1">📢 Durchsage</button></div>
+  <div class="lbl">🧰 Ausstattung</div><div class="eqg">${EQUIP.map(([k,nm,e,p,eff])=>`<button class="eq ${o.eq&&o.eq[k]?'on':''}" data-eq="${k}" ${o.eq&&o.eq[k]?'disabled':''}><span>${e}</span><b>${nm}</b><small>${o.eq&&o.eq[k]?'✅':fmtE(p*costMul())}</small></button>`).join('')}</div>
+  <div class="lbl">🎨 Wandfarbe</div><div class="row wrap">${['','#c0503a','#2f80ed','#2fbf71','#ffb03b','#a855f7','#e8e0d0','#3a3a3a'].map(c=>`<button class="chipc" data-wall="${c}" style="background:${c||'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)'}"></button>`).join('')}</div>`;},
+strom(){const cap=totalPower(),dem=SIM.demand||0;const pct=cap?Math.min(100,dem/cap*100):100;
+  return `<div class="pbar"><i style="width:${pct}%;background:${dem>cap?'#e0453a':pct>80?'#ffb03b':'#2fbf71'}"></i></div><div class="kv" id="pwKv">${pwKv()}</div>
+  <div class="row wrap"><button class="small ${S.spar?'primary':''}" data-spar="1">🌱 Stromsparprogramm: ${S.spar?'AN':'AUS'}</button></div><p class="note">Sparprogramm: Züge fahren 5 % langsamer, brauchen aber 15 % weniger Strom.</p>
+  <div class="lbl">📜 Stromvertrag</div><div class="row wrap">${CONTRACTS.map(([n,mw,c],i)=>`<button class="small ${S.contract===i?'primary':''}" data-contract="${i}">${n}${mw?` · ${mw} MW · ${fmtE(c)}/Tag`:''}</button>`).join('')}</div>
+  <div class="lbl">🏭 Anlagen</div><div class="lst">${PWR.map(([k,n,e,p,mw,up,d])=>`<div class="li"><span class="e">${e}</span><div><b>${n}</b> ×${S.power[k]||0}<br><small>${d}${mw?` · ${mw} MW`:''} · ${fmtE(up)}/Tag</small></div><button class="small" data-pw="${k}" ${S.money<p?'disabled':''}>${fmtE(p)}</button></div>`).join('')}</div>`;},
+leit(){if(!S.leit)return `<div class="big">🚦</div><p style="text-align:center">In der Leitstelle siehst du alle Züge, Linien, Störungen und Einnahmen auf einen Blick und kannst Züge schnell auf andere Linien verteilen.</p><div class="row"><button class="primary" data-leitbuy="1">🚦 Leitstelle eröffnen (${fmtE(1.5e6)})</button></div>`;
+  return `<div id="leitBox">${leitHTML()}</div>`;},
+werk(){return `<div class="kv"><span>🏚️ Depots</span><b>${S.depots} (${3+S.depots*8} Abstellplätze)</b><span>🔧 Werkstatt</span><b>${S.werk?'Stufe '+S.werk:'keine'}</b><span>📦 Ersatzteile</span><b>${S.partsT>T()?'auf Lager (weniger Störungen)':'keine'}</b></div>
+  <div class="row wrap"><button class="small" data-depot="1">🏚️ Depot bauen (${fmtE(800000*costMul())})</button><button class="small" data-werkup="1" ${S.werk>=3?'disabled':''}>🔧 ${S.werk?'Werkstatt ausbauen':'Werkstatt bauen'} (${fmtE([1e6,2e6,4e6][S.werk]||0)})</button><button class="small" data-parts="1">📦 Ersatzteile kaufen (${fmtE(250000)})</button></div>
+  ${S.werk?`<div class="lbl">Für alle Züge in ${esc(C_().n)}</div><div class="row wrap"><button class="small" data-all="clean">🧽 Alle reinigen</button><button class="small" data-all="maint">🛠️ Alle warten</button><button class="small" data-all="repair">🔧 Alle reparieren</button></div>`:''}<p class="note">Ab Werkstatt-Stufe 2 werden Züge, die im Depot stehen, jeden Tag automatisch gewartet. Bessere Werkstatt = günstigere Reparaturen.</p><div class="lst">${trainRows(CS_())}</div>`;},
+personal(){const need=SIM.needDrv||0;return `<p class="note">🧑‍✈️ Lokführer: ${S.staff.fahrer.n} von ${need} gebraucht ${S.staff.fahrer.n<need?'<span class="bad">– Züge ohne Fahrer bleiben stehen!</span>':''}</p><div class="lst">${STAFF.map(([k,n,e,sal,d])=>{const s=S.staff[k];return `<div class="li"><span class="e">${e}</span><div><b>${n}</b> ×${s.n} <small>Stufe ${s.lv}</small><br><small>${d} · ${fmtE(sal*(1+(s.lv-1)*.15))}/Tag pro Person</small></div><div class="col"><button class="tiny" data-hire="${k}">＋</button><button class="tiny" data-fire="${k}" ${s.n?'':'disabled'}>－</button><button class="tiny" data-train="${k}" ${s.lv>=5||!s.n?'disabled':''} title="Ausbilden">🎓</button></div></div>`;}).join('')}</div><p class="note">🎓 Ausbilden kostet ${fmtE(3000)} pro Person und Stufe – ausgebildete Mitarbeiter wirken stärker.</p>`;},
+tickets(){const ti=ticketInfo();return `<div class="kv"><span>Ø Erlös pro Fahrgast</span><b>${ti.avg.toFixed(2).replace('.',',')} €</b><span>Nachfrage</span><b>${Math.round(ti.dem*100)} %</b><span>Schwarzfahrer</span><b>${Math.round(ti.evasion*100)} %</b></div>
+  <div class="lst">${TICKETS.map(([k,n,e,f,dm,def])=>{const t=S.tickets[k];return `<div class="li"><span class="e">${e}</span><div><b>${n}</b><br><input type="range" min="${(defPrice(k)*.4).toFixed(2)}" max="${(defPrice(k)*2).toFixed(2)}" step="0.1" value="${t.pr}" data-tpr="${k}" ${!t.on&&!def?'disabled':''}><small id="tp_${k}">${t.pr.toFixed(2).replace('.',',')} €</small></div>${def?'<span class="note">immer</span>':`<button class="small ${t.on?'primary':''}" data-ton="${k}">${t.on?'AN':'AUS'}</button>`}</div>`;}).join('')}</div><p class="note">Niedrige Preise = mehr Fahrgäste. Mehr Kartenarten = mehr Fahrgäste, aber weniger Geld pro Fahrt. Kontrolleure senken die Schwarzfahrer.</p>`;},
+stats(){const st=S.stat||stats();const C=C_(),cs=CS_();const R=runsOf(S.cur);let best=null;for(const [l,v] of Object.entries(cs.lrev))if(!best||v>best[1])best=[l,v];let longest=null;for(const l of C.lines){const run=R.runs[l.id];let len=0;for(let i=0;i<run.length-1;i++)len+=C.segs[skey(run[i],run[i+1])].len*.5;if(!longest||len>longest[1])longest=[l.id,len];}
+  const h=S.hist.slice(-30);const L=S.lastDay||{i:0,e:0,p:0};let power=0;
+  return `<div class="kp3"><div class="stat"><div class="k">Fahrgäste gesamt</div><div class="v">${fmtN(S.pax)}</div></div><div class="stat"><div class="k">Einnahmen gestern</div><div class="v good">${fmtE(L.i)}</div></div><div class="stat"><div class="k">Ausgaben gestern</div><div class="v bad">${fmtE(L.e)}</div></div><div class="stat"><div class="k">Züge</div><div class="v">${st.trains}</div></div><div class="stat"><div class="k">Bahnhöfe</div><div class="v">${st.stations}</div></div><div class="stat"><div class="k">Linien in Betrieb</div><div class="v">${st.linesOpen}</div></div><div class="stat"><div class="k">Strom</div><div class="v">${(SIM.demand||0).toFixed(1)} / ${totalPower().toFixed(0)} MW</div></div><div class="stat"><div class="k">Mitarbeiter</div><div class="v">${st.staff}</div></div><div class="stat"><div class="k">Pünktlichkeit</div><div class="v">${SIM.punct} %</div></div><div class="stat"><div class="k">Zufriedenheit</div><div class="v">${Math.round(SIM.sat)} %</div></div><div class="stat"><div class="k">Größtes Depot</div><div class="v">${S.depots?'8 Plätze':'—'}</div></div><div class="stat"><div class="k">Längste Linie</div><div class="v">${longest&&longest[1]?esc(cs.lname[longest[0]]||longest[0])+' · '+longest[1].toFixed(1).replace('.',',')+' km':'—'}</div></div><div class="stat"><div class="k">Erfolgreichste Linie</div><div class="v">${best?esc(cs.lname[best[0]]||best[0])+' · '+fmtE(best[1]):'—'}</div></div><div class="stat"><div class="k">Gesamt verdient</div><div class="v">${fmtE(S.earned)}</div></div></div>
+  <div class="lbl">📈 Gewinn der letzten Tage</div><canvas id="chP" class="chart"></canvas><div class="lbl">🧍 Fahrgäste pro Tag</div><canvas id="chX" class="chart"></canvas>`;},
+erfolge(){const nx=LVXP[S.lvl+1];const pr=nx?(S.xp-LVXP[S.lvl])/(nx-LVXP[S.lvl]):1;return `<div class="kv"><span>Level</span><b>⭐ ${S.lvl}</b><span>Erfahrung</span><b>${fmtN(S.xp)}${nx?' / '+fmtN(nx):''}</b></div><div class="pbar"><i style="width:${pr*100}%;background:var(--acc)"></i></div>
+  <h3>📋 Aufgaben</h3><div class="lst">${MISSIONS.map(([t,f,r],i)=>`<div class="li ${i<S.mis?'done':i===S.mis?'cur':''}"><span class="e">${i<S.mis?'✅':i===S.mis?'👉':'🔒'}</span><div><small>${t}</small></div><small>${fmtE(r)}</small></div>`).join('')}</div>${S.hideMis?'<button class="small" data-showmis="1">📋 Aufgabe wieder oben anzeigen</button>':''}
+  <h3>🏆 Erfolge (${Object.keys(S.achDone).length}/${ACH.length})</h3><div class="achg">${ACH.map(([k,n,e])=>`<div class="ach ${S.achDone[k]?'on':''}"><span>${S.achDone[k]?e:'🔒'}</span><small>${n}</small></div>`).join('')}</div>`;},
+staedte(){return `<p class="note">München ist die größte Stadt – aber auch andere Städte wollen eine U-Bahn! Dein Geld gilt für alle Städte.</p><div class="lst">${CITIES.map(c=>{const own=!!S.cities[c.id];const lk=S.lvl<c.lv;const price=c.muc?0:c.lv*1e6;return `<div class="li ${S.cur===c.id?'cur':''}"><span class="e">${c.e}</span><div><b>${c.n}</b>${c.muc?' 👑':''}<br><small>${c.size}${own?` · ${Object.keys(S.cities[c.id].stn).length} Bahnhöfe`:''}</small></div>${own?(S.cur===c.id?'<span class="note">hier bist du</span>':`<button class="small primary" data-go="${c.id}">Hinfahren</button>`):lk?`<span class="note">🔒 Level ${c.lv}</span>`:`<button class="small" data-city="${c.id}" ${S.money<price?'disabled':''}>Lizenz ${fmtE(price)}</button>`}</div>`;}).join('')}</div>`;},
+menu(){return `<div class="row wrap"><button class="primary" data-save="1">💾 Jetzt speichern</button><button data-home="1">🏠 Hauptmenü</button><button data-help="1">📖 Anleitung</button></div>
+  <div class="lbl">🏢 Unternehmen</div><div class="kv"><span>Name</span><b>${esc(S.co.name)}</b><span>Schwierigkeit</span><b>${DIFF[S.co.diff][0]}</b></div><div class="row wrap"><button class="small" data-coname="1">✏️ Name ändern</button></div>
+  <div class="lbl">Logo</div><div class="row wrap">${LOGOS.map(l=>`<button class="chipc big ${S.co.logo===l?'on':''}" data-logo="${l}">${l}</button>`).join('')}</div>
+  <div class="lbl">Firmenfarbe</div><div class="row wrap">${COCOL.map(c=>`<button class="chipc ${S.co.color===c?'on':''}" data-cocol="${c}" style="background:${c}"></button>`).join('')}</div>
+  <div class="lbl">Einstellungen</div><div class="row wrap"><button class="small ${S.settings.say?'primary':''}" data-sayset="1">📢 Bahnhofsdurchsagen: ${S.settings.say?'AN':'AUS'}</button><button class="small" data-sound="1">🔊 Ton an/aus</button><button class="small" data-theme="1">🌓 Hell/Dunkel</button></div>
+  <p class="note">Das Spiel speichert automatisch alle 20 Sekunden und beim Schließen. Speicherplatz ${SLOT+1} von ${SLOTS}.</p>`;}};
+const LOGOS=['🚇','🦁','🥨','⭐','🏰','⚡','🚀','💎','🐉','🦅','🌈','🍀'];const COCOL=['#0065ae','#c20831','#52822f','#ec6726','#00a984','#bc7a00','#8a4ad0','#2a2a2a','#ff6ad5','#00b3b8'];
+function stateTxt(t){return {faehrt:'🟢 fährt',halt:'🟡 hält',stoer:'🔴 Störung',strom:'⚡ kein Strom',depot:'🏚️ im Depot',nodrv:'🧑‍✈️ kein Lokführer'}[t.state]||'🏚️ im Depot';}
+function trainRows(cs){if(!cs.trains.length)return '<p class="note">Noch keine Züge hier.</p>';const C=buildCity(S.cur);return cs.trains.map(t=>{const d=TT[t.ty];const l=t.line&&C.lines.find(q=>q.id===t.line);return `<div class="li" data-tr="${t.id}"><span class="e">${d.e}</span><div><b>${esc(t.name)}</b> ${l?badge(C,cs,l):''}<br><small>${stateTxt(t)} · 🧍 ${fmtN(t.pax||0)} · 🔧 ${Math.round(t.cond)} % · 💶 ${fmtE(t.earn||0)}</small></div></div>`;}).join('');}
+function pwKv(){const cap=totalPower(),dem=SIM.demand||0;return `<span>Verfügbar</span><b>${cap.toFixed(1).replace('.',',')} MW</b><span>Verbrauch jetzt</span><b class="${dem>cap?'bad':''}">${dem.toFixed(1).replace('.',',')} MW</b><span>Züge in Fahrt</span><b>${SIM.moving||0}</b><span>Status</span><b>${S.outage>0?'<span class="bad">❌ Stromausfall</span>':dem>cap?'<span class="bad">⚠️ zu wenig Strom</span>':'✅ alles gut'}</b>`;}
+function leitHTML(){const C=C_(),cs=CS_(),R=runsOf(S.cur);const rows=C.lines.filter(l=>R.runs[l.id].length>=2).map(l=>{const trs=cs.trains.filter(t=>t.line===l.id);const cap=trs.reduce((a,t)=>a+TT[t.ty].cap,0),pax=trs.reduce((a,t)=>a+(t.pax||0),0);const wait=R.runs[l.id].reduce((a,n)=>a+(cs.wait[n]||0),0);const st=trs.filter(t=>t.state==='stoer'||t.state==='strom').length;
+    return `<div class="li"><span class="e">${badge(C,cs,l)}</span><div><small>🚇 ${trs.length} Züge · Auslastung ${cap?Math.round(pax/cap*100):0} % · 🧍 ${fmtN(wait)} warten${st?` · <span class="bad">⚠️ ${st} Störung</span>`:''}<br>💶 ${fmtE(cs.lrev[l.id]||0)} gesamt</small></div></div>`;}).join('')||'<p class="note">Noch keine Linie in Betrieb.</p>';
+  const tr=cs.trains.map(t=>`<div class="li"><span class="e">${TT[t.ty].e}</span><div><b>${esc(t.name)}</b><br><small>${stateTxt(t)}</small></div><select data-move="${t.id}"><option value="">Depot</option>${C.lines.filter(l=>R.runs[l.id].length>=2).map(l=>`<option value="${l.id}" ${t.line===l.id?'selected':''}>${esc(cs.lname[l.id]||l.id)}</option>`).join('')}</select></div>`).join('');
+  const L=S.lastDay||{i:0};return `<div class="kp3"><div class="stat"><div class="k">Züge in Fahrt</div><div class="v">${SIM.moving||0}</div></div><div class="stat"><div class="k">Pünktlichkeit</div><div class="v">${SIM.punct} %</div></div><div class="stat"><div class="k">Strom</div><div class="v">${(SIM.demand||0).toFixed(1)}/${totalPower().toFixed(0)} MW</div></div><div class="stat"><div class="k">Heute eingenommen</div><div class="v good">${fmtE(S.dayInc)}</div></div><div class="stat"><div class="k">Fahrgäste heute</div><div class="v">${fmtN(S.dayPax)}</div></div><div class="stat"><div class="k">Personal</div><div class="v">${(S.stat||{}).staff||0}</div></div></div>
+  <div class="lbl">📅 Ereignisse heute</div><div class="note">${S.events.filter(e=>e.city===S.cur&&e.day===S.day).map(e=>`${e.e} ${esc(e.txt)} (${Math.floor(e.h0/60)}–${Math.floor(e.h1/60)} Uhr)`).join('<br>')||'keine besonderen Ereignisse'}</div><div class="lbl">🗺️ Linien</div><div class="lst">${rows}</div><div class="lbl">🚇 Züge verteilen</div><div class="lst">${tr}</div>`;}
+sheetLive.strom=()=>{const e=$('#pwKv');if(e)e.innerHTML=pwKv();};sheetLive.leit=()=>{const e=$('#leitBox');if(e&&!e.matches(':focus-within'))e.innerHTML=leitHTML();};
+sheetLive.zuege=()=>{const l=$('#shBody .lst');if(l)l.innerHTML=trainRows(CS_());};sheetLive.werk=sheetLive.zuege;
+AFTER.train=id=>{const t=CS_().trains.find(x=>x.id===id);const c=$('#tview');if(t&&c)trainView(c,t);};AFTER.station=n=>{const c=$('#sview');if(c)stationView(c,n);};
+AFTER.stats=()=>{const h=S.hist.slice(-30);const pl=(id,arr,col)=>{const c=document.getElementById(id);if(!c||arr.length<2)return;c.width=c.clientWidth*2;c.height=140;const x=c.getContext('2d');const mn=Math.min(0,...arr),mx=Math.max(...arr),rg=mx-mn||1;x.strokeStyle=col;x.lineWidth=3;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*c.width,py=c.height-6-(v-mn)/rg*(c.height-12);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();if(mn<0){const zy=c.height-6-(0-mn)/rg*(c.height-12);x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();x.moveTo(0,zy);x.lineTo(c.width,zy);x.stroke();}};pl('chP',h.map(d=>d.i-d.e),'#2fbf71');pl('chX',h.map(d=>d.p),'#4a9dff');};
+/* ======================= Klicks in den Fenstern ======================= */
+function wDisc(){return 1-Math.min(.3,staffEff('werk')*.03)-(S.werk>=3?.1:0);}
+function spend(c){if(S.money<c){toast('💶 Nicht genug Geld!');return false;}S.money-=c;S.dayExp+=c;tone(660,.06);return true;}
+$('#shBody').addEventListener('click',async e=>{const b=e.target.closest('button,[data-st],[data-tr]');if(!b||b.disabled)return;const D=b.dataset;const C=C_(),cs=CS_();
+  if(D.build){const g=C.segs[D.build];const ok=await confirmBox(`Tunnel ${esc(g.a)} – ${esc(g.b)} bauen?<br><b>${fmtE(segCost(C,cs,D.build))}</b>`,'⛏️ Bauen','Abbrechen');if(ok)buildSeg(S.cur,D.build);renderSheet();return;}
+  if(D.air){if(spend(6e6*costMul())){cs.air=1;cs.built[skey('Garching-Forschungszentrum','Flughafen München')]=1;cs.stn['Flughafen München']={t:2,eq:{}};cs.wait['Flughafen München']=0;invalidate();toast('✈️ Die U6 fährt jetzt bis zum Flughafen München!');confetti();checkAll();}renderSheet();return;}
+  if(D.lren){const l=C.lines.find(q=>q.id===D.lren);modal(`<h2>✏️ Linie ${esc(l.id)}</h2><p>Name:</p><input class="inp" id="lnN" value="${esc(cs.lname[l.id]||l.id)}" maxlength="14"><p>Farbe:</p><div class="row wrap">${[l.c,...LCOL,...COCOL].filter((c,i,a)=>a.indexOf(c)===i).map(c=>`<button class="chipc" data-lc="${c}" style="background:${c}"></button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="primary" data-v="ok">Fertig</button></div>`,box=>{box.addEventListener('click',ev=>{const x=ev.target.closest('[data-lc]');if(x){cs.lcol[l.id]=x.dataset.lc;box.querySelectorAll('[data-lc]').forEach(q=>q.classList.toggle('on',q===x));}});}).then(()=>{const v=($('#lnN')||{}).value;if(v)cs.lname[l.id]=v.trim().slice(0,14);renderSheet();});return;}
+  if(D.buy){const d=TT[D.buy];const tot=Object.values(S.cities).reduce((a,c)=>a+c.trains.length,0);if(tot>=3+S.depots*8){toast('🏚️ Kein Platz mehr – baue ein Depot!');return;}if(!spend(d.p))return;const n=cs.trains.filter(t=>t.ty===D.buy).length+1;const t={id:S.tid++,ty:D.buy,name:`${d.n} ${n}`,line:null,cond:100,clean:100,age:0,up:{},paint:null,pax:0,earn:0};cs.trains.push(t);sWin();toast(`${d.e} ${d.n} gekauft! Jetzt eine Linie zuweisen.`);checkAll();openSheet('train',t.id);return;}
+  if(D.tr){openSheet('train',+D.tr);return;}if(D.st){openSheet('station',D.st);return;}
+  const t=sheet==='train'?cs.trains.find(x=>x.id===sheetArg):null;const wd=wDisc();
+  if(t){if(D.assign!==undefined){t.line=D.assign||null;t.i=null;tone(600,.05);checkAll();renderSheet();return;}
+    if(D.wa){const d=TT[t.ty];const cost={clean:5000,maint:20000,repair:Math.round((100-t.cond)*d.p*.002),wheel:8000}[D.wa]*(D.wa==='repair'?wd:wd);if(!spend(Math.round(cost)))return;if(D.wa==='clean')t.clean=100;if(D.wa==='maint')t.cond=Math.min(100,t.cond+30);if(D.wa==='repair'){t.cond=100;t.brk=0;}if(D.wa==='wheel'){t.cond=Math.min(100,t.cond+10);}renderSheet();return;}
+    if(D.paint!==undefined){if(!spend(Math.round(25000*wd)))return;t.paint=D.paint||null;renderSheet();return;}
+    if(D.up){if(!spend(Math.round(UPS[D.up].p*wd)))return;t.up=t.up||{};t.up[D.up]=1;renderSheet();return;}
+    if(D.sell){if(await confirmBox(`${esc(t.name)} verkaufen?`,'Verkaufen','Behalten')){S.money+=Math.round(TT[t.ty].p*.5*(t.cond/100*.6+.4));cs.trains.splice(cs.trains.indexOf(t),1);openSheet('zuege');}return;}
+    if(D.rename){const n=prompt('Name des Zuges:',t.name);if(n){t.name=n.trim().slice(0,24);renderSheet();}return;}}
+  if(sheet==='station'){const n=sheetArg,o=cs.stn[n];if(D.stup){const nx=STYPES[(o.t||0)+1];if(spend(Math.round(nx[3]*costMul()))){o.t=(o.t||0)+1;toast(`${nx[1]} ${esc(n)} ist jetzt ein ${nx[0]}!`);checkAll();}renderSheet();return;}
+    if(D.eq){const q=EQUIP.find(x=>x[0]===D.eq);if(spend(Math.round(q[3]*costMul()))){o.eq=o.eq||{};o.eq[D.eq]=1;checkAll();}renderSheet();return;}
+    if(D.say){const R=runsOf(S.cur);const ls=R.lineAt[n]||[];say(`Nächster Halt: ${n}.${ls.length>1?' Umsteigemöglichkeit zu den Linien '+ls.join(', ')+'.':''} Bitte in Fahrtrichtung rechts aussteigen.`);return;}
+    if(D.wall!==undefined){o.wall=D.wall||null;renderSheet();return;}}
+  if(D.spar){S.spar=!S.spar;renderSheet();return;}if(D.contract){S.contract=+D.contract;toast('📜 Neuer Stromvertrag!');checkAll();renderSheet();return;}
+  if(D.pw){const p=PWR.find(x=>x[0]===D.pw);if(spend(Math.round(p[3]*costMul()))){S.power[D.pw]=(S.power[D.pw]||0)+1;toast(`${p[2]} ${p[1]} gebaut!`);checkAll();}renderSheet();return;}
+  if(D.leitbuy){if(spend(1.5e6)){S.leit=true;toast('🚦 Die Leitstelle ist eröffnet!');checkAll();}renderSheet();return;}
+  if(D.depot){if(spend(Math.round(800000*costMul()))){S.depots++;toast('🏚️ Neues Depot: 8 Abstellplätze mehr!');checkAll();}renderSheet();return;}
+  if(D.werkup){if(spend([1e6,2e6,4e6][S.werk])){S.werk++;toast(`🔧 Werkstatt Stufe ${S.werk}!`);}renderSheet();return;}
+  if(D.parts){if(spend(250000)){S.partsT=T()+30*1440;toast('📦 Ersatzteile für 30 Tage auf Lager.');}renderSheet();return;}
+  if(D.all){let c=0;for(const tr of cs.trains){const d=TT[tr.ty];c+={clean:5000,maint:20000,repair:Math.round((100-tr.cond)*d.p*.002)}[D.all]*wd;}if(!cs.trains.length||!spend(Math.round(c)))return;for(const tr of cs.trains){if(D.all==='clean')tr.clean=100;if(D.all==='maint')tr.cond=Math.min(100,tr.cond+30);if(D.all==='repair'){tr.cond=100;tr.brk=0;}}toast('🔧 Erledigt!');renderSheet();return;}
+  if(D.hire){S.staff[D.hire].n++;tone(600,.05);checkAll();renderSheet();return;}if(D.fire){S.staff[D.fire].n=Math.max(0,S.staff[D.fire].n-1);renderSheet();return;}
+  if(D.train){const s=S.staff[D.train];if(spend(3000*s.n*s.lv)){s.lv++;toast(`🎓 Ausgebildet: Stufe ${s.lv}`);}renderSheet();return;}
+  if(D.ton){S.tickets[D.ton].on=!S.tickets[D.ton].on;renderSheet();return;}
+  if(D.showmis){S.hideMis=false;updMission();renderSheet();return;}
+  if(D.city){const c=CITIES.find(x=>x.id===D.city);if(spend(c.lv*1e6)){S.cities[c.id]=newCityState();goCity(c.id);toast(`${c.e} Willkommen in ${c.n}! Baue dein erstes Teilstück.`);checkAll();}return;}
+  if(D.go){goCity(D.go);return;}
+  if(D.save){save(true);return;}if(D.home){save();showMenu();return;}if(D.help){infoBox(window.HELP);return;}
+  if(D.coname){const n=prompt('Name deines Unternehmens:',S.co.name);if(n){S.co.name=n.trim().slice(0,28);renderSheet();}return;}
+  if(D.logo){S.co.logo=D.logo;renderSheet();return;}if(D.cocol){S.co.color=D.cocol;renderSheet();return;}
+  if(D.sayset){S.settings.say=!S.settings.say;renderSheet();return;}if(D.sound){const x=$('#btnSound');if(x)x.click();return;}if(D.theme){const x=$('#btnTheme');if(x)x.click();return;}});
+$('#shBody').addEventListener('input',e=>{const k=e.target.dataset.tpr;if(k){S.tickets[k].pr=+e.target.value;$('#tp_'+k).textContent=(+e.target.value).toFixed(2).replace('.',',')+' €';}});
+$('#shBody').addEventListener('change',e=>{const id=e.target.dataset.move;if(id){const t=CS_().trains.find(x=>x.id===+id);if(t){t.line=e.target.value||null;t.i=null;checkAll();toast('🚦 Zug umgeleitet.');}}});
+function goCity(id){S.cur=id;invalidate();const C=buildCity(id);const s=Object.values(C.st).sort((a,b)=>b.w-a.w)[0];camX=s.x*U;camY=s.y*U;zoom=id==='muc'?.9:1;openSheet(null);hud();}
+/* ======================= Karte bedienen ======================= */
+const ptrs=new Map();let gest=null,moved=0;
+cv.addEventListener('pointerdown',e=>{if(!S)return;try{cv.setPointerCapture(e.pointerId);}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];gest={type:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:zoom,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,camX,camY};return;}gest={type:'pan',sx:e.clientX,sy:e.clientY,camX,camY};});
+cv.addEventListener('pointermove',e=>{if(!S||!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;if(!gest)return;
+  if(gest.type==='pinch'&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoom=Math.max(.25,Math.min(3,gest.z*d/gest.d));const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;camX=gest.camX-(cx-gest.cx)/zoom;camY=gest.camY-(cy-gest.cy)/zoom;return;}
+  if(gest.type==='pan'){camX=gest.camX-(e.clientX-gest.sx)/zoom;camY=gest.camY-(e.clientY-gest.sy)/zoom;}});
+const endP=e=>{const had=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(!had||!S)return;if(gest&&gest.type==='pinch'){if(!ptrs.size)gest=null;return;}if(gest&&gest.type==='pan'&&moved<10)tapMap(e.clientX,e.clientY);gest=null;};
+cv.addEventListener('pointerup',endP);cv.addEventListener('pointercancel',endP);
+cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();const f=e.deltaY<0?1.12:1/1.12;const [wx,wy]=s2w(e.clientX,e.clientY);zoom=Math.max(.25,Math.min(3,zoom*f));const [wx2,wy2]=s2w(e.clientX,e.clientY);camX+=(wx-wx2)*U;camY+=(wy-wy2)*U;},{passive:false});
+$('#zIn').onclick=()=>zoom=Math.min(3,zoom*1.25);$('#zOut').onclick=()=>zoom=Math.max(.25,zoom/1.25);
+async function tapMap(sx,sy){const C=C_(),cs=CS_(),R=runsOf(S.cur);let best=null,bd=18;
+  for(const t of cs.trains){const run=t.line&&R.runs[t.line];if(!run||t.i==null||!run[t.i])continue;const a=C.st[run[t.i]],b=C.st[run[t.i+t.dir]]||a;const p=t.state==='faehrt'?t.p:0;const [x,y]=w2s(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p);const d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best=['t',t.id];}}
+  for(const s of Object.values(C.st)){if(s.air&&!cs.air)continue;const [x,y]=w2s(s.x,s.y);const d=Math.hypot(x-sx,y-sy);if(d<bd){bd=d;best=['s',s.n];}}
+  if(best){tone(520,.04);if(best[0]==='t')openSheet('train',best[1]);else if(cs.stn[best[1]])openSheet('station',best[1]);else{const s=C.st[best[1]];const segs=Object.entries(C.segs).filter(([k,g])=>(g.a===s.n||g.b===s.n)&&!cs.built[k]&&!g.air&&segLines(C,cs,k).some(lineUnlocked));const nb=segs.filter(([k,g])=>cs.stn[g.a===s.n?g.b:g.a]);
+      infoBox(`<div class="big">🚧</div><h2 style="text-align:center">${esc(s.n)}</h2><p style="text-align:center">Noch nicht eröffnet. ${nb.length?'Baue einen Tunnel von einem Nachbarbahnhof hierher:':'Verlängere unter 🗺️ Netz eine Linie bis hierher.'}</p>${nb.map(([k,g])=>`<div class="row"><button class="primary small" data-mb="${k}">⛏️ ${esc(g.a)} – ${esc(g.b)} · ${fmtE(segCost(C,cs,k))}</button></div>`).join('')}`);setTimeout(()=>$$('[data-mb]').forEach(x=>x.onclick=()=>{buildSeg(S.cur,x.dataset.mb);$$('#modal [data-v]').forEach(v=>v.click());}),50);}return;}
+  let bs=null,bsd=12;for(const [k,g] of Object.entries(C.segs)){if(cs.built[k]||g.air)continue;if(!segLines(C,cs,k).some(lineUnlocked))continue;const [x1,y1]=w2s(C.st[g.a].x,C.st[g.a].y),[x2,y2]=w2s(C.st[g.b].x,C.st[g.b].y);const dx=x2-x1,dy=y2-y1;const L2=dx*dx+dy*dy||1;let q=((sx-x1)*dx+(sy-y1)*dy)/L2;q=Math.max(0,Math.min(1,q));const d=Math.hypot(x1+q*dx-sx,y1+q*dy-sy);if(d<bsd){bsd=d;bs=k;}}
+  if(bs){const g=C.segs[bs];if(await confirmBox(`Tunnel ${esc(g.a)} – ${esc(g.b)} bauen?<br><b>${fmtE(segCost(C,cs,bs))}</b>`,'⛏️ Bauen','Abbrechen'))buildSeg(S.cur,bs);}}
+[0,1,2,3].forEach(i=>$('#sp'+i).onclick=()=>{S.speed=i;hud();});
+/* ======================= Hauptmenü ======================= */
+function showMenu(){cancelAnimationFrame(raf);cancelAnimationFrame(viewAnim);S=null;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');openSheet(null);
+  $('#slots').innerHTML=Array.from({length:SLOTS},(_,i)=>{const o=KIT.get(slotKey(i),null);return o?`<div class="p" data-load="${i}"><span class="e" style="background:${o.co.color};border-radius:12px;padding:4px 8px">${o.co.logo}</span><div><b>${esc(o.co.name)}</b><br><small>💶 ${fmtE(o.money)} · ⭐ Level ${o.lvl} · Jahr ${Math.floor(o.day/360)+1} · 🧍 ${fmtN(o.pax)}</small></div><button class="small" data-del="${i}">🗑️</button></div>`:`<div class="p empty" data-new="${i}"><span class="e">➕</span><div><b>Speicherplatz ${i+1}</b><br><small>Leer – neues Unternehmen gründen</small></div></div>`;}).join('');}
+$('#slots').onclick=async e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(await confirmBox('Diesen Spielstand wirklich löschen?','Löschen','Behalten')){KIT.set(slotKey(+d.dataset.del),null);showMenu();}return;}
+  const l=e.target.closest('[data-load]');if(l){SLOT=+l.dataset.load;S=loadSlot(SLOT);if(!S){toast('Spielstand defekt.');return;}enter(false);return;}const n=e.target.closest('[data-new]');if(n)newCompany(+n.dataset.new);};
+function newCompany(slot){let logo='🚇',col='#0065ae',diff='normal';modal(`<h2>🏢 Neues U-Bahn-Unternehmen</h2><p>Name deines Unternehmens:</p><input class="inp" id="ncN" value="Bayazit Verkehrsbetriebe" maxlength="28"><p>Logo:</p><div class="row wrap" id="ncL">${LOGOS.map(l=>`<button class="chipc big ${l===logo?'on':''}" data-l="${l}">${l}</button>`).join('')}</div><p>Firmenfarbe:</p><div class="row wrap" id="ncC">${COCOL.map(c=>`<button class="chipc ${c===col?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div><p>Schwierigkeit:</p><div class="row wrap" id="ncD">${Object.entries(DIFF).map(([k,d])=>`<button class="small ${k===diff?'primary':''}" data-d="${k}">${d[0]}<br><small>${fmtE(d[1])} Startgeld</small></button>`).join('')}</div><div class="row" style="margin-top:12px"><button data-v="x">Abbrechen</button><button class="primary" data-v="ok">🚇 Gründen!</button></div>`,box=>{box.addEventListener('click',ev=>{const b=ev.target.closest('[data-l],[data-c],[data-d]');if(!b)return;if(b.dataset.l){logo=b.dataset.l;box.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b));}if(b.dataset.c){col=b.dataset.c;box.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));}if(b.dataset.d){diff=b.dataset.d;box.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('primary',x===b));}});}).then(v=>{if(v!=='ok')return;const name=(($('#ncN')||{}).value||'Bayazit Verkehrsbetriebe').trim()||'Bayazit Verkehrsbetriebe';SLOT=slot;S=newGame({name,logo,color:col,diff});save();enter(true);});}
+function enter(fresh){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();invalidate();rollWeather();checkAll();goCity(S.cur);if(fresh){camX=0;camY=0;zoom=1.1;}last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);updMission();
+  if(fresh){planEvents();setTimeout(()=>infoBox(`<div class="big">🚇</div><h2 style="text-align:center">Willkommen, Chef von ${esc(S.co.name)}!</h2><p style="text-align:center">Du startest in <b>München</b> – der größten Stadt im Spiel. Die gestrichelten Linien sind das geplante U-Bahn-Netz mit allen 8 Linien.<br><br>Oben steht immer deine nächste <b>Aufgabe</b>. Unten findest du alle Menüs. Viel Spaß!</p>`),300);}
+  else{const away=Math.min(8*3600,(Date.now()-(S.last||Date.now()))/1000);const L=S.lastDay;if(away>180&&L&&L.i>L.e){const days=Math.min(30,away/360*.25);const m=Math.round((L.i-L.e)*days),p=Math.round(L.p*days*.5);S.money+=m;S.pax+=p;checkAll();setTimeout(()=>modal(`<div class="big">🌙</div><h2 style="text-align:center">Willkommen zurück!</h2><p style="text-align:center">Deine U-Bahnen sind weitergefahren:<br><b>+${fmtE(m)}</b> und <b>${fmtN(p)}</b> Fahrgäste.</p><div class="row"><button class="primary" data-v="ok">Weiter</button></div>`),300);}}}
+$('#gHome').onclick=()=>{save();showMenu();};$('#gHelp').onclick=()=>infoBox(window.HELP);$('#gCenter').onclick=()=>goCity(S.cur);
+window.HELP=`<h2>🚇 U-Bahn-Manager – Anleitung</h2><p><b>Ziel:</b> Baue das größte U-Bahn-Unternehmen der Welt – angefangen in München mit allen 8 echten Linien.</p><h3>1. Tunnel bauen 🗺️</h3><p>Unter <b>Netz</b> baust du jede Linie Stück für Stück. Oder tippe direkt auf eine gestrichelte Linie in der Karte. Neue Bahnhöfe werden automatisch eröffnet.</p><h3>2. Züge 🚆</h3><p>Kaufe im Zug-Shop eine U-Bahn und weise ihr eine Linie zu. Jeder Zug braucht einen 🧑‍✈️ Lokführer (außer die automatische U-Bahn). Ohne Depot hast du nur 3 Abstellplätze.</p><h3>3. Strom ⚡</h3><p>Fahrende Züge brauchen Strom. Kaufe Kraftwerke oder einen Stromvertrag. Bei zu wenig Strom fahren die Züge langsamer – und es kann einen Stromausfall geben.</p><h3>4. Bahnhöfe 🏗️</h3><p>Tippe einen Bahnhof an: Rolltreppen, Aufzüge, Geschäfte und vieles mehr machen die Fahrgäste glücklich und bringen mehr Leute.</p><h3>5. Personal, Werkstatt, Tickets</h3><p>Techniker, Reiniger und Kontrolleure helfen dir. In der Werkstatt reparierst, lackierst und verbesserst du Züge. Bei den Tickets stellst du die Preise ein.</p><h3>6. Ereignisse 📅</h3><p>Oktoberfest, Fußballspiele, Messen, Konzerte und der Weihnachtsmarkt bringen viele Fahrgäste – sei mit genug Zügen da! Morgens und abends ist Berufsverkehr.</p><p>⏩ Mit den Pfeilen oben machst du die Zeit schneller.</p>`;
+applyTheme();showMenu();
+<!--/js-->

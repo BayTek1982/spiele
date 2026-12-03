@@ -24,6 +24,7 @@ Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`
 ## Spiele (Auswahl der neuesten)
 Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten). Sternen-Abwehr (Weltraum-Schießspiel wie früher, Idee von Tekin).
 Spielhallen-Klassiker (Idee von Tekin, alle mit `_baukasten/arcade.js`): Ping-Pong-Duell, Mauerbrecher, Asteroiden-Sturm, Raketen-Schild, Fass-Kletterer, Frosch-Hüpfer, Raupen-Jagd, Buddel-Held, Block-Regen.
+U-Bahn-Manager (Mega Edition: München U1–U8 mit echten Stationen + 10 Städte, Zug-Shop, Strom, Personal, Leitstelle, Tickets, Wetter, Ereignisse, 3 Speicherplätze; nur Solo).
 Bahnhof-Manager (Idee Isajah, Aufbau wie Bayazit-Stadt: Gleise, Bahnhöfe, 9 Züge, Strom/Wasser).
 Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isajah), Die große Jagd (Läufer gegen Jäger),
 Turbo-Kart, Raumschiff-Verräter, Burg-Verteidigung, Mein Tierheim, Fußball-Kick, Zauber-Labor, Weltraum-Abenteuer, Parkour-Lauf.
