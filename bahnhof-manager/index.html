@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahnhof-Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('bs-theme'))||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>
+:root{--acc:#ffb03b;--acc-ink:#2a1a00}
+:root{--bg1:#1f2630;--bg2:#141920;--card:#27303b;--card2:#2f3946;--line:#3a4552;--txt:#eef1f5;--mut:#a7b1bd;--cell:#1b222b;--shadow:rgba(0,0,0,.45)}
+[data-theme=light]{--bg1:#f4f1ea;--bg2:#e9e4d8;--card:#ffffff;--card2:#f2eee6;--line:#ddd5c6;--txt:#1f2630;--mut:#6b7380;--cell:#f7f4ee;--shadow:rgba(60,50,30,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);min-height:100vh;transition:background .3s,color .3s;
+ background:radial-gradient(900px 500px at 12% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),radial-gradient(700px 500px at 110% 15%,rgba(33,195,230,.08),transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2)) fixed}
+#app{max-width:var(--maxw,640px);margin:0 auto;padding:14px 12px 40px}
+.hidden{display:none!important}
+a.back{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;display:inline-block;margin:0 0 8px 2px}
+header{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
+header .logo{font-size:26px}
+header h1{font-family:'JetBrains Mono',monospace;font-size:21px;margin:0;font-weight:800;letter-spacing:-.5px}
+header h1 b{color:var(--acc)}
+.hbtns{margin-left:auto;display:flex;gap:6px}
+.ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--acc);color:var(--acc-ink,#14181e);border-color:var(--acc)}
+button.small{padding:7px 12px;font-size:14px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 8px;color:var(--mut);line-height:1.45}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{flex:1;background:transparent;border:0;padding:8px 6px;border-radius:9px;color:var(--mut);font-size:14px}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.opts{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.stat .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.stat .v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800}
+.note{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:420px;width:100%;max-height:88vh;overflow:auto;color:var(--txt)}
+.modal .box h2{margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.modal .box p,.modal .box li{line-height:1.5}
+.modal .row{justify-content:flex-end;margin-top:14px}
+.big{font-size:46px;text-align:center;margin:2px 0 6px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:8px;justify-content:center;margin-top:12px;user-select:none}
+.pad button{font-size:22px;padding:0;touch-action:manipulation}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.help h2{margin:0 0 6px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.help h3{margin:14px 0 4px;font-size:15px;color:var(--acc)}
+.help p,.help li{line-height:1.5;margin:0 0 6px}
+.help ol,.help ul{margin:0 0 4px;padding-left:20px}
+.help .tip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+/* iPhone: kein „Kopieren“-Menü / keine Textauswahl beim langen Drücken */
+button,.seg,canvas,svg,.tile,.ctrl,.ctlpad,.pads,.dpd,.keys,.nums,.wrap,.board,.hud,[data-i],[data-k]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,canvas{touch-action:manipulation}
+
+
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.cl{display:grid;gap:8px}.cl .p{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:pointer}
+.cl .p .e{font-size:30px}.cl .p div{flex:1}.cl .p small{color:var(--mut)}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}
+.mp{border-radius:14px;border:2px solid var(--line);background:var(--card2);padding:6px;cursor:pointer;text-align:center}
+.mp canvas{width:100%;aspect-ratio:1/1;border-radius:10px;display:block;image-rendering:pixelated}
+.mp b{display:block;margin-top:4px}.mp small{color:var(--mut);font-size:11.5px;line-height:1.25;display:block}
+.mp.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg2 button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.inp{width:100%;font:inherit;font-weight:800;font-size:17px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)}
+body.ingame{overflow:hidden;overscroll-behavior:none}
+body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr{display:none!important}
+#gameScr{position:fixed;inset:0;background:#1d3a52;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tb{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:center;pointer-events:none;z-index:5}
+.tb>*{pointer-events:auto}
+.tb .ib2{width:40px;height:40px;border-radius:12px;border:1px solid #ffffff33;background:#0f1a26cc;color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);padding:0}
+.tb .sp{flex:1}
+.toolHint{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#0f1a26e6;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;z-index:5;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;display:flex;gap:8px;align-items:center}
+.toolHint button{padding:3px 9px;font-size:12px;border-radius:8px}
+.toasts{position:absolute;top:100px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:6;pointer-events:none;width:min(92vw,420px)}
+.tst{background:#0f1a26ee;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;box-shadow:0 6px 20px #0006;animation:tin .25s}
+@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:2px solid var(--acc);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0007;padding:4px 8px calc(8px + env(safe-area-inset-bottom));color:var(--txt);max-height:82vh;overflow:auto}
+.handle{display:flex;justify-content:center;align-items:center;cursor:pointer;padding:2px 0 4px;touch-action:none}.handle span{width:46px;height:5px;border-radius:3px;background:var(--line)}
+.handle b{font-size:12px;color:var(--mut);margin-left:8px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}}
+.pl{display:grid;grid-template-columns:1fr auto;gap:6px}
+.chips{display:grid;gap:4px;min-width:0}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-weight:800;font-size:13px;background:var(--card2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.chip small{color:var(--mut);font-weight:700}
+.chip.neg{color:#e0453a}
+.pr{display:grid;grid-template-columns:auto auto;gap:4px;align-content:start}
+.sq{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;position:relative}
+.rci{display:flex;align-items:flex-end;gap:3px;height:30px}.rci i{display:block;width:8px;border-radius:2px 2px 0 0}
+.ring{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ring span{width:28px;height:28px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center}
+.pright{display:grid;gap:6px;min-width:0}
+.timebar{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}
+.timebar .d{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:14px;background:var(--card2)}
+.spd{display:flex;gap:3px}.spd button{padding:5px 8px;font-size:12px;border-radius:9px;min-width:34px}.spd button.on{background:var(--acc);color:#061a2e;border-color:var(--acc)}
+.cats{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.cats button{padding:0;height:40px;font-size:20px;border-radius:10px;position:relative}
+.cats button.on{background:var(--acc);border-color:var(--acc)}
+.cats button.hb{grid-column:span 2;font-size:12px;font-weight:900;letter-spacing:.5px}
+@media(max-width:420px){.cats button{height:36px;font-size:18px}}
+.tools{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:thin}
+.tool{flex:0 0 auto;width:98px;border:2px solid var(--line);border-radius:12px;background:var(--card2);padding:6px 4px;text-align:center;cursor:pointer;position:relative}
+.tool .e{font-size:26px;line-height:1.1}.tool b{display:block;font-size:11.5px;line-height:1.15;margin-top:2px}.tool small{display:block;font-size:10.5px;color:var(--mut);line-height:1.2;margin-top:2px}
+.tool.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tool.lock{opacity:.45}
+.tool .pz{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;color:var(--acc)}
+.catT{font-weight:900;font-size:14px;margin:6px 2px 0;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.econ{display:grid;gap:8px;padding:8px 2px;max-height:48vh;overflow:auto}
+.econ .row2{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.econ input[type=range]{width:100%}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kp .stat .v{font-size:14px}
+.itm{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card2)}
+.itm .e{font-size:28px}.itm div{flex:1}.itm small{color:var(--mut);display:block;line-height:1.25}
+.itm.act{border-color:#2fbf71}
+.lst{display:grid;gap:6px;max-height:55vh;overflow:auto}
+.lst .li{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--line);cursor:pointer}
+.lst .li .e{font-size:22px}.lst .li div{flex:1;min-width:0}.lst .li small{color:var(--mut)}
+.mtab{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line);margin-bottom:5px}
+.mtab.done{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 10%,transparent)}
+.mtab.next{border-color:var(--acc)}
+.bad{color:#e0453a;font-weight:800}.good{color:#2fbf71;font-weight:800}
+
+.sq{cursor:pointer}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
+  <header><span class="logo">🚉</span><h1>Bahnhof-<b>Manager</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
+
+  <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🚉 Deine Bahnnetze</h2><p>Verbinde Städte mit Gleisen, baue Bahnhöfe, kaufe Züge – vom alten Kohle-Bummler bis zum Blitz-Express – und versorge alles mit Strom und Wasser. Deine Züge fahren weiter, auch wenn das Spiel zu ist!</p><div class="cl" id="netList"></div>
+      <div class="row" style="margin-top:10px"><button class="primary" id="btnNew">+ Neues Bahnnetz gründen</button></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="tb"><button class="ib2" id="gMenu" title="Zurück">🏠</button><button class="ib2" id="gHelp" title="Handbuch">📖</button><button class="ib2" id="gSound" title="Ton">🔊</button><button class="ib2" id="gTheme" title="Hell / Dunkel">🌓</button><span class="sp"></span><button class="ib2" id="gZoomOut">－</button><button class="ib2" id="gZoomIn">＋</button><button class="ib2" id="gHome" title="Zum ersten Bahnhof">🎯</button><button class="ib2" id="gTip" title="Was mache ich als Nächstes?" style="width:auto;padding:0 10px;font-size:15px;white-space:nowrap;font-weight:900;background:#ffd23fdd;color:#3a2a00;border-color:#ffd23f">💡 Tipp</button></div>
+    <div class="toolHint hidden" id="toolHint"></div>
+    <div class="toasts" id="toasts"></div>
+    <div class="panel" id="panel">
+      <div class="handle" id="handle"><span></span><b id="handleTxt">▲ Menü</b></div>
+      <div class="pgrid">
+        <div class="pl">
+          <div class="chips"><div class="chip" id="cName">🚉 Bahn</div><div class="chip" id="cMoney">💶 0 €</div><div class="chip" id="cPax">🧳 0</div></div>
+          <div class="pr"><div class="sq" id="sqHappy" title="Zufriedenheit">🙂</div><div class="sq" id="sqTr" title="Deine Züge" style="position:relative">🚂</div><div class="sq" id="sqFin" title="Finanzen">💶</div><div class="sq" id="sqMile" title="Meilensteine"><div class="ring" id="ring"><span>🏅</span></div></div></div>
+        </div>
+        <div class="pright">
+          <div class="timebar"><div class="spd"><button id="sp0" title="Pause"><b>❚❚</b></button></div><div class="d" id="date">01.01.1900</div><div class="spd"><button id="sp1">▶</button><button id="sp2">▶▶</button><button id="sp3">▶▶▶</button></div></div>
+          <div class="cats" id="cats"></div>
+        </div>
+      </div>
+      <div id="sub" class="hidden"></div>
+    </div>
+  </section>
+
+  <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+</div>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}}};
+let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#btnTheme').textContent=theme==='dark'?'☀️':'🌙';if(window.onTheme)window.onTheme();}
+$('#btnTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';KIT.set('theme',theme);applyTheme();};
+$('#btnSound').onclick=()=>{soundOn=!soundOn;KIT.set('sound',soundOn);if(window.onSound)try{window.onSound()}catch(e){};$('#btnSound').textContent=soundOn?'🔊':'🔇';};
+$('#btnSound').textContent=soundOn?'🔊':'🔇';
+let actx=null;
+document.addEventListener('pointerdown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}},{passive:true});
+document.addEventListener('keydown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}});
+function tone(f,d=.1,delay=0,type='triangle',v=.18){if(!soundOn||!actx||actx.state!=='running')return;try{const t=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.03);}catch(e){}}
+const sWin=()=>[523,659,784,1046].forEach((f,k)=>tone(f,.18,k*.12));
+const sLose=()=>[392,330,262].forEach((f,k)=>tone(f,.22,k*.15,'sine'));
+function confetti(){try{
+  const c=document.createElement('canvas'),dpr=window.devicePixelRatio||1;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80';document.body.appendChild(c);
+  const ctx=c.getContext('2d'),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,cols=['#e8b04b','#21c3e6','#e0453a','#2fa35a','#f2c21b','#ffffff','#7b5cff'];
+  const ps=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.4,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.028-H*.008,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:(6+Math.random()*7)*dpr,c:cols[Math.random()*cols.length|0]}));
+  let t=0;(function f(){t++;ctx.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0008;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}if(t<170)requestAnimationFrame(f);else c.remove();})();
+}catch(e){}}
+function modal(html,setup,dismiss=true){return new Promise(res=>{const m=$('#modal'),box=$('#modalBox');box.innerHTML=html;m.classList.remove('hidden');
+  const close=v=>{m.classList.add('hidden');box.innerHTML='';m.onclick=null;res(v);};
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));if(setup)setup(box,close);
+  m.onclick=e=>{if(e.target===m&&dismiss)close(null);};});}
+const confirmBox=(text,yes='Ja',no='Abbrechen')=>modal(`<p>${text}</p><div class="row"><button data-v="0">${no}</button><button class="primary" data-v="1">${yes}</button></div>`).then(v=>v==='1');
+const infoBox=(html,btn='OK')=>modal(html+`<div class="row"><button class="primary" data-v="1">${btn}</button></div>`);
+// Swipe-Hilfe
+function onSwipe(el,cb){let sx=0,sy=0,act=false;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;act=true;},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!act)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>22){cb(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));act=false;}e.preventDefault();},{passive:false});
+  el.addEventListener('touchend',()=>act=false);}
+setTimeout(()=>{if(!(window.claude&&window.claude.use))$('#hubLink').classList.remove('hidden');},1500);
+
+function showHelp(){if(!window.HELP)return;return modal(`<div class="help">${window.HELP}</div><div class="row"><button class="primary" data-v="1">Los geht's!</button></div>`);}
+$('#btnHelp').onclick=showHelp;
+function initHelp(id){if(window.HELP&&!KIT.get('help-seen-'+id,false)){KIT.set('help-seen-'+id,true);setTimeout(showHelp,350);}}
+
+/* iPhone: langes Drücken auf Knöpfe/Spielfeld soll kein Menü öffnen */
+document.addEventListener('contextmenu',e=>{if(e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.keys,.nums,.board'))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.board'))e.preventDefault();});
+
+
+window.HELP=`<h2>🚉 Bahnhof-Manager – Handbuch</h2>
+<p><b>Ziel:</b> Verbinde die Städte mit Gleisen, baue Bahnhöfe und bring so viele Fahrgäste wie möglich ans Ziel. Mit jedem Meilenstein bekommst du bessere Züge – vom alten Kohle-Bummler bis zum Blitz-Express!</p>
+<h3>1. Gleise 🛤️</h3><p>Gleis-Werkzeug wählen und mit dem Finger über die Karte ziehen. Über Wasser entstehen automatisch teure Brücken, Wald wird gerodet. Mit einem Finger ohne Werkzeug verschiebst du die Karte, mit zwei Fingern zoomst du.</p>
+<h3>2. Haltestellen 🚏</h3><p>Setze eine Haltestelle auf ein Gleis direkt bei einer Stadt. Nur dort steigen Leute ein. Später kannst du sie zum <b>Bahnhof</b> (braucht Wasser) und zum <b>Hauptbahnhof</b> (braucht Strom und Wasser) ausbauen – dann kommen viel mehr Fahrgäste.</p>
+<h3>3. Lokschuppen 🏚️ und Züge 🚂</h3><p>Ohne Lokschuppen neben einem Gleis kannst du keine Züge kaufen. Beim Kauf tippst du die Haltestellen der Linie nacheinander an – der Zug fährt dann immer hin und her.</p>
+<h3>4. Antrieb</h3><p>🔥 <b>Dampfloks</b> brauchen Wasser: Ein 💧 Wasserturm nahe einer Haltestelle ihrer Linie füllt sie auf. 🛢️ <b>Dieselzüge</b> tanken an einer ⛽ Tankstelle neben einer Haltestelle. ⚡ <b>Elektrische Züge</b> fahren nur, wenn die ganze Strecke eine <b>Oberleitung</b> hat und diese Strom bekommt (Kraftwerk in der Nähe oder Stromleitung dorthin).</p>
+<h3>5. Werkstatt 🔧</h3><p>Züge nutzen sich ab. Hält ein Zug an einem Bahnhof mit Werkstatt daneben, wird er repariert. Kaputte Züge fahren langsamer und bleiben manchmal liegen.</p>
+<h3>6. Extras am Bahnhof</h3><p>🥨 Kiosk, 🅿️ Parkplatz, 🚌 Bushaltestelle, ☕ Café und 🏨 Hotel direkt neben einer Haltestelle bringen mehr Fahrgäste und machen sie zufriedener.</p>
+<p>💡 Wenn du nicht weiterweißt: oben auf <b>Tipp</b> drücken!</p>`;
+const MW=48,MH=36,TS=40,DAY=2;const N4=[[0,-1],[1,0],[0,1],[-1,0]];const I=(x,y)=>y*MW+x;const inMap=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH;
+const fmtN=n=>Math.round(n).toLocaleString('de-DE');const fmtE=n=>fmtN(n)+' €';const pc=n=>((n&1)+((n>>1)&1)+((n>>2)&1)+((n>>3)&1));
+const TOWNN=['Isajahstadt','Alea-Hafen','Davidsberg','Elijahfeld','Ilyasau','Tekinbrück','Katharinental','Sonnenwinkel','Eichenhain','Mühlbach'];
+const TIERS=[[0,'Start',0],[200,'Erste Fahrgäste',3000],[800,'Kleine Bahn',5000],[2000,'Regionalbahn',8000],[4500,'Elektrisch!',12000],[9000,'Großer Bahnhof',20000],[16000,'Fernverkehr',30000],[28000,'Hochgeschwindigkeit',50000],[50000,'Zukunftsbahn',100000]];
+const TR={bummler:{n:'Kohle-Bummler',e:'🚂',f:'dampf',v:1.3,cap:40,cost:1500,run:15,t:0,c:'#3a3a3a',c2:'#8a5a2a'},
+  dschnell:{n:'Dampf-Schnellzug',e:'🚂',f:'dampf',v:1.9,cap:80,cost:4000,run:30,t:1,c:'#1a3a2a',c2:'#2f6a4a'},
+  dtrieb:{n:'Diesel-Triebwagen',e:'🚃',f:'diesel',v:2.3,cap:70,cost:6000,run:40,t:2,c:'#c0402a',c2:'#e8d8b0'},
+  dreg:{n:'Diesel-Regionalzug',e:'🚆',f:'diesel',v:2.7,cap:150,cost:11000,run:70,t:3,c:'#d03a3a',c2:'#f0f0f0'},
+  eregio:{n:'E-Lok Regio',e:'🚆',f:'strom',mw:10,v:3.2,cap:220,cost:18000,run:90,t:4,c:'#2a6ad0',c2:'#e0e8f0'},
+  dosto:{n:'Doppelstock-Zug',e:'🚆',f:'strom',mw:15,v:3.4,cap:380,cost:28000,run:130,t:5,c:'#e04040',c2:'#ffffff'},
+  ic:{n:'Intercity',e:'🚄',f:'strom',mw:20,v:4.4,cap:420,cost:45000,run:190,t:6,c:'#f4f4f4',c2:'#d03030'},
+  blitz:{n:'Blitz-Express',e:'🚄',f:'strom',mw:30,v:5.8,cap:500,cost:80000,run:280,t:7,c:'#ffffff',c2:'#c8102e'},
+  magnet:{n:'Schwebebahn der Zukunft',e:'🚅',f:'strom',mw:40,v:7.5,cap:600,cost:150000,run:380,t:8,c:'#d8e0ff',c2:'#5a3ae0'}};
+const FUELN={dampf:'🔥 Dampf – braucht Wasser',diesel:'🛢️ Diesel – braucht Tankstelle',strom:'⚡ Strom – braucht Oberleitung'};
+const SL=[{n:'Haltestelle',e:'🚏',cap:80,mul:1},{n:'Bahnhof',e:'🚉',cap:220,mul:1.7,cost:2500,t:1,need:'w'},{n:'Hauptbahnhof',e:'🏛️',cap:600,mul:2.6,cost:9000,t:4,need:'wp'}];
+const B={trk:{n:'Gleis',e:'🛤️',cost:40,c:'gleis',t:0,paint:1,d:'ziehen · Brücke 200 €'},
+  st:{n:'Haltestelle',e:'🚏',cost:500,c:'bahnhof',t:0,d:'auf ein Gleis bei einer Stadt'},
+  upg:{n:'Ausbauen',e:'⬆️',cost:0,c:'bahnhof',t:1,d:'Haltestelle antippen'},
+  kiosk:{n:'Kiosk',e:'🥨',cost:300,c:'bahnhof',t:1,up:3,ext:{g:.1,h:4},d:'+10 % Fahrgäste'},
+  park:{n:'Parkplatz',e:'🅿️',cost:500,c:'bahnhof',t:2,up:5,ext:{g:.2,h:2},d:'+20 % Fahrgäste'},
+  bus:{n:'Bushaltestelle',e:'🚌',cost:400,c:'bahnhof',t:3,up:5,ext:{g:.1,r:3,h:3},d:'erreicht Städte weiter weg'},
+  cafe:{n:'Bahnhofscafé',e:'☕',cost:800,c:'bahnhof',t:4,up:8,ext:{g:.05,h:10},d:'Fahrgäste zufriedener'},
+  hotel:{n:'Bahnhofshotel',e:'🏨',cost:3000,c:'bahnhof',t:5,up:20,ext:{g:.3,h:8},d:'+30 % Fahrgäste'},
+  schuppen:{n:'Lokschuppen',e:'🏚️',cost:1500,c:'geb',t:0,up:15,d:'neben ein Gleis – zum Zugkauf'},
+  werk:{n:'Werkstatt',e:'🔧',cost:2500,c:'geb',t:1,up:25,d:'neben Haltestelle: repariert'},
+  tank:{n:'Tankstelle',e:'⛽',cost:1800,c:'geb',t:2,up:15,d:'neben Haltestelle: Diesel'},
+  kraft:{n:'Kohlekraftwerk',e:'🏭',cost:5000,c:'strom',t:3,up:60,mw:100,r:3,d:'100 MW'},
+  wind:{n:'Windrad',e:'🌬️',cost:1500,c:'strom',t:4,up:10,mw:20,r:2,d:'20 MW'},
+  solar:{n:'Solarpark',e:'☀️',cost:4000,c:'strom',t:5,up:15,mw:45,r:2,d:'45 MW'},
+  wire:{n:'Stromleitung',e:'🔌',cost:25,c:'strom',t:3,paint:1,d:'ziehen'},
+  el:{n:'Oberleitung',e:'〰️',cost:60,c:'strom',t:3,paint:1,d:'über Gleise ziehen'},
+  turm:{n:'Wasserturm',e:'💧',cost:800,c:'wasser',t:0,up:8,r:4,d:'Reichweite 4'},
+  pumpe:{n:'Pumpwerk',e:'⛲',cost:1500,c:'wasser',t:2,up:15,r:7,d:'ans Ufer · Reichweite 7'},
+  baum:{n:'Baum',e:'🌳',cost:20,c:'deko',t:0,paint:1,d:'ziehen'},
+  blume:{n:'Blumenbeet',e:'🌷',cost:40,c:'deko',t:0,paint:1,d:'ziehen'},
+  bank:{n:'Parkbank',e:'🪑',cost:60,c:'deko',t:1,d:'Deko'},
+  statue:{n:'Denkmal',e:'🗿',cost:1000,c:'deko',t:4,d:'Deko'},
+  del:{n:'Abreißen',e:'🧨',cost:0,c:'abriss',t:0,paint:1,d:'½ Preis zurück'}};
+const CATS=[['gleis','🛤️','Gleise'],['bahnhof','🚉','Bahnhöfe & Extras'],['zug','🚂','Züge'],['geb','🏗️','Gebäude für Züge'],['strom','⚡','Strom'],['wasser','💧','Wasser'],['deko','🌳','Deko'],['abriss','🧨','Abreißen'],['fin','💶','Finanzen']];
+/* ======================= Karte erzeugen ======================= */
+function rngOf(s){s=(s>>>0)||1;return()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};}
+function townR(t){return 1.4+Math.sqrt(t.pop)/16;}
+function newState(name,seed){const R=rngOf(seed);const ter=new Array(MW*MH).fill(0);
+  let rx=8+R()*(MW-16);for(let y=0;y<MH;y++){rx+=(R()-.5)*1.6;rx=Math.max(4,Math.min(MW-5,rx));const w=1+(R()<.3?1:0);for(let k=0;k<=w;k++)ter[I(Math.round(rx)+k,y)]=1;}
+  for(let l=0;l<3;l++){const cx=R()*MW,cy=R()*MH,r=1.5+R()*2.5;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(Math.hypot(x-cx,(y-cy)*1.2)<r)ter[I(x,y)]=1;}
+  for(let f=0;f<14;f++){const cx=R()*MW,cy=R()*MH,r=1.5+R()*3;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===0&&Math.hypot(x-cx,y-cy)<r*(0.7+R()*.5))ter[I(x,y)]=2;}
+  const towns=[];let tries=0;const names=TOWNN.slice();while(towns.length<7&&tries<2000){tries++;const x=3+Math.floor(R()*(MW-6)),y=3+Math.floor(R()*(MH-6));if(ter[I(x,y)]===1)continue;if(towns.some(t=>Math.hypot(t.x-x,t.y-y)<11))continue;const t={n:names.splice(Math.floor(R()*names.length),1)[0],x,y,pop:500+Math.floor(R()*900),sd:Math.floor(R()*1e6)};towns.push(t);
+    const r=townR(t)+1;for(let yy=-4;yy<=4;yy++)for(let xx=-4;xx<=4;xx++)if(inMap(x+xx,y+yy)&&Math.hypot(xx,yy)<r&&ter[I(x+xx,y+yy)]===2)ter[I(x+xx,y+yy)]=0;}
+  return{v:1,name,seed,day:0,money:20000,ter,trk:new Array(MW*MH).fill(0),el:new Array(MW*MH).fill(0),wire:new Array(MW*MH).fill(0),st:{},bl:{},towns,trains:[],nid:1,pax:0,tier:0,speed:1,hist:[],inc:0,exp:0,dayInc:0,dayExp:0,dayPax:0,avgP:0,avgPax:0,loans:[],last:Date.now()};}
+/* ======================= Speichern ======================= */
+let SAVES=KIT.get('bhm-saves',[]);let S=null,SID=null,SIM={};
+const pack=a=>a.map(v=>v.toString(16)).join('');const unpack=s=>s.split('').map(c=>parseInt(c,16));
+function serial(st){const o={...st,ter:pack(st.ter),trk:pack(st.trk),el:pack(st.el),wire:pack(st.wire)};return o;}
+function deserial(o){o=JSON.parse(JSON.stringify(o));o.ter=unpack(o.ter);o.trk=unpack(o.trk);o.el=unpack(o.el);o.wire=unpack(o.wire);o.st=o.st||{};o.bl=o.bl||{};o.trains=Object.values(o.trains||{});o.loans=Object.values(o.loans||{});o.hist=Object.values(o.hist||{});o.towns=Object.values(o.towns||{});
+  for(const t of o.trains){t.line=Object.values(t.line||{});t.path=Object.values(t.path||{});t.load=Object.values(t.load||{}).map(x=>Object.values(x));}return o;}
+function save(){if(!S||online)return;S.last=Date.now();KIT.set('bhm-'+SID,serial(S));const e=SAVES.find(s=>s.id===SID);if(e){e.name=S.name;e.day=S.day;e.pax=S.pax;e.money=S.money;e.last=S.last;}KIT.set('bhm-saves',SAVES);}
+setInterval(()=>save(),8000);addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+/* ======================= Abdeckung Strom/Wasser ======================= */
+function recompute(){const N=MW*MH;const pow=new Uint8Array(N),wat=new Uint8Array(N);let cap=0;const plants=[];const tanks=[],werks=[];
+  for(const [ks,b] of Object.entries(S.bl)){const k=+ks,x=k%MW,y=(k/MW)|0,d=B[b.k];if(!d)continue;
+    if(d.mw){cap+=d.mw;plants.push(k);for(let yy=-d.r;yy<=d.r;yy++)for(let xx=-d.r;xx<=d.r;xx++)if(inMap(x+xx,y+yy))pow[I(x+xx,y+yy)]=1;}
+    if(b.k==='turm'||b.k==='pumpe'){if(b.k==='pumpe'&&!N4.some(([dx,dy])=>inMap(x+dx,y+dy)&&S.ter[I(x+dx,y+dy)]===1)){b.bad=1;continue;}b.bad=0;for(let yy=-d.r;yy<=d.r;yy++)for(let xx=-d.r;xx<=d.r;xx++)if(inMap(x+xx,y+yy)&&Math.hypot(xx,yy)<=d.r+.5)wat[I(x+xx,y+yy)]=1;}}
+  const seen=new Uint8Array(N);const q=[];for(const p of plants){const x=p%MW,y=(p/MW)|0;for(const [dx,dy] of N4){const n=I(x+dx,y+dy);if(inMap(x+dx,y+dy)&&S.wire[n]&&!seen[n]){seen[n]=1;q.push(n);}}}
+  while(q.length){const k=q.pop();const x=k%MW,y=(k/MW)|0;for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++)if(inMap(x+xx,y+yy))pow[I(x+xx,y+yy)]=1;for(const [dx,dy] of N4){const n=I(x+dx,y+dy);if(inMap(x+dx,y+dy)&&S.wire[n]&&!seen[n]){seen[n]=1;q.push(n);}}}
+  SIM.pow=pow;SIM.wat=wat;SIM.wireOk=seen;SIM.cap=cap;
+  SIM.stx={};for(const ks of Object.keys(S.st)){const k=+ks,x=k%MW,y=(k/MW)|0;const ex={g:0,h:0,r:0,werk:0,tank:0,list:[]};for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++){const n=I(x+xx,y+yy);const b=inMap(x+xx,y+yy)&&S.bl[n];if(!b)continue;const d=B[b.k];if(d.ext){ex.g+=d.ext.g;ex.h+=d.ext.h;ex.r=Math.max(ex.r,d.ext.r||0);ex.list.push(d.e);}if(b.k==='werk')ex.werk=1;if(b.k==='tank')ex.tank=1;}
+    ex.w=!!wat[k];ex.p=!!pow[k];SIM.stx[k]=ex;}}
+function stLevel(k){const s=S.st[k];const ex=SIM.stx&&SIM.stx[k];let L=s.lvl;if(L>=2&&!(ex&&ex.w&&ex.p))L=ex&&ex.w?1:0;else if(L>=1&&!(ex&&ex.w))L=0;return L;}
+/* ======================= Wege ======================= */
+function bfs(a,b){if(a===b)return [a];const prev=new Int32Array(MW*MH).fill(-1);prev[a]=a;const q=[a];let h=0;
+  while(h<q.length){const k=q[h++];if(k===b)break;const x=k%MW,y=(k/MW)|0;const c=S.trk[k];for(let d=0;d<4;d++){if(!(c&(1<<d)))continue;const nx=x+N4[d][0],ny=y+N4[d][1];if(!inMap(nx,ny))continue;const n=I(nx,ny);if(prev[n]>=0)continue;if(!(S.trk[n]&(1<<((d+2)%4))))continue;prev[n]=k;q.push(n);}}
+  if(prev[b]<0)return null;const p=[b];let k=b;while(k!==a){k=prev[k];p.push(k);}return p.reverse();}
+function pathPowered(p){return p.every(k=>S.el[k]&&SIM.pow&&SIM.pow[k]);}
+/* ======================= Simulation ======================= */
+let online=false,isHost=true;
+function served(){const s=new Set();for(const t of S.trains)for(const k of t.line)s.add(k);return s;}
+function step(gdt){if(!S||!SIM.pow)return;const dayBefore=Math.floor(S.day);S.day+=gdt/DAY;const dd=gdt/DAY;
+  const sv=served();let hapSum=0,hapN=0;
+  for(const ks of Object.keys(S.st)){const k=+ks,s=S.st[k];const ex=SIM.stx[k]||{g:0,h:0,r:0};const L=stLevel(k);const lv=SL[L];s.el=L;
+    if(sv.has(k)){let g=0;for(const t of S.towns){const d=Math.hypot(t.x-k%MW,t.y-((k/MW)|0));if(d<=townR(t)+4+ex.r)g+=t.pop/30;}
+      g*=lv.mul*(1+ex.g)*(0.6+(SIM.hap||60)/100*.6);s.wait=Math.min(lv.cap,(s.wait||0)+g*dd);}
+    let h=65+ex.h+(L*5);if(s.wait>=lv.cap*.95)h-=25;hapSum+=Math.max(0,Math.min(100,h));hapN++;}
+  let mwUse=0;for(const t of S.trains)if(TR[t.ty].f==='strom'&&t.st==='run')mwUse+=TR[t.ty].mw;SIM.mwUse=mwUse;SIM.short=mwUse>SIM.cap;
+  let condSum=0;
+  for(const t of S.trains){const d=TR[t.ty];condSum+=t.cond;t.cond=Math.max(0,t.cond-dd*0.5);t.tmr=(t.tmr||0)-gdt;
+    if(t.st==='broken'){if(t.tmr<=0){t.st='run';t.msg='';}continue;}
+    if(t.st==='stop'||t.st==='wait'){if(t.tmr>0)continue;nextLeg(t);continue;}
+    if(t.cond<15&&Math.random()<dd*0.04){t.st='broken';t.tmr=6;t.msg='🔧 Liegengeblieben!';if(isMine())toast(`🔧 ${esc(t.name||d.n)} ist liegengeblieben – bau eine Werkstatt an einen Bahnhof der Linie!`);continue;}
+    let v=d.v*(t.cond<40?.75:1)*(d.f!=='strom'&&t.fuel<=0?.4:1)*(d.f==='strom'&&SIM.short?.5:1);t.f+=v*gdt;
+    while(t.f>=1&&t.st==='run'){t.f-=1;t.pi++;if(d.f!=='strom')t.fuel=Math.max(0,t.fuel-1.3);if(t.pi>=t.path.length-1){t.pi=t.path.length-1;t.f=0;arrive(t);}}}
+  const hap=hapN?hapSum/hapN:60;SIM.hap=hap-(S.trains.length&&condSum/S.trains.length<40?10:0);
+  if(Math.floor(S.day)>dayBefore)newDay();}
+function nextLeg(t){const L=t.line;if(L.length<2){t.st='wait';t.tmr=2;t.msg='Linie zu kurz';return;}
+  let ni=t.li+t.dir;if(ni>=L.length||ni<0){t.dir*=-1;ni=t.li+t.dir;}const from=t.path[t.path.length-1]??L[t.li],to=L[ni];
+  if(!S.st[to]){t.st='wait';t.tmr=2;t.msg='Haltestelle fehlt – Linie ändern!';return;}
+  const p=bfs(from,to);if(!p){t.st='wait';t.tmr=2;t.msg=`Keine Gleisverbindung nach ${S.st[to].n}`;return;}
+  if(TR[t.ty].f==='strom'&&!pathPowered(p)){t.st='wait';t.tmr=2;t.msg='⚡ Kein Strom auf der Strecke (Oberleitung fehlt)';return;}
+  t.li=ni;t.path=p;t.pi=0;t.f=0;t.st='run';t.msg='';}
+function arrive(t){const k=t.path[t.path.length-1];const s=S.st[k];const d=TR[t.ty];if(!s){t.st='wait';t.tmr=2;return;}
+  let earned=0,n=0;for(const [o,c] of t.load){const ok=+o;const dist=Math.abs(ok%MW-k%MW)+Math.abs(((ok/MW)|0)-((k/MW)|0));earned+=c*(3+dist*0.8*(0.6+d.v/3));n+=c;const ts=S.towns;for(const kk of [ok,k]){const tw=ts.reduce((a,b)=>Math.hypot(b.x-kk%MW,b.y-((kk/MW)|0))<Math.hypot(a.x-kk%MW,a.y-((kk/MW)|0))?b:a);tw.pop=Math.min(25000,tw.pop+c*0.06);}}
+  earned=Math.round(earned);t.load=[];if(n){S.money+=earned;S.dayInc+=earned;S.pax+=n;S.dayPax+=n;t.earn=(t.earn||0)+earned;fly(k,`+${fmtE(earned)}`);if(isMine()&&near(k))tone(880,.05,0,'triangle',.05);checkTier();}
+  const ex=SIM.stx[k]||{};if(d.f==='dampf'&&ex.w)t.fuel=100;if(d.f==='diesel'&&ex.tank)t.fuel=100;if(ex.werk&&t.cond<100){t.cond=100;}
+  const take=Math.min(d.cap,Math.floor(s.wait||0));if(take>0){s.wait-=take;t.load.push([k,take]);}
+  t.st='stop';t.tmr=1.4;}
+function newDay(){let exp=0;for(const t of S.trains)exp+=TR[t.ty].run;for(const ks in S.st)exp+=8+S.st[ks].lvl*25;for(const b of Object.values(S.bl))exp+=B[b.k].up||0;let tk=0,ek=0;for(let i=0;i<MW*MH;i++){if(S.trk[i])tk++;if(S.el[i])ek++;}exp+=tk*0.3+ek*0.4;
+  for(const l of S.loans){const p=Math.min(l.left,l.pay);exp+=p;l.left-=p;}S.loans=S.loans.filter(l=>l.left>0);
+  exp=Math.round(exp);S.money-=exp;S.dayExp+=exp;
+  if(Math.floor(S.day)%5===0){S.hist.push({i:S.dayInc,e:S.dayExp,p:S.dayPax});if(S.hist.length>40)S.hist.shift();const h=S.hist.slice(-6);S.avgP=h.reduce((a,x)=>a+x.i-x.e,0)/(h.length*5);S.avgPax=h.reduce((a,x)=>a+x.p,0)/(h.length*5);S.lastInc=S.dayInc;S.lastExp=S.dayExp;S.dayInc=0;S.dayExp=0;S.dayPax=0;}
+  if(S.money<-5000&&isMine()&&Math.floor(S.day)%10===0)toast('⚠️ Du hast Schulden! Nimm unter 💶 Finanzen einen Kredit auf oder verkaufe einen Zug.');}
+function checkTier(){while(S.tier<TIERS.length-1&&S.pax>=TIERS[S.tier+1][0]){S.tier++;const T=TIERS[S.tier];S.money+=T[2];if(isMine()){sWin();confetti();const nw=[...Object.values(TR).filter(x=>x.t===S.tier).map(x=>x.e+' '+x.n),...Object.values(B).filter(x=>x.t===S.tier).map(x=>x.e+' '+x.n),...SL.filter(x=>x.t===S.tier).map(x=>x.e+' '+x.n)];
+    modal(`<div class="big">🏅</div><h2 style="text-align:center">Meilenstein: ${T[1]}!</h2><p style="text-align:center">Belohnung: <b>+${fmtE(T[2])}</b></p>${nw.length?`<p style="text-align:center">Neu freigeschaltet:<br><b>${nw.join('<br>')}</b></p>`:''}<div class="row"><button class="primary" data-v="ok">Super! 🎉</button></div>`);}renderPanel();}}
+const isMine=()=>!online||isHost;
+/* ======================= Befehle ======================= */
+const ERR={money:'💶 Nicht genug Geld!',town:'🏘️ Hier stehen Häuser – Gleise nur außerhalb der Stadt.',occ:'⛔ Hier ist schon etwas.',water:'🌊 Auf Wasser geht das nicht.',notrk:'🛤️ Haltestellen kommen auf ein Gleis.',far:'🏘️ Zu weit weg von einer Stadt.',switch:'🔀 Nicht auf eine Weiche – nimm ein gerades Gleisstück.',adj:'🛤️ Muss direkt neben ein Gleis.',nearst:'🚏 Muss direkt neben eine Haltestelle (höchstens 2 Felder).',shore:'🌊 Das Pumpwerk muss direkt ans Wasser.',lock:'🔒 Noch nicht freigeschaltet.',noel:'〰️ Oberleitung nur über Gleise.',schuppen:'🏚️ Du brauchst zuerst einen Lokschuppen neben einem Gleis!',line:'🚏 Die Haltestellen sind nicht mit Gleisen verbunden.'};
+function inTown(x,y){return S.towns.some(t=>Math.hypot(t.x-x,t.y-y)<townR(t)-.2);}
+function pay(c){if(S.money<c)return false;S.money-=c;return true;}
+function apply(o,by){let err=null,ok=0;const P=o.pts||[];
+  if(o.a==='paint'){const d=B[o.k];if(d.t>S.tier)return 'lock';let prev=null;
+    for(const [x,y] of P){if(!inMap(x,y))continue;const k=I(x,y);
+      if(o.k==='trk'){if(inTown(x,y)){err='town';prev=null;continue;}if(S.bl[k]){err='occ';prev=null;continue;}const c=(S.ter[k]===1?200:40)+(S.ter[k]===2?20:0);
+        if(prev!==null){const px=prev%MW,py=(prev/MW)|0;const d0=N4.findIndex(([dx,dy])=>px+dx===x&&py+dy===y);if(d0>=0){const nb=(S.trk[k]&(1<<((d0+2)%4)))&&(S.trk[prev]&(1<<d0));if(!nb){if(!S.trk[k]&&!pay(c)){err='money';break;}if(S.ter[k]===2)S.ter[k]=0;S.trk[prev]|=1<<d0;S.trk[k]|=1<<((d0+2)%4);ok++;}}}
+        else if(!S.trk[k]){/* Einzelfeld: erst beim nächsten Feld verbinden */}
+        prev=k;}
+      else if(o.k==='wire'){if(S.wire[k]||S.ter[k]===1)continue;if(!pay(25)){err='money';break;}S.wire[k]=1;ok++;}
+      else if(o.k==='el'){if(!S.trk[k]){err=err||'noel';continue;}if(S.el[k])continue;if(!pay(60)){err='money';break;}S.el[k]=1;ok++;}
+      else if(o.k==='baum'||o.k==='blume'){if(S.trk[k]||S.bl[k]||S.ter[k]===1||inTown(x,y)||S.st[k])continue;if(!pay(d.cost)){err='money';break;}S.bl[k]={k:o.k};ok++;}
+      else if(o.k==='del'){ok+=del(k);}}}
+  else if(o.a==='place'){const d=B[o.k];const x=o.x,y=o.y,k=I(x,y);if(!inMap(x,y))return null;if(d.t>S.tier)return 'lock';
+    if(o.k==='st'){if(!S.trk[k])return 'notrk';if(S.st[k])return 'occ';const c=S.trk[k];if(pc(c)>2)return 'switch';let tw=null,bd=1e9;for(const t of S.towns){const dd=Math.hypot(t.x-x,t.y-y);if(dd<=townR(t)+4&&dd<bd){bd=dd;tw=t;}}if(!tw)return 'far';if(!pay(d.cost))return 'money';
+      const used=Object.values(S.st).filter(s=>s.tw===tw.n).length;const dir=['Nord','Ost','Süd','West'];const ang=Math.atan2(y-tw.y,x-tw.x);const sfx=used?(' '+dir[(Math.round((ang/(Math.PI/2))+1)+4)%4]):'';S.st[k]={n:tw.n+(used?sfx:''),tw:tw.n,lvl:0,wait:0};ok=1;}
+    else if(o.k==='upg'){const s=S.st[k];if(!s)return 'notrk';const nx=SL[s.lvl+1];if(!nx){if(isMine())toast('🏛️ Schon ganz ausgebaut!');return null;}if(nx.t>S.tier)return 'lock';if(!pay(nx.cost))return 'money';s.lvl++;ok=1;if(isMine()){const ex=SIM.stx[k]||{};toast(`${nx.e} ${esc(s.n)} ist jetzt ein ${nx.n}!`+(nx.need.includes('w')&&!ex.w?' ⚠️ Aber es fehlt noch 💧 Wasser!':'')+(nx.need.includes('p')&&!ex.p?' ⚠️ Und es fehlt ⚡ Strom!':''));}}
+    else{if(S.trk[k]||S.bl[k]||S.st[k])return 'occ';if(S.ter[k]===1)return 'water';if(inTown(x,y))return 'town';
+      if(o.k==='schuppen'&&!N4.some(([dx,dy])=>inMap(x+dx,y+dy)&&S.trk[I(x+dx,y+dy)]))return 'adj';
+      if((d.ext||o.k==='werk'||o.k==='tank')&&!Object.keys(S.st).some(ks=>Math.max(Math.abs(+ks%MW-x),Math.abs(((+ks/MW)|0)-y))<=2))return 'nearst';
+      if(o.k==='pumpe'&&!N4.some(([dx,dy])=>inMap(x+dx,y+dy)&&S.ter[I(x+dx,y+dy)]===1))return 'shore';
+      if(!pay(d.cost+(S.ter[k]===2?20:0)))return 'money';S.ter[k]=0;S.bl[k]={k:o.k};ok=1;}}
+  else if(o.a==='buy'){const d=TR[o.ty];if(!d||d.t>S.tier)return 'lock';if(!Object.entries(S.bl).some(([ks,b])=>b.k==='schuppen'))return 'schuppen';const L=o.line.filter(k=>S.st[k]);if(L.length<2)return 'line';for(let i=0;i<L.length-1;i++)if(!bfs(L[i],L[i+1]))return 'line';if(!pay(d.cost))return 'money';
+    const cnt=S.trains.filter(t=>t.ty===o.ty).length+1;S.trains.push({id:S.nid++,ty:o.ty,name:`${d.n} ${cnt}`,line:L,li:0,dir:1,path:[L[0]],pi:0,f:0,st:'stop',tmr:1,load:[],cond:100,fuel:100,earn:0,msg:''});ok=1;if(isMine()){sWin();toast(`${d.e} ${d.n} fährt los!`);}}
+  else if(o.a==='line'){const t=S.trains.find(t=>t.id===o.id);const L=o.line.filter(k=>S.st[k]);if(!t||L.length<2)return 'line';for(let i=0;i<L.length-1;i++)if(!bfs(L[i],L[i+1]))return 'line';t.line=L;t.li=0;t.dir=1;t.path=[L[0]];t.pi=0;t.f=0;t.st='stop';t.tmr=1;t.load=[];ok=1;}
+  else if(o.a==='repair'){const t=S.trains.find(t=>t.id===o.id);if(t){const c=Math.round(TR[t.ty].cost*0.15*(1-t.cond/100));if(!pay(c))return 'money';t.cond=100;if(t.st==='broken'){t.st='run';t.msg='';}ok=1;}}
+  else if(o.a==='sell'){const i=S.trains.findIndex(t=>t.id===o.id);if(i>=0){S.money+=Math.round(TR[S.trains[i].ty].cost*0.5*(S.trains[i].cond/100*.6+.4));S.trains.splice(i,1);ok=1;}}
+  else if(o.a==='loan'){if(S.loans.length>=2)return null;const a=o.amt;S.loans.push({amt:a,left:Math.round(a*1.15),pay:Math.round(a*1.15/120)});S.money+=a;ok=1;}
+  else if(o.a==='speed'){S.speed=o.v;}
+  else if(o.a==='rename'){const s=S.st[o.k];if(s&&o.n)s.n=String(o.n).slice(0,24);}
+  if(ok){recompute();mapVer++;}return err;}
+function del(k){let n=0;const x=k%MW,y=(k/MW)|0;if(S.st[k]){S.money+=Math.round((500+[0,2500,11500][S.st[k].lvl])/2);delete S.st[k];n++;}
+  else if(S.bl[k]){S.money+=Math.round(B[S.bl[k].k].cost/2);delete S.bl[k];n++;}
+  else if(S.trk[k]){for(let d=0;d<4;d++)if(S.trk[k]&(1<<d)){const nx=x+N4[d][0],ny=y+N4[d][1];if(inMap(nx,ny))S.trk[I(nx,ny)]&=~(1<<((d+2)%4));}S.trk[k]=0;if(S.el[k]){S.el[k]=0;S.money+=30;}S.money+=20;n++;}
+  else if(S.wire[k]){S.wire[k]=0;S.money+=12;n++;}
+  if(n&&isMine())tone(120,.06,0,'sawtooth',.05);return n;}
+function cmd(o){if(online&&!isHost){NET.emit(JSON.parse(JSON.stringify(o)));return null;}const e=apply(o,myUid());if(e&&ERR[e])toast(ERR[e]);return e;}
+const myUid=()=>online?NET.myUid():'me';
+/* ======================= Anzeige ======================= */
+const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,camX=MW*TS/2,camY=MH*TS/2,zoom=.8,raf=0,last=0;let tool=null,cat=null,panelOpen=false,lineSel=null,mapVer=0;const flyT=[];
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;}addEventListener('resize',resize);
+const s2w=(sx,sy)=>[(sx-VW/2)/zoom+camX,(sy-VH/2)/zoom+camY];
+function clampCam(){camX=Math.max(0,Math.min(MW*TS,camX));camY=Math.max(0,Math.min(MH*TS,camY));}
+function near(k){const x=(k%MW+.5)*TS,y=(((k/MW)|0)+.5)*TS;return Math.abs(x-camX)<VW/zoom/2&&Math.abs(y-camY)<VH/zoom/2;}
+function fly(k,t){flyT.push({x:(k%MW+.5)*TS,y:(((k/MW)|0)+.2)*TS,t,life:1.6});}
+function toast(t){const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),4200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+let townCache=null;
+function townHouses(){if(townCache&&townCache.v===S.towns.map(t=>Math.floor(t.pop/150)).join())return townCache.h;const h=[];for(const t of S.towns){const R=rngOf(t.sd);const r=townR(t);const n=Math.min(70,Math.floor(t.pop/45));for(let i=0;i<n;i++){const a=R()*7,d=Math.sqrt(R())*r;const x=t.x+.5+Math.cos(a)*d,y=t.y+.5+Math.sin(a)*d;if(!inMap(x|0,y|0)||S.ter[I(x|0,y|0)]===1)continue;h.push([x,y,['#d8604a','#c0503a','#8a5a3a','#5a6a8a','#a04a6a'][Math.floor(R()*5)],R()<.15]);}}
+  townCache={v:S.towns.map(t=>Math.floor(t.pop/150)).join(),h};return h;}
+function draw(dt){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle='#1d3a52';c.fillRect(0,0,VW,VH);
+  c.setTransform(DPR*zoom,0,0,DPR*zoom,DPR*(VW/2-camX*zoom),DPR*(VH/2-camY*zoom));
+  const x0=Math.max(0,Math.floor((camX-VW/zoom/2)/TS)),x1=Math.min(MW-1,Math.ceil((camX+VW/zoom/2)/TS)),y0=Math.max(0,Math.floor((camY-VH/zoom/2)/TS)),y1=Math.min(MH-1,Math.ceil((camY+VH/zoom/2)/TS));
+  const ovP=tool&&B[tool]&&(B[tool].c==='strom'),ovW=tool&&B[tool]&&B[tool].c==='wasser';
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=I(x,y),t=S.ter[k];c.fillStyle=t===1?((x+y)%2?'#3a78c0':'#3a74ba'):((x*7+y*3)%5===0?'#5f9640':'#5a8f3c');c.fillRect(x*TS,y*TS,TS+.5,TS+.5);
+    if(t===2){c.fillStyle='#2d6a2a';c.beginPath();c.arc(x*TS+12,y*TS+14,9,0,7);c.arc(x*TS+28,y*TS+12,8,0,7);c.arc(x*TS+20,y*TS+28,10,0,7);c.fill();c.fillStyle='#3a8a34';c.beginPath();c.arc(x*TS+18,y*TS+22,6,0,7);c.fill();}
+    if(ovP&&SIM.pow&&SIM.pow[k]){c.fillStyle='#ffd23f30';c.fillRect(x*TS,y*TS,TS,TS);}if(ovW&&SIM.wat&&SIM.wat[k]){c.fillStyle='#3ee0ff30';c.fillRect(x*TS,y*TS,TS,TS);}}
+  for(const t of S.towns){c.fillStyle='#c8b89a';c.globalAlpha=.55;c.beginPath();c.arc((t.x+.5)*TS,(t.y+.5)*TS,townR(t)*TS,0,7);c.fill();c.globalAlpha=1;}
+  for(const [hx,hy,col,big] of townHouses()){const X=hx*TS,Y=hy*TS,s=big?14:10;c.fillStyle='#f4e8d0';c.fillRect(X-s,Y-s*.4,s*2,s*1.3);c.fillStyle=col;c.beginPath();c.moveTo(X-s-2,Y-s*.4);c.lineTo(X,Y-s*1.3);c.lineTo(X+s+2,Y-s*.4);c.fill();}
+  c.strokeStyle='#ff9a3a';c.lineWidth=3;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=I(x,y);if(!S.wire[k])continue;const cx=x*TS+TS/2,cy=y*TS+TS/2;c.strokeStyle=SIM.wireOk&&SIM.wireOk[k]?'#ffd23f':'#a07040';let any=0;for(const [dx,dy] of [[1,0],[0,1]])if(inMap(x+dx,y+dy)&&S.wire[I(x+dx,y+dy)]){c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+dx*TS,cy+dy*TS);c.stroke();any=1;}c.fillStyle='#6a4a2a';c.fillRect(cx-2,cy-2,4,4);}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=I(x,y),m=S.trk[k];if(!m)continue;const cx=x*TS+TS/2,cy=y*TS+TS/2;const br=S.ter[k]===1;
+    for(let d=0;d<4;d++)if(m&(1<<d)){const ex=cx+N4[d][0]*TS/2,ey=cy+N4[d][1]*TS/2;c.strokeStyle=br?'#8a6a4a':'#9a8a7a';c.lineWidth=TS*.5;c.lineCap='round';c.beginPath();c.moveTo(cx,cy);c.lineTo(ex,ey);c.stroke();
+      c.strokeStyle='#6a4a2a';c.lineWidth=3;c.lineCap='butt';for(let s=.15;s<.55;s+=.2){const px=cx+N4[d][0]*TS*s,py=cy+N4[d][1]*TS*s;c.beginPath();c.moveTo(px-N4[d][1]*TS*.2,py-N4[d][0]*TS*.2);c.lineTo(px+N4[d][1]*TS*.2,py+N4[d][0]*TS*.2);c.stroke();}}
+    c.strokeStyle='#d8dde6';c.lineWidth=2;for(let d=0;d<4;d++)if(m&(1<<d)){for(const o of [-1,1]){const ox=-N4[d][1]*TS*.11*o,oy=N4[d][0]*TS*.11*o;c.beginPath();c.moveTo(cx+ox,cy+oy);c.lineTo(cx+N4[d][0]*TS/2+ox,cy+N4[d][1]*TS/2+oy);c.stroke();}}
+    if(S.el[k]){const ok=SIM.pow&&SIM.pow[k];c.strokeStyle=ok?'#ffd23f':'#8a8a8a';c.lineWidth=1.5;c.setLineDash([4,3]);for(let d=0;d<4;d++)if(m&(1<<d)){c.beginPath();c.moveTo(cx,cy-3);c.lineTo(cx+N4[d][0]*TS/2,cy+N4[d][1]*TS/2-3);c.stroke();}c.setLineDash([]);c.fillStyle='#555';c.fillRect(cx+TS*.3,cy-TS*.3,3,TS*.3);}
+    if(pc(m)>=3){c.fillStyle='#ffd23f';c.beginPath();c.arc(cx,cy,4,0,7);c.fill();}}
+  c.textAlign='center';c.textBaseline='middle';
+  for(const [ks,b] of Object.entries(S.bl)){const k=+ks,x=k%MW,y=(k/MW)|0;if(x<x0-1||x>x1+1||y<y0-1||y>y1+1)continue;const d=B[b.k];if(!d)continue;const deko=d.c==='deko';if(!deko){c.fillStyle='#00000030';c.beginPath();c.roundRect(x*TS+3,y*TS+3,TS-6,TS-6,8);c.fill();}c.fillStyle='#000';c.font=(deko?24:28)+'px sans-serif';c.fillText(d.e,x*TS+TS/2,y*TS+TS/2+1);if(b.bad){c.font='12px sans-serif';c.fillText('⚠️',x*TS+TS-8,y*TS+8);}}
+  for(const [ks,s] of Object.entries(S.st)){const k=+ks,x=k%MW,y=(k/MW)|0;const L=s.el??s.lvl;const lv=SL[L];const X=x*TS,Y=y*TS;const sel=lineSel&&lineSel.includes(k);
+    c.fillStyle=['#cfc6b0','#e8d8b0','#f4e8c8'][s.lvl];c.strokeStyle=sel?'#ffd23f':['#6a5a4a','#8a3a2a','#2a4a8a'][s.lvl];c.lineWidth=sel?5:2.5;c.beginPath();c.roundRect(X+2,Y+2,TS-4,TS-4,7);c.fill();c.stroke();
+    c.fillStyle='#000';c.font='24px sans-serif';c.fillText(SL[s.lvl].e,X+TS/2,Y+TS/2);if(L<s.lvl){c.font='13px sans-serif';c.fillText('⚠️',X+TS-6,Y+6);}
+    if(zoom>.45){c.font='900 11px Nunito,sans-serif';const w=c.measureText(s.n).width+10;c.fillStyle='#0f1a26d0';c.beginPath();c.roundRect(X+TS/2-w/2,Y+TS+1,w,15,6);c.fill();c.fillStyle='#fff';c.fillText(s.n,X+TS/2,Y+TS+9);}
+    const wt=Math.floor(s.wait||0);if(wt>0){const full=wt>=lv.cap*.95;c.fillStyle=full?'#e0453a':'#2f80ed';c.beginPath();c.roundRect(X+TS-12,Y-10,30,16,8);c.fill();c.fillStyle='#fff';c.font='900 10px Nunito,sans-serif';c.fillText('🧍'+wt,X+TS+3,Y-2);}
+    if(sel){c.fillStyle='#ffd23f';c.beginPath();c.arc(X+6,Y+6,9,0,7);c.fill();c.fillStyle='#000';c.font='900 11px Nunito,sans-serif';c.fillText(lineSel.indexOf(k)+1,X+6,Y+6);}}
+  for(const t of S.trains)drawTrain(c,t);
+  for(const tw of S.towns){if(zoom<.3)continue;const X=(tw.x+.5)*TS,Y=(tw.y+.5)*TS-townR(tw)*TS-8;c.font='900 13px Nunito,sans-serif';const lbl=`${tw.n} · ${fmtN(tw.pop)}`;const w=c.measureText(lbl).width+14;c.fillStyle='#ffffffe0';c.beginPath();c.roundRect(X-w/2,Y-10,w,20,10);c.fill();c.fillStyle='#1b2430';c.fillText(lbl,X,Y);}
+  for(const f of flyT){f.life-=dt;f.y-=dt*20;c.globalAlpha=Math.min(1,f.life*2);c.font='900 13px Nunito,sans-serif';c.lineWidth=3;c.strokeStyle='#000a';c.strokeText(f.t,f.x,f.y);c.fillStyle='#ffd23f';c.fillText(f.t,f.x,f.y);c.globalAlpha=1;}for(let i=flyT.length-1;i>=0;i--)if(flyT[i].life<=0)flyT.splice(i,1);
+  if(hover&&tool&&inMap(hover[0],hover[1])){c.strokeStyle='#ffffffc0';c.lineWidth=2;c.strokeRect(hover[0]*TS+1,hover[1]*TS+1,TS-2,TS-2);const d=B[tool];if(d&&d.r){c.strokeStyle='#ffd23f90';c.setLineDash([6,5]);c.beginPath();c.arc((hover[0]+.5)*TS,(hover[1]+.5)*TS,(d.r+.5)*TS,0,7);c.stroke();c.setLineDash([]);}}}
+function posAt(t,back){let s=t.pi+t.f-back;if(s<0)s=0;const p=t.path;if(p.length<2){const k=p[0];return [(k%MW+.5)*TS,(((k/MW)|0)+.5)*TS,0];}const i=Math.min(p.length-2,Math.floor(s)),fr=Math.min(1,s-i);const a=p[i],b=p[i+1];const ax=(a%MW+.5)*TS,ay=(((a/MW)|0)+.5)*TS,bx=(b%MW+.5)*TS,by=(((b/MW)|0)+.5)*TS;return [ax+(bx-ax)*fr,ay+(by-ay)*fr,Math.atan2(by-ay,bx-ax)];}
+function drawTrain(c,t){const d=TR[t.ty];const n=1+Math.min(5,Math.ceil(d.cap/90));for(let j=n-1;j>=0;j--){const [x,y,a]=posAt(t,j*.62);c.save();c.translate(x,y);c.rotate(a);const L=TS*.56,Wd=TS*.32;
+    if(j===0){c.fillStyle=d.c;c.beginPath();c.roundRect(-L/2,-Wd/2,L,Wd,d.f==='strom'&&d.v>4?[4,Wd/2,Wd/2,4]:4);c.fill();c.fillStyle=d.c2;c.fillRect(-L/2+3,-Wd/2+2,L-10,4);c.fillStyle='#bfe8ff';c.fillRect(L/2-9,-Wd/2+3,5,Wd-6);
+      if(d.f==='dampf'){c.fillStyle='#222';c.fillRect(L/4-3,-4,6,8);if(t.st==='run'&&Math.random()<.3)flyT.length<200&&smoke.push({x:x,y:y,l:1});}}
+    else{c.fillStyle=d.c2;c.beginPath();c.roundRect(-L/2,-Wd/2,L,Wd,3);c.fill();c.fillStyle=d.c;c.fillRect(-L/2,-Wd/2,L,3);c.fillStyle='#6aa8d8';for(let w=0;w<3;w++)c.fillRect(-L/2+4+w*(L-8)/3,-3,(L-8)/3-3,6);}
+    c.restore();}
+  if(t.st==='wait'||t.st==='broken'){const [x,y]=posAt(t,0);c.font='18px sans-serif';c.fillStyle='#000';c.fillText(t.st==='broken'?'🔧':'⚠️',x,y-18);}}
+const smoke=[];
+/* ======================= Schleife ======================= */
+let hover=null;
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!S)return;
+  if(!online||isHost){if(online)hostSync(dt);const sp=[0,1,2,4][S.speed];if(sp)step(dt*sp);}else clientSync();
+  draw(dt);for(const p of smoke){p.l-=dt;p.y-=dt*14;}
+  if(smoke.length){ctx.fillStyle='#ffffff60';for(const p of smoke){ctx.globalAlpha=Math.max(0,p.l)*.6;ctx.beginPath();ctx.arc(p.x,p.y-14,4+(1-p.l)*6,0,7);ctx.fill();}ctx.globalAlpha=1;for(let i=smoke.length-1;i>=0;i--)if(smoke[i].l<=0)smoke.splice(i,1);}
+  hudT-=dt;if(hudT<=0){hudT=.4;updHud();}}
+let hudT=0;
+function updHud(){$('#cName').innerHTML=`🚉 ${esc(S.name)}`;const net=(S.avgP||0);$('#cMoney').innerHTML=`💶 ${fmtE(S.money)} <small>${net>=0?'+':''}${fmtN(net)} €/Tag</small>`;$('#cMoney').classList.toggle('neg',S.money<0);
+  $('#cPax').innerHTML=`🧳 ${fmtN(S.pax)} <small>${esc(TIERS[S.tier][1])}</small>`;const h=SIM.hap??60;$('#sqHappy').textContent=h>=80?'😍':h>=65?'😀':h>=50?'🙂':h>=35?'😐':'😠';
+  const nx=TIERS[S.tier+1];const pr=nx?(S.pax-TIERS[S.tier][0])/(nx[0]-TIERS[S.tier][0]):1;$('#ring').style.background=`conic-gradient(var(--acc) ${pr*360}deg,var(--line) 0)`;
+  const yr=1900+Math.floor(S.day/360),dm=Math.floor(S.day%360);$('#date').textContent=`${String(dm%30+1).padStart(2,'0')}.${String(Math.floor(dm/30)+1).padStart(2,'0')}.${yr}`;
+  [0,1,2,3].forEach(i=>$('#sp'+i).classList.toggle('on',S.speed===i));$('#sqTr').innerHTML=`🚂<b style="position:absolute;right:3px;bottom:1px;font-size:11px">${S.trains.length}</b>`;
+  if(cat==='zug'&&panelOpen){const l=$('#trList');if(l&&!l.matches(':hover'))l.innerHTML=trainListHTML();}if(cat==='fin'&&panelOpen){const f=$('#finBox');if(f)f.innerHTML=finHTML();}}
+/* ======================= Tipp ======================= */
+function nextTip(){const st=Object.keys(S.st).map(Number);const trk=S.trk.some(v=>v);const sch=Object.values(S.bl).some(b=>b.k==='schuppen');
+  if(!trk)return '🛤️ Wähle unten <b>Gleise</b> und ziehe mit dem Finger eine Strecke von einer Stadt zur nächsten.';
+  if(st.length<2)return '🚏 Setze unter <b>Bahnhöfe</b> auf das Gleis bei jeder Stadt eine Haltestelle – mindestens zwei.';
+  for(let i=0;i<st.length-1;i++)if(!bfs(st[i],st[i+1])&&st.length<=3)return `🛤️ ${esc(S.st[st[i]].n)} und ${esc(S.st[st[i+1]].n)} sind nicht durch Gleise verbunden. Prüfe, ob irgendwo ein Stück fehlt.`;
+  if(!sch)return '🏚️ Baue unter <b>Gebäude</b> einen Lokschuppen direkt neben ein Gleis – ohne ihn gibt es keine Züge.';
+  if(!S.trains.length)return '🚂 Kaufe unter <b>Züge</b> deinen ersten Kohle-Bummler und tippe dann die Haltestellen an, die er abfahren soll.';
+  const bt=S.trains.find(t=>t.st==='wait'&&t.msg);if(bt)return `⚠️ ${esc(bt.name)}: ${esc(bt.msg)}`;
+  for(const t of S.trains){const d=TR[t.ty];if(d.f==='dampf'&&!t.line.some(k=>SIM.stx[k]&&SIM.stx[k].w))return `💧 ${esc(t.name)} braucht Wasser! Baue einen Wasserturm nahe einer Haltestelle seiner Linie.`;if(d.f==='diesel'&&!t.line.some(k=>SIM.stx[k]&&SIM.stx[k].tank))return `⛽ ${esc(t.name)} braucht Diesel! Baue eine Tankstelle direkt neben eine Haltestelle seiner Linie.`;if(t.cond<35&&!t.line.some(k=>SIM.stx[k]&&SIM.stx[k].werk))return `🔧 ${esc(t.name)} ist ziemlich kaputt. Baue eine Werkstatt neben eine Haltestelle seiner Linie oder repariere ihn unter Züge.`;}
+  const full=st.find(k=>S.st[k].wait>=SL[stLevel(k)].cap*.9);if(full!==undefined)return `🧍 In ${esc(S.st[full].n)} warten sehr viele Leute! Setze einen weiteren Zug ein oder kaufe einen größeren.`;
+  if(S.money<0)return '💶 Du hast Schulden. Nimm unter Finanzen einen Kredit auf oder verkaufe einen Zug, der wenig verdient.';
+  const unserved=S.towns.find(t=>!st.some(k=>Math.hypot(t.x-k%MW,t.y-((k/MW)|0))<=townR(t)+4));if(unserved&&S.money>3000)return `🏘️ ${esc(unserved.n)} hat noch keinen Bahnhof. Verlege Gleise dorthin – neue Städte bringen neue Fahrgäste!`;
+  if(S.tier>=1&&st.some(k=>S.st[k].lvl===0)&&S.money>3000)return '⬆️ Baue eine Haltestelle zum Bahnhof aus (Bahnhöfe → Ausbauen). Dafür braucht sie 💧 Wasser in der Nähe.';
+  if(S.tier>=3&&SIM.cap===0)return '🏭 Jetzt gibt es Strom! Baue ein Kraftwerk und ziehe Oberleitungen über deine Gleise – dann kannst du bald elektrische Züge fahren.';
+  if(SIM.short)return '⚡ Deine Elektrozüge brauchen mehr Strom, als deine Kraftwerke liefern. Baue noch ein Kraftwerk oder ein Windrad.';
+  const nx=TIERS[S.tier+1];if(nx)return `🏅 Noch ${fmtN(nx[0]-S.pax)} Fahrgäste bis zum Meilenstein „${nx[1]}“. Dann gibt es neue Züge!`;
+  return '🌟 Du hast alles freigeschaltet! Baue dein Netz weiter aus und verbinde alle Städte.';}
+/* ======================= Panel ======================= */
+function card(id,e,n,cost,lk,info){return `<div class="tool ${tool===id?'on':''} ${lk?'lock':''}" data-t="${id}"><div class="e">${e}</div><b>${n}</b>${lk?`<small>🔒 ${esc(TIERS[lk][1])}</small>`:`<span class="pz">${cost}</span>`}${info?`<small>${info}</small>`:''}</div>`;}
+function renderPanel(){$('#cats').innerHTML=CATS.map(([k,e,n])=>`<button data-c="${k}" title="${n}" class="${cat===k?'on':''}">${e}</button>`).join('');
+  $('#sub').classList.toggle('hidden',!panelOpen||!cat);$('#handleTxt').textContent=panelOpen?'▼ Einklappen':'▲ Menü';if(!panelOpen||!cat||!S){$('#sub').innerHTML='';return;}
+  const title=(CATS.find(c=>c[0]===cat)||[])[2];let h=`<div class="catT"><span>${title}</span>${tool?`<button class="small" id="tOff">✋ Werkzeug weg</button>`:''}</div>`;
+  if(cat==='zug'){h+=`<div class="tools">${Object.entries(TR).map(([k,d])=>card('z:'+k,d.e,d.n,fmtE(d.cost),d.t>S.tier?d.t:0,`${d.cap} Plätze · ${({dampf:'🔥',diesel:'🛢️',strom:'⚡'})[d.f]} · ${Math.round(d.v*40)} km/h`)).join('')}</div><div class="lbl" style="margin-top:6px">🚂 Deine Züge</div><div class="lst" id="trList">${trainListHTML()}</div>`;}
+  else if(cat==='fin')h+=`<div class="econ" id="finBox">${finHTML()}</div>`;
+  else{h+=`<div class="tools">${Object.entries(B).filter(([k,d])=>d.c===cat).map(([k,d])=>card(k,d.e,d.n,d.cost?fmtE(d.cost)+(d.paint&&k!=='del'?'/Feld':''):(k==='upg'?'2.500 / 9.000 €':'—'),d.t>S.tier?d.t:0,d.d)).join('')}</div><p class="note">${catNote()}</p>`;}
+  $('#sub').innerHTML=h;}
+function catNote(){switch(cat){case 'gleis':return 'Ziehe mit dem Finger. Kreuzen sich 3 Gleise, entsteht eine Weiche – die Züge finden ihren Weg selbst.';
+  case 'bahnhof':return 'Haltestelle: auf ein gerades Gleis bei einer Stadt. Bahnhof (braucht 💧), Hauptbahnhof (braucht 💧 und ⚡). Extras müssen höchstens 2 Felder neben einer Haltestelle stehen.';
+  case 'geb':return 'Der Lokschuppen muss direkt neben ein Gleis. Werkstatt und Tankstelle wirken nur neben einer Haltestelle.';
+  case 'strom':return `⚡ Erzeugt: ${SIM.cap||0} MW · gebraucht: ${SIM.mwUse||0} MW${SIM.short?' ⚠️ zu wenig!':''}. Gelbe Fläche = hier gibt es Strom. Oberleitungen funktionieren nur auf gelben Feldern.`;
+  case 'wasser':return 'Blaue Fläche = hier gibt es Wasser. Dampfloks tanken an Haltestellen mit Wasser, Bahnhöfe brauchen Wasser.';
+  case 'abriss':return 'Tippen oder ziehen. Du bekommst die Hälfte des Preises zurück.';default:return '';}}
+function trainListHTML(){if(!S.trains.length)return '<p class="note">Noch keine Züge. Kaufe oben einen!</p>';return S.trains.map(t=>{const d=TR[t.ty];const ld=t.load.reduce((a,x)=>a+x[1],0);
+  return `<div class="li" data-tr="${t.id}"><span class="e">${d.e}</span><div><b>${esc(t.name)}</b><br><small>${t.line.map(k=>S.st[k]?esc(S.st[k].n):'?').join(' ⇄ ')}<br>🧍 ${ld}/${d.cap} · 🔧 ${Math.round(t.cond)} %${d.f!=='strom'?` · ${d.f==='dampf'?'💧':'⛽'} ${Math.round(t.fuel)} %`:''} · 💶 ${fmtE(t.earn||0)}${t.msg?`<br><span class="bad">${esc(t.msg)}</span>`:''}</small></div></div>`;}).join('');}
+function finHTML(){const inc=S.lastInc??S.dayInc,exp=S.lastExp??S.dayExp;return `<div class="kp"><div class="stat"><div class="k">Einnahmen (5 Tage)</div><div class="v good">+${fmtE(inc)}</div></div><div class="stat"><div class="k">Ausgaben (5 Tage)</div><div class="v bad">−${fmtE(exp)}</div></div><div class="stat"><div class="k">Fahrgäste/Tag</div><div class="v">${fmtN(S.avgPax||0)}</div></div></div>
+  <div class="card" style="margin:0;padding:10px"><div class="lbl">🏦 Kredit (wird automatisch mit 15 % zurückgezahlt)</div>${S.loans.map(l=>`<div class="note">Kredit ${fmtE(l.amt)}: noch ${fmtE(l.left)} offen</div>`).join('')}<div class="row">${[10000,50000,200000].map((a,i)=>`<button class="small" data-loan="${a}" ${S.loans.length>=2||S.tier<i*2?'disabled':''}>${fmtE(a)}</button>`).join('')}</div></div>
+  <div class="card" style="margin:0;padding:10px"><div class="lbl">🏘️ Städte</div>${S.towns.map(t=>`<div class="note">${esc(t.n)}: ${fmtN(t.pop)} Einwohner</div>`).join('')}</div>`;}
+/* ======================= Werkzeuge & Eingabe ======================= */
+function setTool(t){tool=t;lineSel=null;const th=$('#toolHint');if(!t){th.classList.add('hidden');renderPanel();return;}
+  if(t.startsWith('z:')||t==='line'){th.innerHTML=`🚏 Tippe die Haltestellen der Linie nacheinander an <button class="small" id="lnOk">✔ Fertig</button><button class="small" id="lnX">✕</button>`;th.classList.remove('hidden');lineSel=[];
+    $('#lnOk').onclick=finishLine;$('#lnX').onclick=()=>{lineMode=null;setTool(null);};}
+  else{const d=B[t];th.innerHTML=`${d.e} ${d.n}: ${d.paint?'mit dem Finger ziehen':'antippen'} <button class="small" id="thX">✕</button>`;th.classList.remove('hidden');$('#thX').onclick=()=>setTool(null);}renderPanel();}
+let lineMode=null;
+function finishLine(){if(!lineSel||lineSel.length<2){toast('🚏 Tippe mindestens 2 Haltestellen an!');return;}const L=lineSel.slice();
+  if(lineMode&&lineMode.id){cmd({a:'line',id:lineMode.id,line:L});}else if(tool&&tool.startsWith('z:'))cmd({a:'buy',ty:tool.slice(2),line:L});lineMode=null;setTool(null);}
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;tone(500,.04);if(cat===k&&panelOpen){panelOpen=false;cat=null;}else{cat=k;panelOpen=true;}if(tool&&!(B[tool]&&B[tool].c===cat))setTool(null);else renderPanel();};
+$('#sub').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(e.target.id==='tOff'){setTool(null);return;}
+  if(t){const id=t.dataset.t;if(t.classList.contains('lock')){toast('🔒 Wird mit einem Meilenstein freigeschaltet.');return;}if(id.startsWith('z:')){if(!Object.values(S.bl).some(b=>b.k==='schuppen')){toast(ERR.schuppen);return;}if(S.money<TR[id.slice(2)].cost){toast(ERR.money);return;}panelOpen=false;}setTool(tool===id?null:id);if(id.startsWith('z:'))renderPanel();return;}
+  const tr=e.target.closest('[data-tr]');if(tr){trainInfo(+tr.dataset.tr);return;}
+  const ln=e.target.closest('[data-loan]');if(ln){cmd({a:'loan',amt:+ln.dataset.loan});toast('🏦 Kredit erhalten!');renderPanel();}});
+function trainInfo(id){const t=S.trains.find(t=>t.id===id);if(!t)return;const d=TR[t.ty];const rc=Math.round(d.cost*0.15*(1-t.cond/100));
+  modal(`<div class="big">${d.e}</div><h2 style="text-align:center">${esc(t.name)}</h2><p style="text-align:center">${FUELN[d.f]}<br>${d.cap} Plätze · ${Math.round(d.v*40)} km/h · Betrieb ${fmtE(d.run)}/Tag<br>Zustand ${Math.round(t.cond)} % · verdient ${fmtE(t.earn||0)}</p><p style="text-align:center"><b>Linie:</b> ${t.line.map(k=>S.st[k]?esc(S.st[k].n):'?').join(' ⇄ ')}</p>
+    <div class="row"><button data-v="line">🗺️ Linie ändern</button><button data-v="rep" ${t.cond>=99?'disabled':''}>🔧 Reparieren (${fmtE(rc)})</button></div><div class="row" style="margin-top:6px"><button data-v="sell">💶 Verkaufen</button><button class="primary" data-v="ok">OK</button></div>`).then(v=>{
+    if(v==='line'){lineMode={id};panelOpen=false;setTool('line');}else if(v==='rep')cmd({a:'repair',id});else if(v==='sell')confirmBox(`${esc(t.name)} verkaufen?`,'Verkaufen','Behalten').then(ok=>{if(ok)cmd({a:'sell',id});renderPanel();});});}
+const ptrs=new Map();let gest=null,lastPaint=null,moved=0,paintBuf=[];
+cv.addEventListener('pointerdown',e=>{if(!S)return;try{cv.setPointerCapture(e.pointerId);}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];gest={type:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:zoom,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,camX,camY};paintBuf=[];lastPaint=null;return;}
+  const [wx,wy]=s2w(e.clientX,e.clientY);const tx=Math.floor(wx/TS),ty=Math.floor(wy/TS);
+  if(tool&&B[tool]&&B[tool].paint){gest={type:'paint'};lastPaint=null;paintBuf=[];paintAt(tx,ty);}else gest={type:'pan',sx:e.clientX,sy:e.clientY,camX,camY};});
+cv.addEventListener('pointermove',e=>{if(!S)return;const [wx,wy]=s2w(e.clientX,e.clientY);hover=[Math.floor(wx/TS),Math.floor(wy/TS)];
+  if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;if(!gest)return;
+  if(gest.type==='pinch'&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoom=Math.max(.3,Math.min(2.5,gest.z*d/gest.d));const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;camX=gest.camX-(cx-gest.cx)/zoom;camY=gest.camY-(cy-gest.cy)/zoom;clampCam();return;}
+  if(gest.type==='pan'){camX=gest.camX-(e.clientX-gest.sx)/zoom;camY=gest.camY-(e.clientY-gest.sy)/zoom;clampCam();}else if(gest.type==='paint')paintAt(hover[0],hover[1]);});
+const endPtr=e=>{const had=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(!had||!S)return;if(gest&&gest.type==='pinch'){if(ptrs.size===0)gest=null;return;}
+  if(gest&&gest.type==='pan'&&moved<10){const [wx,wy]=s2w(e.clientX,e.clientY);tapAt(Math.floor(wx/TS),Math.floor(wy/TS));}
+  if(gest&&gest.type==='paint')flushPaint();gest=null;lastPaint=null;};
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();const f=e.deltaY<0?1.12:1/1.12;const [wx,wy]=s2w(e.clientX,e.clientY);zoom=Math.max(.3,Math.min(2.5,zoom*f));const [wx2,wy2]=s2w(e.clientX,e.clientY);camX+=wx-wx2;camY+=wy-wy2;clampCam();},{passive:false});
+function paintAt(tx,ty){const pts=[];if(lastPaint){let [px,py]=lastPaint;while(px!==tx||py!==ty){if(px!==tx)px+=Math.sign(tx-px);else py+=Math.sign(ty-py);pts.push([px,py]);}}else pts.push([tx,ty]);lastPaint=[tx,ty];
+  if(!pts.length)return;if(tool==='trk'){paintBuf.push(...pts);if(paintBuf.length>1){const seg=paintBuf.slice();paintBuf=[seg[seg.length-1]];const e=cmd({a:'paint',k:'trk',pts:seg});if(!e&&!online)tone(260+Math.random()*60,.03,0,'square',.04);}}
+  else{const e=cmd({a:'paint',k:tool,pts});}}
+function flushPaint(){paintBuf=[];}
+function tapAt(tx,ty){if(!inMap(tx,ty))return;const k=I(tx,ty);
+  if(lineSel){if(!S.st[k]){toast('🚏 Tippe auf eine Haltestelle.');return;}if(lineSel[lineSel.length-1]===k)return;lineSel.push(k);tone(600+lineSel.length*60,.05);$('#toolHint').firstChild.textContent=`🚏 ${lineSel.length} Haltestelle${lineSel.length>1?'n':''}: ${lineSel.map(q=>S.st[q].n).join(' → ')} `;return;}
+  if(tool&&B[tool]&&!B[tool].paint){const e=cmd({a:'place',k:tool,x:tx,y:ty});if(!e&&!online){tone(400,.06);tone(600,.08,.06);}return;}
+  if(!tool)infoAt(tx,ty);}
+function infoAt(tx,ty){const k=I(tx,ty);const s=S.st[k];
+  if(s){const L=stLevel(k);const ex=SIM.stx[k]||{};const nx=SL[s.lvl+1];const trs=S.trains.filter(t=>t.line.includes(k));
+    modal(`<div class="big">${SL[s.lvl].e}</div><h2 style="text-align:center">${esc(s.n)}</h2><p style="text-align:center">${SL[s.lvl].n}${L<s.lvl?` <span class="bad">(arbeitet nur wie eine ${SL[L].n} – es fehlt ${!ex.w?'💧 Wasser':'⚡ Strom'})</span>`:''}<br>🧍 ${Math.floor(s.wait||0)} von ${SL[L].cap} Leuten warten<br>💧 Wasser: ${ex.w?'✅':'❌'} · ⚡ Strom: ${ex.p?'✅':'❌'}${ex.werk?' · 🔧 Werkstatt':''}${ex.tank?' · ⛽ Tankstelle':''}<br>Extras: ${ex.list&&ex.list.length?ex.list.join(' '):'keine'}<br>Züge hier: ${trs.length?trs.map(t=>esc(t.name)).join(', '):'<span class="bad">keiner – hier steigt niemand ein!</span>'}</p>
+      <div class="row">${nx?`<button data-v="upg" ${nx.t>S.tier?'disabled':''}>⬆️ Zum ${nx.n} (${fmtE(nx.cost)})${nx.t>S.tier?' 🔒':''}</button>`:''}<button data-v="ren">✏️ Umbenennen</button><button class="primary" data-v="ok">OK</button></div>`).then(v=>{if(v==='upg')cmd({a:'place',k:'upg',x:tx,y:ty});if(v==='ren'){const n=prompt('Neuer Name für den Bahnhof:',s.n);if(n)cmd({a:'rename',k,n});}});return;}
+  const t=S.trains.find(t=>{const [x,y]=posAt(t,0);return Math.hypot(x-(tx+.5)*TS,y-(ty+.5)*TS)<TS;});if(t){trainInfo(t.id);return;}
+  const b=S.bl[k];if(b){const d=B[b.k];infoBox(`<div class="big">${d.e}</div><h2 style="text-align:center">${d.n}</h2><p style="text-align:center">${d.d||''}${d.mw?`<br>Liefert ${d.mw} MW Strom`:''}${b.bad?'<br><span class="bad">⚠️ Steht nicht am Wasser – arbeitet nicht!</span>':''}</p>`);return;}
+  const tw=S.towns.find(t=>Math.hypot(t.x+.5-tx-.5,t.y+.5-ty-.5)<townR(t)+.5);if(tw){infoBox(`<div class="big">🏘️</div><h2 style="text-align:center">${esc(tw.n)}</h2><p style="text-align:center">${fmtN(tw.pop)} Einwohner<br>Die Stadt wächst, wenn viele Fahrgäste mit deinen Zügen fahren.</p>`);}}
+/* ======================= Online ======================= */
+let netT=0,sentVer=-1,lastMapVer=-1;
+function hostSync(dt){NET.evPump(ev=>{const e=apply(ev,ev.by);});netT-=dt;if(netT>0)return;netT=.35;
+  const dyn={day:+S.day.toFixed(2),money:Math.round(S.money),pax:S.pax,tier:S.tier,speed:S.speed,avgP:S.avgP,avgPax:S.avgPax,lastInc:S.lastInc||0,lastExp:S.lastExp||0,st:Object.fromEntries(Object.entries(S.st).map(([k,s])=>[k,[s.n,s.lvl,Math.floor(s.wait||0),s.el??s.lvl]])),
+    tr:S.trains.map(t=>({id:t.id,ty:t.ty,name:t.name,line:t.line,path:t.path,pi:t.pi,f:+t.f.toFixed(2),st:t.st,cond:Math.round(t.cond),fuel:Math.round(t.fuel),earn:t.earn||0,msg:t.msg||'',ld:t.load.reduce((a,x)=>a+x[1],0)})),pop:S.towns.map(t=>Math.round(t.pop)),hap:Math.round(SIM.hap||60),loans:S.loans};
+  const pk={dy:dyn,mv:mapVer};if(mapVer!==sentVer||Math.random()<.1){pk.map={trk:pack(S.trk),el:pack(S.el),wire:pack(S.wire),ter:pack(S.ter),bl:S.bl,towns:S.towns,name:S.name};sentVer=mapVer;}NET.live(pk);}
+function clientSync(){const h=NET.liveOf(NET.hostUid());if(!h||!h.dy)return;if(h.map&&h.mv!==lastMapVer){S.trk=unpack(h.map.trk);S.el=unpack(h.map.el);S.wire=unpack(h.map.wire);S.ter=unpack(h.map.ter);S.bl=h.map.bl||{};S.towns=Object.values(h.map.towns||{});S.name=h.map.name;lastMapVer=h.mv;townCache=null;}
+  const d=h.dy;const oldTier=S.tier;Object.assign(S,{day:d.day,money:d.money,pax:d.pax,tier:d.tier,speed:d.speed,avgP:d.avgP,avgPax:d.avgPax,lastInc:d.lastInc,lastExp:d.lastExp});S.loans=Object.values(d.loans||{});
+  S.st={};for(const [k,a] of Object.entries(d.st||{}))S.st[k]={n:a[0],lvl:a[1],wait:a[2],el:a[3]};
+  const old=new Map(S.trains.map(t=>[t.id,t]));S.trains=Object.values(d.tr||{}).map(t=>{const o=old.get(t.id);const n={...t,line:Object.values(t.line||{}),path:Object.values(t.path||{}),load:[[0,t.ld]]};if(o&&o.path.join()===n.path.join()&&o.pi===n.pi&&Math.abs(o.f-n.f)<.5){n.f=o.f+(n.f-o.f)*.3;}return n;});
+  (d.pop?Object.values(d.pop):[]).forEach((p,i)=>{if(S.towns[i])S.towns[i].pop=p;});SIM.hap=d.hap;recompute();if(S.tier>oldTier){sWin();confetti();toast(`🏅 Meilenstein: ${TIERS[S.tier][1]}!`);renderPanel();}}
+/* ======================= Menü ======================= */
+function showMenu(){cancelAnimationFrame(raf);S=null;online=false;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');
+  $('#netList').innerHTML=SAVES.length?SAVES.slice().sort((a,b)=>b.last-a.last).map(s=>`<div class="p" data-open="${s.id}"><span class="e">🚉</span><div><b>${esc(s.name)}</b><br><small>🧳 ${fmtN(s.pax||0)} Fahrgäste · 💶 ${fmtE(s.money||0)} · Jahr ${1900+Math.floor((s.day||0)/360)}</small></div><button class="small" data-delnet="${s.id}">🗑️</button></div>`).join(''):'<p class="note">Noch kein Bahnnetz. Gründe dein erstes!</p>';}
+$('#netList').onclick=async e=>{const d=e.target.closest('[data-delnet]');if(d){e.stopPropagation();const s=SAVES.find(x=>x.id===d.dataset.delnet);if(await confirmBox(`„${esc(s.name)}“ wirklich löschen?`,'Löschen','Behalten')){SAVES=SAVES.filter(x=>x!==s);KIT.set('bhm-saves',SAVES);try{KIT.set('bhm-'+s.id,null);}catch(_){}showMenu();}return;}const o=e.target.closest('[data-open]');if(o)openNet(o.dataset.open);};
+$('#btnNew').onclick=()=>{modal(`<h2>🚉 Neues Bahnnetz</h2><p>Wie soll deine Bahngesellschaft heißen?</p><input class="inp" id="nnName" value="Bayazit-Bahn" maxlength="24"><div class="row" style="margin-top:10px"><button data-v="x">Abbrechen</button><button class="primary" data-v="ok">Los geht’s!</button></div>`,box=>{setTimeout(()=>box.querySelector('#nnName').select(),50);}).then(v=>{if(v!=='ok')return;const n=($('#nnName')?.value||'Bayazit-Bahn').trim()||'Bayazit-Bahn';const id='n'+Date.now().toString(36);SAVES.push({id,name:n,day:0,pax:0,money:20000,last:Date.now()});SID=id;S=newState(n,Math.floor(Math.random()*1e9));KIT.set('bhm-saves',SAVES);save();enterGame(true);});};
+function openNet(id){const raw=KIT.get('bhm-'+id,null);if(!raw){toast('Speicherstand nicht gefunden.');return;}SID=id;S=deserial(raw);const away=Math.min(8*3600,(Date.now()-(S.last||Date.now()))/1000);enterGame(false);
+  if(away>120&&S.avgP>0){const days=Math.min(400,away/DAY*.25);const m=Math.round(S.avgP*days),p=Math.round((S.avgPax||0)*days*.5);S.money+=m;S.pax+=p;checkTier();modal(`<div class="big">🌙</div><h2 style="text-align:center">Willkommen zurück!</h2><p style="text-align:center">Während du weg warst, sind deine Züge weitergefahren:<br><b>+${fmtE(m)}</b> und <b>${fmtN(p)}</b> Fahrgäste.</p><div class="row"><button class="primary" data-v="ok">Weiter</button></div>`);}}
+function enterGame(fresh){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();recompute();SIM.hap=60;tool=null;lineSel=null;cat=null;panelOpen=false;townCache=null;
+  const t0=S.towns[0];if(fresh&&t0){camX=(t0.x+.5)*TS;camY=(t0.y+.5)*TS;zoom=.9;}renderPanel();updHud();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  if(fresh)setTimeout(()=>infoBox(`<div class="big">🚉</div><h2 style="text-align:center">Willkommen, Bahnchef!</h2><p style="text-align:center">Auf der Karte liegen 7 Städte. Verbinde sie mit Gleisen, baue Haltestellen und kaufe deinen ersten Zug.<br><br>Wenn du nicht weiterweißt, drück oben auf <b>💡 Tipp</b>!</p>`),400);}
+$('#gMenu').onclick=async()=>{if(online){if(!(await confirmBox('Online-Spiel verlassen?','Verlassen','Bleiben')))return;NET.leave();}else save();showMenu();};
+$('#gHelp').onclick=()=>infoBox(window.HELP);$('#gTip').onclick=()=>{tone(700,.05);toast('💡 '+nextTip());};
+$('#gSound').onclick=()=>{const b=$('#btnSound');if(b){b.click();$('#gSound').textContent=b.textContent;}};
+$('#gTheme').onclick=()=>{const b=$('#btnTheme');if(b)b.click();};
+$('#gZoomIn').onclick=()=>{zoom=Math.min(2.5,zoom*1.25);};$('#gZoomOut').onclick=()=>{zoom=Math.max(.3,zoom/1.25);};
+$('#gHome').onclick=()=>{const k=Object.keys(S.st)[0];const t=k!==undefined?{x:+k%MW,y:(+k/MW)|0}:S.towns[0];camX=(t.x+.5)*TS;camY=(t.y+.5)*TS;};
+[0,1,2,3].forEach(i=>$('#sp'+i).onclick=()=>{cmd({a:'speed',v:i});updHud();});
+$('#sqHappy').onclick=()=>infoBox(`<div class="big">${$('#sqHappy').textContent}</div><h2 style="text-align:center">Zufriedenheit: ${Math.round(SIM.hap||60)} %</h2><p style="text-align:center">Zufriedene Fahrgäste kommen öfter. Volle Bahnhöfe und kaputte Züge machen unzufrieden – Kiosk, Café und Hotel machen glücklich.</p>`);
+$('#sqTr').onclick=()=>{cat='zug';panelOpen=true;renderPanel();};
+$('#sqMile').onclick=()=>infoBox(`<h2>🏅 Meilensteine</h2>${TIERS.map((T,i)=>{const nw=[...Object.values(TR).filter(x=>x.t===i).map(x=>x.e+' '+x.n),...SL.filter(x=>x.t===i).map(x=>x.e+' '+x.n),...Object.values(B).filter(x=>x.t===i&&i>0).map(x=>x.e+' '+x.n)];return `<div class="mtab ${S.tier>=i?'done':S.tier+1===i?'next':''}"><b>${S.tier>=i?'✅':'🔒'}</b><div><b>${T[1]}</b> <small>(${fmtN(T[0])} Fahrgäste${T[2]?` · +${fmtE(T[2])}`:''})</small><br><small>${nw.join(' · ')}</small></div><span></span></div>`;}).join('')}`);
+$('#sqFin').onclick=()=>{cat='fin';panelOpen=true;renderPanel();};
+(()=>{let sy=null,dragged=false;const h=$('#handle');h.addEventListener('pointerdown',e=>{sy=e.clientY;dragged=false;});addEventListener('pointermove',e=>{if(sy!=null&&Math.abs(e.clientY-sy)>25)dragged=true;});
+  addEventListener('pointerup',e=>{if(sy==null)return;const d=e.clientY-sy;sy=null;if(dragged)panelOpen=d<0;else panelOpen=!panelOpen;if(panelOpen&&!cat)cat='gleis';renderPanel();});})();
+if(window.NET&&NET.supported()){NET.coop({title:'Bahnhof-Manager',label:'Gemeinsames Bahnnetz',note:'2 bis 8 Spieler bauen zusammen an einem Bahnnetz: Gleise, Bahnhöfe und Züge gehören allen – das Geld auch!',min:2,max:8,
+  start(){NET.evReset();online=true;isHost=NET.isHost();S=newState('Gemeinsame Bahn',NET.seed());if(!isHost){S.money=0;}sentVer=-1;lastMapVer=-1;enterGame(true);},onData(){},stop(){if(online)showMenu();}});}
+applyTheme();showMenu();
+
+initHelp('bahnhof-manager');
+</script>
+</body>
+</html>
