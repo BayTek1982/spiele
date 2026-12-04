@@ -71,6 +71,15 @@
         ".write": "auth != null"
       }
     },
+    "scores": {
+      ".read": true,
+      "$game": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "$game.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['n','s']) && newData.child('s').isNumber() && newData.child('n').isString() && newData.child('n').val().length <= 24"
+        }
+      }
+    },
     "stats": {
       ".read": true,
       "g": {

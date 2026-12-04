@@ -1,7 +1,14 @@
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}}};
+const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}if(/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
+KIT.gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
+/* Highscores: lokal speichern und (wenn angemeldet) in die Online-Bestenliste schreiben */
+KIT.hs=function(score,o){o=o||{};score=Math.round(score);if(!(score>0))return false;const id=KIT.gid();let all={};try{all=JSON.parse(localStorage.getItem('bs-hs'))||{};}catch(e){}const cur=all[id];const better=!cur||(o.low?score<cur.s:score>cur.s);
+  if(better){all[id]={s:score,t:Date.now(),low:o.low?1:0,u:o.unit||''};try{localStorage.setItem('bs-hs',JSON.stringify(all));}catch(e){}}
+  const up=()=>{try{const O=window.ONLINE;if(!O||!O.me||!O.B)return;O.B.get('scores/'+id+'/'+O.me.uid).then(old=>{if(!old||(o.low?score<old.s:score>old.s))O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s:score,t:Date.now(),l:o.low?1:0});}).catch(()=>{});}catch(e){}};
+  if(window.ONLINE&&ONLINE.ready&&ONLINE.ready.then)ONLINE.ready.then(up);return better;};
+try{const id=KIT.gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
 let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function applyTheme(){document.documentElement.dataset.theme=theme;$('#btnTheme').textContent=theme==='dark'?'☀️':'🌙';if(window.onTheme)window.onTheme();}

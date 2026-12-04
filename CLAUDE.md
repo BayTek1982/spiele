@@ -31,6 +31,11 @@ Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isaj
 Turbo-Kart, Raumschiff-Verräter, Burg-Verteidigung, Mein Tierheim, Fußball-Kick, Zauber-Labor, Weltraum-Abenteuer, Parkour-Lauf.
 Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spieler).
 
+## Startseite & Bestenliste
+- Startseite: ⭐ Favoriten (Stern auf jeder Kachel, `bs-fav`), 🕘 Zuletzt gespielt (`bs-recent`), 🏆 Rekord-Anzeige je Kachel (`bs-hs`).
+- `KIT.hs(punkte,{low,unit})` speichert Rekorde; `KIT.set` meldet Schlüssel mit `rec`/`best`/`hi` automatisch. Angemeldet → Upload nach Firebase `scores/<spiel>/<uid>`.
+- `/bestenliste/` zeigt eigene Rekorde und die Online-Bestenliste. Firebase-Regeln dafür stehen in `online/firebase-regeln.json` (Abschnitt `scores`).
+
 ## Offene Punkte
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.
 - Parkour-Lauf: Level 2–12 nur per Übersicht geprüft, nicht komplett durchgespielt. Eigene Baukasten-Level online noch nicht möglich.
