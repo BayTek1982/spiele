@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dino-Überleben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('bs-theme'))||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>
+:root{--acc:#7bd448;--acc-ink:#0f2a05}
+:root{--bg1:#1f2630;--bg2:#141920;--card:#27303b;--card2:#2f3946;--line:#3a4552;--txt:#eef1f5;--mut:#a7b1bd;--cell:#1b222b;--shadow:rgba(0,0,0,.45)}
+[data-theme=light]{--bg1:#f4f1ea;--bg2:#e9e4d8;--card:#ffffff;--card2:#f2eee6;--line:#ddd5c6;--txt:#1f2630;--mut:#6b7380;--cell:#f7f4ee;--shadow:rgba(60,50,30,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);min-height:100vh;transition:background .3s,color .3s;
+ background:radial-gradient(900px 500px at 12% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),radial-gradient(700px 500px at 110% 15%,rgba(33,195,230,.08),transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2)) fixed}
+#app{max-width:var(--maxw,640px);margin:0 auto;padding:14px 12px 40px}
+.hidden{display:none!important}
+a.back{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;display:inline-block;margin:0 0 8px 2px}
+header{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
+header .logo{font-size:26px}
+header h1{font-family:'JetBrains Mono',monospace;font-size:21px;margin:0;font-weight:800;letter-spacing:-.5px}
+header h1 b{color:var(--acc)}
+.hbtns{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+header h1{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
+@media(max-width:360px){header h1{font-size:15px}}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+.ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--acc);color:var(--acc-ink,#14181e);border-color:var(--acc)}
+button.small{padding:7px 12px;font-size:14px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 8px;color:var(--mut);line-height:1.45}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{flex:1;background:transparent;border:0;padding:8px 6px;border-radius:9px;color:var(--mut);font-size:14px}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.opts{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.stat .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.stat .v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800}
+.note{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:420px;width:100%;max-height:88vh;overflow:auto;color:var(--txt)}
+.modal .box h2{margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.modal .box p,.modal .box li{line-height:1.5}
+.modal .row{justify-content:flex-end;margin-top:14px}
+.big{font-size:46px;text-align:center;margin:2px 0 6px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:8px;justify-content:center;margin-top:12px;user-select:none}
+.pad button{font-size:22px;padding:0;touch-action:manipulation}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.help h2{margin:0 0 6px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.help h3{margin:14px 0 4px;font-size:15px;color:var(--acc)}
+.help p,.help li{line-height:1.5;margin:0 0 6px}
+.help ol,.help ul{margin:0 0 4px;padding-left:20px}
+.help .tip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+/* iPhone: kein „Kopieren“-Menü / keine Textauswahl beim langen Drücken */
+button,.seg,canvas,svg,.tile,.ctrl,.ctlpad,.pads,.dpd,.keys,.nums,.wrap,.board,.hud,[data-i],[data-k]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,canvas{touch-action:manipulation}
+
+
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.mhero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:10px;background:linear-gradient(160deg,#1d3b17,#0d1a0a)}.mhero canvas{width:100%;height:180px;display:block}.mhero .cn{position:absolute;left:12px;bottom:10px;background:#0b1018c0;color:#fff;border-radius:10px;padding:4px 10px;font-weight:900}
+.mbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mbtn button{padding:15px 8px;font-size:16px;font-weight:900;border-radius:16px}.mbtn button.big{grid-column:span 2;font-size:22px;padding:20px}
+.dt{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:5px}.dt div{flex:1;min-width:0}.dt.done{opacity:.6}.dt small{color:var(--mut)}
+.pb{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}.pb i{display:block;height:100%;background:var(--acc)}
+.gi{display:flex;gap:8px;align-items:center;padding:8px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:6px}.gi.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.gi .ge{font-size:30px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.gi div.t{flex:1;min-width:0}.gi small{color:var(--mut)}.gi.lock{opacity:.6}
+.glist{max-height:56vh;overflow:auto;margin:6px 0}
+.gtabs{display:flex;gap:5px;overflow-x:auto;margin:8px 0}.gtabs button{flex:0 0 auto;padding:6px 10px;font-size:12.5px;border-radius:10px}.gtabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr{display:none!important}
+#gameScr{position:fixed;inset:0;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:6px;left:54px;right:104px;z-index:5;pointer-events:none;display:grid;gap:3px;max-width:330px}
+.hb{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}.hb span{width:18px;text-align:center}.hb .bar{flex:1;height:9px;border-radius:5px;background:#0008;overflow:hidden;border:1px solid #fff3}.hb .bar i{display:block;height:100%;transition:width .2s}
+.hinfo{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.hinfo b{background:#0b1018c8;color:#fff;border-radius:8px;padding:2px 7px;font-size:12px;font-family:'JetBrains Mono',monospace}
+.hb2{position:absolute;top:8px;left:8px;z-index:6;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff33;background:#0b1018c0;color:#fff;font-size:18px;padding:0}
+#mini{position:absolute;top:8px;right:8px;width:92px;height:92px;border-radius:12px;border:2px solid #ffffff40;z-index:5;background:#000a}
+.joyz{position:absolute;left:0;top:110px;bottom:0;width:55%;z-index:4;touch-action:none}
+.joy{position:absolute;width:120px;height:120px;border-radius:50%;border:2px solid #ffffff55;background:#ffffff14;transform:translate(-50%,-50%);pointer-events:none;z-index:4}.joy b{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:#ffffff70;transform:translate(-50%,-50%)}
+.cb{position:absolute;z-index:6;border-radius:50%;border:2px solid #ffffff70;color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;touch-action:none;line-height:1;overflow:hidden}.cb small{font-size:10px;margin-top:2px}.cb.on{filter:brightness(1.4);transform:scale(.95)}.cb .cd{position:absolute;left:0;right:0;bottom:0;background:#000a;pointer-events:none}
+#bBite{right:14px;bottom:calc(20px + env(safe-area-inset-bottom));width:98px;height:98px;background:#d9534fc8;font-size:34px}
+#bRun{right:122px;bottom:calc(14px + env(safe-area-inset-bottom));width:78px;height:78px;background:#3a8affc0;font-size:26px}
+#bAb{right:26px;bottom:calc(132px + env(safe-area-inset-bottom));width:74px;height:74px;background:#9b59ffc8;font-size:28px}
+#bSw{right:108px;bottom:calc(112px + env(safe-area-inset-bottom));width:44px;height:44px;background:#0b1018c0;font-size:17px}
+body.bigbtn #bBite{width:118px;height:118px}body.bigbtn #bRun{width:92px;height:92px;right:140px}body.bigbtn #bAb{width:86px;height:86px;bottom:calc(150px + env(safe-area-inset-bottom))}
+.ttst{position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:60;background:#0b1018ee;color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;pointer-events:none;max-width:92vw;text-align:center}
+.lvup{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#fff;font-weight:900;font-size:48px;text-shadow:0 6px 20px #000;animation:gpop .5s}.lvup small{font-size:18px;margin-top:6px}@keyframes gpop{from{transform:scale(2);opacity:0}}
+.good{color:#2fbf71;font-weight:900}.bad{color:#e0453a;font-weight:900}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;margin:6px 0}.kv div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}.kv b{display:block;color:var(--txt);font-size:16px}
+.biome{border-radius:14px;padding:10px;margin-bottom:7px;display:flex;gap:10px;align-items:center;border:2px solid transparent;color:#fff;text-shadow:0 1px 3px #0008}.biome.sel{border-color:#fff}.biome .be{font-size:34px}.biome div{flex:1}.biome small{opacity:.9}.biome.lock{filter:grayscale(.6) brightness(.8)}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
+  <header><span class="logo">🦖</span><h1>Dino-<b>Überleben</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
+
+  <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
+  <section id="menuScr">
+    <div class="mhero"><canvas id="mDino"></canvas><div class="cn" id="mDinoN"></div></div>
+    <div class="stats" id="mStats"></div>
+    <div class="mbtn"><button class="primary big" id="mPlay">🦖 Spielen</button><button id="mDinos">🦕 Dinosaurier</button><button id="mUp">⬆️ Upgrades</button><button id="mMap">🗺️ Weltkarte</button><button id="mTasks">🎯 Aufgaben</button><button id="mShop">🛒 Shop</button><button id="mSet">⚙️ Einstellungen</button></div>
+    <div class="card" style="margin-top:10px"><h2>🎯 Heute</h2><div id="mDaily"></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <button class="hb2" id="gMenu">⏸️</button>
+    <div class="hud"><div class="hb"><span>❤️</span><div class="bar"><i id="hHp" style="background:#e0453a"></i></div></div><div class="hb"><span>🍖</span><div class="bar"><i id="hFood" style="background:#e8a33a"></i></div></div><div class="hb"><span>⚡</span><div class="bar"><i id="hEn" style="background:#3ea0ff"></i></div></div><div class="hb"><span>⭐</span><div class="bar"><i id="hXp" style="background:#7bd448"></i></div></div><div class="hinfo" id="hInfo"></div></div>
+    <canvas id="mini"></canvas>
+    <div class="joyz" id="joyz"></div><div class="joy hidden" id="joy"><b></b></div>
+    <button class="cb" id="bRun">🏃<small>SPRINT</small></button><button class="cb" id="bBite">🦷<small>BEISSEN</small></button><button class="cb" id="bAb"><span id="abE">💥</span><small id="abN">KRAFT</small><i class="cd" id="abCd"></i></button><button class="cb" id="bSw">🔁</button>
+    <div class="lvup hidden" id="lvup"></div>
+  </section>
+
+  <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+</div>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}if(/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
+KIT.gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
+/* Highscores: lokal speichern und (wenn angemeldet) in die Online-Bestenliste schreiben */
+KIT.hs=function(score,o){o=o||{};score=Math.round(score);if(!(score>0))return false;const id=KIT.gid();let all={};try{all=JSON.parse(localStorage.getItem('bs-hs'))||{};}catch(e){}const cur=all[id];const better=!cur||(o.low?score<cur.s:score>cur.s);
+  if(better){all[id]={s:score,t:Date.now(),low:o.low?1:0,u:o.unit||''};try{localStorage.setItem('bs-hs',JSON.stringify(all));}catch(e){}}
+  const up=()=>{try{const O=window.ONLINE;if(!O||!O.me||!O.B)return;O.B.get('scores/'+id+'/'+O.me.uid).then(old=>{if(!old||(o.low?score<old.s:score>old.s))O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s:score,t:Date.now(),l:o.low?1:0});}).catch(()=>{});}catch(e){}};
+  if(window.ONLINE&&ONLINE.ready&&ONLINE.ready.then)ONLINE.ready.then(up);return better;};
+try{const id=KIT.gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
+let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#btnTheme').textContent=theme==='dark'?'☀️':'🌙';if(window.onTheme)window.onTheme();}
+$('#btnTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';KIT.set('theme',theme);applyTheme();};
+$('#btnSound').onclick=()=>{soundOn=!soundOn;KIT.set('sound',soundOn);if(window.onSound)try{window.onSound()}catch(e){};$('#btnSound').textContent=soundOn?'🔊':'🔇';};
+$('#btnSound').textContent=soundOn?'🔊':'🔇';
+let actx=null;
+document.addEventListener('pointerdown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}},{passive:true});
+document.addEventListener('keydown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}});
+function tone(f,d=.1,delay=0,type='triangle',v=.18){if(!soundOn||!actx||actx.state!=='running')return;try{const t=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.03);}catch(e){}}
+const sWin=()=>[523,659,784,1046].forEach((f,k)=>tone(f,.18,k*.12));
+const sLose=()=>[392,330,262].forEach((f,k)=>tone(f,.22,k*.15,'sine'));
+function confetti(){try{
+  const c=document.createElement('canvas'),dpr=window.devicePixelRatio||1;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80';document.body.appendChild(c);
+  const ctx=c.getContext('2d'),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,cols=['#e8b04b','#21c3e6','#e0453a','#2fa35a','#f2c21b','#ffffff','#7b5cff'];
+  const ps=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.4,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.028-H*.008,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:(6+Math.random()*7)*dpr,c:cols[Math.random()*cols.length|0]}));
+  let t=0;(function f(){t++;ctx.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0008;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}if(t<170)requestAnimationFrame(f);else c.remove();})();
+}catch(e){}}
+function modal(html,setup,dismiss=true){return new Promise(res=>{const m=$('#modal'),box=$('#modalBox');box.innerHTML=html;m.classList.remove('hidden');
+  const close=v=>{m.classList.add('hidden');box.innerHTML='';m.onclick=null;res(v);};
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));if(setup)setup(box,close);
+  m.onclick=e=>{if(e.target===m&&dismiss)close(null);};});}
+const confirmBox=(text,yes='Ja',no='Abbrechen')=>modal(`<p>${text}</p><div class="row"><button data-v="0">${no}</button><button class="primary" data-v="1">${yes}</button></div>`).then(v=>v==='1');
+const infoBox=(html,btn='OK')=>modal(html+`<div class="row"><button class="primary" data-v="1">${btn}</button></div>`);
+// Swipe-Hilfe
+function onSwipe(el,cb){let sx=0,sy=0,act=false;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;act=true;},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!act)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>22){cb(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));act=false;}e.preventDefault();},{passive:false});
+  el.addEventListener('touchend',()=>act=false);}
+setTimeout(()=>{if(!(window.claude&&window.claude.use))$('#hubLink').classList.remove('hidden');},1500);
+
+function showHelp(){if(!window.HELP)return;return modal(`<div class="help">${window.HELP}</div><div class="row"><button class="primary" data-v="1">Los geht's!</button></div>`);}
+$('#btnHelp').onclick=showHelp;
+function initHelp(id){if(window.HELP&&!KIT.get('help-seen-'+id,false)){KIT.set('help-seen-'+id,true);setTimeout(showHelp,350);}}
+
+/* iPhone: langes Drücken auf Knöpfe/Spielfeld soll kein Menü öffnen */
+document.addEventListener('contextmenu',e=>{if(e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.keys,.nums,.board'))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.board'))e.preventDefault();});
+
+
+window.HELP=`<h2>🦖 Dino-Überleben</h2><p><b>Ziel:</b> Überlebe als Dinosaurier in der Urzeit! Friss, damit du nicht verhungerst, sammle Münzen, steige Stufen auf und entdecke neue Gebiete.</p>
+<h3>📱 Handy</h3><p><b>Linke Seite:</b> Finger hinlegen und ziehen = laufen.<br><b>🦷 BEISSEN:</b> Beute jagen (Fleischfresser) oder Pflanzen fressen (Pflanzenfresser). Damit wehrst du dich auch gegen wilde Dinos.<br><b>🏃 SPRINT:</b> gedrückt halten = schneller laufen (kostet Energie ⚡).<br><b>Lila Knopf:</b> deine Fähigkeit. <b>🔁</b> wechselt die Fähigkeit.</p>
+<h3>⌨️ Computer</h3><p>WASD oder Pfeile = laufen, Leertaste = beißen, Shift = Sprint, E = Fähigkeit, Q = Fähigkeit wechseln.</p>
+<h3>Werte</h3><p>❤️ Leben · 🍖 Hunger (sinkt immer – fressen!) · ⚡ Energie (für Sprint) · ⭐ Erfahrung.<br>Ist der Hunger leer, verlierst du Leben.</p>
+<h3>Tipps</h3><p>📦 Schatzkisten liegen überall. ✨ Seltene Tiere tauchen manchmal auf – ein Pfeil zeigt, wo. In jedem Gebiet gibt es eine geheime Höhle 🕳️ – sie wird erst sichtbar, wenn du ganz nah bist!</p>`;
+/* ======================= DATEN ======================= */
+const DINOS=[
+ {id:'raptor',n:'Raptor',e:'🦖',c:'#d98b3a',diet:'f',hp:80,spd:1.3,atk:12,sta:110,price:0,lv:1,sz:1,info:'Flink und wendig – der perfekte Jäger für den Anfang.'},
+ {id:'tricera',n:'Triceratops',e:'🦕',c:'#5aa36b',diet:'p',hp:140,spd:.95,atk:16,sta:100,price:0,lv:1,sz:1.1,info:'Pflanzenfresser mit drei Hörnern – robust und mutig.'},
+ {id:'stego',n:'Stegosaurus',e:'🦕',c:'#9aa04a',diet:'p',hp:160,spd:.92,atk:14,sta:95,price:800,lv:3,sz:1.15,sp:'thorn',info:'Stachelschwanz: Wer ihn angreift, bekommt selbst Schaden.'},
+ {id:'ankylo',n:'Ankylosaurus',e:'🦕',c:'#a08560',diet:'p',hp:200,spd:.82,atk:15,sta:90,price:1500,lv:5,sz:1.15,sp:'armor',info:'Dicker Panzer: 30 % weniger Schaden.'},
+ {id:'spino',n:'Spinosaurus',e:'🦖',c:'#3a8ab0',diet:'f',hp:170,spd:1.05,atk:22,sta:110,price:2500,lv:7,sz:1.25,sp:'swim',info:'Kann von Anfang an schwimmen.'},
+ {id:'ptera',n:'Flugsaurier',e:'🦅',c:'#c9a46a',diet:'f',hp:75,spd:1.5,atk:10,sta:120,price:3500,lv:9,sz:1,sp:'fly',info:'Fliegt über Wasser, Felsen und Bäume.'},
+ {id:'brachio',n:'Brachiosaurus',e:'🦕',c:'#6fb0a0',diet:'p',hp:300,spd:.78,atk:20,sta:130,price:5000,lv:12,sz:1.5,sp:'tree',info:'Riesig: frisst auch Baumkronen.'},
+ {id:'trex',n:'T-Rex',e:'🦖',c:'#b04a3a',diet:'f',hp:260,spd:1.0,atk:34,sta:120,price:8000,lv:15,sz:1.5,sp:'roar',info:'König der Urzeit: Kraftschub macht doppelten Schaden.'},
+];
+const BIOMES=[
+ {id:'jungle',n:'Dschungel',e:'🌴',lv:1,price:0,g:['#2f6b2a','#357a2f'],w:'#2a6fa8',obst:['🌳','🌴','🌳'],plants:['🌿','🍃','🌱'],prey:[['🦎',20,6],['🐇',16,5],['🐸',14,5]],pred:'#3e8a2a',hunger:1,wl:.30,ol:.70,rare:['🦋','Blauer Riesenfalter']},
+ {id:'beach',n:'Strand',e:'🏖️',lv:3,price:500,g:['#d9c27a','#e3cd86'],w:'#2b8fc4',obst:['🌴','🪨','🌴'],plants:['🥥','🌿','🌾'],prey:[['🦀',22,7],['🐢',34,10],['🐦',16,6]],pred:'#c97d3a',hunger:1.1,wl:.40,ol:.78,rare:['🐚','Perlen-Muschelkrebs']},
+ {id:'swamp',n:'Sumpf',e:'🐊',lv:5,price:1200,g:['#4a5a2f','#526535'],w:'#3d5a40',obst:['🌳','🪵','🌳'],plants:['🍄','🌿','🪷'],prey:[['🐸',16,7],['🐍',26,9],['🦆',20,8]],pred:'#5c7a2a',hunger:1.15,wl:.38,ol:.72,rare:['🦎','Goldener Sumpfgecko']},
+ {id:'desert',n:'Wüste',e:'🏜️',lv:8,price:2500,g:['#d2a75a','#dbb267'],w:'#3aa0b8',obst:['🌵','🪨','🌵'],plants:['🌵','🌾','🍈'],prey:[['🦂',24,9],['🐪',60,18],['🦎',20,8]],pred:'#b0803a',hunger:1.6,wl:.20,ol:.74,rare:['🦂','Kristall-Skorpion']},
+ {id:'mount',n:'Gebirge',e:'⛰️',lv:11,price:4000,g:['#7c7f78','#868a82'],w:'#4a7fa8',obst:['🪨','⛰️','🌲'],plants:['🌿','🌸','🍀'],prey:[['🐐',40,12],['🐑',36,11],['🦅',24,10]],pred:'#6a6a6a',hunger:1.25,wl:.25,ol:.62,rare:['🐐','Silberner Steinbock']},
+ {id:'ice',n:'Eis',e:'🧊',lv:14,price:6000,g:['#d5e6f0','#e2eff7'],w:'#5b9cc9',obst:['🧊','🌲','🧊'],plants:['🫐','🌿','❄️'],prey:[['🐧',24,10],['🦭',50,15],['🐇',18,9]],pred:'#7aa6c4',hunger:1.35,wl:.33,ol:.72,en:.6,rare:['🐧','Kaiser-Eispinguin']},
+ {id:'volcano',n:'Vulkan',e:'🌋',lv:18,price:9000,g:['#3b2a28','#45302d'],w:'#6a2412',obst:['🪨','🌋','🪨'],plants:['🍄','🔥','🌿'],prey:[['🦎',26,12],['🐍',30,13],['🦂',28,12]],pred:'#8a2a1a',hunger:1.3,wl:.30,ol:.70,lava:1,rare:['🐉','Feuer-Echse']},
+];
+const ABIL=[
+ {id:'kraft',n:'Kraftschub',e:'💥',lv:2,price:300,cd:8,info:'Riesiger Biss rundherum – dreifacher Schaden.'},
+ {id:'jump',n:'Supersprung',e:'🦘',lv:4,price:700,cd:10,dur:1.2,info:'Springe über Felsen, Bäume und Wasser. In der Luft unverwundbar.'},
+ {id:'water',n:'Wasserlauf',e:'🌊',lv:6,price:1200,cd:20,dur:8,info:'8 Sekunden lang übers Wasser laufen.'},
+ {id:'tarn',n:'Tarnung',e:'🫥',lv:9,price:2000,cd:25,dur:6,info:'6 Sekunden unsichtbar: Wilde Dinos sehen dich nicht, Beute flieht nicht.'},
+];
+const UPG=[
+ {id:'spd',n:'Tempo',e:'👟',base:120,info:'+5 % schneller'},
+ {id:'atk',n:'Kraft',e:'💪',base:150,info:'+10 % Schaden'},
+ {id:'hp',n:'Leben',e:'❤️',base:150,info:'+10 % Leben'},
+ {id:'sta',n:'Ausdauer',e:'⚡',base:120,info:'+10 % Energie und schnelleres Erholen'},
+ {id:'belly',n:'Magen',e:'🍖',base:140,info:'Hunger sinkt 7 % langsamer'},
+ {id:'arm',n:'Dicke Haut',e:'🛡️',base:180,info:'4 % weniger Schaden'},
+ {id:'luck',n:'Glück',e:'🍀',base:200,info:'Mehr Münzen und öfter seltene Tiere'},
+];
+const COLORS=[['Natur',null,0],['Feuerrot','#e0453a',300],['Himmelblau','#3ea0ff',300],['Gold','#e8b04b',500],['Lila','#9b59ff',500],['Schwarz','#2a2a2a',700],['Regenbogen','rainbow',1500]];
+const TASKP=[
+ {k:'prey',t:n=>`Friss ${n} Beutetiere`,d:[8,15,25],w:[80,140]},
+ {k:'plant',t:n=>`Friss ${n} Pflanzen`,d:[10,18,30],w:[90,160]},
+ {k:'pred',t:n=>`Besiege ${n} wilde Dinos`,d:[2,4,6],w:[15,30]},
+ {k:'chest',t:n=>`Öffne ${n} Schatzkisten`,d:[3,5,8],w:[20,40]},
+ {k:'coins',t:n=>`Verdiene ${n} Münzen`,d:[300,600,1000],w:[3000,6000]},
+ {k:'time',t:n=>`Überlebe insgesamt ${n} Minuten`,d:[5,10,15],w:[45,90]},
+ {k:'rare',t:n=>`Finde ${n} seltene${n>1?'':'s'} Tier${n>1?'e':''}`,d:[1,1,2],w:[3,6]},
+];
+/* ======================= SPEICHER ======================= */
+const today=()=>new Date().toISOString().slice(0,10);
+const weekId=()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-W'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7);};
+const DEF={coins:150,lv:1,xp:0,dino:'raptor',own:['raptor','tricera'],biome:0,bOwn:[0],up:{},ab:[],abSel:0,color:{},colOwn:[0],rare:{},secrets:{},tot:{prey:0,plant:0,pred:0,chest:0,coins:0,time:0,rare:0,runs:0},best:0,set:{big:false,mini:true},daily:null,weekly:null,boost:0};
+let S=Object.assign(JSON.parse(JSON.stringify(DEF)),KIT.get('dino-save',{}));
+for(const k of Object.keys(DEF.tot))if(S.tot[k]==null)S.tot[k]=0;
+const save=()=>KIT.set('dino-save',S);
+function rollTasks(){
+  const pick=(n,seed)=>{const arr=[...TASKP];let r=seed;const out=[];while(out.length<n){r=(r*9301+49297)%233280;out.push(arr.splice(r%arr.length,1)[0]);}return out;};
+  const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%100000,7);
+  if(!S.daily||S.daily.id!==today()){S.daily={id:today(),list:pick(3,hash(today())).map((p,i)=>{const n=p.d[i%3];return{k:p.k,n,base:S.tot[p.k],rew:p.k==='coins'?150:100+i*60,done:false};})};}
+  if(!S.weekly||S.weekly.id!==weekId()){S.weekly={id:weekId(),list:pick(3,hash(weekId())+3).map((p,i)=>{const n=p.w[i%2];return{k:p.k,n,base:S.tot[p.k],rew:600+i*300,done:false};})};}
+}
+rollTasks();
+const taskTxt=t=>TASKP.find(p=>p.k===t.k).t(t.n);
+const taskProg=t=>Math.min(t.n,Math.floor(S.tot[t.k]-t.base));
+function checkTasks(){let got=0;for(const L of [S.daily,S.weekly])for(const t of L.list)if(!t.done&&taskProg(t)>=t.n){t.done=true;S.coins+=t.rew;got+=t.rew;toast(`🎯 Aufgabe geschafft: ${taskTxt(t)} → +${t.rew} 🪙`);sWin();}return got;}
+const upLv=id=>S.up[id]||0;
+const upCost=u=>Math.round(u.base*Math.pow(1.6,upLv(u.id)));
+const dinoOf=id=>DINOS.find(d=>d.id===id);
+const xpNeed=lv=>Math.round(60*Math.pow(lv,1.45));
+function stats(){const d=dinoOf(S.dino);return{hp:Math.round(d.hp*(1+.1*upLv('hp'))),spd:d.spd*(1+.05*upLv('spd')),atk:d.atk*(1+.1*upLv('atk')),sta:Math.round(d.sta*(1+.1*upLv('sta'))),belly:Math.pow(.93,upLv('belly')),arm:(d.sp==='armor'?.3:0)+.04*upLv('arm'),luck:upLv('luck')};}
+/* ======================= HILFEN ======================= */
+let tT=0;function toast(m){let el=$('.ttst');if(!el){el=document.createElement('div');el.className='ttst';document.body.appendChild(el);}el.innerHTML=m;el.classList.remove('hidden');clearTimeout(tT);tT=setTimeout(()=>el.classList.add('hidden'),2300);}
+const EC={};function emo(e,sz){const k=e+sz;if(EC[k])return EC[k];const c=document.createElement('canvas');c.width=c.height=Math.ceil(sz*1.3);const x=c.getContext('2d');x.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,c.width/2,c.height/2+sz*.06);EC[k]=c;return c;}
+function drawE(ctx,e,x,y,sz,flip){const c=emo(e,Math.round(sz));if(flip){ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(c,-c.width/2,-c.height/2);ctx.restore();}else ctx.drawImage(c,x-c.width/2,y-c.height/2);}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const dinoCol=()=>{const c=S.color[S.dino];return c?COLORS[c][1]:dinoOf(S.dino).c;};
+const fmt=n=>n>=10000?(n/1000).toFixed(1).replace('.',',')+'k':String(Math.floor(n));
+/* ======================= WELT ======================= */
+const N=96,T=40;let W=null;
+function genWorld(bi){
+  const B=BIOMES[bi],r=mulberry(1000+bi*77),tiles=new Uint8Array(N*N),obj=new Array(N*N).fill(null),shade=new Uint8Array(N*N);
+  const grid=(s)=>{const g=[];for(let i=0;i<=Math.ceil(N/s)+1;i++){g[i]=[];for(let j=0;j<=Math.ceil(N/s)+1;j++)g[i][j]=r();}return(x,y)=>{const gx=x/s,gy=y/s,ix=Math.floor(gx),iy=Math.floor(gy),fx=gx-ix,fy=gy-iy,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);const a=g[ix][iy],b=g[ix+1][iy],c=g[ix][iy+1],d=g[ix+1][iy+1];return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy;};};
+  const n1=grid(14),n2=grid(5),n3=grid(9);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,h=n1(x,y)*.7+n2(x,y)*.3,o=n3(x,y)*.6+n2(y,x)*.4;shade[i]=r()<.5?1:0;
+    let t=0;if(h<B.wl)t=1;else if(o>B.ol||r()<.025)t=2;if(B.lava&&h>.8&&r()<.8)t=3;
+    if(x<2||y<2||x>N-3||y>N-3)t=bi===1?1:2;
+    const dc=Math.hypot(x-N/2,y-N/2);if(dc<5)t=0;
+    tiles[i]=t;if(t===2)obj[i]=B.obst[Math.floor(r()*B.obst.length)];}
+  // Geheimhöhle: weit weg vom Start
+  let sx=0,sy=0;for(let k=0;k<500;k++){const x=4+Math.floor(r()*(N-8)),y=4+Math.floor(r()*(N-8));if(tiles[y*N+x]===0&&Math.hypot(x-N/2,y-N/2)>34){sx=x;sy=y;break;}}
+  const mini=document.createElement('canvas');mini.width=mini.height=N;const mx=mini.getContext('2d');
+  for(let i=0;i<N*N;i++){const t=tiles[i];mx.fillStyle=t===1?B.w:t===2?'#00000080':t===3?'#ff6a1a':B.g[0];if(t===2){mx.fillStyle=B.g[0];mx.fillRect(i%N,Math.floor(i/N),1,1);mx.fillStyle='#0006';}mx.fillRect(i%N,Math.floor(i/N),1,1);}
+  return{bi,B,tiles,obj,shade,secret:{x:sx*T+T/2,y:sy*T+T/2},mini,plants:[],prey:[],pred:[],chests:[],rareE:null,fx:[],corpses:[]};
+}
+const tileAt=(x,y)=>{const tx=Math.floor(x/T),ty=Math.floor(y/T);if(tx<0||ty<0||tx>=N||ty>=N)return 2;return W.tiles[ty*N+tx];};
+function randGround(minD){for(let k=0;k<300;k++){const x=(3+Math.random()*(N-6))*T,y=(3+Math.random()*(N-6))*T;if(tileAt(x,y)===0&&(!P||Math.hypot(x-P.x,y-P.y)>minD))return{x,y};}return{x:N*T/2,y:N*T/2};}
+/* ======================= SPIELZUSTAND ======================= */
+let P=null,RUN=null,cam={x:0,y:0},running=false,paused=false,last=0,keys={},joyV={x:0,y:0},runHeld=false;
+function startRun(){
+  rollTasks();W=genWorld(S.biome);const st=stats();
+  P={x:N*T/2,y:N*T/2,hp:st.hp,food:100,en:st.sta,st,face:1,bcd:0,abcd:{},act:{},hurt:0,anim:0,dead:false};
+  RUN={coins:0,prey:0,plant:0,pred:0,time:0,rareT:30,tsave:0};
+  for(let i=0;i<260;i++){const g=randGround(0);W.plants.push({x:g.x,y:g.y,e:W.B.plants[i%W.B.plants.length],re:0});}
+  for(let i=0;i<40;i++)spawnPrey(250);
+  const np=Math.min(14,2+S.biome*2+Math.floor(S.lv/4));for(let i=0;i<np;i++)spawnPred(600);
+  for(let i=0;i<7;i++){const g=randGround(300);W.chests.push({x:g.x,y:g.y});}
+  document.body.classList.add('ingame');document.body.classList.toggle('bigbtn',!!S.set.big);$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');
+  $('#mini').classList.toggle('hidden',!S.set.mini);
+  resize();updAbBtn();running=true;paused=false;last=performance.now();S.tot.runs++;save();requestAnimationFrame(loop);
+  toast(`${W.B.e} ${W.B.n} – viel Glück!`);
+}
+function spawnPrey(minD){const g=randGround(minD),tp=W.B.prey[Math.floor(Math.random()*W.B.prey.length)];const lvl=1+S.biome*.35;W.prey.push({x:g.x,y:g.y,e:tp[0],hp:tp[1]*lvl,mhp:tp[1]*lvl,val:tp[2],vx:0,vy:0,wt:0,hurt:0});}
+function spawnPred(minD){const g=randGround(minD);const lvl=1+S.biome*.55+S.lv*.04;const big=Math.random()<.25;W.pred.push({x:g.x,y:g.y,e:big?'🦖':'🦖',big,hp:(big?90:45)*lvl,mhp:(big?90:45)*lvl,atk:(big?14:7)*lvl,spd:(big?95:120)+S.biome*4,acd:0,vx:0,vy:0,wt:0,hurt:0,sz:big?52:38});}
+/* ======================= STEUERUNG ======================= */
+addEventListener('keydown',e=>{if(!running)return;keys[e.code]=true;if(e.code==='Space'){bite();e.preventDefault();}if(e.code==='KeyE')useAb();if(e.code==='KeyQ')swAb();if(e.code==='Escape')pauseMenu();if(e.code.startsWith('Arrow'))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.code]=false);
+(()=>{const z=$('#joyz'),j=$('#joy'),k=j.querySelector('b');let id=null,ox=0,oy=0;
+  z.addEventListener('pointerdown',e=>{id=e.pointerId;ox=e.clientX;oy=e.clientY;j.style.left=ox+'px';j.style.top=oy+'px';j.classList.remove('hidden');z.setPointerCapture(id);});
+  z.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let dx=e.clientX-ox,dy=e.clientY-oy;const d=Math.hypot(dx,dy),m=50;if(d>m){dx*=m/d;dy*=m/d;}k.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;joyV={x:dx/m,y:dy/m};});
+  const up=e=>{if(e.pointerId!==id)return;id=null;joyV={x:0,y:0};j.classList.add('hidden');k.style.transform='translate(-50%,-50%)';};z.addEventListener('pointerup',up);z.addEventListener('pointercancel',up);})();
+const hold=(el,on,off)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');on&&on();});const u=()=>{el.classList.remove('on');off&&off();};el.addEventListener('pointerup',u);el.addEventListener('pointerleave',u);el.addEventListener('pointercancel',u);};
+hold($('#bBite'),()=>bite());hold($('#bRun'),()=>runHeld=true,()=>runHeld=false);hold($('#bAb'),()=>useAb());hold($('#bSw'),()=>swAb());
+$('#gMenu').onclick=()=>pauseMenu();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseMenu();});
+function myAbs(){return ABIL.filter(a=>S.ab.includes(a.id));}
+function updAbBtn(){const L=myAbs();if(!L.length){$('#bAb').classList.add('hidden');$('#bSw').classList.add('hidden');return;}$('#bAb').classList.remove('hidden');$('#bSw').classList.toggle('hidden',L.length<2);if(S.abSel>=L.length)S.abSel=0;const a=L[S.abSel];$('#abE').textContent=a.e;$('#abN').textContent=a.n.slice(0,7).toUpperCase();}
+function swAb(){const L=myAbs();if(L.length<2)return;S.abSel=(S.abSel+1)%L.length;updAbBtn();tone(660,.05);toast(`${L[S.abSel].e} ${L[S.abSel].n}`);}
+/* ======================= AKTIONEN ======================= */
+const isDiet=f=>dinoOf(S.dino).diet===f;
+function canPass(x,y,who){const t=tileAt(x,y);if(t===0||t===3)return true;if(who!=='p')return false;const sp=dinoOf(S.dino).sp;if(sp==='fly'||P.act.jump>0)return true;if(t===1&&(sp==='swim'||P.act.water>0))return true;return false;}
+function moveEnt(o,dx,dy,r,who){const nx=o.x+dx,ny=o.y+dy;const ok=(x,y)=>canPass(x-r,y-r,who)&&canPass(x+r,y-r,who)&&canPass(x-r,y+r,who)&&canPass(x+r,y+r,who);let moved=false;if(ok(nx,o.y)){o.x=nx;moved=true;}if(ok(o.x,ny)){o.y=ny;moved=true;}return moved;}
+function fxText(x,y,t,c){W.fx.push({x,y,t,c,l:1});}
+function gain(c,xp){const st=P.st;const m=1+st.luck*.06;c=Math.round(c*m);S.coins+=c;RUN.coins+=c;S.tot.coins+=c;addXp(xp);return c;}
+function addXp(x){if(S.boost>Date.now())x*=2;S.xp+=x;let up=false;while(S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;up=true;}if(up){const L=$('#lvup');L.innerHTML=`⭐ Stufe ${S.lv}!<small>${unlockTxt(S.lv)}</small>`;L.classList.remove('hidden');setTimeout(()=>L.classList.add('hidden'),2200);sWin();P.hp=P.st.hp;save();}}
+function unlockTxt(lv){const a=[];DINOS.forEach(d=>d.lv===lv&&a.push(`${d.n} kann gekauft werden`));BIOMES.forEach(b=>b.lv===lv&&a.push(`${b.n} freigeschaltet`));ABIL.forEach(b=>b.lv===lv&&a.push(`Fähigkeit ${b.n} im Shop`));if(a.length)BIOMES.forEach((b,i)=>{if(b.lv<=lv&&!S.bOwn.includes(i))S.bOwn.push(i);});return a.join(' · ')||'Leben aufgefüllt';}
+function bite(){if(!running||paused||P.bcd>0||P.dead)return;const d=dinoOf(S.dino),R=52*d.sz+10;P.bcd=.42;P.anim=.2;tone(180,.06,0,'square',.12);
+  let best=null,bd=1e9,kind='';
+  const consider=(o,k)=>{const dd=Math.hypot(o.x-P.x,o.y-P.y);if(dd<R&&dd<bd){bd=dd;best=o;kind=k;}};
+  W.pred.forEach(o=>consider(o,'pred'));if(W.rareE)consider(W.rareE,'rare');
+  if(d.diet==='f')W.prey.forEach(o=>consider(o,'prey'));
+  if(d.diet==='p'){W.plants.forEach(o=>{if(o.re<=0)consider(o,'plant');});}
+  if(!best&&d.sp==='tree'){const tx=Math.floor((P.x+P.face*30)/T),ty=Math.floor(P.y/T);for(let yy=ty-1;yy<=ty+1;yy++)for(let xx=tx-1;xx<=tx+1;xx++){const i=yy*N+xx;if(W.tiles[i]===2&&/🌳|🌴|🌲/.test(W.obj[i]||'')&&!best){best={x:xx*T+T/2,y:yy*T+T/2,tree:i};kind='tree';}}}
+  if(!best){if(d.diet==='f'&&W.plants.some(o=>Math.hypot(o.x-P.x,o.y-P.y)<R))toast('🥩 Fleischfresser fressen keine Pflanzen – jage Beute!');else if(d.diet==='p'&&W.prey.some(o=>Math.hypot(o.x-P.x,o.y-P.y)<R))toast('🌿 Pflanzenfresser jagen nicht – friss Pflanzen!');return;}
+  P.face=best.x<P.x?1:-1;
+  if(kind==='plant'){best.re=40;P.food=Math.min(100,P.food+14);P.hp=Math.min(P.st.hp,P.hp+4);RUN.plant++;S.tot.plant++;const c=gain(3+S.biome,6);fxText(best.x,best.y,`+${c}🪙`,'#ffd34a');tone(520,.06);checkTasks();return;}
+  if(kind==='tree'){P.food=Math.min(100,P.food+22);RUN.plant++;S.tot.plant++;const c=gain(5+S.biome,8);fxText(best.x,best.y,`+${c}🪙`,'#ffd34a');tone(520,.06);checkTasks();return;}
+  hit(best,kind,P.st.atk*(0.85+Math.random()*.3));
+}
+function hit(o,kind,dmg){o.hp-=dmg;o.hurt=.25;fxText(o.x,o.y-20,'-'+Math.round(dmg),'#fff');const a=Math.atan2(o.y-P.y,o.x-P.x);moveEnt(o,Math.cos(a)*14,Math.sin(a)*14,12,'e');
+  if(o.hp>0)return;
+  if(kind==='prey'){W.prey.splice(W.prey.indexOf(o),1);P.food=Math.min(100,P.food+18+o.val);P.hp=Math.min(P.st.hp,P.hp+6);RUN.prey++;S.tot.prey++;const c=gain(o.val+S.biome*2,10+o.val);fxText(o.x,o.y,`+${c}🪙`,'#ffd34a');tone(440,.08);tone(660,.08,.08);setTimeout(()=>running&&spawnPrey(500),3000);}
+  if(kind==='pred'){W.pred.splice(W.pred.indexOf(o),1);RUN.pred++;S.tot.pred++;if(isDiet('f'))P.food=Math.min(100,P.food+30);const c=gain((o.big?70:35)*(1+S.biome*.3),o.big?60:30);fxText(o.x,o.y,`+${c}🪙`,'#ffd34a');sWin();setTimeout(()=>running&&spawnPred(700),12000);}
+  if(kind==='rare'){const B=W.B;W.rareE=null;S.rare[B.id]=(S.rare[B.id]||0)+1;S.tot.rare++;const c=gain(300+S.biome*150,120);confetti();sWin();toast(`✨ ${B.rare[1]} gefunden! +${c} 🪙`);}
+  checkTasks();
+}
+function useAb(){if(!running||paused||P.dead)return;const L=myAbs();if(!L.length)return;const a=L[S.abSel];if((P.abcd[a.id]||0)>0){tone(200,.05);return;}P.abcd[a.id]=a.cd;
+  if(a.id==='kraft'){const m=dinoOf(S.dino).sp==='roar'?6:3;W.fx.push({ring:1,x:P.x,y:P.y,l:1});tone(90,.25,0,'sawtooth',.2);[...W.pred].forEach(o=>{if(Math.hypot(o.x-P.x,o.y-P.y)<120)hit(o,'pred',P.st.atk*m);});if(isDiet('f'))[...W.prey].forEach(o=>{if(Math.hypot(o.x-P.x,o.y-P.y)<120)hit(o,'prey',P.st.atk*m);});if(W.rareE&&Math.hypot(W.rareE.x-P.x,W.rareE.y-P.y)<120)hit(W.rareE,'rare',999);}
+  else{P.act[a.id]=a.dur;tone(700,.1);tone(900,.1,.1);toast(`${a.e} ${a.n}!`);}
+}
+function hurtP(dmg,src){if(P.act.jump>0||P.dead)return;dmg*=(1-Math.min(.7,P.st.arm));P.hp-=dmg;P.hurt=.3;fxText(P.x,P.y-30,'-'+Math.round(dmg),'#ff6a5a');tone(140,.08,0,'square',.15);if(src&&dinoOf(S.dino).sp==='thorn'){src.hp-=dmg*.6;src.hurt=.2;if(src.hp<=0)hit(src,'pred',0);}if(P.hp<=0)die();}
+function die(){P.dead=true;running=false;sLose();endRun('😵 Dein Dino ist erschöpft!');}
+function endRun(title){const t=Math.round(RUN.time/60*10)/10;const sc=RUN.coins;if(sc>S.best)S.best=sc;KIT.hs(sc,{unit:'Münzen'});save();
+  modal(`<h2>${title}</h2><div class="kv"><div><b>${RUN.coins}</b>🪙 Münzen</div><div><b>${RUN.prey}</b>Beute</div><div><b>${RUN.plant}</b>Pflanzen</div><div><b>${RUN.pred}</b>Wilde Dinos</div><div><b>${t.toString().replace('.',',')}</b>Minuten</div><div><b>${S.lv}</b>Stufe</div></div><p class="note">Deine Münzen und Erfahrung bleiben gespeichert. Rekord: ${S.best} Münzen in einer Runde.</p><div class="row"><button data-v="m">🏠 Menü</button><button class="primary" data-v="a">🔄 Nochmal</button></div>`,null,false).then(v=>{if(v==='a')startRun();else toMenu();});}
+function pauseMenu(){if(!running||paused)return;paused=true;save();modal(`<h2>⏸️ Pause</h2><p>${W.B.e} ${W.B.n} · Stufe ${S.lv} · ${fmt(S.coins)} 🪙</p><div class="row"><button data-v="m">🏠 Runde beenden</button><button class="primary" data-v="w">▶️ Weiter</button></div>`,null,false).then(v=>{if(v==='m'){running=false;endRun('🏁 Runde beendet');}else{paused=false;last=performance.now();requestAnimationFrame(loop);}});}
+function toMenu(){running=false;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');drawMenu();}
+/* ======================= SCHLEIFE ======================= */
+let cv=$('#cv'),ctx=cv.getContext('2d'),VW=0,VH=0,DPR=1;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;const m=$('#mini');m.width=92*DPR;m.height=92*DPR;}
+addEventListener('resize',()=>{if(running)resize();});
+function loop(now){if(!running||paused)return;const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop);}
+let hudT=0;
+function update(dt){
+  RUN.time+=dt;S.tot.time+=dt/60;const st=P.st,B=W.B;
+  // Eingabe
+  let mx=joyV.x,my=joyV.y;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;
+  const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;}
+  const sprint=(runHeld||keys.ShiftLeft||keys.ShiftRight)&&P.en>1&&ml>.1;
+  const sp=150*st.spd*(sprint?1.65:1)*(P.act.jump>0?1.3:1);
+  if(ml>.05){moveEnt(P,mx*sp*dt,my*sp*dt,13,'p');if(Math.abs(mx)>.1)P.face=mx<0?1:-1;}
+  // Werte
+  if(sprint)P.en=Math.max(0,P.en-26*dt);else P.en=Math.min(st.sta,P.en+(10+upLv('sta'))*(B.en||1)*dt);
+  P.food=Math.max(0,P.food-0.72*B.hunger*st.belly*dt*(sprint?1.4:1));
+  if(P.food<=0)hurtP(4*dt,null);else if(P.food>50)P.hp=Math.min(st.hp,P.hp+1.2*dt);
+  if(tileAt(P.x,P.y)===3&&!(P.act.jump>0)&&dinoOf(S.dino).sp!=='fly')hurtP(18*dt,null);
+  if(tileAt(P.x,P.y)===1&&!canPass(P.x,P.y,'p')){}
+  for(const k in P.act)P.act[k]=Math.max(0,P.act[k]-dt);for(const k in P.abcd)P.abcd[k]=Math.max(0,P.abcd[k]-dt);
+  P.bcd=Math.max(0,P.bcd-dt);P.hurt=Math.max(0,P.hurt-dt);P.anim=Math.max(0,P.anim-dt);
+  const tarn=P.act.tarn>0;
+  // Beute
+  for(const o of W.prey){const dx=o.x-P.x,dy=o.y-P.y,d=Math.hypot(dx,dy);o.hurt=Math.max(0,o.hurt-dt);o.wt-=dt;let v=55;
+    if(d<170&&!tarn){o.vx=dx/d;o.vy=dy/d;v=105+S.biome*3;}else if(o.wt<=0){const a=Math.random()*6.28;o.vx=Math.cos(a)*(Math.random()<.4?0:1);o.vy=Math.sin(a)*(o.vx?1:0);o.wt=1+Math.random()*2.5;}
+    if(!moveEnt(o,o.vx*v*dt,o.vy*v*dt,12,'e')){o.wt=0;}}
+  // Wilde Dinos
+  for(const o of [...W.pred]){const dx=P.x-o.x,dy=P.y-o.y,d=Math.hypot(dx,dy);o.hurt=Math.max(0,o.hurt-dt);o.acd=Math.max(0,o.acd-dt);o.wt-=dt;
+    if(d<300&&!tarn&&!P.dead){if(d>30){if(!moveEnt(o,dx/d*o.spd*dt,dy/d*o.spd*dt,14,'e'))moveEnt(o,(Math.random()-.5)*60*dt,(Math.random()-.5)*60*dt,14,'e');}if(d<o.sz*.9&&o.acd<=0){o.acd=1.1;hurtP(o.atk,o);}}
+    else{if(o.wt<=0){const a=Math.random()*6.28;o.vx=Math.cos(a);o.vy=Math.sin(a);o.wt=2+Math.random()*3;}if(!moveEnt(o,o.vx*45*dt,o.vy*45*dt,14,'e'))o.wt=0;}}
+  // Pflanzen nachwachsen
+  for(const p of W.plants)if(p.re>0)p.re-=dt;
+  // Kisten
+  for(let i=W.chests.length-1;i>=0;i--){const c=W.chests[i];if(Math.hypot(c.x-P.x,c.y-P.y)<34){W.chests.splice(i,1);S.tot.chest++;const g=gain(40+Math.floor(Math.random()*120)+S.biome*30,25);fxText(c.x,c.y,`📦 +${g}🪙`,'#ffd34a');tone(784,.08);tone(1046,.12,.08);checkTasks();setTimeout(()=>{if(running){const q=randGround(600);W.chests.push(q);}},25000);}}
+  // Geheimhöhle
+  if(!S.secrets[B.id]&&Math.hypot(W.secret.x-P.x,W.secret.y-P.y)<30){S.secrets[B.id]=1;const g=gain(400*(S.biome+1),200);confetti();sWin();toast(`🕳️ Geheimhöhle entdeckt! +${g} 🪙`);save();}
+  // Seltenes Tier
+  RUN.rareT-=dt;if(RUN.rareT<=0&&!W.rareE){RUN.rareT=40;if(Math.random()<.3+st.luck*.05){const g=randGround(450);W.rareE={x:g.x,y:g.y,hp:30+S.biome*10,life:60,vx:0,vy:0,wt:0,hurt:0};toast(`✨ Ein seltenes Tier ist aufgetaucht: ${B.rare[1]}! Folge dem Pfeil.`);tone(988,.1);tone(1318,.15,.1);}}
+  if(W.rareE){const o=W.rareE;o.life-=dt;o.hurt=Math.max(0,o.hurt-dt);const dx=o.x-P.x,dy=o.y-P.y,d=Math.hypot(dx,dy);o.wt-=dt;if(d<150&&!tarn){o.vx=dx/d;o.vy=dy/d;}else if(o.wt<=0){const a=Math.random()*6.28;o.vx=Math.cos(a);o.vy=Math.sin(a);o.wt=1.5;}if(!moveEnt(o,o.vx*(d<150?120:60)*dt,o.vy*(d<150?120:60)*dt,12,'e'))o.wt=0;if(o.life<=0){W.rareE=null;toast('💨 Das seltene Tier ist verschwunden.');}}
+  // Effekte
+  for(const f of W.fx)f.l-=dt*(f.ring?2.5:1.1);W.fx=W.fx.filter(f=>f.l>0);
+  // Kamera
+  cam.x+=(P.x-cam.x)*Math.min(1,dt*8);cam.y+=(P.y-cam.y)*Math.min(1,dt*8);
+  RUN.tsave+=dt;if(RUN.tsave>15){RUN.tsave=0;save();checkTasks();}
+  hudT-=dt;if(hudT<=0){hudT=.15;hud();}
+}
+function hud(){const st=P.st;$('#hHp').style.width=(P.hp/st.hp*100)+'%';$('#hFood').style.width=P.food+'%';$('#hEn').style.width=(P.en/st.sta*100)+'%';$('#hXp').style.width=(S.xp/xpNeed(S.lv)*100)+'%';
+  $('#hInfo').innerHTML=`<b>⭐ ${S.lv}</b><b>🪙 ${fmt(S.coins)}</b><b>${W.B.e} ${W.B.n}</b>${S.boost>Date.now()?'<b>✖️2 EP</b>':''}${P.food<20?'<b style="background:#e0453a">Hunger!</b>':''}`;
+  const L=myAbs();if(L.length){const a=L[S.abSel],c=P.abcd[a.id]||0;$('#abCd').style.height=(c/a.cd*100)+'%';}}
+function render(){
+  const B=W.B;ctx.setTransform(DPR,0,0,DPR,0,0);const ox=Math.round(cam.x-VW/2),oy=Math.round(cam.y-VH/2);
+  const x0=Math.max(0,Math.floor(ox/T)),y0=Math.max(0,Math.floor(oy/T)),x1=Math.min(N-1,Math.ceil((ox+VW)/T)),y1=Math.min(N-1,Math.ceil((oy+VH)/T));
+  ctx.fillStyle=B.lava?'#1a0f0d':'#0d1a0a';ctx.fillRect(0,0,VW,VH);const tm=performance.now()/1000;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*N+x,t=W.tiles[i],px=x*T-ox,py=y*T-oy;
+    if(t===1){ctx.fillStyle=B.w;ctx.fillRect(px,py,T+1,T+1);ctx.fillStyle='#ffffff18';if((x+y+Math.floor(tm*2))%5===0)ctx.fillRect(px+8,py+18,14,2);}
+    else if(t===3){ctx.fillStyle=`hsl(${18+Math.sin(tm*3+x+y)*8},95%,${48+Math.sin(tm*2+x*1.3)*6}%)`;ctx.fillRect(px,py,T+1,T+1);}
+    else{ctx.fillStyle=B.g[W.shade[i]];ctx.fillRect(px,py,T+1,T+1);}}
+  // Pflanzen, Kisten
+  for(const p of W.plants){const sx=p.x-ox,sy=p.y-oy;if(sx<-30||sy<-30||sx>VW+30||sy>VH+30)continue;if(p.re>0){ctx.globalAlpha=.3;drawE(ctx,'🌱',sx,sy,16);ctx.globalAlpha=1;}else drawE(ctx,p.e,sx,sy,24);}
+  for(const c of W.chests){const sx=c.x-ox,sy=c.y-oy;if(sx<-30||sy<-30||sx>VW+30||sy>VH+30)continue;drawE(ctx,'📦',sx,sy+Math.sin(tm*3)*2,28);}
+  if(!S.secrets[B.id]){const sx=W.secret.x-ox,sy=W.secret.y-oy,d=Math.hypot(W.secret.x-P.x,W.secret.y-P.y);if(d<170){ctx.globalAlpha=Math.min(1,(170-d)/80);drawE(ctx,'🕳️',sx,sy,34);drawE(ctx,'✨',sx+14,sy-16+Math.sin(tm*4)*3,18);ctx.globalAlpha=1;}}
+  // Wesen sortiert nach y
+  const ents=[];W.prey.forEach(o=>ents.push([o,'prey']));W.pred.forEach(o=>ents.push([o,'pred']));if(W.rareE)ents.push([W.rareE,'rare']);ents.push([P,'me']);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*N+x;if(W.tiles[i]===2)ents.push([{x:x*T+T/2,y:y*T+T/2,e:W.obj[i]},'ob']);}
+  ents.sort((a,b)=>a[0].y-b[0].y);
+  for(const [o,k] of ents){const sx=o.x-ox,sy=o.y-oy;if(sx<-60||sy<-60||sx>VW+60||sy>VH+60)continue;
+    if(k==='ob'){drawE(ctx,o.e,sx,sy-6,T*1.05);continue;}
+    ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(sx,sy+12,k==='me'?20:14,6,0,0,6.28);ctx.fill();
+    if(k==='prey'){drawE(ctx,o.e,sx,sy,28,o.vx>0);if(o.hurt>0){ctx.fillStyle='#fff6';ctx.beginPath();ctx.arc(sx,sy,15,0,6.28);ctx.fill();}if(o.hp<o.mhp)bar(sx,sy-22,30,o.hp/o.mhp,'#7bd448');}
+    else if(k==='pred'){ctx.strokeStyle='#e0453a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx,sy+2,o.sz*.55,0,6.28);ctx.stroke();ctx.fillStyle=B.pred;ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(sx,sy+2,o.sz*.5,0,6.28);ctx.fill();ctx.globalAlpha=1;drawE(ctx,'🦖',sx,sy,o.sz,o.x>P.x);if(o.hurt>0){ctx.fillStyle='#fff6';ctx.beginPath();ctx.arc(sx,sy,o.sz*.5,0,6.28);ctx.fill();}bar(sx,sy-o.sz*.7,40,o.hp/o.mhp,'#e0453a');}
+    else if(k==='rare'){ctx.fillStyle=`rgba(255,215,80,${.35+Math.sin(tm*6)*.15})`;ctx.beginPath();ctx.arc(sx,sy,24,0,6.28);ctx.fill();drawE(ctx,B.rare[0],sx,sy,30,o.vx>0);drawE(ctx,'✨',sx+16,sy-16,14);}
+    else{const d=dinoOf(S.dino),sz=44*d.sz,jy=P.act.jump>0?-Math.sin((1-P.act.jump/1.2)*Math.PI)*34:0;if(P.act.tarn>0)ctx.globalAlpha=.4;
+      let col=dinoCol();if(col==='rainbow')col=`hsl(${(tm*90)%360},80%,55%)`;ctx.fillStyle=col;ctx.beginPath();ctx.arc(sx,sy+jy+2,sz*.48,0,6.28);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+      drawE(ctx,d.e,sx+(P.anim>0?-P.face*6:0),sy+jy,sz,P.face<0);if(P.hurt>0){ctx.fillStyle='#ff000055';ctx.beginPath();ctx.arc(sx,sy+jy,sz*.5,0,6.28);ctx.fill();}
+      if(P.act.water>0){ctx.strokeStyle='#5bd0ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx,sy+2,sz*.62,0,6.28);ctx.stroke();}ctx.globalAlpha=1;}}
+  // Effekte
+  for(const f of W.fx){const sx=f.x-ox,sy=f.y-oy;if(f.ring){ctx.strokeStyle=`rgba(255,200,80,${f.l})`;ctx.lineWidth=6;ctx.beginPath();ctx.arc(sx,sy,120*(1-f.l)+20,0,6.28);ctx.stroke();continue;}ctx.globalAlpha=Math.min(1,f.l*1.5);ctx.font='900 15px Nunito,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.strokeText(f.t,sx,sy-(1-f.l)*30);ctx.fillStyle=f.c;ctx.fillText(f.t,sx,sy-(1-f.l)*30);ctx.globalAlpha=1;}
+  // Pfeil zum seltenen Tier
+  if(W.rareE){const o=W.rareE,sx=o.x-ox,sy=o.y-oy;if(sx<20||sy<120||sx>VW-20||sy>VH-20){const a=Math.atan2(sy-VH/2,sx-VW/2),r=Math.min(VW,VH)*.38;const ax=VW/2+Math.cos(a)*r,ay=VH/2+Math.sin(a)*r;ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.fillStyle='#ffd34a';ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-10,-12);ctx.lineTo(-4,0);ctx.lineTo(-10,12);ctx.closePath();ctx.fill();ctx.restore();drawE(ctx,'✨',ax,ay-22,16);}}
+  if(P.food<20||P.hp<P.st.hp*.25){const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.3,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'#0000');g.addColorStop(1,`rgba(200,0,0,${.25+Math.sin(tm*5)*.1})`);ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);}
+  if(S.set.mini){const m=$('#mini'),mc=m.getContext('2d');mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,m.width,m.height);mc.imageSmoothingEnabled=false;mc.drawImage(W.mini,0,0,m.width,m.height);const s=m.width/(N*T);mc.fillStyle='#ffd34a';W.chests.forEach(c=>mc.fillRect(c.x*s-1.5,c.y*s-1.5,3,3));if(W.rareE){mc.fillStyle='#fff';mc.fillRect(W.rareE.x*s-2,W.rareE.y*s-2,4,4);}mc.fillStyle='#ff4a4a';mc.beginPath();mc.arc(P.x*s,P.y*s,3.5*DPR,0,6.28);mc.fill();mc.strokeStyle='#fff';mc.lineWidth=DPR;mc.stroke();}
+}
+function bar(x,y,w,p,c){ctx.fillStyle='#000a';ctx.fillRect(x-w/2,y,w,5);ctx.fillStyle=c;ctx.fillRect(x-w/2,y,w*Math.max(0,p),5);}
+/* ======================= MENÜ ======================= */
+function drawMenu(){rollTasks();const c=$('#mDino'),r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);c.width=r.width*dp;c.height=180*dp;const x=c.getContext('2d');x.scale(dp,dp);const w=r.width,B=BIOMES[S.biome];
+  x.fillStyle=B.g[0];x.fillRect(0,110,w,70);for(let i=0;i<w;i+=46)drawE(x,B.obst[(i/46|0)%3],i+10,108,38);const d=dinoOf(S.dino);let col=dinoCol();if(col==='rainbow')col='#e8b04b';x.fillStyle=col;x.beginPath();x.arc(w/2,105,54*d.sz>70?70:54*d.sz,0,6.28);x.fill();x.strokeStyle='#fff';x.lineWidth=4;x.stroke();drawE(x,d.e,w/2,100,90*Math.min(1.3,d.sz));
+  $('#mDinoN').textContent=`${d.n} · ${B.e} ${B.n}`;
+  $('#mStats').innerHTML=`<div class="stat"><div class="k">Stufe</div><div class="v">${S.lv}</div></div><div class="stat"><div class="k">Münzen</div><div class="v">${fmt(S.coins)}</div></div><div class="stat"><div class="k">Rekord</div><div class="v">${fmt(S.best)}</div></div>`;
+  $('#mDaily').innerHTML=S.daily.list.map(taskRow).join('');}
+const taskRow=t=>{const p=taskProg(t);return`<div class="dt ${t.done?'done':''}"><span>${t.done?'✅':'🎯'}</span><div>${taskTxt(t)}<div class="pb"><i style="width:${p/t.n*100}%"></i></div></div><small>${p}/${t.n}<br>+${t.rew}🪙</small></div>`;};
+$('#mPlay').onclick=()=>startRun();
+$('#mDinos').onclick=()=>{const html=()=>`<h2>🦕 Dinosaurier</h2><p class="note">🪙 ${fmt(S.coins)} · Stufe ${S.lv}</p><div class="glist">${DINOS.map(d=>{const own=S.own.includes(d.id),lock=S.lv<d.lv;return`<div class="gi ${S.dino===d.id?'sel':''} ${!own&&lock?'lock':''}"><div class="ge" style="background:${d.c}">${d.e}</div><div class="t"><b>${d.n}</b> <small>${d.diet==='f'?'🥩 Fleischfresser':'🌿 Pflanzenfresser'}</small><br><small>❤️${d.hp} 💪${d.atk} 👟${Math.round(d.spd*100)} ⚡${d.sta}<br>${d.info}</small></div>${own?(S.dino===d.id?'<b class="good">✔</b>':`<button data-sel="${d.id}">Wählen</button>`):lock?`<small>ab Stufe ${d.lv}</small>`:`<button class="primary" data-buy="${d.id}">${fmt(d.price)} 🪙</button>`}</div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));box.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{S.dino=b.dataset.sel;save();box.innerHTML=html();bind();});box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const d=dinoOf(b.dataset.buy);if(S.coins<d.price){toast('Zu wenig Münzen 🪙');return;}S.coins-=d.price;S.own.push(d.id);S.dino=d.id;sWin();save();box.innerHTML=html();bind();});};bind();}).then(drawMenu);};
+$('#mUp').onclick=()=>{const html=()=>`<h2>⬆️ Upgrades</h2><p class="note">🪙 ${fmt(S.coins)} – gelten für alle Dinos.</p><div class="glist">${UPG.map(u=>{const l=upLv(u.id);return`<div class="gi"><div class="ge" style="background:var(--card)">${u.e}</div><div class="t"><b>${u.n}</b> <small>Stufe ${l}/10</small><div class="pb"><i style="width:${l*10}%"></i></div><small>${u.info}</small></div>${l>=10?'<b class="good">MAX</b>':`<button class="primary" data-up="${u.id}">${fmt(upCost(u))} 🪙</button>`}</div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));box.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const u=UPG.find(q=>q.id===b.dataset.up),c=upCost(u);if(S.coins<c){toast('Zu wenig Münzen 🪙');return;}S.coins-=c;S.up[u.id]=upLv(u.id)+1;tone(660,.08);tone(880,.1,.08);save();box.innerHTML=html();bind();});};bind();}).then(drawMenu);};
+$('#mMap').onclick=()=>{const html=()=>`<h2>🗺️ Weltkarte</h2><p class="note">Neue Gebiete schaltest du mit Stufen frei – oder kaufst sie früher mit Münzen. 🪙 ${fmt(S.coins)}</p><div class="glist">${BIOMES.map((b,i)=>{const own=S.bOwn.includes(i)||S.lv>=b.lv;return`<div class="biome ${S.biome===i?'sel':''} ${own?'':'lock'}" style="background:linear-gradient(120deg,${b.g[0]},${b.w})"><span class="be">${b.e}</span><div><b>${b.n}</b><br><small>${['Leicht','Leicht','Mittel','Mittel – großer Hunger','Schwer','Schwer – langsame Erholung','Sehr schwer – Lava!'][i]} · ${S.secrets[b.id]?'🕳️ Höhle gefunden':'🕳️ Höhle versteckt'} · ${S.rare[b.id]?'✨ '+b.rare[1]:'✨ ???'}</small></div>${own?(S.biome===i?'<b>✔</b>':`<button data-go="${i}">Hin</button>`):`<button class="primary" data-buy="${i}">${fmt(b.price)} 🪙</button>`}</div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.biome=+b.dataset.go;save();box.innerHTML=html();bind();});box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const i=+b.dataset.buy,B=BIOMES[i];if(S.coins<B.price){toast('Zu wenig Münzen 🪙');return;}S.coins-=B.price;S.bOwn.push(i);S.biome=i;sWin();save();box.innerHTML=html();bind();});};bind();}).then(drawMenu);};
+$('#mTasks').onclick=()=>{checkTasks();save();const rc=BIOMES.map(b=>`<div class="gi ${S.rare[b.id]?'':'lock'}"><div class="ge" style="background:var(--card)">${S.rare[b.id]?b.rare[0]:'❔'}</div><div class="t"><b>${S.rare[b.id]?b.rare[1]:'Unbekannt'}</b><br><small>${b.e} ${b.n}${S.rare[b.id]?' · '+S.rare[b.id]+'× gefunden':''}</small></div></div>`).join('');
+  const sec=BIOMES.filter(b=>S.secrets[b.id]).length;
+  modal(`<h2>🎯 Aufgaben</h2><div class="gtabs"><button class="on" data-t="d">Täglich</button><button data-t="w">Wöchentlich</button><button data-t="r">✨ Sammlung</button><button data-t="s">📊 Statistik</button></div><div id="tBody"></div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`,(box)=>{const show=t=>{box.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));box.querySelector('#tBody').innerHTML=t==='d'?S.daily.list.map(taskRow).join('')+'<p class="note">Neue Aufgaben gibt es jeden Tag.</p>':t==='w'?S.weekly.list.map(taskRow).join('')+'<p class="note">Wochenaufgaben bringen besonders viele Münzen.</p>':t==='r'?`<p class="note">Seltene Tiere: ${BIOMES.filter(b=>S.rare[b.id]).length}/7 · Geheimhöhlen: ${sec}/7</p><div class="glist">${rc}</div>`:`<div class="kv"><div><b>${S.tot.prey}</b>Beute</div><div><b>${S.tot.plant}</b>Pflanzen</div><div><b>${S.tot.pred}</b>Wilde Dinos</div><div><b>${S.tot.chest}</b>Kisten</div><div><b>${fmt(S.tot.coins)}</b>Münzen gesamt</div><div><b>${Math.round(S.tot.time)}</b>Minuten</div><div><b>${S.tot.runs}</b>Runden</div><div><b>${S.own.length}/8</b>Dinos</div></div>`;};box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));show('d');}).then(drawMenu);};
+$('#mShop').onclick=()=>{const html=()=>`<h2>🛒 Shop</h2><p class="note">🪙 ${fmt(S.coins)}</p><div class="lbl">⚡ Fähigkeiten</div>${ABIL.map(a=>{const own=S.ab.includes(a.id),lock=S.lv<a.lv;return`<div class="gi ${lock&&!own?'lock':''}"><div class="ge" style="background:#9b59ff">${a.e}</div><div class="t"><b>${a.n}</b><br><small>${a.info} (Pause ${a.cd} s)</small></div>${own?'<b class="good">✔</b>':lock?`<small>ab Stufe ${a.lv}</small>`:`<button class="primary" data-ab="${a.id}">${fmt(a.price)} 🪙</button>`}</div>`;}).join('')}
+    <div class="lbl">🎨 Farbe für ${dinoOf(S.dino).n}</div>${COLORS.map((c,i)=>{const own=S.colOwn.includes(i),on=(S.color[S.dino]||0)===i;return`<div class="gi ${on?'sel':''}"><div class="ge" style="background:${c[1]==='rainbow'?'linear-gradient(90deg,red,orange,yellow,green,blue,violet)':c[1]||dinoOf(S.dino).c}">${dinoOf(S.dino).e}</div><div class="t"><b>${c[0]}</b></div>${own?(on?'<b class="good">✔</b>':`<button data-col="${i}">Nehmen</button>`):`<button class="primary" data-cb="${i}">${fmt(c[2])} 🪙</button>`}</div>`;}).join('')}
+    <div class="lbl">🧪 Extras</div><div class="gi"><div class="ge" style="background:var(--card)">✖️2</div><div class="t"><b>Doppelte Erfahrung</b><br><small>15 Minuten lang doppelte EP ${S.boost>Date.now()?'· noch '+Math.ceil((S.boost-Date.now())/60000)+' Min.':''}</small></div><button class="primary" data-boost="1">400 🪙</button></div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const buy=(c,f)=>{if(S.coins<c){toast('Zu wenig Münzen 🪙');return;}S.coins-=c;f();sWin();save();box.innerHTML=html();bind();};const bind=()=>{box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));
+    box.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{const a=ABIL.find(q=>q.id===b.dataset.ab);buy(a.price,()=>S.ab.push(a.id));});
+    box.querySelectorAll('[data-cb]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cb;buy(COLORS[i][2],()=>{S.colOwn.push(i);S.color[S.dino]=i;});});
+    box.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{S.color[S.dino]=+b.dataset.col;save();box.innerHTML=html();bind();});
+    box.querySelectorAll('[data-boost]').forEach(b=>b.onclick=()=>buy(400,()=>S.boost=Math.max(S.boost,Date.now())+15*60000));};bind();}).then(drawMenu);};
+$('#mSet').onclick=()=>{const html=()=>`<h2>⚙️ Einstellungen</h2><div class="gi"><div class="t"><b>Große Knöpfe</b><br><small>Für kleine Hände und große Handys</small></div><button data-k="big">${S.set.big?'An ✅':'Aus'}</button></div><div class="gi"><div class="t"><b>Minikarte</b></div><button data-k="mini">${S.set.mini?'An ✅':'Aus'}</button></div><div class="gi"><div class="t"><b>Spielstand löschen</b><br><small>Alles auf Anfang – kann nicht rückgängig gemacht werden</small></div><button data-reset="1">🗑️</button></div><p class="note">Ton und Hell/Dunkel stellst du oben rechts ein. Dein Spiel wird automatisch gespeichert.</p><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=!S.set[b.dataset.k];save();box.innerHTML=html();bind();});box.querySelectorAll('[data-reset]').forEach(b=>b.onclick=async()=>{close();if(await confirmBox('Wirklich den ganzen Spielstand löschen?','Ja, löschen')){S=JSON.parse(JSON.stringify(DEF));rollTasks();save();drawMenu();}});};bind();}).then(drawMenu);};
+addEventListener('resize',()=>{if(!running)drawMenu();});
+setInterval(()=>{if(!running)save();},20000);
+drawMenu();
+
+initHelp('dino-ueberleben');
+</script>
+</body>
+</html>

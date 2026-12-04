@@ -1,0 +1,254 @@
+@title=Turm-Kampf
+@folder=turm-kampf
+@acc=#ff5a5f
+@ink=#2a0004
+@emoji=🏰
+@h1=Turm-<b>Kampf</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.thero{border-radius:18px;overflow:hidden;margin-bottom:10px;background:linear-gradient(160deg,#3a1d4a,#12161f);padding:16px;color:#fff;display:flex;gap:14px;align-items:center}.thero .rk{font-size:56px}.thero h2{margin:0}.thero p{margin:2px 0 0;opacity:.85;font-size:14px}
+.mbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mbtn button{padding:15px 8px;font-size:16px;font-weight:900;border-radius:16px}.mbtn button.big{grid-column:span 2;font-size:22px;padding:20px}
+.dt{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:5px}.dt div{flex:1;min-width:0}.dt.done{opacity:.6}.dt small{color:var(--mut)}
+.pb{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}.pb i{display:block;height:100%;background:var(--acc)}
+.gi{display:flex;gap:8px;align-items:center;padding:8px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:6px}.gi.sel{border-color:var(--acc)}.gi .ge{font-size:26px;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:var(--card)}.gi div.t{flex:1;min-width:0}.gi small{color:var(--mut)}.gi.lock{opacity:.55}.gi.done{opacity:.65}
+.glist{max-height:52vh;overflow:auto;margin:6px 0}
+.gtabs{display:flex;gap:5px;overflow-x:auto;margin:8px 0}.gtabs button{flex:0 0 auto;padding:6px 10px;font-size:12.5px;border-radius:10px}.gtabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.seg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}.seg3 button{padding:9px 5px;font-weight:800;font-size:13.5px}.seg3 button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.seg3 small{display:block;font-weight:600;font-size:10.5px;opacity:.85}
+.lbl{font-weight:900;font-size:13px;margin:10px 0 5px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;margin:6px 0}.kv div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}.kv b{display:block;color:var(--txt);font-size:16px}
+.good{color:#2fbf71;font-weight:900}.bad{color:#e0453a;font-weight:900}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr{display:none!important}
+#gameScr{position:fixed;inset:0;background:#10141c;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.thud{position:absolute;top:0;left:0;right:0;z-index:5;padding:6px 8px;display:flex;align-items:center;gap:6px;background:#0b1018d8;color:#fff}
+.thud button{width:38px;height:38px;border-radius:11px;padding:0;background:#ffffff1a;color:#fff;border:1px solid #ffffff30;font-size:17px;flex:0 0 auto}
+.thud .tm{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:17px;min-width:56px;text-align:center}
+.thud .hps{flex:1;display:grid;gap:3px;min-width:0}.hpr{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:900}.hpr .bar{flex:1;height:8px;background:#0008;border-radius:4px;overflow:hidden}.hpr .bar i{display:block;height:100%}
+.tbot{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#0b1018e0;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.enb{height:16px;border-radius:8px;background:#ffffff18;overflow:hidden;position:relative;margin-bottom:6px}.enb i{display:block;height:100%;background:linear-gradient(90deg,#c04dff,#ff5ad0);transition:width .15s}.enb span{position:absolute;inset:0;text-align:center;font-size:11px;font-weight:900;color:#fff;line-height:16px}
+.cards{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.cards button{flex:0 0 auto;width:62px;padding:5px 0 4px;border-radius:12px;background:#ffffff14;color:#fff;border:2px solid #ffffff22;display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:24px;position:relative}.cards button small{font-size:9.5px;font-weight:800;margin-top:2px}.cards button b{position:absolute;top:-2px;right:-2px;background:#c04dff;border-radius:9px;font-size:11px;padding:1px 5px}.cards button.on{border-color:#ffd34a;background:#ffd34a30}.cards button.no{opacity:.45}
+.thud .hps{max-width:560px;margin:0 auto}.cards>:first-child{margin-left:auto}.cards>:last-child{margin-right:auto}.enb{max-width:700px;margin-left:auto;margin-right:auto}
+.ttst{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:#0b1018ee;color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;pointer-events:none;max-width:92vw;text-align:center}
+.big3{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#fff;font-weight:900;font-size:52px;text-shadow:0 6px 20px #000;animation:gpop .5s;text-align:center}.big3 small{font-size:18px;margin-top:6px}@keyframes gpop{from{transform:scale(2);opacity:0}}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
+  <section id="menuScr">
+    <div class="thero"><div class="rk" id="mRk">🪵</div><div><h2 id="mRkN">Anfänger</h2><p id="mInfo"></p><div class="pb" style="margin-top:6px;background:#ffffff22"><i id="mRkP"></i></div></div></div>
+    <div class="stats" id="mStats"></div>
+    <div class="mbtn"><button class="primary big" id="mPlay">⚔️ Spielen</button><button id="mShop">🛒 Upgrades</button><button id="mColl">🃏 Sammlung</button><button id="mTasks">🎯 Aufgaben</button><button id="mRanks">🏅 Ränge</button><button id="mSet" style="grid-column:span 2">⚙️ Einstellungen</button></div>
+    <div class="card" style="margin-top:10px"><h2>🎯 Heute</h2><div id="mDaily"></div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="thud"><button id="gPause">⏸️</button><div class="hps" id="hps"></div><div class="tm" id="tm">3:00</div></div>
+    <div class="tbot"><div class="enb"><i id="enI"></i><span id="enT"></span></div><div class="cards" id="cards"></div></div>
+    <div class="big3 hidden" id="big3"></div>
+  </section>
+<!--/body-->
+<!--js-->
+window.HELP=`<h2>🏰 Turm-Kampf</h2><p><b>Ziel:</b> Zerstöre den gegnerischen <b>Haupt-Turm 👑</b>, bevor er deinen zerstört!</p>
+<h3>So geht's</h3><p>Unten siehst du deine <b>Turm-Karten</b>. Tippe eine Karte an und dann aufs Spielfeld. Bauen kannst du nur im <b>hellen Kreis</b> rund um deine eigenen Türme – so arbeitest du dich langsam zum Gegner vor.<br>Jeder Turm kostet <b>Energie ⚡</b> (die lila Leiste lädt sich von selbst auf).<br><b>Eigenen Turm zweimal antippen</b> = im Kampf verbessern (bis Stufe 3).</p>
+<h3>Die Türme</h3><p>💣 Kanone: stark gegen Türme · 🏹 Bogen: schnell gegen Soldaten · ⚔️ Kaserne: schickt Soldaten los · 🧱 Mauer: billig, hält viel aus und vergrößert dein Baugebiet.<br>Spezialtürme im Shop: 🔥 Feuer, ❄️ Eis, ⚡ Blitz, 💚 Heilung, 💥 Mega.</p>
+<h3>Farben</h3><p>🔴 Rot: mehr Schaden · 🔵 Blau: mehr Reichweite · 🟢 Grün: mehr Leben und Selbstheilung · 🟣 Lila: mehr Energie.</p>
+<h3>Belohnung</h3><p>Jedes Spiel 100 🪙, ein Sieg +200 🪙 und Pokale 🏆 für deinen Rang. Mit Münzen verbesserst du deine Türme im Shop für immer.</p><p class="note">Online gegen Freunde kommt später dazu.</p>`;
+/* ======================= DATEN ======================= */
+const FW=600,FH=760,MAXT=14,DMG=1.7,ZONE=165;
+const COLS=[{id:'rot',n:'Rot',c:'#e0453a',e:'🔴',b:'+15 % Schaden'},{id:'blau',n:'Blau',c:'#3a8aff',e:'🔵',b:'+20 % Reichweite'},{id:'gruen',n:'Grün',c:'#2fbf71',e:'🟢',b:'+20 % Leben, heilt sich'},{id:'lila',n:'Lila',c:'#a35cff',e:'🟣',b:'+15 % Energie'}];
+const TW={
+ base:{n:'Haupt-Turm',e:'👑',hp:1700,rng:150,dmg:22,rate:1.0,cost:0,r:30},
+ kanone:{n:'Kanone',e:'💣',hp:420,rng:205,dmg:46,rate:1.3,cost:3,pref:'s',info:'Stark gegen Türme'},
+ bogen:{n:'Bogen',e:'🏹',hp:260,rng:155,dmg:13,rate:.42,cost:2,pref:'u',info:'Schnell, gut gegen Soldaten'},
+ kaserne:{n:'Kaserne',e:'⚔️',hp:480,rng:0,spawn:4.5,cost:4,info:'Schickt alle 4,5 Sekunden einen Soldaten zum gegnerischen Haupt-Turm'},
+ mauer:{n:'Mauer',e:'🧱',hp:850,cost:1,info:'Billig, viel Leben, vergrößert das Baugebiet'},
+ feuer:{n:'Feuer',e:'🔥',hp:380,rng:140,dmg:22,rate:.65,splash:60,cost:5,sp:800,info:'Flächenschaden'},
+ eis:{n:'Eis',e:'❄️',hp:360,rng:160,dmg:10,rate:.8,slow:1,cost:4,sp:800,info:'Verlangsamt Gegner und ihre Türme'},
+ blitz:{n:'Blitz',e:'⚡',hp:340,rng:225,dmg:46,rate:1.6,chain:3,cost:6,sp:1500,info:'Blitz springt auf 3 Ziele'},
+ heil:{n:'Heilung',e:'💚',hp:400,rng:150,heal:24,cost:4,sp:1200,info:'Heilt eigene Türme in der Nähe'},
+ mega:{n:'Mega',e:'💥',hp:1300,rng:235,dmg:175,rate:2.6,cost:9,sp:3000,info:'Riesiger Turm mit Riesenschaden'},
+};
+const CARDS=['mauer','bogen','kanone','kaserne','feuer','eis','blitz','heil','mega'];
+const MAPS=[
+ {id:'wiese',n:'Blumenwiese',e:'🌼',g:['#4f9a3a','#57a541'],ob:[[150,450,26,'🪨'],[450,450,26,'🪨'],[300,360,18,'🌳'],[300,540,18,'🌳']]},
+ {id:'wueste',n:'Wüste',e:'🏜️',g:['#d1aa5d','#d9b467'],ob:[[100,450,22,'🌵'],[500,450,22,'🌵'],[300,450,30,'🪨'],[200,300,16,'🌵'],[400,600,16,'🌵']]},
+ {id:'schnee',n:'Schneeland',e:'❄️',g:['#d9e8f2','#e5f0f7'],ob:[[300,450,34,'🧊'],[120,380,20,'🌲'],[480,520,20,'🌲'],[120,520,20,'🌲'],[480,380,20,'🌲']]},
+ {id:'vulkan',n:'Vulkan',e:'🌋',g:['#3b2a28','#45302d'],ob:[[300,450,46,'lava'],[110,450,24,'lava'],[490,450,24,'lava']]},
+ {id:'insel',n:'Inseln',e:'🏝️',g:['#cdb878','#d6c283'],ob:[[60,450,40,'w'],[160,450,40,'w'],[440,450,40,'w'],[540,450,40,'w']]},
+ {id:'burg',n:'Burghof',e:'🏯',g:['#7b7d80','#85878a'],ob:[[200,450,24,'🧱'],[400,450,24,'🧱'],[300,330,20,'🗿'],[300,570,20,'🗿']]},
+];
+MAPS.forEach(m=>m.ob.forEach(o=>o[1]=Math.round(380+(o[1]-450)*.85)));
+const MODES=[{id:'1v1',n:'1 gegen 1',e:'⚔️'},{id:'2v2',n:'2 gegen 2',e:'🤝'},{id:'ffa',n:'Alle gegen alle',e:'💥'},{id:'train',n:'Training',e:'🎯'},{id:'tour',n:'Turnier',e:'🏆'},{id:'endless',n:'Endlos',e:'♾️'}];
+const BOTS=[{n:'Leicht',e:'🙂',rg:.75,iv:3.2},{n:'Mittel',e:'😐',rg:.9,iv:2.2},{n:'Schwer',e:'😠',rg:1.05,iv:1.5},{n:'Profi',e:'😈',rg:1.2,iv:1.0}];
+const RANKS=[[0,'Anfänger','🪵'],[100,'Lehrling','🪨'],[250,'Kämpfer','🗡️'],[450,'Krieger','🛡️'],[700,'Ritter','🐴'],[1000,'Hauptmann','🎖️'],[1400,'Meister','⭐'],[1900,'Großmeister','🌟'],[2500,'Legende','🔥'],[3200,'Champion','👑']];
+const MEDALS=[
+ ['first','Erster Sieg','🥇',s=>s.wins>=1,150],['w10','10 Siege','🏅',s=>s.wins>=10,500],['w50','50 Siege','🏆',s=>s.wins>=50,2000],['d50','50 Türme zerstört','💣',s=>s.destroyed>=50,400],['d500','500 Türme zerstört','💥',s=>s.destroyed>=500,2500],
+ ['profi','Profi-Bot besiegt','😈',s=>s.beatProfi,1000],['tour','Turnier gewonnen','🏆',s=>s.tourWins>=1,1500],['endl','Endlos: Welle 5','♾️',s=>s.bestWave>=5,800],['endl10','Endlos: Welle 10','🌀',s=>s.bestWave>=10,2500],['maps','Auf allen 6 Karten gewonnen','🗺️',s=>MAPS.every(m=>s.mapWins[m.id]),2000],['mega','Mega-Turm gebaut','💥',s=>s.megaBuilt,300],['champ','Rang Champion','👑',s=>s.troph>=3200,5000],
+];
+const TASKP=[
+ {k:'games',t:n=>`Spiele ${n} Spiele`,d:[2,3,5],w:[15,25]},
+ {k:'wins',t:n=>`Gewinne ${n} Spiel${n>1?'e':''}`,d:[1,2,3],w:[8,15]},
+ {k:'destroyed',t:n=>`Zerstöre ${n} Türme`,d:[10,20,35],w:[120,200]},
+ {k:'built',t:n=>`Baue ${n} Türme`,d:[20,35,50],w:[250,400]},
+ {k:'special',t:n=>`Baue ${n} Spezialtürme`,d:[3,6,10],w:[40,70]},
+ {k:'units',t:n=>`Schicke ${n} Soldaten los`,d:[10,20,30],w:[150,250]},
+];
+/* ======================= SPEICHER ======================= */
+const today=()=>new Date().toISOString().slice(0,10);
+const weekId=()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-W'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7);};
+const DEF={coins:300,troph:0,best:0,lv:{},own:['mauer','bogen','kanone','kaserne'],baseLv:1,enLv:0,col:0,map:0,bot:1,mode:'1v1',tot:{games:0,wins:0,destroyed:0,built:0,special:0,units:0},wins:0,destroyed:0,beatProfi:false,tourWins:0,bestWave:0,mapWins:{},megaBuilt:false,medals:[],daily:null,weekly:null};
+let S=Object.assign(JSON.parse(JSON.stringify(DEF)),KIT.get('turm-save',{}));for(const k in DEF.tot)if(S.tot[k]==null)S.tot[k]=0;
+const save=()=>KIT.set('turm-save',S);
+function rollTasks(){const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%100000,7);const pick=(n,seed)=>{const arr=[...TASKP];let r=seed;const out=[];while(out.length<n){r=(r*9301+49297)%233280;out.push(arr.splice(r%arr.length,1)[0]);}return out;};
+  if(!S.daily||S.daily.id!==today())S.daily={id:today(),list:pick(3,hash(today())).map((p,i)=>({k:p.k,n:p.d[i],base:S.tot[p.k],rew:100+i*50,done:false}))};
+  if(!S.weekly||S.weekly.id!==weekId())S.weekly={id:weekId(),list:pick(3,hash(weekId())+5).map((p,i)=>({k:p.k,n:p.w[i%2],base:S.tot[p.k],rew:700+i*300,done:false}))};}
+rollTasks();
+const taskTxt=t=>TASKP.find(p=>p.k===t.k).t(t.n),taskProg=t=>Math.min(t.n,S.tot[t.k]-t.base);
+function checkTasks(){const out=[];for(const L of [S.daily,S.weekly])for(const t of L.list)if(!t.done&&taskProg(t)>=t.n){t.done=true;S.coins+=t.rew;out.push(`🎯 ${taskTxt(t)}: +${t.rew} 🪙`);}
+  for(const m of MEDALS)if(!S.medals.includes(m[0])&&m[3](S)){S.medals.push(m[0]);S.coins+=m[4];out.push(`${m[2]} Medaille „${m[1]}“: +${m[4]} 🪙`);}return out;}
+const lvOf=t=>t==='base'?S.baseLv:(S.lv[t]||1);
+const upCost=t=>Math.round((t==='base'?250:t==='en'?300:(TW[t].sp?220:150))*Math.pow(1.55,(t==='en'?S.enLv:lvOf(t)-1)));
+const rankOf=tr=>{let r=0;RANKS.forEach((q,i)=>{if(tr>=q[0])r=i;});return r;};
+/* ======================= HILFEN ======================= */
+let tT=0;function toast(m){let el=$('.ttst');if(!el){el=document.createElement('div');el.className='ttst';document.body.appendChild(el);}el.innerHTML=m;el.classList.remove('hidden');clearTimeout(tT);tT=setTimeout(()=>el.classList.add('hidden'),2300);}
+const EC={};function emo(e,sz){const k=e+sz;if(EC[k])return EC[k];const c=document.createElement('canvas');c.width=c.height=Math.ceil(sz*1.3);const x=c.getContext('2d');x.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,c.width/2,c.height/2+sz*.06);EC[k]=c;return c;}
+function drawE(e,x,y,sz){const c=emo(e,Math.max(6,Math.round(sz)));ctx.drawImage(c,x-c.width/2,y-c.height/2);}
+const D2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+/* ======================= KAMPF ======================= */
+let G=null,running=false,paused=false,last=0,cv=$('#cv'),ctx=cv.getContext('2d'),VW=0,VH=0,DPR=1,SC=1,OX=0,OY=0,selCard=null,selTower=null,TOUR=null;
+function setupMatch(opt){
+  const mode=opt.mode,map=MAPS[opt.map];const me=S.col;const others=[0,1,2,3].filter(i=>i!==me);
+  let pos=[],teams=[];
+  if(mode==='2v2'){pos=[[170,690],[430,690],[170,70],[430,70]];teams=[0,0,1,1];}
+  else if(mode==='ffa'){pos=[[100,670],[500,90],[100,90],[500,670]];teams=[0,1,2,3];}
+  else{pos=[[300,690],[300,70]];teams=[0,1];}
+  const P=pos.map((p,i)=>({i,team:teams[i],col:i===0?me:others[i-1],name:i===0?'Du':i===1&&mode==='2v2'?'Partner':'Bot '+i,en:5,bot:i===0?null:{lv:mode==='train'?-1:opt.bot,t:1+Math.random()},alive:true,stat:{built:0,destroyed:0}}));
+  G={mode,map,P,T:[],U:[],B:[],FX:[],time:mode==='endless'?0:180,over:false,wave:1,opt};
+  P.forEach((p,i)=>{const t=addTower(i,'base',pos[i][0],pos[i][1]);p.base=t;if(mode==='endless'&&i===1)t.hp=t.mhp=t.mhp*.7;});
+}
+function colOf(p){return COLS[G.P[p].col];}
+function mult(p,k){const c=G.P[p].col;if(k==='dmg')return c===0?1.15:1;if(k==='rng')return c===1?1.2:1;if(k==='hp')return c===2?1.2:1;if(k==='en')return c===3?1.15:1;return 1;}
+function towerLevel(p,type){if(p===0)return lvOf(type);const b=G.P[p].bot;if(!b||b.lv<0)return 1;return Math.max(1,Math.min(10,1+b.lv+(G.mode==='endless'?G.wave-1:0)+(TOUR?TOUR.round:0)));}
+function addTower(p,type,x,y){const D=TW[type],lvl=towerLevel(p,type),m=1+.12*(lvl-1);const t={p,type,x,y,lv:1,plv:lvl,hp:D.hp*m*mult(p,'hp'),mhp:D.hp*m*mult(p,'hp'),cd:Math.random()*.5,spawnT:2,slow:0,r:D.r||18,flash:0};G.T.push(t);return t;}
+const tStat=(t,k)=>{const D=TW[t.type];const m=(1+.12*(t.plv-1))*(1+.4*(t.lv-1));if(k==='dmg')return (D.dmg||0)*m*mult(t.p,'dmg')*DMG;if(k==='rng')return (D.rng||0)*(1+.06*(t.lv-1))*mult(t.p,'rng');if(k==='heal')return (D.heal||0)*m;return D[k];};
+const enemies=(a,b)=>G.P[a].team!==G.P[b].team;
+function zoneOK(p,x,y){if(x<20||x>FW-20||y<20||y>FH-20)return 'Außerhalb des Feldes';for(const o of G.map.ob)if(Math.hypot(x-o[0],y-o[1])<o[2]+16)return 'Da ist ein Hindernis';let inZone=false;for(const t of G.T){const d=Math.hypot(t.x-x,t.y-y);if(d<t.r+18)return 'Zu nah an einem Turm';if(t.p===p&&d<ZONE)inZone=true;if(enemies(t.p,p)&&d<70)return 'Zu nah am Gegner';}return inZone?'':'Nur im hellen Kreis bauen';}
+function build(p,type,x,y){const P=G.P[p],D=TW[type];if(P.en<D.cost)return false;if(G.T.filter(t=>t.p===p&&t.hp>0).length>MAXT){if(p===0)toast(`Höchstens ${MAXT} Türme – verbessere lieber (2× antippen)!`);return false;}const z=zoneOK(p,x,y);if(z){if(p===0)toast(z);return false;}P.en-=D.cost;addTower(p,type,x,y);P.stat.built++;if(p===0){S.tot.built++;if(D.sp)S.tot.special++;if(type==='mega')S.megaBuilt=true;tone(520,.05);tone(780,.07,.05);}return true;}
+function upgradeTower(t){const c=2+t.lv;const P=G.P[t.p];if(t.lv>=3||P.en<c||t.type==='base')return false;P.en-=c;t.lv++;const r=t.hp/t.mhp;t.mhp*=1.4;t.hp=t.mhp*r+t.mhp*.15;t.hp=Math.min(t.hp,t.mhp);if(t.p===0){tone(660,.06);tone(990,.1,.06);}return true;}
+function nearestEnemy(src,range,pref){let best=null,bd=1e9;const consider=(o,kind)=>{if(o.hp<=0||!enemies(o.p,src.p))return;let d=D2(o,src)-(o.r||8);if(d>range)return;if(pref==='s'&&kind==='u')d+=120;if(pref==='u'&&kind==='s')d+=120;if(d<bd){bd=d;best=o;}};G.T.forEach(o=>consider(o,'s'));G.U.forEach(o=>consider(o,'u'));return best;}
+function damage(o,d,src){if(o.hp<=0)return;o.hp-=d;o.flash=.12;if(o.hp<=0){if(o.type){G.FX.push({x:o.x,y:o.y,boom:1,l:1});tone(110,.18,0,'sawtooth',.16);if(src!=null){G.P[src].stat.destroyed++;if(o.type!=='base')G.P[src].en=Math.min(10,G.P[src].en+1);if(src===0){S.tot.destroyed++;S.destroyed++;}}
+    if(o.type==='base'){const P=G.P[o.p];P.alive=false;G.T.forEach(t=>{if(t.p===o.p&&t!==o)t.hp=0;});G.U.forEach(u=>{if(u.p===o.p)u.hp=0;});if(o.p===0)toast('💔 Dein Haupt-Turm ist gefallen!');else toast(`💥 ${COLS[P.col].e} Haupt-Turm zerstört!`);}}}}
+function shoot(t,target){const D=TW[t.type],col=COLS[G.P[t.p].col].c;const dmg=tStat(t,'dmg');
+  if(D.chain){let cur=target,hit=new Set(),from=t;for(let k=0;k<D.chain&&cur;k++){hit.add(cur);G.FX.push({x:from.x,y:from.y,tx:cur.x,ty:cur.y,bolt:1,l:1,col});damage(cur,dmg*(k?0.7:1),t.p);from=cur;let nb=null,nd=130;[...G.T,...G.U].forEach(o=>{if(o.hp>0&&!hit.has(o)&&enemies(o.p,t.p)){const d=D2(o,cur);if(d<nd){nd=d;nb=o;}}});cur=nb;}tone(1200,.05,0,'square',.08);return;}
+  G.B.push({x:t.x,y:t.y-10,tgt:target,dmg,p:t.p,col,splash:D.splash||0,slow:D.slow,sp:D.splash?320:440,big:t.type==='mega'||t.type==='kanone'||t.type==='base',fire:t.type==='feuer'});}
+function update(dt){
+  if(G.mode!=='endless'){const o=G.time;G.time-=dt;if(o>=60&&G.time<60){big('⚡ Doppelte Energie!','Letzte Minute');tone(880,.1);tone(1100,.12,.1);}if(G.time<=0){G.time=0;timeUp();return;}}else G.time+=dt;
+  for(const P of G.P){if(!P.alive)continue;const rg=(P.bot?(P.bot.lv<0?.4:BOTS[P.bot.lv].rg*(G.mode==='endless'?1+G.wave*.04:1)):1+.05*S.enLv)*mult(P.i,'en');P.en=Math.min(10,P.en+dt/1.15*rg*(G.mode!=='endless'&&G.time<60?2:1));if(P.bot&&P.bot.lv>=0){P.bot.t-=dt;if(P.bot.t<=0){P.bot.t=BOTS[P.bot.lv].iv*(.7+Math.random()*.6);botThink(P);}}}
+  for(const t of G.T){if(t.hp<=0)continue;t.flash=Math.max(0,t.flash-dt);t.slow=Math.max(0,t.slow-dt);const D=TW[t.type];const sf=t.slow>0?.55:1;
+    if(G.P[t.p].col===2&&t.hp<t.mhp)t.hp=Math.min(t.mhp,t.hp+2*dt);
+    if(D.heal){t.cd-=dt;if(t.cd<=0){t.cd=1;for(const o of G.T)if(o.p===t.p&&o.hp>0&&o.hp<o.mhp&&D2(o,t)<tStat(t,'rng')){o.hp=Math.min(o.mhp,o.hp+tStat(t,'heal'));G.FX.push({x:o.x,y:o.y-20,txt:'+',col:'#2fbf71',l:1});}}continue;}
+    if(D.spawn){t.spawnT-=dt*sf;if(t.spawnT<=0){t.spawnT=D.spawn/(1+.25*(t.lv-1));const m=(1+.12*(t.plv-1))*(1+.3*(t.lv-1));G.U.push({p:t.p,x:t.x,y:t.y,hp:190*m*mult(t.p,'hp'),mhp:190*m*mult(t.p,'hp'),dmg:16*m*mult(t.p,'dmg')*DMG,cd:0,slow:0,r:9,flash:0});if(t.p===0)S.tot.units++;}continue;}
+    if(!D.rng)continue;t.cd-=dt*sf;if(t.cd<=0){const tg=nearestEnemy(t,tStat(t,'rng'),D.pref);if(tg){t.cd=D.rate;shoot(t,tg);}else t.cd=.2;}}
+  for(const u of G.U){if(u.hp<=0)continue;u.flash=Math.max(0,u.flash-dt);u.slow=Math.max(0,u.slow-dt);u.cd-=dt;let tg=nearestEnemy(u,45,'u');if(tg&&!tg.type&&false){}if(!tg||tg.type){let bd=1e9,bb=null;for(const P of G.P)if(P.alive&&enemies(P.i,u.p)){const d=D2(P.base,u);if(d<bd){bd=d;bb=P.base;}}const near=nearestEnemy(u,30,'s');tg=(tg&&!tg.type)?tg:near||bb;}
+    if(!tg)continue;const d=D2(tg,u)-(tg.r||8);if(d>14){const sp=44*(u.slow>0?.5:1)*dt;let dx=(tg.x-u.x)/D2(tg,u),dy=(tg.y-u.y)/D2(tg,u);for(const o of G.map.ob){const od=Math.hypot(u.x-o[0],u.y-o[1]);if(od<o[2]+14){dx+=(u.x-o[0])/od*1.2;dy+=(u.y-o[1])/od*1.2;}}const l=Math.hypot(dx,dy);u.x+=dx/l*sp;u.y+=dy/l*sp;}else if(u.cd<=0){u.cd=.8;damage(tg,u.dmg,u.p);}}
+  for(const b of G.B){const tg=b.tgt;const dx=tg.x-b.x,dy=tg.y-b.y,d=Math.hypot(dx,dy);if(d<b.sp*dt+4||tg.hp<=0){b.done=true;if(tg.hp>0){if(b.splash){G.FX.push({x:tg.x,y:tg.y,ring:b.splash,l:1,col:'#ff8a3d'});[...G.T,...G.U].forEach(o=>{if(o.hp>0&&enemies(o.p,b.p)&&D2(o,tg)<b.splash)damage(o,b.dmg*(o===tg?1:.6),b.p);});}else damage(tg,b.dmg,b.p);if(b.slow)tg.slow=2.5;}}else{b.x+=dx/d*b.sp*dt;b.y+=dy/d*b.sp*dt;}}
+  G.B=G.B.filter(b=>!b.done);G.T=G.T.filter(t=>t.hp>0||t.type==='base');G.U=G.U.filter(u=>u.hp>0);
+  for(const f of G.FX)f.l-=dt*(f.bolt?4:f.boom?1.6:1.5);G.FX=G.FX.filter(f=>f.l>0);
+  if(selTower&&selTower.hp<=0)selTower=null;
+  checkEnd();
+}
+function botThink(P){if(!P.alive)return;const lv=P.bot.lv;const myT=G.T.filter(t=>t.p===P.i&&t.hp>0);
+  if((lv>=2&&P.en>=7&&Math.random()<.25)||myT.length>MAXT){const c=myT.filter(t=>t.type!=='base'&&t.lv<3&&t.type!=='mauer');if(c.length){upgradeTower(c[Math.floor(Math.random()*c.length)]);return;}}
+  const pool=['mauer','bogen','kanone','kanone','kanone','kaserne','kaserne'];if(lv>=1)pool.push('feuer','eis');if(lv>=2)pool.push('blitz','heil','kaserne');if(lv>=3)pool.push('mega','blitz');
+  const unitsNear=G.U.some(u=>enemies(u.p,P.i)&&D2(u,P.base)<220);let type=unitsNear?'bogen':pool[Math.floor(Math.random()*pool.length)];
+  if(TW[type].cost>P.en){if(Math.random()<.5)return;type=P.en>=2?'bogen':P.en>=1?'mauer':null;if(!type)return;}
+  const foes=G.T.filter(t=>t.hp>0&&enemies(t.p,P.i));if(!foes.length)return;let best=null,bs=-1e9;
+  for(let k=0;k<26;k++){const a=myT[Math.floor(Math.random()*myT.length)];const ang=Math.random()*6.28,r=60+Math.random()*85;const x=a.x+Math.cos(ang)*r,y=a.y+Math.sin(ang)*r;if(zoneOK(P.i,x,y))continue;let nd=1e9;(['kanone','mega','kaserne','mauer'].includes(type)?foes.filter(f=>f.type==='base'):foes).forEach(f=>nd=Math.min(nd,Math.hypot(f.x-x,f.y-y)));
+    let sc=-nd*(.3+lv*.25)+Math.random()*220*(1.2-lv*.25);if(type==='heil'){sc=myT.filter(t=>Math.hypot(t.x-x,t.y-y)<140).length*60+Math.random()*50;}if(type==='bogen'&&unitsNear)sc=-Math.hypot(P.base.x-x,P.base.y-y);if(sc>bs){bs=sc;best=[x,y];}}
+  if(best)build(P.i,type,best[0],best[1]);}
+function teamAlive(team){return G.P.some(p=>p.team===team&&p.alive);}
+function checkEnd(){if(G.over)return;const alive=[...new Set(G.P.filter(p=>p.alive).map(p=>p.team))];
+  if(G.mode==='endless'){if(!G.P[0].alive){finish(false);return;}if(!G.P[1].alive){nextWave();}return;}
+  if(alive.length<=1)finish(alive[0]===0);}
+function timeUp(){const sc={};G.P.forEach(p=>{sc[p.team]=(sc[p.team]||0)+(p.alive?p.base.hp/p.base.mhp*1000:0)+p.stat.destroyed;});const myT=sc[0];const best=Math.max(...Object.values(sc));const win=myT>=best&&Object.values(sc).filter(v=>v===best).length===1;finish(win,true);}
+function nextWave(){G.wave++;const P=G.P[1];G.T=G.T.filter(t=>t.p!==1);P.alive=true;P.en=5;P.bot.lv=Math.min(3,Math.floor(G.wave/2));const t=addTower(1,'base',300,70);t.mhp=t.hp=t.mhp*(0.7+G.wave*.2);P.base=t;G.P[0].base.hp=Math.min(G.P[0].base.mhp,G.P[0].base.hp+G.P[0].base.mhp*.25);big(`Welle ${G.wave}`,'Der Gegner baut neu auf!');sWin();}
+function big(a,b){const el=$('#big3');el.innerHTML=a+(b?`<small>${b}</small>`:'');el.classList.remove('hidden');el.style.animation='none';void el.offsetWidth;el.style.animation='';setTimeout(()=>el.classList.add('hidden'),1800);}
+function finish(win,byTime){if(G.over)return;G.over=true;running=false;const mode=G.mode;let coins=100,tr=0,lines=[];
+  if(mode==='train')coins=50;else if(mode==='endless'){coins=100+30*(G.wave-1);if(G.wave-1>S.bestWave)S.bestWave=G.wave-1;}else{if(win)coins+=200;tr=win?30:-15;if(mode==='tour')tr=win?20:-10;}
+  S.coins+=coins;S.troph=Math.max(0,S.troph+tr);S.tot.games++;if(win&&mode!=='train'&&mode!=='endless'){S.tot.wins++;S.wins++;S.mapWins[G.map.id]=1;if(G.P.some(p=>p.bot&&p.bot.lv===3&&p.team!==0))S.beatProfi=true;}
+  if(S.troph>S.best)S.best=S.troph;KIT.hs(S.troph,{unit:'Pokale'});
+  if(mode==='tour'){if(win&&TOUR.round<2){TOUR.round++;}else{if(win){S.tourWins++;S.coins+=500;lines.push('🏆 Turnier gewonnen: +500 🪙');}TOUR.done=true;}}
+  lines.push(...checkTasks());save();if(win)(sWin(),confetti());else sLose();
+  const title=mode==='endless'?`♾️ Welle ${G.wave} erreicht`:win?'🏆 Sieg!':byTime&&win===false?'⏱️ Zeit vorbei – verloren':'💔 Niederlage';
+  const P0=G.P[0].stat;
+  modal(`<h2>${title}</h2><div class="kv"><div><b>+${coins}</b>🪙 Münzen</div>${mode==='endless'||mode==='train'?'':`<div><b>${tr>=0?'+':''}${tr}</b>🏆 Pokale</div>`}<div><b>${P0.built}</b>Gebaut</div><div><b>${P0.destroyed}</b>Zerstört</div></div>${lines.map(l=>`<p class="good">${l}</p>`).join('')}${mode==='tour'&&!TOUR.done?`<p>Weiter zu <b>Runde ${TOUR.round+1} von 3</b>!</p>`:''}<div class="row"><button data-v="m">🏠 Menü</button><button class="primary" data-v="a">${mode==='tour'&&!TOUR.done?'▶️ Nächste Runde':'🔄 Nochmal'}</button></div>`,null,false).then(v=>{if(v==='a'){if(mode==='tour'&&TOUR.done)TOUR={round:0};startMatch(G.opt);}else{TOUR=null;toMenu();}});}
+/* ======================= STEUERUNG ======================= */
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;const top=$('.thud').offsetHeight,bot=$('.tbot').offsetHeight;SC=Math.min(VW/FW,(VH-top-bot-8)/FH);OX=(VW-FW*SC)/2;OY=top+4+((VH-top-bot-8)-FH*SC)/2;}
+addEventListener('resize',()=>{if(running)resize();});
+cv.addEventListener('pointerdown',e=>{if(!running||paused)return;const x=(e.clientX-OX)/SC,y=(e.clientY-OY)/SC;
+  const own=G.T.find(t=>t.p===0&&t.hp>0&&Math.hypot(t.x-x,t.y-y)<t.r+10);
+  if(selCard){if(own&&!selCard){}if(build(0,selCard,x,y)){if(G.P[0].en<TW[selCard].cost)selCard=null;drawCards();}return;}
+  if(own){if(selTower===own){if(own.type==='base')toast('Der Haupt-Turm wird im Shop verbessert.');else if(own.lv>=3)toast('Schon auf Stufe 3!');else if(!upgradeTower(own))toast(`Zu wenig Energie (${2+own.lv} ⚡)`);selTower=null;}else selTower=own;return;}selTower=null;});
+function drawCards(){const P=G.P[0];$('#cards').innerHTML=S.own.map(c=>`<button data-c="${c}" class="${selCard===c?'on':''} ${P.en<TW[c].cost?'no':''}">${TW[c].e}<small>${TW[c].n}</small><b>${TW[c].cost}</b></button>`).join('');
+  $$('#cards [data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;selCard=selCard===c?null:c;selTower=null;drawCards();tone(600,.03);});}
+let cardT=0;
+addEventListener('keydown',e=>{if(!running)return;const n=+e.key;if(n>=1&&n<=S.own.length){const c=S.own[n-1];selCard=selCard===c?null:c;drawCards();}if(e.code==='Escape')pauseMenu();});
+$('#gPause').onclick=()=>pauseMenu();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)pauseMenu();});
+function pauseMenu(){if(!running||paused)return;paused=true;modal(`<h2>⏸️ Pause</h2><div class="row"><button data-v="q">🏳️ Aufgeben</button><button class="primary" data-v="w">▶️ Weiter</button></div>`,null,false).then(v=>{paused=false;if(v==='q'){running=true;finish(false);}else{last=performance.now();requestAnimationFrame(loop);}});}
+/* ======================= ZEICHNEN ======================= */
+function render(){const tm=performance.now()/1000;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#10141c';ctx.fillRect(0,0,VW,VH);ctx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);const M=G.map;
+  for(let y=0;y<FH;y+=50)for(let x=0;x<FW;x+=50){ctx.fillStyle=M.g[((x+y)/50)%2];ctx.fillRect(x,y,50.5,50.5);}
+  ctx.strokeStyle='#ffffff30';ctx.lineWidth=2;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(0,FH/2);ctx.lineTo(FW,FH/2);ctx.stroke();ctx.setLineDash([]);
+  for(const o of M.ob){if(o[3]==='lava'){ctx.fillStyle=`hsl(${18+Math.sin(tm*2)*6},95%,50%)`;ctx.beginPath();ctx.arc(o[0],o[1],o[2],0,6.28);ctx.fill();}else if(o[3]==='w'){ctx.fillStyle='#3c9ad6';ctx.beginPath();ctx.arc(o[0],o[1],o[2],0,6.28);ctx.fill();}else drawE(o[3],o[0],o[1],o[2]*2);}
+  // Baugebiet
+  if(selCard){ctx.fillStyle='#ffffff22';ctx.beginPath();for(const t of G.T)if(t.p===0&&t.hp>0){ctx.moveTo(t.x+ZONE,t.y);ctx.arc(t.x,t.y,ZONE,0,6.28);}ctx.fill();}
+  if(selTower){ctx.strokeStyle='#ffd34a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(selTower.x,selTower.y,tStat(selTower,'rng')||selTower.r+8,0,6.28);ctx.stroke();}
+  for(const t of G.T){if(t.hp<=0)continue;const C=COLS[G.P[t.p].col].c,D=TW[t.type],R=t.type==='base'?30:t.type==='mega'?24:18;
+    ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(t.x,t.y+R*.7,R,R*.4,0,0,6.28);ctx.fill();
+    ctx.fillStyle=t.flash>0?'#fff':C;ctx.beginPath();if(t.type==='mauer')ctx.rect(t.x-R,t.y-R*.7,R*2,R*1.4);else ctx.arc(t.x,t.y,R,0,6.28);ctx.fill();ctx.strokeStyle='#0008';ctx.lineWidth=3;ctx.stroke();
+    if(t.type==='base'){ctx.fillStyle='#ffffff40';ctx.beginPath();ctx.arc(t.x,t.y,R-7,0,6.28);ctx.fill();}
+    drawE(D.e,t.x,t.y-1,t.type==='base'?32:22);if(t.lv>1){ctx.font='900 11px Nunito,sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffd34a';ctx.fillText('★'.repeat(t.lv-1),t.x,t.y+R+11);}
+    if(t.slow>0){ctx.strokeStyle='#9be3ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(t.x,t.y,R+3,0,6.28);ctx.stroke();}
+    if(t.hp<t.mhp||t.type==='base'){const w=t.type==='base'?60:34;ctx.fillStyle='#000a';ctx.fillRect(t.x-w/2,t.y-R-9,w,5);ctx.fillStyle=C;ctx.fillRect(t.x-w/2,t.y-R-9,w*Math.max(0,t.hp/t.mhp),5);}
+    if(t===selTower&&t.type!=='base'){ctx.font='900 12px Nunito,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#000';const s=t.lv>=3?'Stufe 3 (max)':`Nochmal tippen: ⬆️ ${2+t.lv}⚡`;ctx.strokeText(s,t.x,t.y-R-14);ctx.fillStyle='#ffd34a';ctx.fillText(s,t.x,t.y-R-14);}}
+  for(const u of G.U){const C=COLS[G.P[u.p].col].c;ctx.fillStyle=u.flash>0?'#fff':C;ctx.beginPath();ctx.arc(u.x,u.y,9,0,6.28);ctx.fill();ctx.strokeStyle='#000a';ctx.lineWidth=2;ctx.stroke();drawE('🗡️',u.x,u.y-1,11);if(u.hp<u.mhp){ctx.fillStyle='#000a';ctx.fillRect(u.x-9,u.y-15,18,3);ctx.fillStyle=C;ctx.fillRect(u.x-9,u.y-15,18*u.hp/u.mhp,3);}}
+  for(const b of G.B){ctx.fillStyle=b.fire?'#ff8a3d':b.slow?'#9be3ff':'#222';ctx.strokeStyle=b.col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.y,b.big?6:3.5,0,6.28);ctx.fill();ctx.stroke();}
+  for(const f of G.FX){ctx.globalAlpha=Math.max(0,f.l);if(f.bolt){ctx.strokeStyle='#fff6a0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(f.x,f.y);const n=5;for(let k=1;k<=n;k++){const px=f.x+(f.tx-f.x)*k/n+(k<n?(Math.random()-.5)*20:0),py=f.y+(f.ty-f.y)*k/n+(k<n?(Math.random()-.5)*20:0);ctx.lineTo(px,py);}ctx.stroke();}
+    else if(f.ring){ctx.strokeStyle=f.col;ctx.lineWidth=4;ctx.beginPath();ctx.arc(f.x,f.y,f.ring*(1.1-f.l*.5),0,6.28);ctx.stroke();}
+    else if(f.boom){drawE('💥',f.x,f.y,40+(1-f.l)*30);}
+    else if(f.txt){ctx.font='900 16px Nunito,sans-serif';ctx.textAlign='center';ctx.fillStyle=f.col;ctx.fillText(f.txt,f.x,f.y-(1-f.l)*20);}ctx.globalAlpha=1;}}
+let hudT=0;
+function hud(){const P=G.P[0];$('#enI').style.width=(P.en*10)+'%';$('#enT').textContent=`⚡ ${Math.floor(P.en)} / 10`;
+  const tm=Math.ceil(G.time);$('#tm').textContent=G.mode==='endless'?`🌊${G.wave}`:`${Math.floor(tm/60)}:${String(tm%60).padStart(2,'0')}`;$('#tm').style.color=G.mode!=='endless'&&G.time<30?'#ff6a5a':'';
+  $('#hps').innerHTML=G.P.map(p=>`<div class="hpr"><span>${COLS[p.col].e}</span><div class="bar"><i style="width:${p.alive?Math.max(0,p.base.hp/p.base.mhp*100):0}%;background:${COLS[p.col].c}"></i></div><span style="width:44px;overflow:hidden;white-space:nowrap">${p.name}</span></div>`).join('');
+  $$('#cards [data-c]').forEach(b=>b.classList.toggle('no',P.en<TW[b.dataset.c].cost));}
+function loop(now){if(!running||paused)return;const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);if(!running)return;render();hudT-=dt;if(hudT<=0){hudT=.12;hud();}requestAnimationFrame(loop);}
+function startMatch(opt){if(opt.mode==='tour'){if(!TOUR)TOUR={round:0};opt=Object.assign({},opt,{bot:Math.min(3,1+TOUR.round),map:(opt.map+TOUR.round)%MAPS.length});}else TOUR=null;
+  setupMatch(opt);selCard=null;selTower=null;document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');drawCards();resize();running=true;paused=false;last=performance.now();hud();requestAnimationFrame(loop);
+  big(opt.mode==='tour'?`🏆 Runde ${TOUR.round+1}/3`:MODES.find(m=>m.id===opt.mode).e+' Los geht\'s!',`${G.map.e} ${G.map.n}${G.P[1].bot&&G.P[1].bot.lv>=0?' · Bot: '+BOTS[G.P[1].bot.lv].n:''}`);G.opt=opt.mode==='tour'?Object.assign({},opt,{map:S.map}):opt;if(opt.mode==='tour')G.opt.mode='tour';}
+function toMenu(){running=false;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');drawMenu();}
+/* ======================= MENÜ ======================= */
+const taskRow=t=>{const p=taskProg(t);return`<div class="dt ${t.done?'done':''}"><span>${t.done?'✅':'🎯'}</span><div>${taskTxt(t)}<div class="pb"><i style="width:${p/t.n*100}%"></i></div></div><small>${p}/${t.n}<br>+${t.rew}🪙</small></div>`;};
+function drawMenu(){rollTasks();const r=rankOf(S.troph),R=RANKS[r],N=RANKS[r+1];$('#mRk').textContent=R[2];$('#mRkN').textContent=R[1];$('#mInfo').textContent=N?`${S.troph} 🏆 · noch ${N[0]-S.troph} bis ${N[1]}`:`${S.troph} 🏆 · höchster Rang!`;$('#mRkP').style.width=(N?(S.troph-R[0])/(N[0]-R[0])*100:100)+'%';
+  $('#mStats').innerHTML=`<div class="stat"><div class="k">Münzen</div><div class="v">${S.coins}</div></div><div class="stat"><div class="k">Siege</div><div class="v">${S.wins}</div></div><div class="stat"><div class="k">Farbe</div><div class="v">${COLS[S.col].e}</div></div>`;$('#mDaily').innerHTML=S.daily.list.map(taskRow).join('');}
+$('#mPlay').onclick=()=>{const html=()=>`<h2>⚔️ Spielen</h2><div class="lbl">Spielmodus</div><div class="seg3">${MODES.map(m=>`<button data-mode="${m.id}" class="${S.mode===m.id?'on':''}">${m.e} ${m.n}<small>${{'1v1':'Du gegen einen Bot','2v2':'Du + Partner gegen 2 Bots','ffa':'4 Spieler, jeder gegen jeden','train':'Üben ohne Druck','tour':'3 Runden, immer schwerer','endless':'Wie viele Wellen schaffst du?'}[m.id]}</small></button>`).join('')}</div>
+    ${['train','tour','endless'].includes(S.mode)?'':`<div class="lbl">Bot-Stärke</div><div class="seg3">${BOTS.map((b,i)=>`<button data-bot="${i}" class="${S.bot===i?'on':''}">${b.e} ${b.n}</button>`).join('')}</div>`}
+    <div class="lbl">Karte</div><div class="seg3">${MAPS.map((m,i)=>`<button data-map="${i}" class="${S.map===i?'on':''}">${m.e} ${m.n}${S.mapWins[m.id]?' ✅':''}</button>`).join('')}</div>
+    <div class="lbl">Deine Farbe</div><div class="seg3">${COLS.map((c,i)=>`<button data-col="${i}" class="${S.col===i?'on':''}">${c.e} ${c.n}<small>${c.b}</small></button>`).join('')}</div>
+    <div class="row"><button data-v="0">Zurück</button><button class="primary" data-v="go">⚔️ Start</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(q=>q.onclick=()=>close(q.dataset.v));[['mode','mode',x=>x],['bot','bot',Number],['map','map',Number],['col','col',Number]].forEach(([a,k,f])=>box.querySelectorAll(`[data-${a}]`).forEach(q=>q.onclick=()=>{S[k]=f(q.dataset[a]);save();box.innerHTML=html();bind();}));};bind();}).then(v=>{if(v==='go')startMatch({mode:S.mode,map:S.map,bot:S.bot});});};
+$('#mShop').onclick=()=>{const html=()=>`<h2>🛒 Upgrades</h2><p class="note">🪙 ${S.coins} – Verbesserungen gelten für immer (+12 % Leben und Schaden pro Stufe).</p><div class="glist">
+  <div class="gi"><div class="ge">👑</div><div class="t"><b>Haupt-Turm</b> <small>Stufe ${S.baseLv}/10</small><div class="pb"><i style="width:${S.baseLv*10}%"></i></div></div>${S.baseLv>=10?'<b class="good">MAX</b>':`<button class="primary" data-up="base">${upCost('base')} 🪙</button>`}</div>
+  <div class="gi"><div class="ge">⚡</div><div class="t"><b>Energie</b> <small>Stufe ${S.enLv}/10 · +5 % pro Stufe</small><div class="pb"><i style="width:${S.enLv*10}%"></i></div></div>${S.enLv>=10?'<b class="good">MAX</b>':`<button class="primary" data-up="en">${upCost('en')} 🪙</button>`}</div>
+  ${CARDS.map(c=>{const D=TW[c],own=S.own.includes(c),l=lvOf(c);return`<div class="gi ${own?'':'lock'}"><div class="ge">${D.e}</div><div class="t"><b>${D.n}</b> <small>${own?'Stufe '+l+'/10':'Spezialturm'} · ${D.cost}⚡</small>${own?`<div class="pb"><i style="width:${l*10}%"></i></div>`:''}<small>${D.info}</small></div>${!own?`<button class="primary" data-buy="${c}">${D.sp} 🪙</button>`:l>=10?'<b class="good">MAX</b>':`<button class="primary" data-up="${c}">${upCost(c)} 🪙</button>`}</div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(q=>q.onclick=()=>close(q.dataset.v));
+    box.querySelectorAll('[data-up]').forEach(q=>q.onclick=()=>{const t=q.dataset.up,c=upCost(t);if(S.coins<c){toast('Zu wenig Münzen 🪙');return;}S.coins-=c;if(t==='base')S.baseLv++;else if(t==='en')S.enLv++;else S.lv[t]=lvOf(t)+1;tone(660,.06);tone(880,.08,.06);save();box.innerHTML=html();bind();});
+    box.querySelectorAll('[data-buy]').forEach(q=>q.onclick=()=>{const t=q.dataset.buy;if(S.coins<TW[t].sp){toast('Zu wenig Münzen 🪙');return;}S.coins-=TW[t].sp;S.own.push(t);sWin();save();box.innerHTML=html();bind();});};bind();}).then(drawMenu);};
+$('#mColl').onclick=()=>{infoBox(`<h2>🃏 Sammlung</h2><div class="lbl">Türme ${S.own.length}/${CARDS.length}</div><div class="glist" style="max-height:30vh">${CARDS.map(c=>`<div class="gi ${S.own.includes(c)?'':'lock'}"><div class="ge">${S.own.includes(c)?TW[c].e:'❔'}</div><div class="t"><b>${S.own.includes(c)?TW[c].n:'???'}</b> <small>${S.own.includes(c)?'Stufe '+lvOf(c):'im Shop'}</small></div></div>`).join('')}</div>
+  <div class="lbl">🏅 Medaillen ${S.medals.length}/${MEDALS.length}</div><div class="glist" style="max-height:30vh">${MEDALS.map(m=>`<div class="gi ${S.medals.includes(m[0])?'':'lock'}"><div class="ge">${S.medals.includes(m[0])?m[2]:'🔒'}</div><div class="t"><b>${m[1]}</b><br><small>+${m[4]} 🪙</small></div></div>`).join('')}</div>`).then(drawMenu);};
+$('#mTasks').onclick=()=>{const out=checkTasks();save();if(out.length)toast(out[0]);infoBox(`<h2>🎯 Aufgaben</h2><div class="lbl">Täglich</div>${S.daily.list.map(taskRow).join('')}<div class="lbl">Wöchentlich</div>${S.weekly.list.map(taskRow).join('')}<div class="lbl">📊 Statistik</div><div class="kv"><div><b>${S.tot.games}</b>Spiele</div><div><b>${S.wins}</b>Siege</div><div><b>${S.destroyed}</b>Zerstört</div><div><b>${S.tot.built}</b>Gebaut</div><div><b>${S.bestWave}</b>Beste Welle</div><div><b>${S.tourWins}</b>Turniersiege</div></div>`).then(drawMenu);};
+$('#mRanks').onclick=()=>{const r=rankOf(S.troph);infoBox(`<h2>🏅 Ränge</h2><p class="note">Sieg: +30 🏆 · Niederlage: −15 🏆 (Turnier ±20/10)</p><div class="glist">${RANKS.map((q,i)=>`<div class="gi ${i===r?'sel':i>r?'lock':''}"><div class="ge">${q[2]}</div><div class="t"><b>${q[1]}</b><br><small>ab ${q[0]} 🏆</small></div>${i===r?'<b class="good">Du</b>':''}</div>`).join('')}</div>`);};
+$('#mSet').onclick=()=>modal(`<h2>⚙️ Einstellungen</h2><p class="note">Ton und Hell/Dunkel stellst du oben rechts ein. Dein Fortschritt wird automatisch gespeichert.</p><div class="gi"><div class="t"><b>Spielstand löschen</b><br><small>Alles auf Anfang</small></div><button data-v="del">🗑️</button></div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`).then(async v=>{if(v==='del'&&await confirmBox('Wirklich alles löschen?','Ja, löschen')){S=JSON.parse(JSON.stringify(DEF));rollTasks();save();drawMenu();}});
+drawMenu();
+<!--/js-->

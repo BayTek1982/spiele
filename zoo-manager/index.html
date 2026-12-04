@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoo-Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('bs-theme'))||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>
+:root{--acc:#f2b134;--acc-ink:#2a1c00}
+:root{--bg1:#1f2630;--bg2:#141920;--card:#27303b;--card2:#2f3946;--line:#3a4552;--txt:#eef1f5;--mut:#a7b1bd;--cell:#1b222b;--shadow:rgba(0,0,0,.45)}
+[data-theme=light]{--bg1:#f4f1ea;--bg2:#e9e4d8;--card:#ffffff;--card2:#f2eee6;--line:#ddd5c6;--txt:#1f2630;--mut:#6b7380;--cell:#f7f4ee;--shadow:rgba(60,50,30,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);min-height:100vh;transition:background .3s,color .3s;
+ background:radial-gradient(900px 500px at 12% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),radial-gradient(700px 500px at 110% 15%,rgba(33,195,230,.08),transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2)) fixed}
+#app{max-width:var(--maxw,640px);margin:0 auto;padding:14px 12px 40px}
+.hidden{display:none!important}
+a.back{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;display:inline-block;margin:0 0 8px 2px}
+header{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
+header .logo{font-size:26px}
+header h1{font-family:'JetBrains Mono',monospace;font-size:21px;margin:0;font-weight:800;letter-spacing:-.5px}
+header h1 b{color:var(--acc)}
+.hbtns{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+header h1{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
+@media(max-width:360px){header h1{font-size:15px}}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+.ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--acc);color:var(--acc-ink,#14181e);border-color:var(--acc)}
+button.small{padding:7px 12px;font-size:14px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 8px;color:var(--mut);line-height:1.45}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{flex:1;background:transparent;border:0;padding:8px 6px;border-radius:9px;color:var(--mut);font-size:14px}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.opts{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.stat .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.stat .v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800}
+.note{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:420px;width:100%;max-height:88vh;overflow:auto;color:var(--txt)}
+.modal .box h2{margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.modal .box p,.modal .box li{line-height:1.5}
+.modal .row{justify-content:flex-end;margin-top:14px}
+.big{font-size:46px;text-align:center;margin:2px 0 6px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:8px;justify-content:center;margin-top:12px;user-select:none}
+.pad button{font-size:22px;padding:0;touch-action:manipulation}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.help h2{margin:0 0 6px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.help h3{margin:14px 0 4px;font-size:15px;color:var(--acc)}
+.help p,.help li{line-height:1.5;margin:0 0 6px}
+.help ol,.help ul{margin:0 0 4px;padding-left:20px}
+.help .tip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+/* iPhone: kein „Kopieren“-Menü / keine Textauswahl beim langen Drücken */
+button,.seg,canvas,svg,.tile,.ctrl,.ctlpad,.pads,.dpd,.keys,.nums,.wrap,.board,.hud,[data-i],[data-k]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,canvas{touch-action:manipulation}
+
+
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.zhero{border-radius:18px;overflow:hidden;margin-bottom:10px;background:linear-gradient(160deg,#3d7a2c,#1f4a18);padding:18px;color:#fff;text-align:center}.zhero .big{font-size:54px;letter-spacing:4px}.zhero h2{margin:6px 0 2px}.zhero p{margin:0;opacity:.85}
+.mbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mbtn button{padding:15px 8px;font-size:16px;font-weight:900;border-radius:16px}.mbtn button.big{grid-column:span 2;font-size:21px;padding:19px}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr{display:none!important}
+#gameScr{position:fixed;inset:0;background:#1d3a16;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ztop{position:absolute;top:0;left:0;right:0;z-index:5;background:#0b1018e8;color:#fff;padding:6px 6px 4px;display:flex;flex-direction:column;gap:5px}
+.zr1{display:flex;gap:5px;align-items:center}.zr1 .pill{background:#ffffff14;border-radius:9px;padding:4px 7px;font-weight:900;font-size:13px;font-family:'JetBrains Mono',monospace;white-space:nowrap}.zr1 .grow{flex:1;min-width:0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.zr1 button,.zr2 button{padding:5px 8px;border-radius:9px;font-size:13px;background:#ffffff1a;color:#fff;border:1px solid #ffffff25;white-space:nowrap;flex:0 0 auto}
+.zr2{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.zr2 button b{color:#f2b134}
+.zbar{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#0b1018e8;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tools{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.tools button{padding:6px 0 4px;border-radius:11px;font-size:20px;background:#ffffff14;color:#fff;border:1px solid #ffffff20;display:flex;flex-direction:column;align-items:center;line-height:1.1}.tools button small{font-size:9px;font-weight:800;margin-top:2px;opacity:.85}.tools button.on{background:#f2b134;color:#2a1c00;border-color:#f2b134}
+.pal{display:flex;gap:5px;overflow-x:auto;margin-bottom:6px;scrollbar-width:none}.pal:empty{display:none}.pal button{flex:0 0 auto;padding:5px 8px;border-radius:11px;background:#ffffff14;color:#fff;border:1px solid #ffffff22;display:flex;flex-direction:column;align-items:center;font-size:22px;min-width:62px;line-height:1.1}.pal button small{font-size:10px;font-weight:800}.pal button.on{border-color:#f2b134;background:#f2b13433}.pal button.lock{opacity:.4}
+.zoom{position:absolute;right:8px;z-index:5;display:flex;flex-direction:column;gap:6px}.zoom button{width:40px;height:40px;border-radius:12px;background:#0b1018d0;color:#fff;border:1px solid #ffffff30;font-size:20px;padding:0}
+.ttst{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:60;background:#0b1018ee;color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;pointer-events:none;max-width:92vw;text-align:center}
+.gi{display:flex;gap:8px;align-items:center;padding:8px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:6px}.gi .ge{font-size:28px;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:var(--card)}.gi div.t{flex:1;min-width:0}.gi small{color:var(--mut)}.gi.lock{opacity:.55}.gi.done{opacity:.6}
+.glist{max-height:52vh;overflow:auto;margin:6px 0}
+.gtabs{display:flex;gap:5px;overflow-x:auto;margin:8px 0}.gtabs button{flex:0 0 auto;padding:6px 10px;font-size:12.5px;border-radius:10px}.gtabs button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.pb{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}.pb i{display:block;height:100%;background:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;margin:6px 0}.kv div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}.kv b{display:block;color:var(--txt);font-size:16px}
+.good{color:#2fbf71;font-weight:900}.bad{color:#e0453a;font-weight:900}
+.cnt{display:flex;align-items:center;gap:6px}.cnt button{width:36px;height:36px;padding:0;border-radius:10px;font-size:18px}.cnt b{min-width:26px;text-align:center;font-size:17px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding:6px;background:var(--card2);border-radius:12px;border:1px solid var(--line)}.chart div{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%}.chart i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
+  <header><span class="logo">🦁</span><h1>Zoo-<b>Manager</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
+
+  <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
+  <section id="menuScr">
+    <div class="zhero"><div class="big">🦁🐘🦒🐧</div><h2 id="zName">Mein Zoo</h2><p id="zInfo"></p></div>
+    <div class="mbtn"><button class="primary big" id="mGo">🎟️ Zoo öffnen</button><button id="mNew">🆕 Neuer Zoo</button><button id="mName">✏️ Name ändern</button></div>
+    <div class="card" style="margin-top:10px"><h2>So geht's</h2><p class="note">1. Baue Wege 🛤️ vom Eingang aus. 2. Baue Gehege 🏞️ direkt an den Weg. 3. Tippe auf ein Gehege und kaufe Tiere. 4. Stelle Tierpfleger ein und kaufe Futter. 5. Läden 🍔 und Attraktionen 🎡 bringen mehr Geld!</p></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="ztop"><div class="zr1"><button id="gHome">🏠</button><div class="grow"><span class="pill" id="pMoney"></span><span class="pill" id="pVis"></span><span class="pill" id="pHap"></span><span class="pill" id="pDay"></span></div><button id="gSpeed">▶️</button></div>
+      <div class="zr2"><button id="bStaff">👥 Personal</button><button id="bFood">🥕 Futter</button><button id="bRes">🔬 Forschung</button><button id="bTask">🎯 Aufgaben <b id="tNum"></b></button><button id="bStat">📊 Statistik</button><button id="bLand">🗺️ Land</button><button id="bPrice">🎟️ Eintritt</button></div></div>
+    <div class="zoom" id="zoomB"><button id="zIn">＋</button><button id="zOut">－</button></div>
+    <div class="zbar"><div class="pal" id="pal"></div><div class="tools" id="tools"></div></div>
+  </section>
+
+  <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+</div>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}if(/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
+KIT.gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
+/* Highscores: lokal speichern und (wenn angemeldet) in die Online-Bestenliste schreiben */
+KIT.hs=function(score,o){o=o||{};score=Math.round(score);if(!(score>0))return false;const id=KIT.gid();let all={};try{all=JSON.parse(localStorage.getItem('bs-hs'))||{};}catch(e){}const cur=all[id];const better=!cur||(o.low?score<cur.s:score>cur.s);
+  if(better){all[id]={s:score,t:Date.now(),low:o.low?1:0,u:o.unit||''};try{localStorage.setItem('bs-hs',JSON.stringify(all));}catch(e){}}
+  const up=()=>{try{const O=window.ONLINE;if(!O||!O.me||!O.B)return;O.B.get('scores/'+id+'/'+O.me.uid).then(old=>{if(!old||(o.low?score<old.s:score>old.s))O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s:score,t:Date.now(),l:o.low?1:0});}).catch(()=>{});}catch(e){}};
+  if(window.ONLINE&&ONLINE.ready&&ONLINE.ready.then)ONLINE.ready.then(up);return better;};
+try{const id=KIT.gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
+let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#btnTheme').textContent=theme==='dark'?'☀️':'🌙';if(window.onTheme)window.onTheme();}
+$('#btnTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';KIT.set('theme',theme);applyTheme();};
+$('#btnSound').onclick=()=>{soundOn=!soundOn;KIT.set('sound',soundOn);if(window.onSound)try{window.onSound()}catch(e){};$('#btnSound').textContent=soundOn?'🔊':'🔇';};
+$('#btnSound').textContent=soundOn?'🔊':'🔇';
+let actx=null;
+document.addEventListener('pointerdown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}},{passive:true});
+document.addEventListener('keydown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}});
+function tone(f,d=.1,delay=0,type='triangle',v=.18){if(!soundOn||!actx||actx.state!=='running')return;try{const t=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.03);}catch(e){}}
+const sWin=()=>[523,659,784,1046].forEach((f,k)=>tone(f,.18,k*.12));
+const sLose=()=>[392,330,262].forEach((f,k)=>tone(f,.22,k*.15,'sine'));
+function confetti(){try{
+  const c=document.createElement('canvas'),dpr=window.devicePixelRatio||1;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80';document.body.appendChild(c);
+  const ctx=c.getContext('2d'),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,cols=['#e8b04b','#21c3e6','#e0453a','#2fa35a','#f2c21b','#ffffff','#7b5cff'];
+  const ps=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.4,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.028-H*.008,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:(6+Math.random()*7)*dpr,c:cols[Math.random()*cols.length|0]}));
+  let t=0;(function f(){t++;ctx.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0008;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}if(t<170)requestAnimationFrame(f);else c.remove();})();
+}catch(e){}}
+function modal(html,setup,dismiss=true){return new Promise(res=>{const m=$('#modal'),box=$('#modalBox');box.innerHTML=html;m.classList.remove('hidden');
+  const close=v=>{m.classList.add('hidden');box.innerHTML='';m.onclick=null;res(v);};
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));if(setup)setup(box,close);
+  m.onclick=e=>{if(e.target===m&&dismiss)close(null);};});}
+const confirmBox=(text,yes='Ja',no='Abbrechen')=>modal(`<p>${text}</p><div class="row"><button data-v="0">${no}</button><button class="primary" data-v="1">${yes}</button></div>`).then(v=>v==='1');
+const infoBox=(html,btn='OK')=>modal(html+`<div class="row"><button class="primary" data-v="1">${btn}</button></div>`);
+// Swipe-Hilfe
+function onSwipe(el,cb){let sx=0,sy=0,act=false;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;act=true;},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!act)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>22){cb(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));act=false;}e.preventDefault();},{passive:false});
+  el.addEventListener('touchend',()=>act=false);}
+setTimeout(()=>{if(!(window.claude&&window.claude.use))$('#hubLink').classList.remove('hidden');},1500);
+
+function showHelp(){if(!window.HELP)return;return modal(`<div class="help">${window.HELP}</div><div class="row"><button class="primary" data-v="1">Los geht's!</button></div>`);}
+$('#btnHelp').onclick=showHelp;
+function initHelp(id){if(window.HELP&&!KIT.get('help-seen-'+id,false)){KIT.set('help-seen-'+id,true);setTimeout(showHelp,350);}}
+
+/* iPhone: langes Drücken auf Knöpfe/Spielfeld soll kein Menü öffnen */
+document.addEventListener('contextmenu',e=>{if(e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.keys,.nums,.board'))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.board'))e.preventDefault();});
+
+
+window.HELP=`<h2>🦁 Zoo-Manager</h2><p><b>Ziel:</b> Baue den schönsten Zoo! Viele zufriedene Besucher bringen Geld – damit kaufst du neue Tiere, Gehege und Attraktionen.</p>
+<h3>Bauen</h3><p><b>✋</b> Karte verschieben und auf Dinge tippen (Infos, Tiere kaufen).<br><b>🛤️ Weg:</b> antippen oder mit dem Finger ziehen. Besucher laufen nur auf Wegen, die mit dem <b>Eingang 🎪</b> verbunden sind!<br><b>🏞️ Gehege, 🌳 Deko, 🍔 Läden, 🎡 Attraktionen:</b> erst unten auswählen, dann auf die Karte tippen. Alles muss <b>neben einem Weg</b> stehen.<br><b>🐾 Tiere:</b> Tier aussuchen – es kommt in ein passendes Gehege.<br><b>🧹 Abriss:</b> entfernen (du bekommst die Hälfte zurück).</p>
+<h3>Tiere glücklich machen</h3><p>Jedes Tier braucht das richtige Gehege, Futter 🥕 und einen Tierpfleger 👩‍🌾 (einer schafft 3 Gehege). Tiere mögen Artgenossen und Deko in der Nähe. Ein Tierarzt 👨‍⚕️ heilt kranke Tiere.</p>
+<h3>Geld</h3><p>Besucher zahlen Eintritt 🎟️ und kaufen in Läden. Jeden Abend zahlst du Löhne und Kosten. Ist der Eintritt zu teuer, kommen weniger Besucher. Ohne Toiletten 🚻 und bei viel Müll sind Besucher sauer!</p>
+<p>⏯️ Oben rechts: Pause, normal, schnell. Dein Zoo wird automatisch gespeichert.</p>`;
+/* ======================= DATEN ======================= */
+const GW=30,GH=22,TS=40;
+const HAB={wiese:{n:'Wiese',e:'🌼',c:'#7fc24f',p:500},savanne:{n:'Savanne',e:'🌾',c:'#d6b65a',p:900},wald:{n:'Wald',e:'🌲',c:'#3f8a3a',p:800},dschungel:{n:'Dschungel',e:'🌴',c:'#2a9a5a',p:1000},wueste:{n:'Wüste',e:'🌵',c:'#e2c27c',p:800},eis:{n:'Eiswelt',e:'❄️',c:'#cfe6f2',p:1500},wasser:{n:'Wasserbecken',e:'💧',c:'#3c9ad6',p:1400}};
+const FOOD={fleisch:{n:'Fleisch',e:'🥩',p:4},fisch:{n:'Fisch',e:'🐟',p:3},heu:{n:'Heu',e:'🌾',p:1},obst:{n:'Obst',e:'🍎',p:2},insekt:{n:'Insekten',e:'🐛',p:2}};
+const GRP={S:'🐾 Säugetiere',V:'🐦 Vögel',R:'🦎 Reptilien',W:'🌊 Wassertiere'};
+const AN=[
+ ['ziege','Ziege','🐐','S','wiese','heu',300,4,0],['hirsch','Hirsch','🦌','S','wald','heu',800,6,0],['wolf','Wolf','🐺','S','wald','fleisch',1500,9,0],['zebra','Zebra','🦓','S','savanne','heu',1200,8,0],['affe','Affe','🐒','S','dschungel','obst',1200,9,0],
+ ['baer','Braunbär','🐻','S','wald','obst',2200,11,1],['giraffe','Giraffe','🦒','S','savanne','heu',2500,12,1],['loewe','Löwe','🦁','S','savanne','fleisch',3500,15,1],['kamel','Kamel','🐪','S','wueste','heu',1500,8,1],['kaenguru','Känguru','🦘','S','savanne','heu',1800,9,1],
+ ['elefant','Elefant','🐘','S','savanne','heu',4000,16,2],['gorilla','Gorilla','🦍','S','dschungel','obst',3500,14,2],['tiger','Tiger','🐯','S','dschungel','fleisch',4000,16,2],['nashorn','Nashorn','🦏','S','savanne','heu',4500,17,2],
+ ['panda','Panda','🐼','S','wald','heu',6000,20,3],['eisbaer','Eisbär','🐻‍❄️','S','eis','fisch',5000,18,3],
+ ['pfau','Pfau','🦚','V','wiese','insekt',600,5,0],['flamingo','Flamingo','🦩','V','wasser','fisch',900,7,0],['papagei','Papagei','🦜','V','dschungel','obst',700,6,0],['eule','Eule','🦉','V','wald','insekt',900,6,1],['adler','Adler','🦅','V','wiese','fleisch',1800,9,1],['pinguin','Pinguin','🐧','V','eis','fisch',2000,12,2],
+ ['schildkroete','Schildkröte','🐢','R','wiese','obst',600,5,0],['leguan','Leguan','🦎','R','wueste','insekt',800,6,0],['schlange','Schlange','🐍','R','wueste','insekt',1000,7,1],['krokodil','Krokodil','🐊','R','wasser','fleisch',3000,14,2],
+ ['robbe','Robbe','🦭','W','eis','fisch',2000,11,1],['krake','Krake','🐙','W','wasser','fisch',2500,12,2],['hai','Hai','🦈','W','wasser','fisch',5000,18,3],['delfin','Delfin','🐬','W','wasser','fisch',6000,20,3],
+].map(a=>({id:a[0],n:a[1],e:a[2],g:a[3],hab:a[4],food:a[5],p:a[6],app:a[7],tier:a[8]}));
+const DECO={baum:{n:'Baum',e:'🌳',p:50,a:2},blume:{n:'Blumen',e:'🌷',p:30,a:1},bank:{n:'Bank',e:'🪑',p:80,a:2},laterne:{n:'Laterne',e:'🏮',p:60,a:1},muell:{n:'Mülleimer',e:'🗑️',p:40,a:0},brunnen:{n:'Brunnen',e:'⛲',p:300,a:5},statue:{n:'Statue',e:'🗿',p:400,a:5}};
+const SHOP={imbiss:{n:'Imbiss',e:'🍔',p:800,s:6,u:25},getraenk:{n:'Getränke',e:'🥤',p:500,s:3,u:15},eis:{n:'Eisdiele',e:'🍦',p:600,s:4,u:18},souvenir:{n:'Souvenirs',e:'🧸',p:1200,s:10,u:30},wc:{n:'Toiletten',e:'🚻',p:400,s:0,u:15},labor:{n:'Forschungslabor',e:'🔬',p:3000,s:0,u:60,w:2,h:2}};
+const ATTR={spiel:{n:'Spielplatz',e:'🛝',p:1500,a:6,s:0,u:20},streichel:{n:'Streichelzoo',e:'🐑',p:2000,a:8,s:2,u:30},karussell:{n:'Karussell',e:'🎠',p:3000,a:10,s:3,u:40},riesenrad:{n:'Riesenrad',e:'🎡',p:6000,a:16,s:5,u:70,r:'riesenrad'},safari:{n:'Safari-Bahn',e:'🚂',p:8000,a:20,s:6,u:90,r:'safari'},aqua:{n:'Aquarium-Show',e:'🐠',p:7000,a:18,s:6,u:80,r:'aqua'}};
+const STAFF={keeper:{n:'Tierpfleger',e:'👩‍🌾',w:60,info:'Füttert und pflegt 3 Gehege'},clean:{n:'Reinigung',e:'🧹',w:40,info:'Sammelt Müll ein'},vet:{n:'Tierarzt',e:'👨‍⚕️',w:100,info:'Heilt bis zu 2 kranke Tiere am Tag'},mech:{n:'Mechaniker',e:'🔧',w:70,info:'Repariert kaputte Attraktionen'}};
+const RES=[
+ {id:'t1',n:'Neue Tierarten I',e:'🦒',c:25,info:'Giraffe, Löwe, Braunbär, Kamel, Känguru, Eule, Adler, Schlange, Robbe'},
+ {id:'shop',n:'Bessere Läden',e:'🍔',c:30,info:'+25 % Umsatz in allen Läden'},
+ {id:'t2',n:'Neue Tierarten II',e:'🐘',c:70,need:'t1',info:'Elefant, Gorilla, Tiger, Nashorn, Pinguin, Krokodil, Krake'},
+ {id:'riesenrad',n:'Riesenrad',e:'🎡',c:60,info:'Neue Attraktion'},
+ {id:'med',n:'Tiermedizin',e:'💊',c:50,info:'Tiere werden seltener krank'},
+ {id:'ad',n:'Werbung',e:'📣',c:80,info:'+30 % mehr Besucher'},
+ {id:'aqua',n:'Aquarium-Show',e:'🐠',c:110,need:'riesenrad',info:'Neue Attraktion'},
+ {id:'t3',n:'Seltene Tierarten',e:'🐼',c:150,need:'t2',info:'Panda, Eisbär, Hai, Delfin'},
+ {id:'safari',n:'Safari-Bahn',e:'🚂',c:160,need:'aqua',info:'Die größte Attraktion'},
+];
+const LAND=[{id:0,n:'Start',x:0,y:0,w:14,h:12,p:0},{id:1,n:'Ostwiese',x:14,y:0,w:8,h:12,p:3000},{id:2,n:'Südwald',x:0,y:12,w:14,h:10,p:4000},{id:3,n:'Südost-Hügel',x:14,y:12,w:8,h:10,p:6000},{id:4,n:'Großes Ostland',x:22,y:0,w:8,h:22,p:10000}];
+const MISS=[
+ ['Baue ein Gehege',z=>Z.b.some(b=>b.k==='enc'),500],['Kaufe 3 Tiere',z=>animalCount()>=3,800],['Baue einen Imbiss',z=>Z.b.some(b=>b.type==='imbiss'),500],['Stelle einen Tierpfleger ein',z=>Z.staff.keeper>0,400],
+ ['Baue Toiletten',z=>Z.b.some(b=>b.type==='wc'),400],['30 Besucher an einem Tag',z=>Z.bestDay>=30,1000],['Habe 5 verschiedene Tierarten',z=>speciesCount()>=5,1500],['Zufriedenheit über 70 %',z=>Z.rating>=70&&Z.day>2,1500],
+ ['Erforsche etwas',z=>Z.res.done.length>0,1000],['Baue ein Forschungslabor',z=>Z.b.some(b=>b.type==='labor'),1000],['Kaufe neues Land',z=>Z.land.length>1,2000],['Tiere aus allen 4 Gruppen',z=>new Set(allAnimals().map(a=>spOf(a.s).g)).size>=4,3000],
+ ['100 Besucher an einem Tag',z=>Z.bestDay>=100,4000],['Habe 12 verschiedene Tierarten',z=>speciesCount()>=12,5000],['Baue ein Riesenrad',z=>Z.b.some(b=>b.type==='riesenrad'),5000],['Zoo-Wert 100.000 €',z=>zooValue()>=100000,8000],
+ ['250 Besucher an einem Tag',z=>Z.bestDay>=250,10000],['Habe 20 verschiedene Tierarten',z=>speciesCount()>=20,15000],['Baue die Safari-Bahn',z=>Z.b.some(b=>b.type==='safari'),15000],['Alle 30 Tierarten!',z=>speciesCount()>=30,50000],
+];
+/* ======================= ZUSTAND ======================= */
+const NEWZOO=()=>({name:'Mein Zoo',money:15000,day:1,t:0,price:10,b:[],paths:[],gate:{x:0,y:6},staff:{keeper:0,clean:0,vet:0,mech:0},food:{fleisch:0,fisch:0,heu:20,obst:0,insekt:0},autoFood:true,res:{done:[],rp:0},miss:0,land:[0],stats:[],rating:60,trash:0,totVis:0,bestDay:0,today:{vis:0,inc:0,shop:0},nid:1});
+let Z=Object.assign(NEWZOO(),KIT.get('zoo-save',{}));
+if(!Z.paths.length)for(let x=0;x<6;x++)Z.paths.push(6*GW+x);
+const save=()=>{Z.paths=[...pathSet];KIT.set('zoo-save',Z);};
+let pathSet=new Set(Z.paths),cell=new Int32Array(GW*GH),conn=new Set();
+const spOf=id=>AN.find(a=>a.id===id);
+const allAnimals=()=>Z.b.filter(b=>b.k==='enc').flatMap(b=>b.an);
+const animalCount=()=>allAnimals().length;
+const speciesCount=()=>new Set(allAnimals().map(a=>a.s)).size;
+const zooValue=()=>Math.round(Z.money+Z.b.reduce((s,b)=>s+costOf(b)*.7+(b.an||[]).reduce((q,a)=>q+spOf(a.s).p,0),0)+pathSet.size*10);
+const costOf=b=>b.k==='enc'?HAB[b.type].p:b.k==='deco'?DECO[b.type].p:b.k==='shop'?SHOP[b.type].p:ATTR[b.type].p;
+const hasRes=id=>Z.res.done.includes(id);
+const tierOk=t=>t===0||hasRes('t'+t);
+const owned=(x,y)=>Z.land.some(i=>{const L=LAND[i];return x>=L.x&&y>=L.y&&x<L.x+L.w&&y<L.y+L.h;});
+const eur=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('de-DE')+' €';
+function rebuild(){cell.fill(0);for(const b of Z.b)for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)cell[y*GW+x]=b.id;
+  conn=new Set();const g=Z.gate.y*GW+Z.gate.x;if(pathSet.has(g)){const q=[g];conn.add(g);while(q.length){const i=q.pop(),x=i%GW,y=(i/GW)|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,j=ny*GW+nx;if(nx>=0&&ny>=0&&nx<GW&&ny<GH&&pathSet.has(j)&&!conn.has(j)){conn.add(j);q.push(j);}}}}
+  for(const b of Z.b)b.ok=isConnected(b);}
+function isConnected(b){for(let x=b.x-1;x<=b.x+b.w;x++)for(let y=b.y-1;y<=b.y+b.h;y++){if((x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h)||x<0||y<0||x>=GW||y>=GH)continue;if((x===b.x-1||x===b.x+b.w)&&(y===b.y-1||y===b.y+b.h))continue;if(conn.has(y*GW+x))return true;}return false;}
+const bById=id=>Z.b.find(b=>b.id===id);
+/* ======================= HILFEN ======================= */
+let tT=0;function toast(m){let el=$('.ttst');if(!el){el=document.createElement('div');el.className='ttst';document.body.appendChild(el);}el.innerHTML=m;el.classList.remove('hidden');clearTimeout(tT);tT=setTimeout(()=>el.classList.add('hidden'),2300);}
+const EC={};function emo(e,sz){const k=e+sz;if(EC[k])return EC[k];const c=document.createElement('canvas');c.width=c.height=Math.ceil(sz*1.3);const x=c.getContext('2d');x.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,c.width/2,c.height/2+sz*.06);EC[k]=c;return c;}
+function drawE(e,x,y,sz,flip){const c=emo(e,Math.max(6,Math.round(sz)));if(flip){ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(c,-c.width/2,-c.height/2);ctx.restore();}else ctx.drawImage(c,x-c.width/2,y-c.height/2);}
+function pay(c){if(Z.money<c){toast('💶 Nicht genug Geld!');tone(200,.1);return false;}Z.money-=c;return true;}
+/* ======================= ANSICHT ======================= */
+let cv=$('#cv'),ctx=cv.getContext('2d'),VW=0,VH=0,DPR=1,cam={x:7*TS,y:7*TS,z:1},running=false,speed=1,last=0,tool='hand',sel=null,vis=[],staffW=[],fxs=[];
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;$('#zoomB').style.top=($('.ztop').offsetHeight+8)+'px';}
+addEventListener('resize',()=>{if(running)resize();});
+const s2w=(sx,sy)=>({x:(sx-VW/2)/cam.z+cam.x,y:(sy-VH/2)/cam.z+cam.y});
+function clampCam(){cam.x=Math.max(0,Math.min(GW*TS,cam.x));cam.y=Math.max(0,Math.min(GH*TS,cam.y));}
+/* ======================= WERKZEUGE ======================= */
+const TOOLS=[['hand','✋','Zeigen'],['path','🛤️','Weg'],['enc','🏞️','Gehege'],['animal','🐾','Tiere'],['deco','🌳','Deko'],['shop','🍔','Läden'],['attr','🎡','Attrakt.'],['del','🧹','Abriss']];
+function drawTools(){$('#tools').innerHTML=TOOLS.map(t=>`<button data-tool="${t[0]}" class="${tool===t[0]?'on':''}">${t[1]}<small>${t[2]}</small></button>`).join('');
+  $$('#tools [data-tool]').forEach(b=>b.onclick=()=>{const t=b.dataset.tool;if(t==='animal'){animalShop();return;}tool=t;sel=null;drawTools();drawPal();tone(600,.04);});}
+function drawPal(){let items=[];
+  if(tool==='enc')items=Object.entries(HAB).map(([k,h])=>({k,e:h.e,n:h.n,p:h.p}));
+  if(tool==='deco')items=Object.entries(DECO).map(([k,h])=>({k,e:h.e,n:h.n,p:h.p}));
+  if(tool==='shop')items=Object.entries(SHOP).map(([k,h])=>({k,e:h.e,n:h.n,p:h.p}));
+  if(tool==='attr')items=Object.entries(ATTR).map(([k,h])=>({k,e:h.e,n:h.n,p:h.p,lock:h.r&&!hasRes(h.r)}));
+  if(items.length&&!sel)sel=items[0].k;
+  $('#pal').innerHTML=items.map(i=>`<button data-k="${i.k}" class="${sel===i.k?'on':''} ${i.lock?'lock':''}">${i.e}<small>${i.n}</small><small>${i.lock?'🔬':eur(i.p)}</small></button>`).join('')+(tool==='path'?'<button class="on">🛤️<small>Weg</small><small>20 €</small></button>':'')+(tool==='del'?'<button class="on">🧹<small>Abriss</small><small>½ zurück</small></button>':'');
+  $$('#pal [data-k]').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock')){toast('🔬 Erst erforschen!');return;}sel=b.dataset.k;drawPal();});}
+function sizeOf(k,type){if(k==='enc')return[3,3];if(k==='attr')return[2,2];if(k==='shop'&&SHOP[type].w)return[2,2];return[1,1];}
+function free(x,y,w,h){for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){if(xx<0||yy<0||xx>=GW||yy>=GH||!owned(xx,yy))return 'land';const i=yy*GW+xx;if(cell[i]||pathSet.has(i)||(xx===Z.gate.x&&yy===Z.gate.y))return 'busy';}return '';}
+function place(tx,ty){
+  if(tool==='path'){const i=ty*GW+tx;if(!owned(tx,ty)){toast('🔒 Dieses Land gehört dir noch nicht (🗺️ Land)');return;}if(cell[i]||pathSet.has(i))return;if(!pay(20))return;pathSet.add(i);rebuild();tone(500,.03);dirty();return;}
+  if(tool==='del'){const i=ty*GW+tx;if(pathSet.has(i)){if(tx===Z.gate.x+1&&ty===Z.gate.y&&false)return;pathSet.delete(i);Z.money+=10;rebuild();tone(300,.04);dirty();return;}const id=cell[i];if(!id)return;const b=bById(id);
+    const doDel=()=>{const ref=Math.round(costOf(b)/2+(b.an||[]).reduce((s,a)=>s+spOf(a.s).p/2,0));Z.money+=ref;Z.b=Z.b.filter(q=>q!==b);rebuild();toast(`🧹 Abgerissen: +${eur(ref)}`);dirty();};
+    if(b.an&&b.an.length)confirmBox(`Gehege mit ${b.an.length} Tier(en) abreißen? Die Tiere werden an einen anderen Zoo abgegeben.`,'Abreißen').then(v=>v&&doDel());else doDel();return;}
+  if(tool==='hand'){const id=cell[ty*GW+tx];if(id)info(bById(id));else if(tx===Z.gate.x&&ty===Z.gate.y)priceBox();return;}
+  if(!sel)return;const [w,h]=sizeOf(tool,sel);const f=free(tx,ty,w,h);if(f==='land'){toast('🔒 Kein Platz oder Land noch nicht gekauft');return;}if(f){toast('Hier ist schon etwas.');return;}
+  const k=tool==='shop'&&SHOP[sel].w?'shop':tool;const cost=tool==='enc'?HAB[sel].p:tool==='deco'?DECO[sel].p:tool==='shop'?SHOP[sel].p:ATTR[sel].p;if(!pay(cost))return;
+  const b={id:Z.nid++,k,type:sel,x:tx,y:ty,w,h};if(k==='enc')b.an=[];Z.b.push(b);rebuild();tone(660,.06);tone(880,.08,.06);
+  if(!b.ok&&k!=='deco')toast('⚠️ Verbinde es mit einem Weg, sonst kommen keine Besucher!');else if(k==='enc')toast(`${HAB[sel].e} Gehege gebaut! Tippe mit ✋ darauf, um Tiere zu kaufen.`);
+  checkMiss();dirty();}
+let dT=0;const dirty=()=>{clearTimeout(dT);dT=setTimeout(save,800);hud();};
+/* ======================= EINGABE ======================= */
+(()=>{const ptr=new Map();let start=null,moved=false,pinch=0,lastCell=-1;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===1){start={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};moved=false;lastCell=-1;}else if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};moved=true;}});
+  cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===2&&pinch){const [a,b]=[...ptr.values()];cam.z=Math.max(.5,Math.min(2,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));return;}
+    if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.hypot(dx,dy)>8)moved=true;if(!moved)return;
+    if(tool==='path'||tool==='del'){const w=s2w(e.clientX,e.clientY),tx=Math.floor(w.x/TS),ty=Math.floor(w.y/TS),i=ty*GW+tx;if(i!==lastCell&&tx>=0&&ty>=0&&tx<GW&&ty<GH){lastCell=i;if(tool==='path'||pathSet.has(i))place(tx,ty);}return;}
+    cam.x=start.cx-dx/cam.z;cam.y=start.cy-dy/cam.z;clampCam();});
+  const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinch=0;if(ptr.size===0&&start&&!moved){const w=s2w(e.clientX,e.clientY),tx=Math.floor(w.x/TS),ty=Math.floor(w.y/TS);if(tx>=0&&ty>=0&&tx<GW&&ty<GH)place(tx,ty);}if(ptr.size===0)start=null;};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();cam.z=Math.max(.5,Math.min(2,cam.z*(e.deltaY<0?1.1:.9)));},{passive:false});})();
+$('#zIn').onclick=()=>cam.z=Math.min(2,cam.z*1.2);$('#zOut').onclick=()=>cam.z=Math.max(.5,cam.z/1.2);
+$('#gSpeed').onclick=()=>{speed=speed===0?1:speed===1?3:0;$('#gSpeed').textContent=['⏸️','▶️','','⏩'][speed];toast(speed===0?'⏸️ Pause':speed===1?'▶️ Normal':'⏩ Schnell');};
+$('#gHome').onclick=()=>{save();running=false;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');drawMenu();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)save();});
+/* ======================= INFO-FENSTER ======================= */
+function animalHappy(b){if(!b.an.length)return 0;return Math.round(b.an.reduce((s,a)=>s+a.h,0)/b.an.length);}
+function info(b){
+  if(b.k==='enc'){const H=HAB[b.type];const html=()=>`<h2>${H.e} ${H.n}-Gehege</h2>${b.ok?'':'<p class="bad">⚠️ Nicht mit dem Weg verbunden!</p>'}<p class="note">${b.an.length}/4 Tiere · Glück ${animalHappy(b)} % ${keeperOk(b)?'· 👩‍🌾 versorgt':'· <span class="bad">kein Tierpfleger!</span>'}</p>
+    <div class="glist">${b.an.map((a,i)=>{const s=spOf(a.s);return`<div class="gi"><div class="ge">${s.e}</div><div class="t"><b>${s.n}</b> ${a.sick?'🤒 krank':''}<br><small>Glück ${Math.round(a.h)} % · frisst ${FOOD[s.food].e} ${FOOD[s.food].n}</small><div class="pb"><i style="width:${a.h}%;background:${a.h>60?'#2fbf71':a.h>35?'#e8b04b':'#e0453a'}"></i></div></div><button data-sell="${i}">Abgeben</button></div>`;}).join('')||'<p class="note">Noch keine Tiere.</p>'}
+    ${b.an.length<4?`<div class="lbl">Tier kaufen</div>${AN.filter(a=>a.hab===b.type).map(a=>`<div class="gi ${tierOk(a.tier)?'':'lock'}"><div class="ge">${a.e}</div><div class="t"><b>${a.n}</b><br><small>${GRP[a.g]} · ⭐ ${a.app} · ${FOOD[a.food].e}</small></div>${tierOk(a.tier)?`<button class="primary" data-buy="${a.id}">${eur(a.p)}</button>`:'<small>🔬</small>'}</div>`).join('')}`:''}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+    modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(q=>q.onclick=()=>close(q.dataset.v));box.querySelectorAll('[data-buy]').forEach(q=>q.onclick=()=>{const s=spOf(q.dataset.buy);if(b.an.length>=4||!pay(s.p))return;b.an.push({s:s.id,h:70,sick:false});sWin();checkMiss();dirty();box.innerHTML=html();bind();});
+      box.querySelectorAll('[data-sell]').forEach(q=>q.onclick=()=>{const a=b.an.splice(+q.dataset.sell,1)[0];Z.money+=Math.round(spOf(a.s).p/2);dirty();box.innerHTML=html();bind();});};bind();});return;}
+  const D=b.k==='deco'?DECO[b.type]:b.k==='shop'?SHOP[b.type]:ATTR[b.type];
+  infoBox(`<h2>${D.e} ${D.n}</h2>${b.ok||b.k==='deco'?'':'<p class="bad">⚠️ Nicht mit dem Weg verbunden!</p>'}${b.broken?'<p class="bad">🔧 Kaputt – ein Mechaniker repariert sie.</p>':''}<p>${b.k==='deco'?`Macht die Umgebung schöner (+${D.a}).`:b.type==='wc'?'Besucher brauchen Toiletten!':b.type==='labor'?'Bringt jeden Tag 3 Forschungspunkte 🔬.':b.k==='shop'?`Besucher kaufen hier für ${D.s} €. Kosten ${D.u} €/Tag.`:`Attraktion ⭐ ${D.a}${D.s?' · Fahrt '+D.s+' €':''} · Kosten ${D.u} €/Tag.`}</p>`);}
+function keeperOk(b){const encs=Z.b.filter(q=>q.k==='enc'&&q.an.length);const idx=encs.indexOf(b);return idx>=0&&idx<Z.staff.keeper*3;}
+function animalShop(){let g='S';const html=()=>`<h2>🐾 Tiere kaufen</h2><p class="note">💶 ${eur(Z.money)} – das Tier kommt in ein freies, passendes Gehege.</p><div class="gtabs">${Object.entries(GRP).map(([k,n])=>`<button data-g="${k}" class="${g===k?'on':''}">${n}</button>`).join('')}</div><div class="glist">${AN.filter(a=>a.g===g).map(a=>{const ok=tierOk(a.tier);return`<div class="gi ${ok?'':'lock'}"><div class="ge">${a.e}</div><div class="t"><b>${a.n}</b><br><small>${HAB[a.hab].e} ${HAB[a.hab].n} · ⭐ ${a.app} · ${FOOD[a.food].e} ${FOOD[a.food].n}</small></div>${ok?`<button class="primary" data-buy="${a.id}">${eur(a.p)}</button>`:'<small>🔬 Forschung</small>'}</div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>{const bind=()=>{box.querySelectorAll('[data-v]').forEach(q=>q.onclick=()=>close(q.dataset.v));box.querySelectorAll('[data-g]').forEach(q=>q.onclick=()=>{g=q.dataset.g;box.innerHTML=html();bind();});
+    box.querySelectorAll('[data-buy]').forEach(q=>q.onclick=()=>{const s=spOf(q.dataset.buy);const encs=Z.b.filter(b=>b.k==='enc'&&b.type===s.hab&&b.an.length<4);if(!encs.length){toast(`Baue zuerst ein ${HAB[s.hab].e} ${HAB[s.hab].n}-Gehege!`);return;}const e=encs.find(b=>b.an.some(a=>a.s===s.id))||encs.find(b=>!b.an.length)||encs[0];if(!pay(s.p))return;e.an.push({s:s.id,h:70,sick:false});sWin();toast(`${s.e} ${s.n} ist eingezogen!`);checkMiss();dirty();box.innerHTML=html();bind();});};bind();});}
+/* ======================= MENÜS IM SPIEL ======================= */
+function bindRe(box,close,html,fn){const bind=()=>{box.querySelectorAll('[data-v]').forEach(q=>q.onclick=()=>close(q.dataset.v));fn(box,()=>{box.innerHTML=html();bind();});};bind();}
+$('#bStaff').onclick=()=>{const need=Math.ceil(Z.b.filter(b=>b.k==='enc'&&b.an.length).length/3);const html=()=>`<h2>👥 Personal</h2><p class="note">Löhne pro Tag: ${eur(staffWages())} · Einstellen kostet 200 €</p>${Object.entries(STAFF).map(([k,s])=>`<div class="gi"><div class="ge">${s.e}</div><div class="t"><b>${s.n}</b><br><small>${s.info} · ${s.w} €/Tag${k==='keeper'?` · gebraucht: ${need}`:''}${k==='mech'?` · kaputt: ${Z.b.filter(b=>b.broken).length}`:''}${k==='vet'?` · krank: ${allAnimals().filter(a=>a.sick).length}`:''}${k==='clean'?` · Müll: ${Math.round(Z.trash)}`:''}</small></div><div class="cnt"><button data-m="${k}">－</button><b>${Z.staff[k]}</b><button data-p="${k}">＋</button></div></div>`).join('')}<div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>bindRe(box,close,html,(b,re)=>{b.querySelectorAll('[data-p]').forEach(q=>q.onclick=()=>{if(!pay(200))return;Z.staff[q.dataset.p]++;checkMiss();dirty();re();});b.querySelectorAll('[data-m]').forEach(q=>q.onclick=()=>{if(Z.staff[q.dataset.m]>0)Z.staff[q.dataset.m]--;dirty();re();});}));};
+const staffWages=()=>Object.entries(STAFF).reduce((s,[k,v])=>s+Z.staff[k]*v.w,0);
+function foodNeed(){const n={};for(const k in FOOD)n[k]=0;allAnimals().forEach(a=>n[spOf(a.s).food]+=2);return n;}
+$('#bFood').onclick=()=>{const html=()=>{const n=foodNeed();return`<h2>🥕 Futterlager</h2><p class="note">Jedes Tier frisst 2 Portionen am Tag.</p>${Object.entries(FOOD).map(([k,f])=>`<div class="gi"><div class="ge">${f.e}</div><div class="t"><b>${f.n}</b> <small>${f.p} €/Portion</small><br><small>Lager ${Z.food[k]} · Bedarf ${n[k]}/Tag ${Z.food[k]<n[k]?'<span class="bad">zu wenig!</span>':''}</small></div><button data-b="${k}" data-n="10">+10</button><button data-b="${k}" data-n="50">+50</button></div>`).join('')}<div class="gi"><div class="t"><b>🤖 Automatisch nachkaufen</b><br><small>Jeden Abend für 3 Tage auffüllen</small></div><button data-auto="1">${Z.autoFood?'An ✅':'Aus'}</button></div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;};
+  modal(html(),(box,close)=>bindRe(box,close,html,(b,re)=>{b.querySelectorAll('[data-b]').forEach(q=>q.onclick=()=>{const k=q.dataset.b,n=+q.dataset.n;if(!pay(n*FOOD[k].p))return;Z.food[k]+=n;tone(600,.05);dirty();re();});b.querySelectorAll('[data-auto]').forEach(q=>q.onclick=()=>{Z.autoFood=!Z.autoFood;dirty();re();});}));};
+$('#bRes').onclick=()=>{const labs=Z.b.filter(b=>b.type==='labor'&&b.ok).length;const html=()=>`<h2>🔬 Forschung</h2><p class="note">Punkte: <b>${Math.floor(Z.res.rp)}</b> 🔬 · pro Tag ${1+labs*3} (Forschungslabore bringen mehr!)</p><div class="glist">${RES.map(r=>{const d=hasRes(r.id),lock=r.need&&!hasRes(r.need);return`<div class="gi ${d?'done':lock?'lock':''}"><div class="ge">${r.e}</div><div class="t"><b>${r.n}</b><br><small>${r.info}${lock?' · zuerst: '+RES.find(q=>q.id===r.need).n:''}</small></div>${d?'<b class="good">✔</b>':lock?'🔒':`<button class="primary" data-r="${r.id}">${r.c} 🔬</button>`}</div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>bindRe(box,close,html,(b,re)=>{b.querySelectorAll('[data-r]').forEach(q=>q.onclick=()=>{const r=RES.find(x=>x.id===q.dataset.r);if(Z.res.rp<r.c){toast('Zu wenig Forschungspunkte 🔬');return;}Z.res.rp-=r.c;Z.res.done.push(r.id);sWin();toast(`🔬 ${r.n} erforscht!`);checkMiss();drawPal();dirty();re();});}));};
+$('#bTask').onclick=()=>{checkMiss();infoBox(`<h2>🎯 Aufgaben</h2><p class="note">${Z.miss}/${MISS.length} geschafft</p><div class="glist">${MISS.map((m,i)=>`<div class="gi ${i<Z.miss?'done':''}"><div class="ge">${i<Z.miss?'✅':i===Z.miss?'🎯':'🔒'}</div><div class="t"><b>${i<=Z.miss?m[0]:'???'}</b><br><small>Belohnung ${eur(m[2])}</small></div></div>`).join('')}</div>`);};
+$('#bStat').onclick=()=>{const st=Z.stats.slice(-14);const mx=Math.max(1,...st.map(s=>Math.max(s.inc,s.exp)));const mv=Math.max(1,...st.map(s=>s.vis));
+  infoBox(`<h2>📊 Statistik</h2><div class="kv"><div><b>${eur(zooValue())}</b>Zoo-Wert</div><div><b>${Z.totVis.toLocaleString('de-DE')}</b>Besucher gesamt</div><div><b>${Z.bestDay}</b>Rekord-Tag</div><div><b>${animalCount()}</b>Tiere</div><div><b>${speciesCount()}/30</b>Tierarten</div><div><b>${Math.round(Z.rating)} %</b>Zufriedenheit</div></div>
+  <div class="lbl">💶 Einnahmen (grün) und Ausgaben (rot) – letzte Tage</div><div class="chart">${st.map(s=>`<div><i style="height:${s.inc/mx*100}%;background:#2fbf71"></i><i style="height:${s.exp/mx*100}%;background:#e0453a"></i></div>`).join('')||'<small>Noch keine Daten – warte bis zum Abend.</small>'}</div>
+  <div class="lbl">👥 Besucher pro Tag</div><div class="chart">${st.map(s=>`<div><i style="height:${s.vis/mv*100}%;background:#3ea0ff"></i></div>`).join('')}</div>${st.length?`<p class="note">Gestern: +${eur(st[st.length-1].inc)} / -${eur(st[st.length-1].exp)} · ${st[st.length-1].vis} Besucher</p>`:''}`);};
+$('#bLand').onclick=()=>{const html=()=>`<h2>🗺️ Land kaufen</h2><p class="note">💶 ${eur(Z.money)} – mehr Platz für deinen Zoo.</p>${LAND.slice(1).map(L=>{const o=Z.land.includes(L.id);return`<div class="gi ${o?'done':''}"><div class="ge">${o?'✅':'🌄'}</div><div class="t"><b>${L.n}</b><br><small>${L.w}×${L.h} Felder</small></div>${o?'<b class="good">Gehört dir</b>':`<button class="primary" data-l="${L.id}">${eur(L.p)}</button>`}</div>`;}).join('')}<div class="row"><button class="primary" data-v="1">Fertig</button></div>`;
+  modal(html(),(box,close)=>bindRe(box,close,html,(b,re)=>{b.querySelectorAll('[data-l]').forEach(q=>q.onclick=()=>{const L=LAND[+q.dataset.l];if(!pay(L.p))return;Z.land.push(L.id);sWin();confetti();checkMiss();dirty();re();});}));};
+function priceBox(){const fair=fairPrice();modal(`<h2>🎟️ Eintrittspreis</h2><p>Preis: <b id="pv">${Z.price} €</b></p><input type="range" min="0" max="60" value="${Z.price}" id="pr"><p class="note">Angemessen wären etwa <b>${fair} €</b> (je mehr Tiere und Attraktionen, desto mehr darfst du verlangen). Zu teuer = weniger und unzufriedene Besucher.</p><div class="row"><button class="primary" data-v="1">Fertig</button></div>`,box=>{const r=box.querySelector('#pr');r.oninput=()=>{Z.price=+r.value;box.querySelector('#pv').textContent=Z.price+' €';dirty();};});}
+$('#bPrice').onclick=priceBox;
+/* ======================= SIMULATION ======================= */
+const DAY=45;
+function appealSum(){let a=0;const seen=new Set();for(const b of Z.b){if(!b.ok)continue;if(b.k==='enc')for(const x of b.an){const s=spOf(x.s);a+=s.app*(.4+x.h/100*.8)*(seen.has(s.id)?.5:1);seen.add(s.id);}if(b.k==='attr'&&!b.broken)a+=ATTR[b.type].a;}return a;}
+const fairPrice=()=>Math.round(6+appealSum()/6);
+let spawnT=0;
+function spawnVis(){if(!conn.has(Z.gate.y*GW+Z.gate.x))return;const E=['🧑','👩','👨','👧','👦','👵','👴','🧒','👩‍🦰','🧔'];vis.push({x:Z.gate.x,y:Z.gate.y,tx:Z.gate.x,ty:Z.gate.y,px:-1,py:-1,e:E[Math.floor(Math.random()*E.length)],life:40+Math.random()*40,money:15+Math.random()*30,seen:new Set(),hap:50,ate:false,wc:false,rode:new Set()});
+  Z.money+=Z.price;Z.today.inc+=Z.price;Z.today.vis++;Z.totVis++;}
+function nextTile(v){const opts=[];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=v.tx+dx,ny=v.ty+dy;if(conn.has(ny*GW+nx))opts.push([nx,ny]);}if(!opts.length)return[v.tx,v.ty];const fw=opts.filter(o=>o[0]!==v.px||o[1]!==v.py);const L=fw.length?fw:opts;return L[Math.floor(Math.random()*L.length)];}
+function visitTile(v){const shopMul=hasRes('shop')?1.25:1;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[0,0]]){const x=v.tx+dx,y=v.ty+dy;if(x<0||y<0||x>=GW||y>=GH)continue;const id=cell[y*GW+x];if(!id)continue;const b=bById(id);if(!b)continue;
+  if(b.k==='enc'&&!v.seen.has(b.id)){v.seen.add(b.id);for(const a of b.an)v.hap+=spOf(a.s).app*(.2+a.h/100*.5);}
+  if(b.k==='deco'&&!v.seen.has(b.id)){v.seen.add(b.id);v.hap+=DECO[b.type].a;}
+  if(b.k==='shop'&&b.ok){const S=SHOP[b.type];if(b.type==='wc'){v.wc=true;}else if(S.s&&v.money>=S.s&&Math.random()<.35){const p=Math.round(S.s*shopMul);v.money-=S.s;Z.money+=p;Z.today.inc+=p;Z.today.shop+=p;v.ate=true;v.hap+=3;fxs.push({x:(b.x+.5)*TS,y:b.y*TS,t:'+'+p+' €',l:1});}}
+  if(b.k==='attr'&&b.ok&&!b.broken&&!v.rode.has(b.id)){v.rode.add(b.id);const A=ATTR[b.type];v.hap+=A.a*.8;if(A.s&&v.money>=A.s){v.money-=A.s;Z.money+=A.s;Z.today.inc+=A.s;fxs.push({x:(b.x+1)*TS,y:b.y*TS,t:'+'+A.s+' €',l:1});}}}}
+function leave(v){let h=Math.min(100,v.hap);if(!Z.b.some(b=>b.type==='wc'&&b.ok))h-=15;h-=Math.min(25,Z.trash/6);const fair=fairPrice();if(Z.price>fair)h-=(Z.price-fair)*2;if(v.ate)h+=5;h=Math.max(0,Math.min(100,h));Z.rating=Z.rating*.96+h*.04;}
+function simulate(dt){
+  Z.t+=dt;if(Z.t>=DAY){Z.t-=DAY;endDay();}
+  const A=appealSum();const fair=fairPrice();const demand=Math.max(.08,Math.min(1.6,1.5-Z.price/Math.max(1,fair)*.7))*(.5+Z.rating/100)*(hasRes('ad')?1.3:1);
+  const rate=(0.4+A/12)*demand;spawnT-=dt*rate;const night=Z.t>DAY*.85;if(spawnT<=0&&!night&&vis.length<150){spawnT=1+Math.random();spawnVis();}
+  for(const v of vis){v.life-=dt;const dx=v.tx-v.x,dy=v.ty-v.y,d=Math.hypot(dx,dy),sp=1.6*dt;if(d<=sp){v.x=v.tx;v.y=v.ty;visitTile(v);const n=nextTile(v);v.px=v.tx;v.py=v.ty;v.tx=n[0];v.ty=n[1];}else{v.x+=dx/d*sp;v.y+=dy/d*sp;}
+    if(Math.random()<dt*.02)Z.trash+=1;}
+  vis=vis.filter(v=>{if(v.life<=0||!conn.has(Math.round(v.ty)*GW+Math.round(v.tx))&&!(v.tx===Z.gate.x&&v.ty===Z.gate.y)){leave(v);return false;}return true;});
+  // Personal läuft herum
+  const want=Math.min(20,Z.staff.keeper+Z.staff.clean+Z.staff.vet+Z.staff.mech);const keys=[];for(const k in STAFF)for(let i=0;i<Z.staff[k];i++)keys.push(STAFF[k].e);
+  while(staffW.length>want)staffW.pop();while(staffW.length<want&&conn.size){const c=[...conn][Math.floor(Math.random()*conn.size)];staffW.push({x:c%GW,y:(c/GW)|0,tx:c%GW,ty:(c/GW)|0,px:-1,py:-1});}
+  staffW.forEach((s,i)=>{s.e=keys[i];const dx=s.tx-s.x,dy=s.ty-s.y,d=Math.hypot(dx,dy),sp=1.2*dt;if(d<=sp){s.x=s.tx;s.y=s.ty;const n=nextTile(s);s.px=s.tx;s.py=s.ty;s.tx=n[0];s.ty=n[1];}else{s.x+=dx/d*sp;s.y+=dy/d*sp;}});
+  for(const f of fxs)f.l-=dt*.8;fxs=fxs.filter(f=>f.l>0);
+}
+function endDay(){
+  const encs=Z.b.filter(b=>b.k==='enc'&&b.an.length);let exp=0;
+  // Futter automatisch
+  const need=foodNeed();if(Z.autoFood)for(const k in FOOD){if(Z.food[k]<need[k]*2){const buy=need[k]*3-Z.food[k];const c=buy*FOOD[k].p;Z.money-=c;exp+=c;Z.food[k]+=buy;}}
+  encs.forEach((b,idx)=>{const covered=idx<Z.staff.keeper*3;let deco=0;for(const d of Z.b)if(d.k==='deco'&&d.x>=b.x-2&&d.x<=b.x+b.w+1&&d.y>=b.y-2&&d.y<=b.y+b.h+1)deco+=DECO[d.type].a;
+    for(const a of b.an){const s=spOf(a.s);let fed=false;if(covered&&Z.food[s.food]>=2){Z.food[s.food]-=2;fed=true;}const same=b.an.filter(q=>q.s===a.s).length;
+      let tgt=50+(fed?20:-35)+Math.min(15,deco*1.5)+(same>=2?10:-5)+(covered?5:-10)-(a.sick?30:0);tgt=Math.max(0,Math.min(100,tgt));a.h+= (tgt-a.h)*.5;
+      if(!a.sick&&Math.random()<(a.h<40?.12:.02)*(hasRes('med')?.5:1))a.sick=true;}});
+  let heal=Z.staff.vet*2;for(const a of allAnimals())if(a.sick&&heal>0){a.sick=false;heal--;}
+  let fix=Z.staff.mech*2;for(const b of Z.b)if(b.k==='attr'){if(b.broken&&fix>0){b.broken=false;fix--;}else if(!b.broken&&Math.random()<.06)b.broken=true;}
+  const bins=Z.b.filter(b=>b.type==='muell').length;Z.trash=Math.max(0,Z.trash-Z.staff.clean*25-bins*3);
+  const wages=staffWages();const upkeep=Z.b.reduce((s,b)=>s+(b.k==='enc'?20:b.k==='shop'?SHOP[b.type].u:b.k==='attr'?ATTR[b.type].u:0),0);
+  Z.money-=wages+upkeep;exp+=wages+upkeep;
+  Z.res.rp+=1+Z.b.filter(b=>b.type==='labor'&&b.ok).length*3;
+  const st={d:Z.day,inc:Z.today.inc,exp,vis:Z.today.vis};Z.stats.push(st);if(Z.stats.length>30)Z.stats.shift();
+  if(Z.today.vis>Z.bestDay){Z.bestDay=Z.today.vis;}KIT.hs(Z.today.vis,{unit:'Besucher'});
+  toast(`🌙 Tag ${Z.day} vorbei: ${Z.today.vis} Besucher · +${eur(Z.today.inc)} / -${eur(exp)}`);
+  Z.today={vis:0,inc:0,shop:0};Z.day++;
+  if(Z.money<0)toast('⚠️ Dein Zoo hat Schulden! Senke Kosten oder verkaufe etwas.');
+  checkMiss();save();}
+function checkMiss(){while(Z.miss<MISS.length&&MISS[Z.miss][1]()){const m=MISS[Z.miss];Z.money+=m[2];Z.miss++;sWin();confetti();toast(`🎯 Aufgabe geschafft: ${m[0]} → +${eur(m[2])}`);}hud();}
+/* ======================= ZEICHNEN ======================= */
+function hud(){if(!running)return;$('#pMoney').textContent='💶 '+eur(Z.money);$('#pMoney').style.color=Z.money<0?'#ff6a5a':'';$('#pVis').textContent='👥 '+vis.length;$('#pHap').textContent=(Z.rating>70?'😊 ':Z.rating>45?'😐 ':'😠 ')+Math.round(Z.rating)+'%';$('#pDay').textContent=`📅 ${Z.day} ${Z.t>DAY*.85?'🌙':'☀️'}`;$('#tNum').textContent=`${Z.miss}/${MISS.length}`;}
+function render(){const tm=performance.now()/1000;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#1d3a16';ctx.fillRect(0,0,VW,VH);
+  ctx.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(VW/2-cam.x*cam.z),DPR*(VH/2-cam.y*cam.z));
+  const tl=s2w(0,0),br=s2w(VW,VH);const x0=Math.max(0,Math.floor(tl.x/TS)),y0=Math.max(0,Math.floor(tl.y/TS)),x1=Math.min(GW-1,Math.floor(br.x/TS)),y1=Math.min(GH-1,Math.floor(br.y/TS));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=y*GW+x,own=owned(x,y);ctx.fillStyle=own?((x+y)%2?'#5aa83c':'#62b043'):((x+y)%2?'#2f4a26':'#334f29');ctx.fillRect(x*TS,y*TS,TS+.5,TS+.5);
+    if(pathSet.has(i)){ctx.fillStyle=conn.has(i)?'#c9b28a':'#a08f72';ctx.fillRect(x*TS+2,y*TS+2,TS-4,TS-4);ctx.fillStyle='#b39c74';const n=(a,b)=>pathSet.has((y+b)*GW+x+a);if(n(1,0))ctx.fillRect(x*TS+TS-2,y*TS+2,4,TS-4);if(n(0,1))ctx.fillRect(x*TS+2,y*TS+TS-2,TS-4,4);ctx.fillStyle=conn.has(i)?'#c9b28a':'#a08f72';if(n(1,0))ctx.fillRect(x*TS+TS-3,y*TS+2,6,TS-4);if(n(0,1))ctx.fillRect(x*TS+2,y*TS+TS-3,TS-4,6);}
+    if(!own&&(x+y)%5===0)drawE('🔒',x*TS+TS/2,y*TS+TS/2,12);}
+  // Tor
+  drawE('🎪',Z.gate.x*TS+TS/2,Z.gate.y*TS+TS/2-2,34);
+  for(const b of Z.b){const X=b.x*TS,Y=b.y*TS,W=b.w*TS,H=b.h*TS;if(X>br.x||Y>br.y||X+W<tl.x||Y+H<tl.y)continue;
+    if(b.k==='enc'){const Hb=HAB[b.type];ctx.fillStyle=Hb.c;ctx.fillRect(X+3,Y+3,W-6,H-6);ctx.strokeStyle='#6b4a2a';ctx.lineWidth=3;ctx.setLineDash([6,3]);ctx.strokeRect(X+3,Y+3,W-6,H-6);ctx.setLineDash([]);
+      if(b.type==='wasser'||b.type==='eis'){ctx.fillStyle=b.type==='wasser'?'#5fb5ea':'#ffffff';ctx.globalAlpha=.5;ctx.beginPath();ctx.ellipse(X+W/2,Y+H*.6,W*.3,H*.2,0,0,6.28);ctx.fill();ctx.globalAlpha=1;}
+      drawE(Hb.e,X+12,Y+12,14);b.an.forEach((a,i)=>{const s=spOf(a.s);const ax=X+W*(.3+.4*((i%2)))+Math.sin(tm*.7+i*2+b.id)*W*.15,ay=Y+H*(.35+.35*Math.floor(i/2))+Math.cos(tm*.5+i*3)*H*.08;drawE(s.e,ax,ay,s.app>14?32:26,Math.sin(tm*.7+i*2+b.id+1.57)>0);if(a.sick)drawE('🤒',ax+12,ay-12,12);});
+      if(b.an.length&&animalHappy(b)<40)drawE('😢',X+W-12,Y+12,14);}
+    else if(b.k==='deco'){drawE(DECO[b.type].e,X+TS/2,Y+TS/2,30);}
+    else{const D=b.k==='shop'?SHOP[b.type]:ATTR[b.type];ctx.fillStyle='#f3ead8';ctx.fillRect(X+3,Y+3,W-6,H-6);ctx.fillStyle=b.k==='attr'?'#e0453a':'#3ea0ff';ctx.fillRect(X+3,Y+3,W-6,6);const big=b.w>1;drawE(D.e,X+W/2,Y+H/2+3,big?(b.type==='riesenrad'?66:56):28);if(b.broken)drawE('🔧',X+W-10,Y+12,14);}
+    if(!b.ok&&b.k!=='deco')drawE('⚠️',X+W-10,Y+H-10,14);}
+  for(const s of staffW){if(s.e)drawE(s.e,s.x*TS+TS/2+8,s.y*TS+TS/2-4,18);}
+  for(const v of vis)drawE(v.e,v.x*TS+TS/2-6,v.y*TS+TS/2-2+Math.sin(tm*8+v.life)*1.5,17);
+  ctx.font='900 13px Nunito,sans-serif';ctx.textAlign='center';for(const f of fxs){ctx.globalAlpha=f.l;ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.strokeText(f.t,f.x,f.y-(1-f.l)*24);ctx.fillStyle='#ffd34a';ctx.fillText(f.t,f.x,f.y-(1-f.l)*24);}ctx.globalAlpha=1;
+  // Nacht
+  ctx.setTransform(DPR,0,0,DPR,0,0);if(Z.t>DAY*.85){ctx.fillStyle=`rgba(10,20,60,${Math.min(.35,(Z.t-DAY*.85)/(DAY*.15)*.35)})`;ctx.fillRect(0,0,VW,VH);}}
+let hudT=0;
+function loop(now){if(!running)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(speed)simulate(dt*speed);render();hudT-=dt;if(hudT<=0){hudT=.3;hud();}requestAnimationFrame(loop);}
+/* ======================= MENÜ ======================= */
+function drawMenu(){$('#zName').textContent=Z.name;$('#zInfo').textContent=`Tag ${Z.day} · ${animalCount()} Tiere · ${speciesCount()} Arten · ${eur(Z.money)}`;}
+function startGame(){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');running=true;rebuild();resize();drawTools();drawPal();hud();last=performance.now();requestAnimationFrame(loop);if(!Z.b.length)toast('👋 Willkommen! Baue zuerst ein Gehege 🏞️ direkt an den Weg.');}
+$('#mGo').onclick=startGame;
+$('#mNew').onclick=async()=>{if(Z.b.length&&!await confirmBox('Neuen Zoo beginnen? Dein jetziger Zoo wird gelöscht.','Ja, neu'))return;Z=NEWZOO();for(let x=0;x<6;x++)Z.paths.push(6*GW+x);pathSet=new Set(Z.paths);vis=[];save();drawMenu();};
+$('#mName').onclick=()=>modal(`<h2>✏️ Name deines Zoos</h2><input id="zn" maxlength="24" value="${esc(Z.name)}" style="width:100%;font:inherit;font-size:18px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)"><div class="row"><button class="primary" data-v="1">Speichern</button></div>`,box=>{const i=box.querySelector('#zn');i.oninput=()=>{Z.name=i.value.trim()||'Mein Zoo';};}).then(()=>{save();drawMenu();});
+setInterval(()=>{if(running)save();},15000);
+rebuild();drawMenu();
+
+initHelp('zoo-manager');
+</script>
+</body>
+</html>

@@ -24,6 +24,9 @@ Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`
 ## Spiele (Auswahl der neuesten)
 Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten). Sternen-Abwehr (Weltraum-Schießspiel wie früher, Idee von Tekin).
 Spielhallen-Klassiker (Idee von Tekin, alle mit `_baukasten/arcade.js`): Ping-Pong-Duell, Mauerbrecher, Asteroiden-Sturm, Raketen-Schild, Fass-Kletterer, Frosch-Hüpfer, Raupen-Jagd, Buddel-Held, Block-Regen.
+Dino-Überleben (`src/dino.html`, Idee Isajah: 8 Dinos, 7 Gebiete, Hunger/Energie, Upgrades, Fähigkeiten, seltene Tiere, Geheimhöhlen, Aufgaben).
+Zoo-Manager (`src/zoo.html`, Idee Isajah: Gitter-Aufbau, 30 Tierarten, 7 Gehegearten, Besucher, Personal, Futter, Forschung, Land, 20 Aufgaben).
+Turm-Kampf (`src/turmkampf.html`, Idee Isajah: 4 Farben, 9 Turmarten, Modi 1v1/2v2/Alle gegen alle/Training/Turnier/Endlos, 6 Karten, Ränge, Medaillen; nur gegen Bots – online fehlt noch).
 Auto-Fußball (Idee Isajah: Autos spielen Fußball, Garage, 4 Arenen, Turniere, Rangliste, online bis 6).
 U-Bahn-Manager (Idee Isajah, Mega Edition: München U1–U8 mit echten Stationen + 10 Städte, Zug-Shop, Strom, Personal, Leitstelle, Tickets, Wetter, Ereignisse, 3 Speicherplätze; nur Solo).
 Bahnhof-Manager (Idee Isajah, Aufbau wie Bayazit-Stadt: Gleise, Bahnhöfe, 9 Züge, Strom/Wasser).
