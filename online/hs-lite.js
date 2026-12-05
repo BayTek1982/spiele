@@ -13,4 +13,6 @@ function addBtn(){const h=document.querySelector('header');if(!h||document.getEl
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();
 const hook=()=>{const O=window.ONLINE;if(!O||!O.on||O._hslHook)return;O._hslHook=1;let last=null;const f=()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;sync();}};O.on('change',f);if(O.ready)O.ready.then(f);};addEventListener('load',hook);
 window.HSL={win,sync};
+try{const id=gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
+try{const id=gid();const P=JSON.parse(localStorage.getItem('bs-played'))||{};P[id]=(P[id]||0)+1;localStorage.setItem('bs-played',JSON.stringify(P));const d=new Date(),ds=d.toISOString().slice(0,10);const D=JSON.parse(localStorage.getItem('bs-days'))||[];if(!D.includes(ds)){D.push(ds);localStorage.setItem('bs-days',JSON.stringify(D.slice(-60)));}const h=d.getHours();if(h>=21)localStorage.setItem('bs-night','1');if(h<8&&h>=4)localStorage.setItem('bs-early','1');}catch(e){}
 })();
