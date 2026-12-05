@@ -96,7 +96,7 @@ function step(dt){G.t+=dt;
   for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt;}G.parts=G.parts.filter(q=>q.life>0);
   const alive=G.pl.filter(p=>p.alive);if(G.state==='run'&&(alive.length<=1||(!BON&&cfg.mode===1&&!G.pl[0].alive)||(cfg.mode===2&&!G.pl[0].alive&&!G.pl[1].alive))){G.state='end';setTimeout(roundEnd,1200);}}
 function roundEnd(){if(BON){bEnd();return;}const alive=G.pl.filter(p=>p.alive);let w=alive.length===1?alive[0]:null;if(!w&&alive.length>1)w=null;
-  if(w)wins[w.i]++;bar();const champ=wins.findIndex(x=>x>=cfg.win);const humanWon=w&&w.human;if(humanWon){sWin();confetti();}else sLose();
+  if(w)wins[w.i]++;bar();const champ=wins.findIndex(x=>x>=cfg.win);const humanWon=w&&w.human;if(humanWon){KIT.win();sWin();confetti();}else sLose();
   const txt=w?`${w.e} ${w.n} gewinnt die Runde!`:alive.length?'Die Computer kämpfen weiter – du bist raus!':'Unentschieden – alle erwischt! 💥';
   if(champ>=0){modal(`<div class="big">🏆</div><h2 style="text-align:center">${G.pl[champ].n} ist Arena-Champion!</h2><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Neues Turnier</button></div>`,null,false).then(v=>v==='a'?newMatch():menu());}
   else modal(`<div class="big">${humanWon?'🎉':'💥'}</div><h2 style="text-align:center">${txt}</h2><p style="text-align:center">${G.pl.map((p,i)=>`${p.e} ${wins[i]}`).join(' · ')}</p><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Nächste Runde</button></div>`,null,false).then(v=>v==='a'?round():menu());}
@@ -135,7 +135,7 @@ function bDo(ev){if(!G)return;if(ev.t==='round'){if(bClose)bClose();round();retu
   if(ev.t==='b'){if(!G.bombs.some(b=>b.x===ev.x&&b.y===ev.y))G.bombs.push({x:ev.x,y:ev.y,o:ev.o,t:2.2,r:ev.r});tone(300,.06,0,'square',.06);}
   else if(ev.t==='it'){delete G.items[ev.k];}
   else if(ev.t==='die'){const p=G.pl[ev.s];if(p&&p.alive){p.alive=false;tone(400,.1);tone(200,.3,.1,'sine',.15);for(let k=0;k<16;k++)G.parts.push({x:p.x*T+T/2,y:p.y*T+T/2,vx:(Math.random()-.5)*260,vy:(Math.random()-.5)*260,life:.8,c:p.c});bar();}}}
-function bEnd(){const alive=G.pl.filter(p=>p.alive);const w=alive.length===1?alive[0]:null;if(w)wins[w.i]++;bar();const me=w&&w.i===bSeat;if(me){sWin();confetti();}else sLose();
+function bEnd(){const alive=G.pl.filter(p=>p.alive);const w=alive.length===1?alive[0]:null;if(w)wins[w.i]++;bar();const me=w&&w.i===bSeat;if(me){KIT.win();sWin();confetti();}else sLose();
   const champ=wins.findIndex(x=>x>=3);
   modal(`<div class="big">${champ>=0?'🏆':me?'🎉':'💥'}</div><h2 style="text-align:center">${champ>=0?esc(G.pl[champ].n)+' ist Arena-Champion!':w?esc(w.n)+' gewinnt die Runde!':'Unentschieden – alle erwischt! 💥'}</h2><p style="text-align:center">${G.pl.map((p,i)=>`${p.e} ${esc(p.n)}: ${'🏆'.repeat(wins[i])||'0'}`).join(' · ')}<br><span class="note">Wer zuerst 3 Runden gewinnt, ist Champion.</span></p><div class="row">${NET.isHost()?`<button class="primary" data-v="a">${champ>=0?'🔄 Neues Turnier':'Nächste Runde ➜'}</button>`:'<span class="note">Der Gastgeber startet die nächste Runde.</span>'}<button data-v="l">Verlassen</button></div>`,(b,close)=>{bClose=()=>{bClose=null;close();};},false).then(v=>{bClose=null;if(v==='a'){if(champ>=0)wins=[0,0,0,0];NET.emit({t:'round',w:champ>=0?1:0});round();}else if(v==='l'){NET.leave();BON=false;menu();}});}
 if(window.NET&&NET.supported()){NET.coop({title:'Bomben-Arena',label:'Online gegeneinander',note:'Alle in einer Arena – legt Bomben, sammelt Items und seid der Letzte, der übrig bleibt!',min:2,max:4,

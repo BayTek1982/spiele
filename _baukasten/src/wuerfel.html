@@ -142,7 +142,7 @@ function hud(){const pct=Math.min(100,Math.floor(P.x/(L.len-2)*100));$('#hBar').
 function die(){const pct=Math.min(99,Math.floor(P.x/(L.len-2)*100));if(!save.practice&&pct>save.best[LI]){save.best[LI]=pct;KIT.set('wr-save',save);}
   deadT=.7;tone(140,.2,0,'sawtooth',.14);tone(90,.25,.05,'square',.1);
   for(let k=0;k<22;k++){const a=Math.random()*6.28,s=3+Math.random()*7;parts.push({x:P.x+.5,y:P.y+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s+3,t:.7});}}
-function win(){run=false;music.stop();if(!save.practice){save.best[LI]=100;save.done[LI]=1;}KIT.set('wr-save',save);confetti();sWin();
+function win(){run=false;music.stop();if(!save.practice){save.best[LI]=100;save.done[LI]=1;}KIT.set('wr-save',save);KIT.hs(Object.keys(save.done||{}).length,{unit:'Level'});confetti();sWin();
   $('#over').innerHTML=`<h2>⭐ Level geschafft!</h2><p>${save.practice?'Im Übungsmodus – jetzt noch ohne Speicherpunkte schaffen!':`Nach ${tries} ${tries===1?'Versuch':'Versuchen'}!`}</p><div class="row" style="justify-content:center">${LI<LEVELS.length-1?'<button class="primary" id="oNext">Nächstes Level ›</button>':''}<button id="oAgain">Nochmal</button><button id="oMenu">Level</button></div>`;
   $('#over').classList.remove('hidden');const n=$('#oNext');if(n)n.onclick=e=>{e.stopPropagation();start(LI+1);};$('#oAgain').onclick=e=>{e.stopPropagation();cp=null;start(LI);};$('#oMenu').onclick=e=>{e.stopPropagation();toMenu();};}
 function toMenu(){run=false;music.stop();$('#play').classList.add('hidden');$('#menu').classList.remove('hidden');renderMenu();}

@@ -87,7 +87,7 @@ function guess(ch,remote){if(!G||G.over||G.g.has(ch))return;if(SON&&!remote){if(
   if(G.w.includes(ch)){btn.classList.add('ok');tone(660,.08);tone(880,.1,.08);}else{btn.classList.add('no');G.f++;tone(200,.2,0,'sine');}
   btn.disabled=true;if(SON&&!G.w.includes(ch)){sNextGuesser();}const done=[...G.w].every(c=>c===' '||G.g.has(c));
   if(done&&SON){G.over=true;render();sRoundEnd(true);return;}if(G.f>=MAXF&&SON){G.over=true;render();sRoundEnd(false);return;}
-  if(done){G.over=true;render();st.w++;KIT.set('sm-st',st);sWin();confetti();setTimeout(()=>end(true),900);return;}
+  if(done){G.over=true;render();st.w++;KIT.set('sm-st',st);KIT.hs(st.w,{unit:'Siege'});sWin();confetti();setTimeout(()=>end(true),900);return;}
   if(G.f>=MAXF){G.over=true;render();st.l++;KIT.set('sm-st',st);sLose();setTimeout(()=>end(false),1100);return;}render();}
 function end(win){modal(`<div class="big">${win?'⛄🎉':'💧'}</div><h2 style="text-align:center">${win?'Schneemann gerettet!':'Geschmolzen!'}</h2><p style="text-align:center">Das Wort war: <b>${G.w}</b></p><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Nochmal</button></div>`,null,false).then(v=>{if(v==='a'){if(cfg.mode==='2p')$('#btnMenu').onclick();else start();}else $('#btnMenu').onclick();showStat();});}
 $('#keys').onclick=e=>{const b=e.target.closest('button');if(b){guess(b.dataset.k);if(SON&&G&&!G.over)sTurnText();}};

@@ -60,7 +60,7 @@ function play(c){const r=rowFor(G.b,c);if(r<0){busy=false;return;}G.b[r][c]=G.p;
   const el=$$('#board .cell')[r*C+c].firstChild;el.className='p'+G.p+' drop';el.style.setProperty('--dy',`-${(r+1)*112}%`);el.style.setProperty('--dt',(.18+r*.05)+'s');
   setTimeout(()=>tone(220+r*30,.08,0,'sine',.2),(.15+r*.05)*1000);
   const w=winLine(G.b,r,c);if(w){G.over=true;busy=false;setTimeout(()=>{w.forEach(([y,x])=>$$('#board .cell')[y*C+x].firstChild.classList.add('win'));sc[G.p]++;draw();
-      const youWin=cfg.mode==='online'?G.p===mySeat+1:cfg.mode!=='cpu'||G.p===1;if(youWin){sWin();confetti();}else sLose();
+      const youWin=cfg.mode==='online'?G.p===mySeat+1:cfg.mode!=='cpu'||G.p===1;if(youWin){if(cfg.mode==='cpu'||cfg.mode==='online')KIT.win();sWin();confetti();}else sLose();
       $('#turn').innerHTML=cfg.mode==='online'?(G.p===mySeat+1?'🎉 Du hast gewonnen!':'😕 '+esc((NET.players().find(x=>x.seat===G.p-1)||{}).name||'?')+' gewinnt!'):cfg.mode==='cpu'?(G.p===1?'🎉 Du hast gewonnen!':'🤖 Der Computer gewinnt!'):`🎉 ${G.p===1?'Rot':'Gelb'} gewinnt!`;KIT.set('vk-sc',sc);},400);return;}
   if(G.b[0].every(v=>v)){G.over=true;busy=false;$('#turn').textContent='🤝 Unentschieden!';return;}
   G.p=3-G.p;busy=false;setTimeout(turn,cfg.mode==='cpu'&&G.p===2?300:0);}

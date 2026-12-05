@@ -37,7 +37,8 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 ## Startseite & Bestenliste
 - Startseite: ⭐ Favoriten (Stern auf jeder Kachel, `bs-fav`), 🕘 Zuletzt gespielt (`bs-recent`), 🏆 Rekord-Anzeige je Kachel (`bs-hs`).
 - `KIT.hs(punkte,{low,unit})` speichert Rekorde; `KIT.set` meldet Schlüssel mit `rec`/`best`/`hi` automatisch. Angemeldet → Upload nach Firebase `scores/<spiel>/<uid>`.
-- `/bestenliste/` zeigt eigene Rekorde und die Online-Bestenliste. Firebase-Regeln dafür stehen in `online/firebase-regeln.json` (Abschnitt `scores`).
+- Jedes Spiel hat oben einen 🏆-Knopf (`KIT.board()`), Rekorde gehen automatisch online (`KIT.hs`, Brett-/Knobelspiele zählen Siege mit `KIT.win(n,einheit)`). Nicht angemeldet → Hinweis „Anmelden“ (`KIT.nudge`), nach dem Anmelden lädt `KIT.sync()` alle Rekorde hoch. Zeit-/Zug-Rekorde (Sudoku, Paare, Wortsuche) nutzen `KIT.noAuto=true`. Schach, Ärgere dich nicht, Tic-Tac-Toe: `online/hs-lite.js` (`HSL.win()`).
+- `/bestenliste/` zeigt alle Spiele mit Top 3 (aufklappbar bis 50), Suche, Filter, `?spiel=<ordner>` öffnet ein Spiel. Firebase-Regeln dafür stehen in `online/firebase-regeln.json` (Abschnitt `scores`).
 
 ## Offene Punkte
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.

@@ -115,7 +115,7 @@ button.primary{background:var(--acc);color:#1d1606;border-color:var(--acc)}
   </div>
 </div>
 
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script><script src="/online/hs-lite.js?v=1"></script>
 <script>
 const $=q=>document.querySelector(q);
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -215,8 +215,8 @@ function play(i,byHuman){
     if(w.p==='d'){sc.d++;setStatus('Unentschieden! 🤝');sDraw();}
     else{
       sc[w.p]++;w.l.forEach(k=>cells[k].classList.add('win'));cells.forEach((c,k)=>{if(!w.l.includes(k))c.classList.add('fade');});drawLine(w.l);
-      if(st.mode==='online'){if(w.p===mySym){setStatus('Du hast gewonnen! 🎉');sWin();confetti();}else{setStatus(names()[w.p]+' gewinnt');sLose();}}
-      else if(st.mode==='cpu'){if(w.p==='x'){setStatus('Du hast gewonnen! 🎉');sWin();confetti();}else{setStatus('Der Computer gewinnt 🤖');sLose();}}
+      if(st.mode==='online'){if(w.p===mySym){setStatus('Du hast gewonnen! 🎉');sWin();confetti();window.HSL&&HSL.win();}else{setStatus(names()[w.p]+' gewinnt');sLose();}}
+      else if(st.mode==='cpu'){if(w.p==='x'){setStatus('Du hast gewonnen! 🎉');sWin();confetti();window.HSL&&HSL.win();}else{setStatus('Der Computer gewinnt 🤖');sLose();}}
       else{setStatus(`<span style="color:var(--${w.p})">${names()[w.p]}</span> gewinnt! 🎉`);sWin();confetti();}
     }
     save();renderTop();return;

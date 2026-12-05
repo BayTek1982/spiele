@@ -248,7 +248,7 @@ async function play(tk,S,dive,keeperIsHuman){
 function finish(){
   const g=i=>G.res[i].filter(Boolean).length,a=g(0),b=g(1);board();sWhistle();
   $('#zones').classList.add('hidden');$('#aim').classList.add('hidden');$('#meterBox').classList.add('hidden');
-  let h;if(cfg.mode==='cpu'){if(a>b){h=`<div class="big">🏆</div><h2>Du gewinnst ${a}:${b}!</h2>`;confetti();sWin();}else{h=`<div class="big">😕</div><h2>Der Computer gewinnt ${b}:${a}</h2>`;sLose();}}
+  let h;if(cfg.mode==='cpu'){if(a>b){h=`<div class="big">🏆</div><h2>Du gewinnst ${a}:${b}!</h2>`;confetti();sWin();KIT.win();}else{h=`<div class="big">😕</div><h2>Der Computer gewinnt ${b}:${a}</h2>`;sLose();}}
   else{const w=a>b?0:1;h=`<div class="big">🏆</div><h2>${G.T[w].f} ${G.names[w]} gewinnt ${Math.max(a,b)}:${Math.min(a,b)}!</h2>`;confetti();sWin();}
   $('#msg').textContent='Abpfiff!';
   const c=$('#cover');c.innerHTML=h+'<div class="row" style="justify-content:center"><button class="primary" id="cAgain">Nochmal</button><button id="cMenu">Menü</button></div>';c.classList.remove('hidden');

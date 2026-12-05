@@ -115,7 +115,7 @@ function endRound(w){if(w)wins[w.i]++;hud();
   const best=Math.max(...wins),champ=wins.indexOf(best),need=Math.ceil(cfg.rounds/2);
   const over=best>=need||round>=cfg.rounds;
   const wn=w?w.name:'Niemand';const humanWon=w&&w.human;
-  if(over){const ch=P[champ];const hw=ch.human;if(hw){confetti();sWin();}else sLose();
+  if(over){const ch=P[champ];const hw=ch.human;if(hw){confetti();sWin();KIT.win();}else sLose();
     showOver(`<div class="big">${hw?'🏆':'🐧'}</div><h2>${esc(ch.name)} gewinnt das Spiel!</h2><p>${'⭐'.repeat(best)}</p><div class="row" style="justify-content:center"><button class="primary" id="aBtn">Nochmal</button><button id="mBtn">Menü</button></div>`);
     $('#aBtn').onclick=e=>{e.stopPropagation();startMatch();};$('#mBtn').onclick=e=>{e.stopPropagation();if(EON){NET.leave();EON=false;}toMenu();};}
   else{if(humanWon){sWin();}else tone(330,.2);

@@ -114,7 +114,7 @@ async function afterMove2(){const g=G;hud();if(G.online){NET.live({s:G.score,m:G
   if(!findMove()){big('🔀 Neu mischen');await nap(600,g);shuffle();}}
 function shuffle(){const all=G.g.flat();do{for(let i=all.length-1;i>0;i--){const j=Math.floor(G.rnd()*(i+1));[all[i],all[j]]=[all[j],all[i]];}for(let r=0;r<N;r++)for(let c=0;c<N;c++){G.g[r][c]=all[r*N+c];G.g[r][c].oy=-1;}}while(findRuns().length||!findMove());}
 function stars(){const s=G.cfg.stars,v=G.goalScore??G.score;return v>=s[2]?3:v>=s[1]?2:1;}
-function win(){const st=stars();const n=G.cfg.n;PROG[n]=Math.max(PROG[n]||0,st);KIT.set('fliesen-prog',PROG);sWin();confetti();
+function win(){const st=stars();const n=G.cfg.n;PROG[n]=Math.max(PROG[n]||0,st);KIT.set('fliesen-prog',PROG);KIT.hs(Object.values(PROG).reduce((a,b)=>a+(+b||0),0),{unit:'Sterne'});sWin();confetti();
   setTimeout(()=>modal(`<div class="big">🏆</div><h2 style="text-align:center">Level ${n} geschafft!</h2><p style="text-align:center;font-size:30px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</p><p style="text-align:center">${G.score} Punkte</p><div class="row"><button data-v="menu">Levels</button>${n<NLV?'<button class="primary" data-v="next">Weiter ▶</button>':''}</div>`,null,false).then(v=>{if(v==='next')start(levelCfg(n+1));else showMenu();}),600);}
 function lose(){sLose();setTimeout(()=>modal(`<div class="big">😕</div><h2 style="text-align:center">Keine Züge mehr!</h2><p style="text-align:center">${goalText(G.cfg)} – das hat leider nicht gereicht.</p><div class="row"><button data-v="menu">Levels</button><button class="primary" data-v="again">🔄 Nochmal</button></div>`,null,false).then(v=>{if(v==='again')start(levelCfg(G.cfg.n));else showMenu();}),500);}
 /* ---------- Online-Duell ---------- */

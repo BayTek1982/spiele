@@ -84,7 +84,7 @@ function doAct(id,act,fromHost){const a=S.animals.find(x=>x.id===id);if(!a)retur
     case 'arzt':if(!use('medizin'))return 'Keine Medizin mehr!';a.n.g+=60;break;}
   for(const k in a.n)a.n[k]=Math.max(0,Math.min(100,a.n[k]));return true;}
 function adopt(fid,aid){const f=S.fams.find(x=>x.id===fid),a=S.animals.find(x=>x.id===aid);if(!f||!a)return false;if(a.k!==f.k||happy(a)<70)return false;const h=happy(a);const money=Math.round(AT[a.k].price*(.6+h/100)+(f.trait&&f.trait===a.trait?60:0));const st=(h>=90?3:h>=80?2:1)+(f.trait===a.trait?1:0);
-  S.money+=money;S.stars+=st;S.adopted++;S.animals=S.animals.filter(x=>x!==a);S.fams=S.fams.filter(x=>x!==f);S.newT=Math.min(S.newT,15);return {money,st,a,f};}
+  S.money+=money;S.stars+=st;S.adopted++;if(!online)KIT.hs(S.adopted,{unit:'Tiere vermittelt'});S.animals=S.animals.filter(x=>x!==a);S.fams=S.fams.filter(x=>x!==f);S.newT=Math.min(S.newT,15);return {money,st,a,f};}
 function buy(k){const it=SHOP.find(s=>s[0]===k);if(!it||S.money<it[2])return false;S.money-=it[2];const key=k==='futter'?'futter':k;S.inv[key]=(S.inv[key]||0)+it[1];return true;}
 function upgrade(k){const u=UPG.find(x=>x.k===k);if(!u)return false;const c=u.cost(S);if(S.money<c)return false;if(!u.rep&&S.up[k])return false;if(u.max&&(k==='gehege'?S.kennels>=u.max:(S.up[k]||0)>=u.max))return false;S.money-=c;if(k==='gehege')S.kennels++;else S.up[k]=(S.up[k]||0)+1;return true;}
 function rename(id,nm){const a=S.animals.find(x=>x.id===id);if(a&&nm)a.name=nm.slice(0,16);}

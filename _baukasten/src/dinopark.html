@@ -49,7 +49,7 @@ const TITLES=[[0,'Kleiner Dino-Garten'],[10,'Dino-Zoo'],[30,'Dino-Park'],[60,'Gr
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function fresh(m){return {v:1,money:m||400,cap:4,slots:1,up:{},food:{pflanzen:15,fleisch:10},dinos:[],eggs:[],nid:1,rep:0,hatched:0,t:Date.now(),helpT:0,earned:0};}
 let S=KIT.get('dinopark',null)||fresh();let online=false,tab='park';
-const save=()=>{if(!online){S.t=Date.now();KIT.set('dinopark',S);}};
+const save=()=>{if(!online){S.t=Date.now();KIT.set('dinopark',S);if(S.rep>0)KIT.hs(S.rep,{unit:'Ruhm'});}};
 const stage=d=>d.grow>=100?2:d.grow>=45?1:0;const STN=['Baby','Jungtier','Ausgewachsen'];
 const happy=d=>Math.round((d.n.h+d.n.f+d.n.g)/3);
 function attr(){let a=0;for(const d of S.dinos){a+=SP[d.sp].attr*[.4,.7,1][stage(d)]*(.5+happy(d)/200);}return a;}

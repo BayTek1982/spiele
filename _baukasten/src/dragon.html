@@ -239,7 +239,7 @@ async function warm(i){const g=S.eggs[i];if(!g)return;
   if(g.starter)el=g.el||['feuer','wasser','erde'][Math.floor(Math.random()*3)];else el=E.pool[Math.floor(Math.random()*E.pool.length)];
   S.eggs.splice(i,1);const used=new Set(S.dragons.map(d=>d.name));const name=NAMES.filter(n=>!used.has(n))[Math.floor(Math.random()*10)]||'Drachi';
   const d={id:Date.now(),name,el,lv:1,xp:0,hu:80,jo:90,en:90,cl:90,store:0,sleep:false,born:Date.now()};S.dragons.push(d);S.sel=S.dragons.length-1;
-  const isNew=!S.found.includes(el);if(isNew)S.found.push(el);save();confetti();[523,659,784,1046,1318].forEach((f,k)=>tone(f,.15,k*.1));
+  const isNew=!S.found.includes(el);if(isNew)S.found.push(el);KIT.hs(S.found.length,{unit:'Drachenarten'});save();confetti();[523,659,784,1046,1318].forEach((f,k)=>tone(f,.15,k*.1));
   await infoBox(`<div style="text-align:center">${dragonSVG(d,190,'happy')}</div><h2 style="text-align:center">🎉 Ein ${EL[el].n} ist geschlüpft!</h2><p style="text-align:center">${EL[el].r===3?'🌟 <b>LEGENDÄR!</b> ':EL[el].r===2?'✨ <b>Selten!</b> ':''}Er heißt <b>${esc(name)}</b>.${isNew?'<br>📖 Neu im Drachenbuch!':''}</p>`,'Hallo '+name+'!');
   setTab('dr');
 }

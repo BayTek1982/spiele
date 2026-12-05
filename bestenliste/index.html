@@ -68,29 +68,48 @@ footer{color:var(--mut);font-size:13px;text-align:center;margin-top:28px}
 select,.btn{font:inherit;font-weight:800;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt)}
 .btn{cursor:pointer;background:var(--acc);color:#14181e;border-color:var(--acc)}
 .note{color:var(--mut);font-size:14px;line-height:1.45}
-</style></head><body><main>
+html{background:#141920}body{min-height:100vh;background-color:#141920!important}.tabs .btn{background:var(--bg2);color:var(--txt);border-color:var(--line)}.tabs .btn.on{background:var(--acc);color:#14181e;outline:none}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.gc{background:var(--card2,#ffffff08);border:1px solid var(--line,#ffffff1a);border-radius:14px;padding:10px}.gc.open{grid-column:1/-1}.gh{display:flex;gap:8px;align-items:center;margin-bottom:6px}.gh b{flex:1;min-width:0}.gh .cnt{font-size:12px;opacity:.7}.gc .row{padding:4px 2px}.gc .more{width:100%;margin-top:6px}.empty{font-size:13px;opacity:.65;padding:4px 2px}.me{background:#ffd23f22;border-radius:10px}.u{font-size:11px;opacity:.7;margin-left:3px}.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#q{flex:1;min-width:160px;padding:9px 12px;border-radius:12px;border:1px solid var(--line,#ffffff22);background:transparent;color:inherit;font:inherit}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button.on{outline:2px solid #ffd23f}</style></head><body><main>
 <div class="topline"><a class="back" href="/">‹ Alle Spiele</a></div>
-<h1>🏆 Bestenliste</h1><p class="sub">Deine Rekorde und die besten Spieler aller Spiele.</p>
-<div class="card"><h2>🥇 Meine Rekorde</h2><div id="mine"><p class="note">Lade …</p></div></div>
-<div class="card"><h2>🌍 Online-Bestenliste</h2><p class="note" id="onNote">Rekorde kommen automatisch hierher, wenn du auf der Startseite im Online-Bereich angemeldet bist.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><select id="sel"></select><button class="btn" id="up">⬆️ Meine Rekorde hochladen</button></div><div id="top"></div></div>
+<h1>🏆 Bestenliste</h1><p class="sub">Für jedes Spiel eine eigene Bestenliste – die besten Spieler aus der ganzen Familie und von Freunden. Rekorde werden automatisch eingetragen.</p>
+<div class="card"><div class="who" id="who"><span class="note">Lade …</span></div></div>
+<div class="card"><h2>🌍 Bestenlisten aller Spiele</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input id="q" placeholder="🔎 Spiel suchen …"><button class="btn" id="re">🔄 Neu laden</button></div>
+<div class="tabs"><button class="btn on" data-f="all">Alle Spiele</button><button class="btn" data-f="has">Mit Einträgen</button><button class="btn" data-f="mine">Wo ich drin bin</button></div><div class="gg" id="grid"><p class="note">Lade …</p></div></div>
+<div class="card"><h2>🥇 Meine Rekorde auf diesem Gerät</h2><div id="mine"><p class="note">Lade …</p></div></div>
 <footer>kompassapps.de</footer></main>
 <script>
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}};const HS=LS('bs-hs',{});let GAMES={};
-fetch('/index.html').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html');d.querySelectorAll('#pool a.tile').forEach(a=>{const id=a.getAttribute('href').replace(/\/$/,'');GAMES[id]={n:a.querySelector('h2').textContent,ico:a.querySelector('.ico').outerHTML};});draw();});
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}};const HS=LS('bs-hs',{});let GAMES={},SC={},OPEN=new URLSearchParams(location.search).get('spiel'),FILT='all',synced=null;
+const num=(x)=>Number(x.s).toLocaleString('de-DE')+(x.u?`<span class="u">${esc(x.u)}</span>`:'');
+fetch('/index.html').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html');d.querySelectorAll('#pool a.tile').forEach(a=>{const id=a.getAttribute('href').replace(/\/$/,'');GAMES[id]={n:a.querySelector('h2').textContent,ico:a.querySelector('.ico').outerHTML};});drawMine();drawGrid();});
 function icon(id){const g=GAMES[id];return g?g.ico.replace('class="ico','class="ic'):'<div class="ic" style="background:var(--tag)">🎮</div>';}
-function draw(){const ids=Object.keys(HS).filter(id=>GAMES[id]).sort((a,b)=>GAMES[a].n.localeCompare(GAMES[b].n,'de'));
-  document.getElementById('mine').innerHTML=ids.length?ids.map(id=>`<a class="row" href="/${id}/" style="color:inherit;text-decoration:none">${icon(id)}<b>${esc(GAMES[id].n)}</b><span class="sc">${HS[id].s.toLocaleString('de-DE')}</span></a>`).join(''):'<p class="note">Noch keine Rekorde. Spiel ein paar Runden – deine besten Ergebnisse erscheinen hier automatisch!</p>';
-  const all=Object.keys(GAMES).sort((a,b)=>GAMES[a].n.localeCompare(GAMES[b].n,'de'));const sel=document.getElementById('sel');sel.innerHTML=all.map(id=>`<option value="${id}" ${HS[id]?'':''}>${esc(GAMES[id].n)}${HS[id]?' 🏆':''}</option>`).join('');const first=ids[0]||all[0];sel.value=first;loadTop();}
-document.getElementById('sel').onchange=loadTop;
-async function loadTop(){const id=document.getElementById('sel').value;const box=document.getElementById('top');box.innerHTML='<p class="note">Lade …</p>';
-  const O=window.ONLINE;if(!O||!O.available){box.innerHTML='<p class="note">Die Online-Bestenliste ist gerade nicht erreichbar.</p>';return;}
-  try{await O.ready;const v=await O.B.get('scores/'+id)||{};const L=Object.entries(v).map(([uid,x])=>({...x,uid})).sort((a,b)=>a.l?a.s-b.s:b.s-a.s).slice(0,20);const me=O.me&&O.me.uid;
-    box.innerHTML=L.length?L.map((x,i)=>`<div class="row" style="${x.uid===me?'background:#ffd23f18;border-radius:10px':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1+'.'}</span><span style="font-size:22px">${esc(x.a||'🦊')}</span><b>${esc(x.n)}${x.uid===me?' (du)':''}</b><span class="sc">${Number(x.s).toLocaleString('de-DE')}</span></div>`).join(''):'<p class="note">Für dieses Spiel gibt es noch keine Online-Rekorde. Sei der Erste! 🚀</p>';}
-  catch(e){box.innerHTML='<p class="note">Die Online-Bestenliste ist noch nicht freigeschaltet.</p>';}}
-document.getElementById('up').onclick=async()=>{const O=window.ONLINE;if(!O||!O.available){alert('Online ist gerade nicht erreichbar.');return;}await O.ready;if(!O.me){alert('Bitte melde dich zuerst auf der Startseite im Online-Bereich an.');return;}let n=0;
-  for(const [id,h] of Object.entries(HS)){try{const old=await O.B.get('scores/'+id+'/'+O.me.uid);if(!old||(h.low?h.s<old.s:h.s>old.s)){await O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s:h.s,t:Date.now(),l:h.low?1:0});n++;}}catch(e){}}alert(n?`${n} Rekorde hochgeladen! 🎉`:'Alles ist schon aktuell.');loadTop();};
+function drawMine(){const ids=Object.keys(HS).filter(id=>GAMES[id]).sort((a,b)=>GAMES[a].n.localeCompare(GAMES[b].n,'de'));
+  document.getElementById('mine').innerHTML=ids.length?ids.map(id=>`<a class="row" href="/${id}/" style="color:inherit;text-decoration:none">${icon(id)}<b>${esc(GAMES[id].n)}</b><span class="sc">${num(HS[id])}</span></a>`).join(''):'<p class="note">Noch keine Rekorde. Spiel ein paar Runden – deine besten Ergebnisse erscheinen hier automatisch!</p>';}
+const me=()=>window.ONLINE&&ONLINE.me&&ONLINE.me.uid;
+function list(id){const v=SC[id]||{};return Object.entries(v).map(([uid,x])=>({...x,uid})).filter(x=>x&&x.n&&x.s>0).sort((a,b)=>a.l==1?a.s-b.s:b.s-a.s);}
+function drawGrid(){const g=document.getElementById('grid');if(!Object.keys(GAMES).length)return;const q=document.getElementById('q').value.trim().toLowerCase();
+  let ids=Object.keys(GAMES).filter(id=>!q||GAMES[id].n.toLowerCase().includes(q));
+  if(FILT==='has')ids=ids.filter(id=>list(id).length);if(FILT==='mine')ids=ids.filter(id=>list(id).some(x=>x.uid===me()));
+  ids.sort((a,b)=>(b===OPEN)-(a===OPEN)||list(b).length-list(a).length||GAMES[a].n.localeCompare(GAMES[b].n,'de'));
+  g.innerHTML=ids.map(id=>{const L=list(id),open=id===OPEN,n=open?50:3,m=me();const myI=L.findIndex(x=>x.uid===m);
+    return `<div class="gc ${open?'open':''}" id="g-${id}"><div class="gh">${icon(id)}<b><a href="/${id}/" style="color:inherit">${esc(GAMES[id].n)}</a></b><span class="cnt">${L.length} Spieler</span></div>
+    ${L.length?L.slice(0,n).map((x,i)=>`<div class="row ${x.uid===m?'me':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1+'.'}</span><span style="font-size:20px">${esc(x.a||'🦊')}</span><b>${esc(x.n)}${x.uid===m?' (du)':''}</b><span class="sc">${num(x)}</span></div>`).join(''):'<div class="empty">Noch keine Einträge – sei der Erste! 🚀</div>'}
+    ${myI>=n?`<div class="row me"><span class="rk">${myI+1}.</span><span style="font-size:20px">${esc(L[myI].a||'🦊')}</span><b>${esc(L[myI].n)} (du)</b><span class="sc">${num(L[myI])}</span></div>`:''}
+    ${L.length>3?`<button class="btn more" data-open="${id}">${open?'▲ Weniger':'▼ Alle '+L.length+' anzeigen'}</button>`:''}</div>`;}).join('')||'<p class="note">Nichts gefunden.</p>';
+  g.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{OPEN=OPEN===b.dataset.open?null:b.dataset.open;drawGrid();if(OPEN)document.getElementById('g-'+OPEN).scrollIntoView({behavior:'smooth',block:'start'});});
+  if(OPEN&&!drawGrid.did){drawGrid.did=1;setTimeout(()=>{const e=document.getElementById('g-'+OPEN);e&&e.scrollIntoView({block:'start'});},50);}}
+document.getElementById('q').oninput=drawGrid;document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FILT=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));drawGrid();});
+async function loadAll(){const g=document.getElementById('grid');const O=window.ONLINE;if(!O||!O.available){g.innerHTML='<p class="note">Die Online-Bestenliste ist gerade nicht erreichbar.</p>';return;}
+  try{await O.ready;SC=await O.B.get('scores')||{};}catch(e){SC={};g.innerHTML='<p class="note">Die Online-Bestenliste ist noch nicht freigeschaltet.</p>';return;}drawGrid();}
+document.getElementById('re').onclick=loadAll;
+async function syncMine(){const O=window.ONLINE;if(!O||!O.me||synced===O.me.uid)return;synced=O.me.uid;let n=0;
+  for(const [id,h] of Object.entries(HS)){if(!(h.s>0))continue;try{const old=await O.B.get('scores/'+id+'/'+O.me.uid);const uc=old&&(old.u||'')!==(h.u||'');if(!old||uc||old.n!==O.me.name||(h.low?h.s<old.s:h.s>old.s)){await O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s:(old&&!uc&&!(h.low?h.s<old.s:h.s>old.s))?old.s:h.s,t:Date.now(),l:h.low?1:0,u:h.u||''});n++;}}catch(e){}}
+  if(n)loadAll();}
+function drawWho(){const O=window.ONLINE,w=document.getElementById('who');if(!O||!O.available){w.innerHTML='<span class="note">Online ist gerade nicht erreichbar.</span>';return;}
+  if(O.me){w.innerHTML=`<span style="font-size:30px">${esc(O.me.av||'🦊')}</span><div style="flex:1"><b>Angemeldet als ${esc(O.me.name)}</b><br><span class="note">Deine Rekorde werden in jedem Spiel automatisch eingetragen.</span></div>`;}
+  else{w.innerHTML=`<span style="font-size:30px">👤</span><div style="flex:1"><b>Nicht angemeldet</b><br><span class="note">Melde dich an oder erstelle ein Konto – dann erscheinst du mit deinem Namen in den Bestenlisten.</span></div><button class="btn" id="lg">🔑 Anmelden</button>`;document.getElementById('lg').onclick=()=>O.openPanel('login','Melde dich an – dann werden deine Rekorde aus allen Spielen automatisch eingetragen.');}}
+function boot(){const O=window.ONLINE;if(!O){setTimeout(boot,300);return;}drawWho();loadAll();if(O.on)O.on('change',()=>{drawWho();syncMine();drawGrid();});if(O.ready)O.ready.then(()=>{drawWho();syncMine();});}
+addEventListener('load',boot);
 </script>
 <script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
 </body></html>

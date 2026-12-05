@@ -117,7 +117,7 @@ function endRound(w){
   const gain=P.reduce((a,p,i)=>i===w?a:a+handPips(p.h),0);points[w]+=gain;render();
   const blocked=P[w].h.length>0;
   if(points[w]>=100){$('#status').textContent=w===0?`🏆 Du gewinnst das ganze Spiel mit ${points[w]} Punkten!`:`🏆 ${P[w].n} gewinnt das Spiel mit ${points[w]} Punkten.`;
-    if(w===0){confetti();sWin();}else sLose();points=Array(cfg.n+1).fill(0);return;}
+    if(w===0){confetti();sWin();KIT.win();}else sLose();points=Array(cfg.n+1).fill(0);return;}
   $('#status').textContent=(blocked?'Blockiert! ':'')+(w===0?`🎉 Du gewinnst die Runde (+${gain} Punkte)`:`${P[w].n} gewinnt die Runde (+${gain})`)+' – tippe „Neue Runde“.';
   if(w===0){sWin();}else sLose();
 }

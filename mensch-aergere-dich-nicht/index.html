@@ -145,7 +145,7 @@ button:hover:not(:disabled){filter:brightness(1.08)}
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
 </div>
 
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script><script src="/online/hs-lite.js?v=1"></script>
 <script>
 /* ===== Spielbrett ===== */
 const TRACK=[[0,4],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[4,0],[5,0],[6,0],[6,1],[6,2],[6,3],[6,4],[7,4],[8,4],[9,4],[10,4],[10,5],[10,6],[9,6],[8,6],[7,6],[6,6],[6,7],[6,8],[6,9],[6,10],[5,10],[4,10],[4,9],[4,8],[4,7],[4,6],[3,6],[2,6],[1,6],[0,6],[0,5]];
@@ -412,7 +412,7 @@ async function doMove(m){
   if(m.to>=40&&m.from<40)txt=txt||'Eine Figur ist im Ziel! 🏁';
   busy=false;
   if(finished(g,m.pl)&&!g.rank.includes(m.pl)){
-    g.rank.push(m.pl);sWin();if(g.rank.length===1)confetti();
+    g.rank.push(m.pl);sWin();if(g.rank.length===1){confetti();try{const P=g.players[m.pl];if(P.type==='human'&&(ONL?m.pl===mySeat:g.players.some(q=>q.type==='cpu'&&q.active!==false))&&window.HSL)HSL.win();}catch(e){}}
     const left=g.players.map((p,k)=>k).filter(k=>g.players[k].active&&!g.rank.includes(k));
     if(g.rank.length===1&&!g.playOn){
       g.phase='wait';save();render();

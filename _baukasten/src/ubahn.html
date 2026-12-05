@@ -309,7 +309,7 @@ function newDay(){let exp=0;for(const cs of Object.values(S.cities)){for(const t
   for(const [k,n,e,sal] of STAFF)exp+=S.staff[k].n*sal*(1+(S.staff[k].lv-1)*.15);
   for(const p of PWR)exp+=(S.power[p[0]]||0)*p[5];exp+=CONTRACTS[S.contract][2];exp+=S.depots*1500+S.werk*2500+(S.leit?3000:0);
   exp=Math.round(exp);S.money-=exp;S.dayExp+=exp;
-  S.hist.push({i:S.dayInc,e:S.dayExp,p:S.dayPax});if(S.hist.length>60)S.hist.shift();S.lastDay={i:S.dayInc,e:S.dayExp,p:S.dayPax};S.dayInc=0;S.dayExp=0;S.dayPax=0;
+  KIT.hs(S.pax,{unit:'Fahrgäste'});S.hist.push({i:S.dayInc,e:S.dayExp,p:S.dayPax});if(S.hist.length>60)S.hist.shift();S.lastDay={i:S.dayInc,e:S.dayExp,p:S.dayPax};S.dayInc=0;S.dayExp=0;S.dayPax=0;
   rollWeather();planEvents();checkAll();if(S.money<0&&S.day%3===0)toast('⚠️ Du hast Schulden! Erhöhe die Preise, setze mehr Züge ein oder entlasse Personal.');save();}
 function rollWeather(){const m=Math.floor((S.day%360)/30);const se=SEASONS[m];const r=Math.random();const T0={Winter:[0,-2],Frühling:[12,4],Sommer:[25,6],Herbst:[11,4]}[se];S.temp=Math.round(T0[0]+(Math.random()-.5)*2*T0[1]);
   const P={Winter:[['sonne',.2],['wolken',.3],['schnee',.3],['nebel',.2]],Frühling:[['sonne',.35],['wolken',.3],['regen',.3],['gewitter',.05]],Sommer:[['sonne',.45],['hitze',.2],['gewitter',.15],['wolken',.1],['regen',.1]],Herbst:[['wolken',.3],['regen',.35],['nebel',.2],['sonne',.15]]}[se];

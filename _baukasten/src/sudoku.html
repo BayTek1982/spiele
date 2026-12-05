@@ -44,6 +44,7 @@
   </section>
 <!--/body-->
 <!--js-->
+KIT.noAuto=true;KIT.fixHs();
 window.HELP=`<h2>🔢 So spielst du Sudoku</h2>
 <h3>Ziel</h3><p>Fülle alle leeren Felder mit Zahlen.</p>
 <h3>Die Regel</h3><p>In jeder <b>Reihe</b>, jeder <b>Spalte</b> und jedem dick umrandeten <b>Kasten</b> darf jede Zahl nur <b>einmal</b> vorkommen.</p>
@@ -94,7 +95,7 @@ $('#btnDel').onclick=()=>{const i=G.sel;if(i<0||G.giv[i]||G.val[i]===G.sol[i])re
 $('#btnHint').onclick=()=>{if(SUON)return;let i=G.sel;if(i<0||G.giv[i]||G.val[i]===G.sol[i]){const open=G.val.map((v,k)=>v!==G.sol[k]?k:-1).filter(k=>k>=0);if(!open.length)return;i=open[Math.floor(Math.random()*open.length)];G.sel=i;}
   const nn=G.note;G.note=false;put(G.sol[i]);G.note=nn;};
 function save(){if(G)KIT.set('su-save',G);}
-function win(){if(SUON){suEnd();return;}clearInterval(timer);KIT.set('su-save',null);const key=`su-best-${G.n}-${G.lvl}`;const b=KIT.get(key,0);const rec=!b||G.t<b;if(rec)KIT.set(key,G.t);sWin();confetti();
+function win(){if(SUON){suEnd();return;}clearInterval(timer);KIT.set('su-save',null);KIT.win(1,'Rätsel');const key=`su-best-${G.n}-${G.lvl}`;const b=KIT.get(key,0);const rec=!b||G.t<b;if(rec)KIT.set(key,G.t);sWin();confetti();
   modal(`<div class="big">🏆</div><h2 style="text-align:center">Geschafft!</h2><p style="text-align:center">Zeit: <b>${fmtT(G.t)}</b> · Fehler: <b>${G.err}</b>${rec?'<br>⭐ Neue Bestzeit!':''}</p><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Neues Rätsel</button></div>`,null,false).then(v=>{if(v==='a'){cfg.n=G.n;cfg.lvl=G.lvl;start();}else menu();});}
 function menu(){clearInterval(timer);save();$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');showSetup();}
 function showSetup(){const s=KIT.get('su-save',null);$('#btnCont').classList.toggle('hidden',!s);

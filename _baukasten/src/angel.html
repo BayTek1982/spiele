@@ -81,7 +81,7 @@ function step(dt){G.t+=dt;for(const s of G.fish){s.x+=s.vx*dt;if(s.x<-60)s.x=W+6
     if(R.ten>=1){G.st='idle';G.bob=null;G.msg={t:'💥 Die Schnur ist gerissen!',life:1.8};tone(1500,.05);tone(120,.4,.05,'sawtooth',.12);setBtn();}
     else if(R.slack>1.6){G.st='idle';G.bob=null;G.msg={t:'Der Fisch hat sich losgerissen …',life:1.8};sLose();setBtn();}
     else if(R.dist<=0){caught(R);}}}
-function caught(R){G.st='done';const f=R.f,k=R.k;const pts=Math.round(f.pts*(1+R.w/(f.w[1]||1)));G.score+=pts;G.caught++;if(AON){NET.emit({t:'c',k,w:R.w,p:pts});aSc[NET.myUid()]=G.score;aHud();}total+=pts;KIT.set('ang-total',total);
+function caught(R){G.st='done';const f=R.f,k=R.k;const pts=Math.round(f.pts*(1+R.w/(f.w[1]||1)));G.score+=pts;G.caught++;if(AON){NET.emit({t:'c',k,w:R.w,p:pts});aSc[NET.myUid()]=G.score;aHud();}total+=pts;KIT.set('ang-total',total);KIT.hs(total,{unit:'Punkte'});
   const b=book[k]||{n:0,max:0};const rec=R.w>b.max;b.n++;b.max=Math.max(b.max,R.w);const neu=b.n===1;book[k]=b;KIT.set('ang-book',book);hud();
   if(f.pts>5){sWin();if(neu||rec)confetti();}else tone(200,.2,0,'sine');
   modal(`<div class="big">${f.e}</div><h2 style="text-align:center">${f.pts<=5?'Oh … ':''}${f.n}!</h2><p style="text-align:center">${f.pts>5||k==='schatz'?`<b>${R.w.toLocaleString('de-DE')} kg</b><br>`:''}+${pts} Punkte${neu?'<br>📖 Neu im Fangbuch!':rec?'<br>🏆 Neuer Rekord für diese Art!':''}</p><div class="row"><button class="primary" data-v="1">Weiter angeln</button></div>`,null,false).then(()=>{G.st='idle';G.bob=null;setBtn();

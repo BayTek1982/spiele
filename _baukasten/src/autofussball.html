@@ -191,7 +191,7 @@ function endMatch(){if(G.over)return;G.over=true;G.state='end';const mt=myTeam()
   SAVE.coins+=coins;const lv0=SAVE.lvl;SAVE.xp+=xp;SAVE.lvl=lvlOf(SAVE.xp);SAVE.stats.games++;SAVE.stats.goals+=s.goals;SAVE.stats.hits+=s.hits;if(won)SAVE.stats.wins++;
   prog('goals',s.goals);prog('hits',s.hits);prog('jumps',s.jumps);prog('boost',Math.round(s.boost));prog('air',s.air);prog('assist',1);if(won)prog('wins',1);if(won&&s.conceded===0)prog('clean',1);
   let tourTxt='';if(G.tour&&!online){const T=SAVE.tour;if(won){T.round++;if(T.round>=3){SAVE.coins+=500;tourTxt='<br>🏆 <b>Turniersieger!</b> +500 🪙';SAVE.tour=null;}else tourTxt=`<br>➡️ Weiter in Runde ${T.round+1}!`;}else{tourTxt='<br>Leider im Turnier ausgeschieden.';SAVE.tour=null;}}
-  store();if(won){sWin();confetti();}else sLose();
+  store();if(won){KIT.win();sWin();confetti();}else sLose();
   const lvTxt=SAVE.lvl>lv0?`<br>⭐ <b>Level ${SAVE.lvl}!</b> ${LVUN[SAVE.lvl]||''}`:'';
   if(online){const L=G.cars.map(c=>`<span style="color:${c.team?'#ff8a3d':'#4a9dff'}">●</span> ${esc(c.id===myId()?'Du':c.name)}`).join('<br>');
     modal(`<div class="big">${won?'🏆':G.sc[0]===G.sc[1]?'🤝':'😢'}</div><h2 style="text-align:center">${won?'Sieg!':'Niederlage'}</h2><p style="text-align:center;font-size:30px;font-weight:900"><span style="color:#4a9dff">${G.sc[0]}</span> : <span style="color:#ff8a3d">${G.sc[1]}</span></p><p style="text-align:center">+${coins} 🪙 · +${xp} EP${lvTxt}</p><div class="row">${NET.isHost()?'<button class="primary" data-v="again">🔄 Nochmal</button>':''}<button data-v="leave">Verlassen</button></div>`,null,false).then(async v=>{if(v==='again'){await NET.clearData();NET.again();}else{NET.leave();online=false;showMenu();}});return;}

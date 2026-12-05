@@ -1,0 +1,16 @@
+/* Bestenliste für Spiele ohne Baukasten (Schach, Ärgere dich nicht, Tic-Tac-Toe) */
+(function(){
+const gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
+const all=()=>{try{return JSON.parse(localStorage.getItem('bs-hs'))||{};}catch(e){return {};}};
+function up(id,r){const O=window.ONLINE;if(!O||!O.me||!O.B||!r||!(r.s>0))return;O.B.get('scores/'+id+'/'+O.me.uid).then(old=>{const uc=old&&(old.u||'')!==(r.u||'');if(!old||uc||old.n!==O.me.name||r.s>old.s)O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s:(old&&!uc&&r.s<=old.s)?old.s:r.s,t:Date.now(),l:0,u:r.u||''});}).catch(()=>{});}
+function sync(){const a=all();for(const id in a)up(id,a[id]);}
+function win(){const id=gid(),k='bs-wins-'+id;let v=0;try{v=(JSON.parse(localStorage.getItem(k))||0)+1;localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+  const a=all();const better=!a[id]||v>a[id].s;if(better){a[id]={s:v,t:Date.now(),low:0,u:'Siege'};try{localStorage.setItem('bs-hs',JSON.stringify(a));}catch(e){}}
+  const O=window.ONLINE;if(O&&O.ready)O.ready.then(()=>{if(O.me)up(id,a[id]);else nudge(v);});}
+function nudge(v){try{const k='bs-nudge-'+gid();if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch(e){}const d=document.createElement('div');d.className='hsnudge';d.innerHTML=`<span>🏆 Schon <b>${v} Siege</b>! Melde dich an, dann stehst du in der Online-Bestenliste.</span><button data-a="1">🔑 Anmelden</button><button data-x="1">✕</button>`;document.body.appendChild(d);d.querySelector('[data-x]').onclick=()=>d.remove();d.querySelector('[data-a]').onclick=()=>{d.remove();window.ONLINE&&ONLINE.openPanel&&ONLINE.openPanel('login','Melde dich an – dann werden deine Siege automatisch in die Bestenliste eingetragen.');};setTimeout(()=>d.remove(),12000);}
+const css=document.createElement('style');css.textContent='.hsnudge{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9990;background:#0b1018f2;color:#fff;border:1px solid #e8b04b;border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;width:min(440px,94vw);box-sizing:border-box;font:14px Nunito,system-ui,sans-serif}.hsnudge span{flex:1 1 100%}.hsnudge button{padding:6px 9px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff18;color:#fff;font:inherit;font-weight:800}.hsl-btn{margin-left:auto!important}';document.head.appendChild(css);
+function addBtn(){const h=document.querySelector('header');if(!h||document.getElementById('btnBoard'))return;const b=document.createElement('button');b.id='btnBoard';b.title='Bestenliste';b.textContent='🏆';const ref=h.querySelector('button');b.className=(ref&&ref.className)||'small';b.style.cssText='margin-left:auto;margin-right:6px';if(ref){ref.style.marginLeft='0';h.insertBefore(b,ref);}else h.appendChild(b);b.onclick=()=>location.href='/bestenliste/?spiel='+gid();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();
+const hook=()=>{const O=window.ONLINE;if(!O||!O.on||O._hslHook)return;O._hslHook=1;let last=null;const f=()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;sync();}};O.on('change',f);if(O.ready)O.ready.then(f);};addEventListener('load',hook);
+window.HSL={win,sync};
+})();

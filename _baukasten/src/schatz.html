@@ -88,7 +88,7 @@ function drawMap(){const n=Pl.h.st.length;const pts=[];for(let k=0;k<=n;k++){pts
   const cur=pts[Math.min(Pl.i,n)];s+=`<text x="${cur[0]}" y="${cur[1]-16}" font-size="22" text-anchor="middle">🧭</text>`;
   s+=`<text x="360" y="40" font-size="26" text-anchor="middle">🌴</text><text x="40" y="200" font-size="22">🐚</text><text x="200" y="30" font-size="20">⛵</text>`;$('#mapSvg').innerHTML=s;}
 function showStation(){drawMap();const n=Pl.h.st.length;Pl.tries=0;
-  if(Pl.i>=n){$('#hint').innerHTML=`<div class="chest">🧰</div><small>DER SCHATZ</small>${esc(Pl.h.treasure||'Ihr habt den Schatz gefunden!')}`;$('#codeBox').classList.add('hidden');$('#btnHelp2').classList.add('hidden');sWin();confetti();setTimeout(confetti,700);
+  if(Pl.i>=n){$('#hint').innerHTML=`<div class="chest">🧰</div><small>DER SCHATZ</small>${esc(Pl.h.treasure||'Ihr habt den Schatz gefunden!')}`;$('#codeBox').classList.add('hidden');$('#btnHelp2').classList.add('hidden');KIT.win(1,'Schätze');sWin();confetti();setTimeout(confetti,700);
     setTimeout(()=>{$('#hint').querySelector('.chest').textContent='💰';[523,659,784,1046,1318].forEach((f,k)=>tone(f,.2,k*.12,'triangle',.15));},1200);return;}
   $('#codeBox').classList.remove('hidden');$('#btnHelp2').classList.remove('hidden');$('#hint').innerHTML=`<small>HINWEIS ${Pl.i+1} VON ${n}</small>${esc(Pl.h.st[Pl.i].hint)}`;$('#code').value='';}
 const nrm=s=>s.trim().toUpperCase().replace(/\s+/g,'').replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE');

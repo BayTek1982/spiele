@@ -44,6 +44,7 @@
   </section>
 <!--/body-->
 <!--js-->
+KIT.noAuto=true;KIT.fixHs();
 window.HELP=`<h2>🃏 So spielst du Bilder-Paare</h2>
 <h3>Ziel</h3><p>Finde alle <b>Paare</b> – also zwei gleiche Bilder.</p>
 <h3>So geht's</h3><ol><li>Tippe eine Karte an – sie dreht sich um.</li><li>Tippe eine zweite Karte an.</li><li><b>Gleiches Bild?</b> Super, das Paar gehört dir und du darfst <b>nochmal</b>.</li><li><b>Verschieden?</b> Die Karten drehen sich wieder um und der Nächste ist dran.</li><li>Merk dir gut, wo welches Bild liegt!</li></ol>
@@ -109,7 +110,7 @@ function check(){
 function finish(){
   clearInterval(timerI);
   if(cfg.mode==='solo'){const k='paare-best-'+cfg.size,b=KIT.get(k,null),rec=!b||moves<b;if(rec)KIT.set(k,moves);
-    const s=Math.floor((Date.now()-t0)/1000);$('#status').textContent=`Geschafft in ${moves} Zügen und ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} Minuten!${rec?' 🏆 Rekord!':''}`;confetti();sWin();return;}
+    const s=Math.floor((Date.now()-t0)/1000);$('#status').textContent=`Geschafft in ${moves} Zügen und ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} Minuten!${rec?' 🏆 Rekord!':''}`;confetti();sWin();KIT.win(1,'Spiele');return;}
   const max=Math.max(...players.map(p=>p.s)),win=players.filter(p=>p.s===max);
   if(ON){onFinish(win,max);return;}
   if(win.length>1)$('#status').textContent='Unentschieden! 🤝';
@@ -141,7 +142,7 @@ function pump(){if(!ON)return;const f=OD.f||{};while(!busy&&open.length<2&&f[pad
 function onBegin(c){started=true;done=0;window._pend=0;keepMode=cfg.mode;const save={...cfg};cfg.size=c.size;cfg.theme=c.theme;cfg.mode='fam';
   NET.seeded(()=>start());players=NET.players().map(p=>({n:p.name,s:0,uid:p.uid}));cur=0;renderPlayers();status();cfg.size=save.size;cfg.theme=save.theme;
   $('#btnAgain').style.display='none';ONLINE.toast('🃏 Abwechselnd aufdecken – wer findet die meisten Paare?');}
-function onFinish(win,max){const meWin=win.some(p=>p.uid===myUid);$('#status').textContent=win.length>1?'Unentschieden! 🤝':`🏆 ${win[0].uid===myUid?'Du gewinnst':win[0].n+' gewinnt'}!`;if(meWin){confetti();sWin();}else sLose();
+function onFinish(win,max){const meWin=win.some(p=>p.uid===myUid);$('#status').textContent=win.length>1?'Unentschieden! 🤝':`🏆 ${win[0].uid===myUid?'Du gewinnst':win[0].n+' gewinnt'}!`;if(meWin){confetti();sWin();KIT.win(1,'Spiele');}else sLose();
   setTimeout(()=>modal(`<div class="big">${meWin?'🏆':'🃏'}</div><h2 style="text-align:center">${win.length>1?'Unentschieden!':esc(win[0].n)+' gewinnt!'}</h2><ol>${[...players].sort((a,b)=>b.s-a.s).map(p=>`<li><b>${esc(p.n)}</b>: ${p.s} Paare</li>`).join('')}</ol><div class="row">${NET.isHost()?'<button class="primary" data-v="a">🔄 Nochmal</button>':''}<button data-v="l">Verlassen</button></div>`,null,false).then(v=>{if(v==='a')NET.clearData().then(()=>NET.again());else{NET.leave();onOff();}}),1200);}
 function onOff(){ON=false;started=false;if(keepMode)cfg.mode=keepMode;$('#btnAgain').style.display='';$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');renderSetup();}
 if(window.NET&&NET.supported()){NET.coop({title:'Bilder-Paare',label:'Online zusammen spielen',note:'Alle am selben Spielfeld – deckt abwechselnd Karten auf. Wer ein Paar findet, darf nochmal!',max:4,

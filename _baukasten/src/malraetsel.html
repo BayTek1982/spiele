@@ -102,7 +102,7 @@ function judge(by,txt){if(O.phase!=='draw'||!O.word||by===O.dr||O.guessed[by])re
   else{const pn=(NET.players().find(p=>p.uid===by)||{}).name||'?';const close=b.length>3&&lev(a,b)<=1;const h=close?`<span class="close">${esc(pn)}: ${esc(txt)} – ganz knapp!</span>`:`<b>${esc(pn)}:</b> ${esc(txt)}`;NET.emit({t:'msg',h});chat(h);}}
 function hostEnd(){if(O.phase!=='draw')return;O.phase='end';NET.emit({t:'endt',w:O.word});endTurn(O.word);setTimeout(nextTurn,4500);}
 function endTurn(w){O.phase='end';canDraw=false;renderTools();$('#gin').classList.remove('hidden');$('#word').textContent=w;chat(`🖼️ Das Wort war: <b>${esc(w)}</b>`);tone(523,.1);tone(392,.15,.1);}
-function over(sc){O.phase='over';const arr=Object.entries(sc).sort((a,b)=>b[1]-a[1]);const meWin=arr[0]&&arr[0][0]===NET.myUid();if(meWin){sWin();confetti();}
+function over(sc){O.phase='over';const arr=Object.entries(sc).sort((a,b)=>b[1]-a[1]);const meWin=arr[0]&&arr[0][0]===NET.myUid();if(meWin){KIT.win();sWin();confetti();}
   modal(`<div class="big">🏆</div><h2 style="text-align:center">Ergebnis</h2>${arr.map(([u,s],i)=>`<p style="text-align:center;font-weight:800">${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${esc(nm(u))} – ${s} Punkte</p>`).join('')}<div class="row">${NET.isHost()?'<button class="primary" data-v="again">🔄 Nochmal</button>':''}<button data-v="leave">Verlassen</button></div>`,null,false).then(async v=>{if(v==='again'){await NET.clearData();NET.again();}else{NET.leave();mode=null;show('menu');}});}
 $('#send').onclick=()=>sendGuess();$('#guess').addEventListener('keydown',e=>{if(e.key==='Enter')sendGuess();});
 function sendGuess(){const v=$('#guess').value.trim();if(!v||mode!=='online')return;$('#guess').value='';if(NET.isHost())judge(NET.myUid(),v);else NET.emit({t:'g',txt:v});}

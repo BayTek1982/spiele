@@ -51,6 +51,7 @@
   <div class="cover hidden" id="cover"></div>
 <!--/body-->
 <!--js-->
+KIT.noAuto=true;KIT.fixHs();
 window.HELP=`<h2>🔎 So spielst du Wortsuche</h2>
 <h3>Ziel</h3><p>Im Buchstaben-Kasten sind Wörter versteckt. Unten steht, welche Wörter du suchen musst. Finde sie!</p>
 <h3>Wort markieren</h3><ul><li><b>Wischen:</b> Finger auf den ersten Buchstaben legen und bis zum letzten Buchstaben ziehen.</li><li><b>Oder tippen:</b> erst den ersten, dann den letzten Buchstaben antippen.</li><li>Wörter stehen in geraden Linien – je nach Schwierigkeit waagrecht, senkrecht, schräg oder sogar rückwärts.</li></ul>
@@ -144,7 +145,7 @@ function found(w){const p=G.players[G.cur];w.by=G.cur;const pts=w.w.length>=7?3:
 function finish(){G.over=true;clearInterval(timer);clearTimeout(cpuT);renderPlayers();
   if(WON){wEnd();return;}
   if(cfg.mode==='solo'){const s=Math.floor((Date.now()-G.t0)/1000),k='ws-best-'+cfg.diff,b=KIT.get(k,null),rec=!b||s<b;if(rec)KIT.set(k,s);
-    $('#status').textContent=`🎉 Alle gefunden in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}!${rec?' 🏆 Rekord!':''}`;confetti();sWin();return;}
+    $('#status').textContent=`🎉 Alle gefunden in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}!${rec?' 🏆 Rekord!':''}`;confetti();sWin();KIT.win(1,'Spiele');return;}
   const max=Math.max(...G.players.map(p=>p.pts)),win=G.players.filter(p=>p.pts===max);
   if(win.length>1){$('#status').textContent='🤝 Unentschieden!';}
   else if(win[0].cpu){$('#status').textContent='🤖 Der Computer gewinnt!';sLose();return;}
@@ -176,7 +177,7 @@ window.onTheme=()=>{};applyTheme();renderSetup();
 /* ---------- Online: alle suchen im selben Gitter ---------- */
 var WON=false,wSeat=0,wStarted=false,wKeep=null;
 function wDo(ev){if(!G||G.over)return;const w=G.words[ev.wi];if(!w||w.by!==null)return;G.cur=ev.s;found(w);}
-function wEnd(){const r=[...G.players].sort((a,b)=>b.pts-a.pts);const me=r[0]===G.players[wSeat];if(me){sWin();confetti();}else sLose();
+function wEnd(){const r=[...G.players].sort((a,b)=>b.pts-a.pts);const me=r[0]===G.players[wSeat];if(me){KIT.win(1,'Spiele');sWin();confetti();}else sLose();
   modal(`<div class="big">🔎🏆</div><h2 style="text-align:center">${esc(r[0].n)} gewinnt!</h2><ol>${r.map(p=>`<li><b style="color:${p.c}">${esc(p.n)}</b>: ${p.pts} Punkte (${p.cnt} Wörter)</li>`).join('')}</ol><div class="row">${NET.isHost()?'<button class="primary" data-v="a">🔄 Nochmal</button>':''}<button data-v="l">Verlassen</button></div>`,null,false).then(v=>{if(v==='a')NET.clearData().then(()=>NET.again());else{NET.leave();wOff();}});}
 function wOff(){WON=false;wStarted=false;if(wKeep){Object.assign(cfg,wKeep);wKeep=null;}$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');renderSetup();}
 if(window.NET&&NET.supported()){NET.coop({title:'Wortsuche',label:'Online zusammen spielen',note:'Alle suchen gleichzeitig im selben Buchstaben-Gitter. Wer ein Wort zuerst findet, bekommt die Punkte!',max:4,

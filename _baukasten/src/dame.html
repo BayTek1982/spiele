@@ -127,8 +127,8 @@ async function doMove(m){
 }
 function checkEnd(){
   if(!moves(B,turn).length){const winner=opp(turn);
-    if(cfg.mode==='online'){if(winner===onCol){over='🎉 Du hast gewonnen!';confetti();sWin();}else{over=onName(winner)+' gewinnt!';sLose();}}
-    else if(cfg.mode==='cpu'){if(winner===cfg.col){over='🎉 Du hast gewonnen!';confetti();sWin();}else{over='Der Computer gewinnt 🤖';sLose();}}
+    if(cfg.mode==='online'){if(winner===onCol){over='🎉 Du hast gewonnen!';confetti();sWin();KIT.win();}else{over=onName(winner)+' gewinnt!';sLose();}}
+    else if(cfg.mode==='cpu'){if(winner===cfg.col){over='🎉 Du hast gewonnen!';confetti();sWin();KIT.win();}else{over='Der Computer gewinnt 🤖';sLose();}}
     else{over=`🎉 ${winner==='r'?'Rot':'Schwarz'} gewinnt!`;confetti();sWin();}}
   else if(quiet>=50){over='Remis – 25 Züge ohne Schlagen 🤝';}
 }

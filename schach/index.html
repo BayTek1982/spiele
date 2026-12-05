@@ -451,7 +451,7 @@ function bestMove(s,level){
   return best;
 }
 </script>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script><script src="/online/hs-lite.js?v=1"></script>
 <script>
 /* ================= Hilfen ================= */
 const $=q=>document.querySelector(q);
@@ -620,7 +620,7 @@ function renderStatus(){
   if(!view.over&&chk)st.classList.add('chk');
   if(view.over&&wasOver===false){const r=view.over.result;
     const won=r!=='½-½'&&(mode==='local'||(view.me&&((r==='1-0')===(view.me==='w'))));
-    if(won)confetti();}
+    if(won){confetti();if(mode!=='local'&&window.HSL)HSL.win();}}
   wasOver=!!view.over;
   // Remis-Angebot
   const of=$('#offer');of.classList.add('hidden');of.innerHTML='';

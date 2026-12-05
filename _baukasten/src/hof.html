@@ -81,7 +81,7 @@ function openFarm(p){P=p;$('#profiles').classList.add('hidden');$('#farm').class
   // Willkommen zurück
   const ready=P.fields.filter(f=>f&&now()>=f.t0+CROPS[f.c].t).length;if(ready)floatTxt(`🌾 ${ready} Felder sind reif!`,innerWidth/2,180);}
 function invCount(){return Object.values(P.inv).reduce((a,b)=>a+b,0);}
-function addXp(n){P.xp+=n;const need=lv=>30+lv*lv*25;while(P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;sWin();confetti();const un=[...Object.values(CROPS),...Object.values(ANIMALS)].filter(x=>x.lv===P.lv).map(x=>x.e+' '+x.n);infoBox(`<div class="big">⭐</div><h2 style="text-align:center">Level ${P.lv}!</h2><p style="text-align:center">${un.length?'Neu freigeschaltet: <b>'+un.join(', ')+'</b>':'Weiter so, Bauer!'}</p>`,'Super!');}}
+function addXp(n){P.xp+=n;const need=lv=>30+lv*lv*25;while(P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;KIT.hs(P.lv,{unit:'Stufe'});sWin();confetti();const un=[...Object.values(CROPS),...Object.values(ANIMALS)].filter(x=>x.lv===P.lv).map(x=>x.e+' '+x.n);infoBox(`<div class="big">⭐</div><h2 style="text-align:center">Level ${P.lv}!</h2><p style="text-align:center">${un.length?'Neu freigeschaltet: <b>'+un.join(', ')+'</b>':'Weiter so, Bauer!'}</p>`,'Super!');}}
 function floatTxt(t,x,y){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=(x-60)+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000);}
 function header(){$('#farmName').textContent=P.emo+' '+P.name;$('#lvl').textContent='Lv '+P.lv;$('#xp').style.width=(P.xp/(30+P.lv*P.lv*25)*100)+'%';$('#coins').textContent='🪙 '+P.coins;$('#barn').textContent='📦 '+invCount();}
 function render(soft){header();$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const t=now();

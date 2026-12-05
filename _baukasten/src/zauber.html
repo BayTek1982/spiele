@@ -60,7 +60,7 @@ function fillOrders(){while(S.orders.length<3)S.orders.push(newOrder());}
 fillOrders();
 /* Gastgeber-Logik */
 function brew(list,by){const key=keyOf(list);const p=potion(key);const r={key,list,by,ok:!!p};if(!p){r.n='Matschiger Brei';r.e='🤢';r.d='Igitt! Das ist kein richtiger Trank. Versuch eine andere Mischung!';r.fx=['matsch'];return r;}
-  Object.assign(r,p);r.isNew=!S.disc.includes(p.key);if(r.isNew){S.disc.push(p.key);S.coins+=p.leg?25:5;}S.made++;
+  Object.assign(r,p);r.isNew=!S.disc.includes(p.key);if(r.isNew){S.disc.push(p.key);if(!online)KIT.hs(S.disc.length,{unit:'Rezepte'});S.coins+=p.leg?25:5;}S.made++;
   const done=S.orders.filter(o=>o.need.every(n=>list.includes(n)));if(done.length){const o=done[0];S.coins+=o.reward;r.order=o;S.orders=S.orders.filter(x=>x!==o);fillOrders();}save();return r;}
 function unlock(k){const i=ig(k);if(S.unl.includes(k)||S.coins<i[7])return false;S.coins-=i[7];S.unl.push(k);save();return true;}
 /* ======================= Kessel-Bild ======================= */

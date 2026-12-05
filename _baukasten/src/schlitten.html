@@ -106,7 +106,7 @@ function endRound(){
   list.forEach((s,k)=>{const r=s.res[round-1];h+=`<span>${k+1}.</span><span style="color:${s.c}">${esc(s.name)}</span><span class="m">${r===0?'💦 Wasser':r.toFixed(1)+' m'}</span><span class="m">${finalR?'Σ '+s.total.toFixed(1)+' m':''}</span>`;});
   h+='</div>';
   if(finalR){const ch=list[0];h=`<div class="big">${ch.human?'🏆':'🤖'}</div>`+h+`<p><b>${esc(ch.name)}</b> gewinnt mit ${ch.total.toFixed(1)} m!</p><div class="row" style="justify-content:center"><button class="primary" id="aBtn">Nochmal</button><button id="mBtn">Menü</button></div>`;
-    if(ch.human){confetti();sWin();}else sLose();}
+    if(ch.human){confetti();sWin();KIT.win();}else sLose();}
   else{h+=`<p>${w.res[round-1]>0?`Am weitesten: <b style="color:${w.c}">${esc(w.name)}</b>`:'Alle im Wasser! 💦'}</p><button class="primary" id="nBtn">Nächste Runde</button>`;if(w.human&&w.res[round-1]>0)sWin();}
   $('#over').innerHTML=h;$('#over').classList.remove('hidden');if(SON){sOv=h.replace(/<button[^>]*>.*?<\/button>/g,'');sSnap();const m0=$('#mBtn');if(m0)m0.textContent='Verlassen';}
   const n=$('#nBtn');if(n)n.onclick=e=>{e.stopPropagation();nextRound();};const a=$('#aBtn');if(a)a.onclick=e=>{e.stopPropagation();start();};const m=$('#mBtn');if(m)m.onclick=e=>{e.stopPropagation();if(SON){NET.leave();SON=false;}toMenu();};

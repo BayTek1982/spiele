@@ -280,7 +280,7 @@ $('#btnNew').onclick=()=>{let mid='kueste',mode='normal';const seeds={};MAPS.for
 /* ======================= Speichern ======================= */
 function packArr(a){const out=[];let prev=null,n=0;for(const v of a){if(v===prev){n++;continue;}if(n)out.push(prev.toString(36)+(n>1?'*'+n.toString(36):''));prev=v;n=1;}if(n)out.push(prev.toString(36)+(n>1?'*'+n.toString(36):''));return out.join(',');}
 function unpackArr(s){const a=[];if(!s)return a;for(const p of s.split(',')){if(!p)continue;const [v,n]=p.split('*');const vv=parseInt(v,36);for(let i=0;i<(n?parseInt(n,36):1);i++)a.push(vv);}return a;}
-function saveCity(force){if(!S)return;const t=Date.now();if(!force&&t-lastSave<8000)return;lastSave=t;S.t=t;
+function saveCity(force){if(!S)return;try{if(!isSand()&&SIM.pop>0)KIT.hs(SIM.pop,{unit:'Einwohner'});}catch(e){}const t=Date.now();if(!force&&t-lastSave<8000)return;lastSave=t;S.t=t;
   const o={...S,road:packArr(S.road),zone:packArr(S.zone),pipe:packArr(S.pipe),wire:packArr(S.wire||[]),dist:packArr(S.dist),packed:1,lastMsg:{}};KIT.set('stadt2-c-'+S.id,o);
   const e={id:S.id,name:S.name,map:S.map,mode:S.mode,pop:SIM?SIM.pop:0,money:S.money,mile:S.mile};const i=cities.findIndex(c=>c.id===S.id);if(i>=0)cities[i]=e;else cities.push(e);KIT.set('stadt2-list',cities);}
 function loadState(o){const s={...o};if(o.packed){s.road=unpackArr(o.road);s.zone=unpackArr(o.zone);s.pipe=unpackArr(o.pipe);s.wire=unpackArr(o.wire);s.dist=unpackArr(o.dist);}

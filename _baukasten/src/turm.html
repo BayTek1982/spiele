@@ -133,7 +133,7 @@ async function collapse(){
   renderPlayers();
   $('#status').textContent=cfg.mode==='cpu'&&!loser.cpu?'💥 Oh nein, du hast den Turm umgeworfen!':`💥 ${loser.cpu?'Der Computer':loser.n} hat den Turm umgeworfen!`;
   await sleep(1300);
-  if(cfg.mode==='cpu'){if(loser.cpu){confetti();sWin();$('#status').textContent='💥 Der Computer hat ihn umgeworfen – du gewinnst! 🎉';}else sLose();}
+  if(cfg.mode==='cpu'){if(loser.cpu){confetti();sWin();KIT.win();$('#status').textContent='💥 Der Computer hat ihn umgeworfen – du gewinnst! 🎉';}else sLose();}
   else{confetti();}
 }
 function cpuTurn(){
