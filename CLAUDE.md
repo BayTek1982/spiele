@@ -1,6 +1,6 @@
-# Bayazit Spiele – Übergabe für Claude Code
+# Infinity Games (früher Bayazit Spiele) – Übergabe für Claude Code
 
-Familien-Spieleseite von Tekin Bayazit und seinen Kindern (Alea, David, Elijah, Isajah) plus Freund Ilyas.
+Familien-Spieleseite „Infinity Games“ (Name von Isajah) von Tekin Bayazit und seinen Kindern (Alea, David, Elijah, Isajah) plus Freund Ilyas.
 Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`, Domain über `CNAME`).
 
 ## Regeln für die Arbeit
