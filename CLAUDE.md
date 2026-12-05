@@ -27,7 +27,8 @@ Spielhallen-Klassiker (Idee von Tekin, alle mit `_baukasten/arcade.js`): Ping-Po
 Dino-Überleben (`src/dino.html`, Idee Isajah: 8 Dinos, 7 Gebiete, Hunger/Energie, Upgrades, Fähigkeiten, seltene Tiere, Geheimhöhlen, Aufgaben).
 Zoo-Manager (`src/zoo.html`, Idee Isajah: Gitter-Aufbau, 30 Tierarten, 7 Gehegearten, Besucher, Personal, Futter, Forschung, Land, 20 Aufgaben).
 Turm-Kampf (`src/turmkampf.html`, Idee Isajah: 4 Farben, 9 Turmarten, Modi 1v1/2v2/Alle gegen alle/Training/Turnier/Endlos, 6 Karten, Ränge, Medaillen; nur gegen Bots – online fehlt noch).
-Auto-Fußball (Idee Isajah: Autos spielen Fußball, Garage, 4 Arenen, Turniere, Rangliste, online bis 6).
+Paint Wars (`src/paintwars.html`, Idee Isajah: Farb-Teamkampf, Modi Teamkampf/Jeder gegen jeden/Farb-Challenge/Goldene Zone, 6 Karten, 5 Extras, Skins/Farbmuster/Effekte, Level, Tagesaufgaben; online bis 8 mit Bots – Schüsse laufen als Ringpuffer über `NET.live`, Gastgeber rechnet Bots und Endergebnis).
+Auto-Fußball (Idee Isajah: Autos spielen Fußball, Garage, 4 Arenen, Turniere, Rangliste, online bis 6; Menü „👥 Online mit Freunden“: Gastgeber wählt Automatisch/Zusammen gegen Computer/2 gegen 2/3 gegen 3/1 gegen 1 und teilt Teams ein – übertragen per `NET.put('cfg')`).
 U-Bahn-Manager (Idee Isajah, Mega Edition: München U1–U8 mit echten Stationen + 10 Städte, Zug-Shop, Strom, Personal, Leitstelle, Tickets, Wetter, Ereignisse, 3 Speicherplätze; nur Solo).
 Bahnhof-Manager (Idee Isajah, Aufbau wie Bayazit-Stadt: Gleise, Bahnhöfe, 9 Züge, Strom/Wasser).
 Bayazit-Stadt (Städtebau, Idee Elijah & Ilyas), Mini-Insel (Survival, Idee Isajah), Die große Jagd (Läufer gegen Jäger),
