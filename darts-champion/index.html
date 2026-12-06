@@ -189,7 +189,7 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
 
 
 window.HELP=`<h2>🎯 Darts Champion</h2><p><b>So wirfst du:</b> Drücke unten auf den Dartpfeil (oder irgendwo im unteren Bereich), <b>ziehe nach hinten</b> (nach unten) und <b>lass los</b>.</p>
-<p>👉 <b>Richtung:</b> Ziehst du schräg nach links unten, fliegt der Pfeil nach rechts – wie eine Steinschleuder.<br>💪 <b>Stärke:</b> Je weiter du ziehst, desto höher fliegt der Pfeil. Zu wenig = zu tief, zu viel = zu hoch. Die Leiste rechts zeigt die Stärke – der grüne Bereich trifft etwa die Mitte.<br>✋ Die Hand zittert ein bisschen – halte nicht zu lange fest!</p>
+<p>👆 <b>Stärke:</b> Halte den Finger gedrückt – die Leiste rechts füllt sich und fällt wieder. Lass im <b>grünen Bereich</b> los! (Nach hinten ziehen geht auch.)<br>👉 <b>Richtung:</b> Ziehst du schräg nach links unten, fliegt der Pfeil nach rechts – wie eine Steinschleuder.<br>💪 <b>Stärke:</b> Je weiter du ziehst, desto höher fliegt der Pfeil. Zu wenig = zu tief, zu viel = zu hoch. Die Leiste rechts zeigt die Stärke – der grüne Bereich trifft etwa die Mitte.<br>✋ Die Hand zittert ein bisschen – halte nicht zu lange fest!</p>
 <h3>501 (und 301/701)</h3><p>Jeder startet bei 501. Pro Runde 3 Pfeile, die Punkte werden abgezogen. Wer genau auf 0 kommt, gewinnt – <b>der letzte Pfeil muss ein Doppel</b> (äußerer Ring) oder das innere Bullseye sein. Zu viel geworfen oder auf 1 übrig = <b>Bust</b>, die Runde zählt nicht.</p>
 <h3>Felder</h3><p>Normal = Zahl · äußerer Ring = Doppel ×2 · innerer Ring = Triple ×3 · grüner Bull = 25 · rotes Bullseye = 50.</p>
 <h3>Weitere Modi</h3><p><b>Around the Clock:</b> 1 bis 20 nacheinander treffen, dann das Bullseye. <b>Highscore:</b> 10 Runden, möglichst viele Punkte. <b>Cricket:</b> 15–20 und Bull je dreimal treffen, danach Punkte sammeln, solange der Gegner das Feld noch offen hat.</p>`;
@@ -247,18 +247,18 @@ const cp=()=>G.P[G.cur];
 const isMyTurn=()=>{const p=cp();return!p.bot&&(!online||p.id===NET.myUid());};
 /* ---------- Werfen ---------- */
 let drag=null;
-cv.addEventListener('pointerdown',e=>{if(!running||!G||G.over||G.fly||G.busy||!isMyTurn())return;if(e.clientY<BY+BR*.5)return;drag={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,t0:performance.now(),id:e.pointerId,trail:[]};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerdown',e=>{if(!running||!G||G.over||G.fly||G.busy||!isMyTurn())return;if(e.clientY<BY+BR*.7)return;drag={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,t0:performance.now(),id:e.pointerId,trail:[]};cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;drag.x=e.clientX;drag.y=e.clientY;drag.trail.push([e.clientX,e.clientY,performance.now()]);if(drag.trail.length>8)drag.trail.shift();});
-const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;const pull=pullOf(d);if(pull.p<0.12){toast('↓ Weiter nach hinten ziehen und loslassen!');return;}
+const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;const pull=pullOf(d);if(pull.p<0.12){toast('👆 Länger gedrückt halten oder nach hinten ziehen – dann loslassen!');return;}
   // Landepunkt berechnen (in Brett-mm)
-  const sway=swayOf(d);const D=VH*.9;let lx=(-pull.dx/Math.max(30,pull.len))*D*1.0/K*S.set.sens;let ly=(0.55-pull.p)*620*S.set.sens;
+  const sway=swayOf(d);const D=VH*.9;let lx=pull.hold?(d.x-d.sx)*1.1/K*S.set.sens:(-pull.dx/Math.max(30,pull.len))*D*1.0/K*S.set.sens;let ly=(0.55-pull.p)*620*S.set.sens;
   // Loslass-Ruck: schnelle seitliche Bewegung beim Loslassen
   if(d.trail.length>2){const a=d.trail[d.trail.length-1],b=d.trail[0],dt=Math.max(16,a[2]-b[2]);lx+=-(a[0]-b[0])/dt*14;ly+=-(a[1]-b[1])/dt*6;}
   lx+=sway[0]+gauss()*6.5;ly+=sway[1]+gauss()*6.5;
   throwDart(lx,ly,true);};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',e=>{drag=null;});
-function pullOf(d){const dx=d.x-d.sx,dy=d.y-d.sy;const len=Math.hypot(dx,dy);const max=Math.min(VH*.42,320);const p=Math.max(0,Math.min(1.1,dy/max));return{dx,dy,len,p};}
-function swayOf(d){if(!S.set.hand)return[0,0];const t=(performance.now()-d.t0)/1000;const amp=4+Math.max(0,t-1.4)*9;return[Math.sin(t*2.1)*amp+Math.sin(t*5.3)*amp*.35,Math.cos(t*1.7)*amp*.8+Math.sin(t*4.1)*amp*.3];}
+function pullOf(d){const dx=d.x-d.sx,dy=d.y-d.sy;const len=Math.hypot(dx,dy);const max=Math.min(VH*.42,320);const pd=Math.max(0,Math.min(1.1,dy/max));const t=(performance.now()-d.t0)/1000;const cyc=t%2.6;const ph=cyc<1.3?cyc/1.3*1.1:(2.6-cyc)/1.3*1.1;const p=Math.max(pd,ph);return{dx,dy:Math.max(dy,40),len:Math.max(len,40),p,hold:ph>=pd};}
+function swayOf(d){if(!S.set.hand)return[0,0];const t=(performance.now()-d.t0)/1000;const amp=4+Math.max(0,t-2.6)*7;return[Math.sin(t*2.1)*amp+Math.sin(t*5.3)*amp*.35,Math.cos(t*1.7)*amp*.8+Math.sin(t*4.1)*amp*.3];}
 function throwDart(x,y,mine){const p=cp();G.fly={x,y,t:0,dur:.42,set:setOf(p.dset||S.dset),fl:p.flight||S.flight};tone(240,.06,0,'triangle',.06);
   if(mine&&online)NET.emit({k:'t',x:Math.round(x*10)/10,y:Math.round(y*10)/10,by:NET.myUid(),n:G.P.reduce((a,q)=>a+q.darts,0)});}
 function landed(){const f=G.fly;G.fly=null;const r=scoreAt(f.x,f.y);G.stuck.push({x:f.x,y:f.y,set:f.set,fl:f.fl});tone(r.v?140:90,.08,0,'square',.12);if(r.v)setTimeout(()=>tone(620+r.v*4,.05),40);
@@ -303,7 +303,7 @@ function result(winner,iWon,me){running=false;const avg=me.visits?Math.round(me.
 function updHud(){if(!G)return;const m=G.mode;$('#sbd').innerHTML=G.P.map((p,i)=>{let r='',d='';if(+m){r=p.rem-(i===G.cur?G.visit.reduce((a,v)=>a+v.v,0):0);if(r<0||r===1)r=p.rem;d=checkoutHint(r);}else if(m==='atc'){r=p.atc>20?'Bull':p.atc;d='Ziel';}else if(m==='hs'){r=p.score;d=`Runde ${Math.min(G.round,G.maxRounds)}/${G.maxRounds}`;}else{r=p.score;d=[20,19,18,17,16,15,25].map(n=>`${n===25?'B':n}${['·','/','X','Ⓧ'][Math.min(3,p.marks[n])]}`).join(' ');}
     return`<div class="sp ${i===G.cur&&!G.over?'on':''}"><div class="n">${p.bot?BOTS[p.lv].e:'🧑'} ${esc(p.name)}</div><div class="r">${r}</div><div class="d">${d}</div></div>`;}).join('');
   $('#visit').innerHTML=[0,1,2].map(i=>`<span>${G.visit[i]?G.visit[i].lb==='Daneben'?'✖':G.visit[i].lb:'🎯'}</span>`).join('');
-  $('#hint').textContent=G.over?'':isMyTurn()?'👇 Unten drücken, nach hinten ziehen, loslassen!':`${cp().bot?'🤖':'⏳'} ${cp().name} wirft …`;}
+  $('#hint').textContent=G.over?'':isMyTurn()?'👇 Drücken und halten (Stärke) · zur Seite = Richtung · loslassen!':`${cp().bot?'🤖':'⏳'} ${cp().name} wirft …`;}
 function checkoutHint(r){if(r>170||r<2)return'';if(r===50)return'Checkout: Bull';if(r<=40&&r%2===0)return'Checkout: D'+r/2;if(r<=60)return`Checkout: ${r-40>0&&r-40<=20?r-40:r-32} + ${r-40>0&&r-40<=20?'D20':'D16'}`;if(r<=100){const a=r-40;if(a%3===0&&a/3<=20)return`Checkout: T${a/3} D20`;}if(r===170)return'Checkout: T20 T20 Bull';return'';}
 /* ---------- Schleife ---------- */
 let last=0;function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(G.fly){G.fly.t+=dt;if(G.fly.t>=G.fly.dur)landed();}render();requestAnimationFrame(loop);}
@@ -318,7 +318,7 @@ function render(){const A=arena(),tm=performance.now()/1000;ctx.setTransform(DPR
     ctx.strokeStyle='#ffffff40';ctx.lineWidth=2;ctx.setLineDash([5,7]);ctx.beginPath();for(let i=0;i<=20;i++){const kk=i/20*k;const xx=sx+(tx-sx)*kk,yy=sy+(ty-sy)*kk-Math.sin(kk*Math.PI)*BR*.55;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();ctx.setLineDash([]);
     drawDart(ctx,x,y,sc,-.35+k*.1,f.set,f.fl);}
   // Wurfhand / Pfeil unten
-  if(!G.fly&&!G.over&&isMyTurn()&&!G.busy){const set=setOf(S.dset);let x=VW/2,y=VH-70,sc=1.25;const pw=$('#hint');
+  if(!G.fly&&!G.over&&isMyTurn()&&!G.busy){const set=setOf(S.dset);let x=VW/2,y=Math.min(VH-70,BY+BR+(VH-BY-BR)*.62),sc=1.25;const pw=$('#hint');
     if(drag){const pl=pullOf(drag),sw=swayOf(drag);x=drag.x;y=Math.min(VH-20,drag.y);const ang=Math.atan2(-pl.dx,Math.max(10,pl.dy))*-.6;
       drawDart(ctx,x+sw[0]*.4,y-70+sw[1]*.4,sc,Math.PI+ang,set,S.flight);
       // Zuglinie + Stärke
