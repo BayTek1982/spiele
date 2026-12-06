@@ -636,7 +636,7 @@ function drawRegion(){const p=pal();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillSt
     if(S.air===q.id){ctx.font='16px system-ui';ctx.fillText('✈️',x+r+8,y-r);}
     txt(q.n,x,y+r+11,clamp(12*z+3,10,15),p.txt,p.halo,900);txt('👥 '+fmtN(q.pop),x,y+r+25,clamp(10*z+2,9,12),p.txt,p.halo,700);
     if(can)txt(S.sand?'gratis':fmtE(priceOf(q)),x,y-r-10,11,'#e08a00',p.halo,900);});}
-function canUnlock(q){if(S.owned[q.id])return false;if(q.w&&!S.air&&!S.sand)return false;return q.nbs.some(id=>S.owned[id])||S.sand;}
+function canUnlock(q){if(S.owned[q.id])return false;if(q.w&&!S.air&&!S.sand&&!q.nbs.some(id=>S.owned[id]&&PB[id].w))return false;return q.nbs.some(id=>S.owned[id])||S.sand;}
 function frame(t){requestAnimationFrame(frame);if(!S||$('#gameScr').classList.contains('hidden'))return;const dt=Math.min(.1,(t-last)/1000||0);last=t;
   const gm=[0,2,4,6,8][speed]*dt;acc+=gm;let it=0;while(acc>0&&it<40){const st=Math.min(acc,.5);sim(st);acc-=st;it++;}acc=Math.min(acc,1);
   if(mode==='region')drawRegion();else drawCity();hudTick+=dt;if(hudTick>.25){hudTick=0;hud();}}
@@ -796,12 +796,17 @@ function tabBil(){const t=S.today,y=S.yday,lv=lvl(),nx=Math.pow(lv,2)*400,pv=Mat
 /* ======================= MENÜ ======================= */
 function menu(){document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');
   const n=load(false),s=load(true);
-  $('#mBtns').innerHTML=`<button class="mbtn primary" id="mN"><span class="e">🚌</span><div><b>Normal spielen</b><small>${n?`Weiter: Tag ${n.day} · ${fmtE(n.money)} · ${Object.keys(n.owned).length} Orte`:'Mit 40.000 € in Landshut starten – Geld verdienen, Sterne sammeln, Orte freischalten.'}</small></div></button>
+  $('#mBtns').innerHTML=`<button class="mbtn primary" id="mN"><span class="e">🚌</span><div><b>Normal spielen</b><small>${n?`Weiter: Tag ${n.day} · ${fmtE(n.money)} · ${Object.keys(n.owned).length} Orte`:'Mit 40.000 € starten – du suchst dir aus, in welchem Ort.'}</small></div></button>
    <button class="mbtn" id="mS"><span class="e">🏖️</span><div><b>Sandbox</b><small>Unendlich Geld und Sterne, höchstes Level, alles frei – bau einfach, was du willst!</small></div></button>
+   <button class="mbtn" id="mNew"><span class="e">📍</span><div><b>Neues Spiel – Startort wählen</b><small>Starte in Ergoldsbach, Regensburg, München, Tokio oder einem anderen Ort.</small></div></button>
    ${n||s?`<button class="small" id="mR" style="margin-top:12px">🗑️ Spielstand löschen …</button>`:''}`;
-  $('#mN').onclick=()=>start(false);$('#mS').onclick=()=>start(true);
+  $('#mN').onclick=()=>n?start(false):pickStart(false);$('#mS').onclick=()=>s?start(true):pickStart(true);$('#mNew').onclick=async()=>{const v=await modal(`<h2>📍 Neues Spiel</h2><p>Welcher Modus?</p><div class="row wrap"><button data-v="0">Abbrechen</button><button data-v="n">🚌 Normal</button><button data-v="s">🏖️ Sandbox</button></div>`);if(v!=='n'&&v!=='s')return;const ex=v==='n'?n:s;if(ex&&!(await confirmBox('Dein bisheriger Spielstand in diesem Modus wird dabei überschrieben. Trotzdem neu anfangen?','Neu anfangen')))return;pickStart(v==='s');};
   const r=$('#mR');if(r)r.onclick=async()=>{const v=await modal(`<h2>🗑️ Spielstand löschen</h2><p>Welchen Spielstand möchtest du neu anfangen?</p><div class="row wrap"><button data-v="0">Abbrechen</button>${n?'<button data-v="n">Normal</button>':''}${s?'<button data-v="s">Sandbox</button>':''}</div>`);
     if(v==='n'||v==='s'){if(await confirmBox('Wirklich löschen? Das kann man nicht rückgängig machen.','Löschen')){KIT.set(v==='n'?'btm-norm':'btm-sand',null);menu();}}};}
+function pickStart(sand){const grp=[['🏞️ Niederbayern',P.filter(q=>!q.w&&!['muenchen','freising','moosburg'].includes(q.id))],['⛰️ Oberbayern',P.filter(q=>['muenchen','freising','moosburg'].includes(q.id))],['🌍 Welt',P.filter(q=>q.w)]];
+  modal(`<h2>📍 Wo willst du starten?</h2><p style="font-size:13px;color:var(--mut)">Danach kannst du immer die Nachbarorte freischalten. In großen Städten gibt es mehr Fahrgäste, aber auch mehr zu tun.</p>
+  ${grp.map(([g,L])=>`<div class="lbl">${g}</div><div class="lst">${L.sort((a,b)=>a.pop-b.pop).map(q=>`<button class="li" data-v="${q.id}" style="text-align:left;cursor:pointer"><span class="e">${q.w?'🌍':q.pop>100000?'🏙️':q.pop>15000?'🏘️':'🏡'}</span><div><b>${esc(q.n)}</b><small>👥 ${fmtN(q.pop)} Einwohner${q.u?' · 🚇 U-Bahn':''}${q.tram?' · 🚋 Tram':''}</small></div></button>`).join('')}</div>`).join('')}
+  <div class="row"><button data-v="0">Abbrechen</button></div>`).then(v=>{if(!v||v==='0'||!PB[v])return;const st=newState(sand);st.owned={[v]:1};st.cur=v;S=st;save();start(sand);});}
 function start(sand){S=load(sand)||newState(sand);if(sand){S.money=Infinity;S.stars=Infinity;S.un={tram:true,u:true};}
   Object.assign(S.lay,{...newState(sand).lay,...S.lay});
   document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();
