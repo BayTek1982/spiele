@@ -81,7 +81,7 @@ button,canvas{touch-action:manipulation}
 
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
 </div>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=10"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -165,6 +165,19 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
       else if(c.dataset.fitDone&&c.style.maxHeight&&Math.abs(parseFloat(c.style.maxHeight)-avail)>20)c.style.maxHeight=avail+'px';
       if(!seen.get(c)){seen.set(c,1);const r3=c.getBoundingClientRect();const tot=r3.height+ex;if(r3.top<0||r3.top+tot>H){const y=scrollY+r3.top-(tot<H-16?Math.max(8,(H-tot)/2):8);scrollTo({top:Math.max(0,y),behavior:'smooth'});}}});}
   KIT.fit=fit;setInterval(fit,700);addEventListener('resize',()=>{document.querySelectorAll('[data-fit-done]').forEach(c=>{});setTimeout(fit,200);});})();
+/* ---------- Zurück-Taste (Handy): erst Fenster schließen, nicht die App ---------- */
+(function(){if(window.__bk)return;window.__bk=1;let guard=false;
+  const kitModal=()=>{const m=document.getElementById('modal');return m&&!m.classList.contains('hidden')?m:null;};
+  const sheetEl=()=>document.querySelector('.on-ov');
+  const ingame=()=>document.body.classList.contains('ingame');
+  const anyOpen=()=>!!(sheetEl()||kitModal()||ingame());
+  function arm(){if(!guard&&anyOpen()){guard=true;try{history.pushState({bk:1},'');}catch(e){}}}
+  function handle(){const s=sheetEl();if(s){const x=s.querySelector('[data-x]');if(x)x.click();else s.remove();return true;}
+    const m=kitModal();if(m){const ev=new MouseEvent('click',{bubbles:true});m.dispatchEvent(ev);if(!kitModal())return true;for(const v of ['w','0','m','1','ok','x']){const b=m.querySelector(`[data-v="${v}"]`);if(b){b.click();return true;}}const b=m.querySelector('[data-v],button');if(b){b.click();return true;}return true;}
+    if(ingame()){for(const id of ['gMenu','gBack','gHome','gPause','back','pauseBtn']){const b=document.getElementById(id);if(b&&b.offsetParent){b.click();return true;}}const b=document.querySelector('.hb2');if(b){b.click();return true;}}return false;}
+  addEventListener('popstate',e=>{if(!guard)return;guard=false;if(handle()){setTimeout(arm,60);}else{history.back();}});
+  const mo=new MutationObserver(()=>arm());const start=()=>{mo.observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class']});const m=document.getElementById('modal');if(m)mo.observe(m,{attributes:true,attributeFilter:['class']});};
+  if(document.body)start();else addEventListener('DOMContentLoaded',start);})();
 
 
 /* ===== Arcade-Baukasten: Canvas, Knöpfe, Schleife, Rekorde, Online-Wettkampf ===== */

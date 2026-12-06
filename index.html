@@ -794,6 +794,6 @@ addEventListener('load',()=>{const t=()=>{const O=window.ONLINE;if(!O){setTimeou
 function onlineBoot(){const O=window.ONLINE;if(!O){setTimeout(onlineBoot,400);return;}if(!O.available)return;O.ready.then(async()=>{ONL.me=O.me;try{const sc=await O.B.get('scores')||{};const pop={};let first=0;for(const [g,v] of Object.entries(sc)){const rows=Object.entries(v||{}).filter(([u,r])=>r&&r.s>0);pop[g]=rows.length;if(O.me&&rows.length){rows.sort((a,b)=>a[1].l==1?a[1].s-b[1].s:b[1].s-a[1].s);if(rows[0][0]===O.me.uid)first=1;}}ONL.first=first;if(Object.values(pop).some(n=>n>=2))drawHero(pop);}catch(e){}drawBadges();});if(O.on)O.on('change',()=>{ONL.me=O.me;drawBadges();});}
 addEventListener('load',onlineBoot);
 </script>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=10"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
 </body>
 </html>
