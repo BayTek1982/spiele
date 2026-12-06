@@ -48,6 +48,9 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 ## Spielerprofil
 - `online/online.js`: `ONLINE.profileData()` (aus localStorage: Level/EP, Lieblingsspiele, gespielte Spiele, Abzeichen, Rekorde), `ONLINE.publishProfile()` schreibt nach `users/<uid>/profile` (vorhandene Regeln reichen), `ONLINE.showProfile(uid)` zeigt es. Jedes Element mit `data-prof="<uid>"` öffnet das Profil (Freundeskarte, Bestenliste, 🏆-Liste im Spiel, Profilkarte auf der Startseite).
 
+## Bildschirmgröße
+- Tekins Gerät: Samsung mit ca. 827×863 CSS-Pixeln (fast quadratisch). `KIT.fit()` (kit.js) verkleinert Spielfeld-Canvases, die höher als der Bildschirm sind (Seitenverhältnis bleibt), und scrollt das Spielfeld beim Erscheinen automatisch ins Bild. Elemente mit `data-fit` werden nur ins Bild gescrollt. `KIT.noFit=true` schaltet das ab.
+
 ## Offene Punkte
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.
 - Parkour-Lauf: Level 2–12 nur per Übersicht geprüft, nicht komplett durchgespielt. Eigene Baukasten-Level online noch nicht möglich.

@@ -25,7 +25,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .tb .ib2{width:40px;height:40px;border-radius:12px;border:1px solid #ffffff33;background:#0f1a26cc;color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);padding:0}
 .tb .sp{flex:1}
 .toolHint{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#0f1a26e6;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:13px;z-index:5;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;display:flex;gap:8px;align-items:center}
-.toolHint button{padding:3px 9px;font-size:12px;border-radius:8px}
+.toolHint>span.tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toolHint button{flex:0 0 auto;padding:3px 9px;font-size:12px;border-radius:8px}
 .toasts{position:absolute;top:100px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:6;pointer-events:none;width:min(92vw,420px)}
 .tst{background:#0f1a26ee;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;box-shadow:0 6px 20px #0006;animation:tin .25s}
 @keyframes tin{from{transform:translateY(-8px);opacity:0}}
@@ -367,7 +367,7 @@ function finHTML(){const inc=S.lastInc??S.dayInc,exp=S.lastExp??S.dayExp;return 
   <div class="card" style="margin:0;padding:10px"><div class="lbl">🏘️ Städte</div>${S.towns.map(t=>`<div class="note">${esc(t.n)}: ${fmtN(t.pop)} Einwohner</div>`).join('')}</div>`;}
 /* ======================= Werkzeuge & Eingabe ======================= */
 function setTool(t){tool=t;lineSel=null;const th=$('#toolHint');if(!t){th.classList.add('hidden');renderPanel();return;}
-  if(t.startsWith('z:')||t==='line'){th.innerHTML=`🚏 Tippe die Haltestellen der Linie nacheinander an <button class="small" id="lnOk">✔ Fertig</button><button class="small" id="lnX">✕</button>`;th.classList.remove('hidden');lineSel=[];
+  if(t.startsWith('z:')||t==='line'){th.innerHTML=`<span class="tx">🚏 Tippe die Haltestellen der Linie nacheinander an</span><button class="small" id="lnOk">✔ Fertig</button><button class="small" id="lnX">✕</button>`;th.classList.remove('hidden');lineSel=[];
     $('#lnOk').onclick=finishLine;$('#lnX').onclick=()=>{lineMode=null;setTool(null);};}
   else{const d=B[t];th.innerHTML=`${d.e} ${d.n}: ${d.paint?'mit dem Finger ziehen':'antippen'} <button class="small" id="thX">✕</button>`;th.classList.remove('hidden');$('#thX').onclick=()=>setTool(null);}renderPanel();}
 let lineMode=null;
@@ -401,7 +401,7 @@ function paintAt(tx,ty){const pts=[];if(lastPaint){let [px,py]=lastPaint;while(p
   else{const e=cmd({a:'paint',k:tool,pts});}}
 function flushPaint(){paintBuf=[];}
 function tapAt(tx,ty){if(!inMap(tx,ty))return;const k=I(tx,ty);
-  if(lineSel){if(!S.st[k]){toast('🚏 Tippe auf eine Haltestelle.');return;}if(lineSel[lineSel.length-1]===k)return;lineSel.push(k);tone(600+lineSel.length*60,.05);$('#toolHint').firstChild.textContent=`🚏 ${lineSel.length} Haltestelle${lineSel.length>1?'n':''}: ${lineSel.map(q=>S.st[q].n).join(' → ')} `;return;}
+  if(lineSel){if(!S.st[k]){toast('🚏 Tippe auf eine Haltestelle.');return;}if(lineSel[lineSel.length-1]===k)return;lineSel.push(k);tone(600+lineSel.length*60,.05);$('#toolHint').firstChild.textContent=`🚏 ${lineSel.length}: ${(lineSel.length>3?'… → ':'')+lineSel.slice(-3).map(q=>S.st[q].n).join(' → ')}`;$('#toolHint').firstChild.title=$('#toolHint').firstChild.textContent;return;}
   if(tool&&B[tool]&&!B[tool].paint){const e=cmd({a:'place',k:tool,x:tx,y:ty});if(!e&&!online){tone(400,.06);tone(600,.08,.06);}return;}
   if(!tool)infoAt(tx,ty);}
 function infoAt(tx,ty){const k=I(tx,ty);const s=S.st[k];
