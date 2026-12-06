@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus & Tram Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('bs-theme'))||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>
+:root{--acc:#2fbf71;--acc-ink:#002a14}
+:root{--bg1:#1f2630;--bg2:#141920;--card:#27303b;--card2:#2f3946;--line:#3a4552;--txt:#eef1f5;--mut:#a7b1bd;--cell:#1b222b;--shadow:rgba(0,0,0,.45)}
+[data-theme=light]{--bg1:#f4f1ea;--bg2:#e9e4d8;--card:#ffffff;--card2:#f2eee6;--line:#ddd5c6;--txt:#1f2630;--mut:#6b7380;--cell:#f7f4ee;--shadow:rgba(60,50,30,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);min-height:100vh;transition:background .3s,color .3s;
+ background:radial-gradient(900px 500px at 12% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),radial-gradient(700px 500px at 110% 15%,rgba(33,195,230,.08),transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2)) fixed}
+#app{max-width:var(--maxw,640px);margin:0 auto;padding:14px 12px 40px}
+.hidden{display:none!important}
+a.back{color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;display:inline-block;margin:0 0 8px 2px}
+header{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
+header .logo{font-size:26px}
+header h1{font-family:'JetBrains Mono',monospace;font-size:21px;margin:0;font-weight:800;letter-spacing:-.5px}
+header h1 b{color:var(--acc)}
+.hbtns{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+header h1{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
+@media(max-width:360px){header h1{font-size:15px}}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+.ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--acc);color:var(--acc-ink,#14181e);border-color:var(--acc)}
+button.small{padding:7px 12px;font-size:14px;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 8px;color:var(--mut);line-height:1.45}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{flex:1;background:transparent;border:0;padding:8px 6px;border-radius:9px;color:var(--mut);font-size:14px}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.opts{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.stat .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.stat .v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:800}
+.note{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:420px;width:100%;max-height:88vh;overflow:auto;color:var(--txt)}
+.modal .box h2{margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.modal .box p,.modal .box li{line-height:1.5}
+.modal .row{justify-content:flex-end;margin-top:14px}
+.big{font-size:46px;text-align:center;margin:2px 0 6px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:8px;justify-content:center;margin-top:12px;user-select:none}
+.pad button{font-size:22px;padding:0;touch-action:manipulation}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.help h2{margin:0 0 6px;font-family:'JetBrains Mono',monospace;font-size:19px}
+.help h3{margin:14px 0 4px;font-size:15px;color:var(--acc)}
+.help p,.help li{line-height:1.5;margin:0 0 6px}
+.help ol,.help ul{margin:0 0 4px;padding-left:20px}
+.help .tip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}
+/* iPhone: kein „Kopieren“-Menü / keine Textauswahl beim langen Drücken */
+button,.seg,canvas,svg,.tile,.ctrl,.ctlpad,.pads,.dpd,.keys,.nums,.wrap,.board,.hud,[data-i],[data-k]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button,canvas{touch-action:manipulation}
+
+
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.mbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:16px;margin-top:8px}.mbtn .e{font-size:34px}.mbtn small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px}
+.inp{width:100%;font:inherit;font-weight:800;font-size:17px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);box-sizing:border-box}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr{display:none!important}
+#gameScr{position:fixed;inset:0;background:#e8e4dc;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:6px;left:6px;right:6px;z-index:5;display:flex;flex-wrap:wrap;gap:5px;align-items:center;pointer-events:none}.hud>*{pointer-events:auto}
+.hc{background:#0f1a26e0;color:#fff;border:1px solid #ffffff22;border-radius:11px;padding:5px 9px;font-weight:900;font-size:12.5px;white-space:nowrap;backdrop-filter:blur(6px)}
+.hc.neg{color:#ff8a80}
+.hb{width:36px;height:36px;border-radius:11px;border:1px solid #ffffff33;background:#0f1a26e0;color:#fff;font-size:16px;padding:0;font-weight:900}
+.spd{display:flex;gap:3px}.spd button{height:32px;min-width:32px;padding:0 6px;border-radius:9px;font-size:11.5px;background:#0f1a26e0;color:#fff;border:1px solid #ffffff33;font-weight:900}.spd button.on{background:var(--acc);color:var(--acc-ink)}
+.hsp{flex:1}
+.toasts{position:absolute;top:92px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:9;pointer-events:none;width:min(92vw,440px)}
+.tst{background:#0f1a26f0;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;box-shadow:0 6px 20px #0006;animation:tin .25s}@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;gap:3px;overflow-x:auto;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--acc);scrollbar-width:none}
+.tabs button{flex:0 0 auto;width:64px;height:56px;border-radius:12px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.tabs button span{font-size:22px;line-height:1}.tabs button small{font-size:9.5px;font-weight:800;color:var(--mut)}.tabs button.on{background:var(--acc);border-color:var(--acc)}.tabs button.on small{color:var(--acc-ink)}
+.sheet{position:absolute;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));z-index:7;max-height:58vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0008;padding:6px 12px 14px;color:var(--txt)}
+.shh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--card);padding:6px 0;z-index:2}.shh b{font-size:16px}
+.bbar{position:absolute;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;background:#0f1a26f0;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;font-size:13px}
+.bbar .t{flex:1;min-width:150px}.bbar button{padding:7px 10px;font-size:13px}
+.lcard{border:1px solid var(--line);border-radius:14px;padding:9px;margin-bottom:8px;background:var(--card2)}.lcard.lock{opacity:.55}.lh{display:flex;gap:8px;align-items:center}.lh b{flex:1;font-size:13.5px}
+.lb{display:inline-block;min-width:34px;text-align:center;color:#fff;font-weight:900;border-radius:7px;padding:3px 7px;font-size:13px;font-family:'JetBrains Mono',monospace;text-shadow:0 1px 2px #0006}
+.row.wrap{flex-wrap:wrap}.small{font-size:12.5px;padding:7px 10px}.tiny{padding:3px 8px;font-size:13px;min-width:30px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.mcard{border:2px solid var(--line);border-radius:12px;padding:6px 7px;background:var(--card2);cursor:pointer;font-size:12px;line-height:1.45}.mcard.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card2))}.mcard.lock{opacity:.45;cursor:not-allowed}.mcard b{font-size:13.5px}.mcard .me{font-size:26px;float:right}
+.sb{display:flex;align-items:center;gap:5px}.sb i{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:block}.sb i u{display:block;height:100%;background:var(--acc)}
+.cols{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chipc{width:32px;height:32px;border-radius:50%;padding:0;border:3px solid transparent}.chipc.on{border-color:var(--txt)}
+.lst{display:grid;gap:6px}.li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}.li .e{font-size:24px}.li div{flex:1;min-width:0}.li small{color:var(--mut);display:block}.li.done{border-color:#ffd23f}.li.off{opacity:.55}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:8px 0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.tg button{text-align:left;font-size:13px;padding:8px 10px}.tg button.on{background:color-mix(in srgb,var(--acc) 22%,var(--card2));border-color:var(--acc)}
+.pbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.pbar i{display:block;height:100%;background:var(--acc)}
+.bad{color:#e0453a;font-weight:800}.good{color:#2fbf71;font-weight:800}.lbl{font-weight:900;font-size:13px;margin:10px 0 5px}
+#gBack{position:absolute;left:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
+  <header><span class="logo">🚌</span><h1>Bus &amp; Tram <b>Manager</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
+
+  <div class="idea">💡 Eine Spielidee von <b>Isajah &amp; Ilyas</b></div>
+  <section id="menuScr">
+    <div class="card"><h2>🚌 Bus &amp; Tram Manager</h2>
+      <p>Baue dein eigenes Nahverkehrs-Unternehmen! Starte in <b>Landshut</b> mit Buslinien, verdiene Geld und ⭐ Sterne, kaufe dir <b>Tram</b> und <b>U-Bahn</b> und schalte Ort für Ort frei – von Ergoldsbach bis Tokio.</p>
+      <div id="mBtns"></div>
+    </div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud">
+      <button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc" id="hCity"></div><div class="hc" id="hMoney"></div><div class="hc" id="hStars"></div><div class="hc" id="hLv"></div>
+      <span class="hsp"></span><div class="hc" id="hTime"></div>
+      <div class="spd"><button id="sp0">❚❚</button><button id="sp1">1×</button><button id="sp2">2×</button><button id="sp3">3×</button><button id="sp4">4×</button></div>
+    </div>
+    <div class="toasts" id="toasts"></div>
+    <div class="bbar hidden" id="bbar"></div>
+    <button class="primary hidden" id="gBack">⬅ Zurück zur Stadt</button>
+    <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
+    <div class="tabs" id="tabs"></div>
+  </section>
+
+  <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+</div>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}if(!KIT.noAuto&&/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
+KIT.gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
+/* Highscores: lokal speichern und (wenn angemeldet) in die Online-Bestenliste schreiben */
+KIT.hsAll=()=>{try{return JSON.parse(localStorage.getItem('bs-hs'))||{};}catch(e){return {};}};
+KIT._up=function(id,r){try{const O=window.ONLINE;if(!O||!O.me||!O.B||!(r.s>0))return;const low=!!r.low;O.B.get('scores/'+id+'/'+O.me.uid).then(old=>{const unitChg=old&&(old.u||'')!==(r.u||'');if(!old||unitChg||old.n!==O.me.name||(low?r.s<old.s:r.s>old.s)){const s=old&&!unitChg&&!(low?r.s<old.s:r.s>old.s)?old.s:r.s;O.B.set('scores/'+id+'/'+O.me.uid,{n:O.me.name,a:O.me.av||'🦊',s,t:Date.now(),l:low?1:0,u:r.u||''});}}).catch(()=>{});}catch(e){}};
+KIT.sync=function(){const all=KIT.hsAll();for(const id in all)KIT._up(id,all[id]);};
+KIT.hs=function(score,o){o=o||{};score=Math.round(score);if(!(score>0))return false;const id=KIT.gid();const all=KIT.hsAll();const cur=all[id];const better=!cur||(o.low?score<cur.s:score>cur.s);
+  if(better){all[id]={s:score,t:Date.now(),low:o.low?1:0,u:o.unit||(cur&&cur.u)||''};try{localStorage.setItem('bs-hs',JSON.stringify(all));}catch(e){}}
+  const go=()=>{const O=window.ONLINE;if(!O||!O.available)return;if(O.me){KIT._tm=KIT._tm||{};clearTimeout(KIT._tm[id]);KIT._tm[id]=setTimeout(()=>KIT._up(id,KIT.hsAll()[id]),3000);}else if(better)KIT.nudge(score,all[id].u);};
+  if(window.ONLINE&&ONLINE.ready&&ONLINE.ready.then)ONLINE.ready.then(go);else setTimeout(()=>{if(window.ONLINE&&ONLINE.ready)ONLINE.ready.then(go);},1500);return better;};
+KIT.fixHs=function(){const a=KIT.hsAll(),id=KIT.gid();if(a[id]&&!a[id].u){delete a[id];try{localStorage.setItem('bs-hs',JSON.stringify(a));}catch(e){}}};
+/* Siege zählen (für Brett- und Knobelspiele) */
+KIT.win=function(n,u){const k='wins-'+KIT.gid();const v=(KIT.get(k,0)||0)+(n||1);try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}KIT.hs(v,{unit:u||'Siege'});return v;};
+/* Hinweis: Rekord, aber nicht angemeldet */
+KIT.nudge=function(score,u){try{const k='bs-nudge-'+KIT.gid();if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);}catch(e){}const d=document.createElement('div');d.className='hsnudge';d.innerHTML=`<span>🏆 Neuer Rekord: <b>${score.toLocaleString('de-DE')}${u?' '+u:''}</b>! Melde dich an, dann stehst du in der Online-Bestenliste.</span><button data-a="1">🔑 Anmelden</button><button data-x="1">✕</button>`;document.body.appendChild(d);const rm=()=>d.remove();d.querySelector('[data-x]').onclick=rm;d.querySelector('[data-a]').onclick=()=>{rm();window.ONLINE&&ONLINE.openPanel&&ONLINE.openPanel('login','Melde dich an oder erstelle ein Konto – dann werden deine Rekorde automatisch in die Bestenliste eingetragen.');};setTimeout(rm,12000);};
+/* Bestenliste dieses Spiels anzeigen */
+KIT.board=async function(id){id=id||KIT.gid();const O=window.ONLINE;const mine=KIT.hsAll()[id];const fmt=r=>Number(r.s).toLocaleString('de-DE')+(r.u?' '+r.u:'');const fmt2=r=>Number(r.s).toLocaleString('de-DE')+(r.u?'<small>'+esc(r.u)+'</small>':'');
+  const box=modal(`<h2>🏆 Bestenliste</h2><div id="kbList"><p class="note">Lade …</p></div><div class="row"><button onclick="location.href='/bestenliste/?spiel=${id}'">🏆 Alle Spiele</button><button class="primary" data-v="1">Schließen</button></div>`);
+  const el=document.getElementById('kbList');if(!O||!O.available){el.innerHTML='<p class="note">Online ist gerade nicht erreichbar.</p>';return box;}await O.ready;let rows=[];try{const d=await O.B.get('scores/'+id)||{};rows=Object.entries(d).map(([uid,r])=>({uid,...r}));}catch(e){}
+  const low=rows.length?rows[0].l==1:(mine&&mine.low);rows.sort((a,b)=>low?a.s-b.s:b.s-a.s);const me=O.me&&O.me.uid;const medal=i=>['🥇','🥈','🥉'][i]||(i+1)+'.';
+  let h=rows.length?`<div class="kbl">${rows.slice(0,30).map((r,i)=>`<div class="kbr ${r.uid===me?'me':''}" data-prof="${r.uid}" style="cursor:pointer"><b>${medal(i)}</b><span>${r.a||'🙂'}</span><span class="kn">${esc(r.n||'?')}${r.uid===me?' (du)':''}</span><b class="ks">${fmt2(r)}</b></div>`).join('')}</div>`:'<p class="note">Noch niemand eingetragen – sei der Erste! 🚀</p>';
+  const myPos=rows.findIndex(r=>r.uid===me);if(myPos>=30)h+=`<p class="note">Dein Platz: ${myPos+1}.</p>`;
+  h+=`<p class="note">Dein Rekord auf diesem Gerät: <b>${mine?fmt(mine):'noch keiner'}</b>${O.me?'':' · <a href="#" id="kbLog">🔑 Anmelden</a>, damit du online eingetragen wirst.'}</p>`;el.innerHTML=h;const lg=document.getElementById('kbLog');if(lg)lg.onclick=e=>{e.preventDefault();document.querySelectorAll('#modal [data-v]').forEach(b=>b.click());O.openPanel('login','Melde dich an – dann werden deine Rekorde automatisch eingetragen.');};return box;};
+(function(){const css=document.createElement('style');css.textContent='.hsnudge{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:90;background:#0b1018f2;color:#fff;border:1px solid #e8b04b;border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;width:min(440px,94vw);box-sizing:border-box;}.hsnudge span{flex:1 1 100%}.hsnudge{font-size:13.5px;box-shadow:0 8px 24px #0008}.hsnudge button{padding:6px 9px;font-size:13px;border-radius:10px;flex:0 0 auto}.kbl{max-height:52vh;overflow:auto;display:grid;gap:4px;margin:6px 0}.kbr{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:11px;background:var(--card2);border:1px solid var(--line)}.kbr.me{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.kbr .kn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kbr .ks{font-family:"JetBrains Mono",monospace;text-align:right;font-size:14px;line-height:1.1}.kbr .ks small{display:block;font-size:10px;opacity:.7;font-family:Nunito,sans-serif}';document.head.appendChild(css);
+  const add=()=>{const hb=document.querySelector('header .hbtns');if(!hb||document.getElementById('btnBoard'))return;const b=document.createElement('button');b.className='ib';b.id='btnBoard';b.title='Bestenliste';b.textContent='🏆';b.onclick=()=>KIT.board();hb.insertBefore(b,document.getElementById('btnHelp'));};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+  const hook=()=>{const O=window.ONLINE;if(!O||!O.on||O._kitHook)return;O._kitHook=1;let last=null;O.on('change',()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;KIT.sync();}});if(O.ready)O.ready.then(()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;KIT.sync();}});};
+  addEventListener('load',hook);setTimeout(hook,2000);})();
+try{const id=KIT.gid();const P=JSON.parse(localStorage.getItem('bs-played'))||{};P[id]=(P[id]||0)+1;localStorage.setItem('bs-played',JSON.stringify(P));const d=new Date(),ds=d.toISOString().slice(0,10);const D=JSON.parse(localStorage.getItem('bs-days'))||[];if(!D.includes(ds)){D.push(ds);localStorage.setItem('bs-days',JSON.stringify(D.slice(-60)));}const h=d.getHours();if(h>=21)localStorage.setItem('bs-night','1');if(h<8&&h>=4)localStorage.setItem('bs-early','1');}catch(e){}
+try{const id=KIT.gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
+let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#btnTheme').textContent=theme==='dark'?'☀️':'🌙';if(window.onTheme)window.onTheme();}
+$('#btnTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';KIT.set('theme',theme);applyTheme();};
+$('#btnSound').onclick=()=>{soundOn=!soundOn;KIT.set('sound',soundOn);if(window.onSound)try{window.onSound()}catch(e){};$('#btnSound').textContent=soundOn?'🔊':'🔇';};
+$('#btnSound').textContent=soundOn?'🔊':'🔇';
+let actx=null;
+document.addEventListener('pointerdown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}},{passive:true});
+document.addEventListener('keydown',()=>{try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}});
+function tone(f,d=.1,delay=0,type='triangle',v=.18){if(!soundOn||!actx||actx.state!=='running')return;try{const t=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.03);}catch(e){}}
+const sWin=()=>[523,659,784,1046].forEach((f,k)=>tone(f,.18,k*.12));
+const sLose=()=>[392,330,262].forEach((f,k)=>tone(f,.22,k*.15,'sine'));
+function confetti(){try{
+  const c=document.createElement('canvas'),dpr=window.devicePixelRatio||1;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80';document.body.appendChild(c);
+  const ctx=c.getContext('2d'),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,cols=['#e8b04b','#21c3e6','#e0453a','#2fa35a','#f2c21b','#ffffff','#7b5cff'];
+  const ps=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.4,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.028-H*.008,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:(6+Math.random()*7)*dpr,c:cols[Math.random()*cols.length|0]}));
+  let t=0;(function f(){t++;ctx.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0008;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}if(t<170)requestAnimationFrame(f);else c.remove();})();
+}catch(e){}}
+function modal(html,setup,dismiss=true){return new Promise(res=>{const m=$('#modal'),box=$('#modalBox');box.innerHTML=html;m.classList.remove('hidden');
+  const close=v=>{m.classList.add('hidden');box.innerHTML='';m.onclick=null;res(v);};
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));if(setup)setup(box,close);
+  m.onclick=e=>{if(e.target===m&&dismiss)close(null);};});}
+const confirmBox=(text,yes='Ja',no='Abbrechen')=>modal(`<p>${text}</p><div class="row"><button data-v="0">${no}</button><button class="primary" data-v="1">${yes}</button></div>`).then(v=>v==='1');
+const infoBox=(html,btn='OK')=>modal(html+`<div class="row"><button class="primary" data-v="1">${btn}</button></div>`);
+// Swipe-Hilfe
+function onSwipe(el,cb){let sx=0,sy=0,act=false;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;act=true;},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!act)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>22){cb(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));act=false;}e.preventDefault();},{passive:false});
+  el.addEventListener('touchend',()=>act=false);}
+setTimeout(()=>{if(!(window.claude&&window.claude.use))$('#hubLink').classList.remove('hidden');},1500);
+
+function showHelp(){if(!window.HELP)return;return modal(`<div class="help">${window.HELP}</div><div class="row"><button class="primary" data-v="1">Los geht's!</button></div>`);}
+$('#btnHelp').onclick=showHelp;
+function initHelp(id){if(window.HELP&&!KIT.get('help-seen-'+id,false)){KIT.set('help-seen-'+id,true);setTimeout(showHelp,350);}}
+
+/* iPhone: langes Drücken auf Knöpfe/Spielfeld soll kein Menü öffnen */
+document.addEventListener('contextmenu',e=>{if(e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.keys,.nums,.board'))e.preventDefault();});
+document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('button,canvas,svg,.wrap,.ctrl,.pads,.dpd,.board'))e.preventDefault();});
+/* ---------- Spielfeld an die Bildschirmhöhe anpassen und ins Bild holen ---------- */
+(function(){const seen=new WeakMap();
+  function inFixed(e){for(let p=e;p&&p!==document.body;p=p.parentElement){const ps=getComputedStyle(p).position;if(ps==='fixed'||ps==='absolute'&&p!==e)return true;}return false;}
+  function below(e){let h=0;for(let n=e;n&&!['MAIN','SECTION','BODY'].includes(n.tagName)&&n.id!=='app';n=n.parentElement){let s=n.nextElementSibling;while(s){if(s.offsetParent&&getComputedStyle(s).position!=='absolute'&&getComputedStyle(s).position!=='fixed')h+=s.getBoundingClientRect().height+8;s=s.nextElementSibling;}}return Math.min(h,260);}
+  function fit(){if(document.body.classList.contains('ingame'))return;const H=innerHeight;document.querySelectorAll('canvas,[data-fit]').forEach(c=>{if(c.closest('header,#modal,.on-ov')||KIT.noFit)return;const r=c.getBoundingClientRect();const vis=c.offsetParent&&r.width>150&&r.height>150;if(!vis){seen.delete(c);return;}if(inFixed(c))return;
+      const ex=below(c);const avail=Math.max(260,H-16-ex);
+      if(c.tagName==='CANVAS'&&r.height>avail+2&&!c.dataset.fitDone){const ar=r.width/r.height;c.dataset.fitDone=1;c.style.width='auto';c.style.height='auto';c.style.maxWidth='100%';c.style.maxHeight=avail+'px';c.style.marginLeft='auto';c.style.marginRight='auto';if(getComputedStyle(c).display==='inline')c.style.display='block';
+        const r2=c.getBoundingClientRect();if(Math.abs(r2.width/r2.height-ar)>.04||r2.width<100){c.style.width='';c.style.height='';c.style.maxWidth='';c.style.maxHeight='';c.style.marginLeft='';c.style.marginRight='';}}
+      else if(c.dataset.fitDone&&c.style.maxHeight&&Math.abs(parseFloat(c.style.maxHeight)-avail)>20)c.style.maxHeight=avail+'px';
+      if(!seen.get(c)){seen.set(c,1);const r3=c.getBoundingClientRect();const tot=r3.height+ex;if(r3.top<0||r3.top+tot>H){const y=scrollY+r3.top-(tot<H-16?Math.max(8,(H-tot)/2):8);scrollTo({top:Math.max(0,y),behavior:'smooth'});}}});}
+  KIT.fit=fit;setInterval(fit,700);addEventListener('resize',()=>{document.querySelectorAll('[data-fit-done]').forEach(c=>{});setTimeout(fit,200);});})();
+/* ---------- Zurück-Taste (Handy): erst Fenster schließen, nicht die App ---------- */
+(function(){if(window.__bk)return;window.__bk=1;let guard=false;
+  const kitModal=()=>{const m=document.getElementById('modal');return m&&!m.classList.contains('hidden')?m:null;};
+  const sheetEl=()=>document.querySelector('.on-ov');
+  const ingame=()=>document.body.classList.contains('ingame');
+  const anyOpen=()=>!!(sheetEl()||kitModal()||ingame());
+  function arm(){if(!guard&&anyOpen()){guard=true;try{history.pushState({bk:1},'');}catch(e){}}}
+  function handle(){const s=sheetEl();if(s){const x=s.querySelector('[data-x]');if(x)x.click();else s.remove();return true;}
+    const m=kitModal();if(m){const ev=new MouseEvent('click',{bubbles:true});m.dispatchEvent(ev);if(!kitModal())return true;for(const v of ['w','0','m','1','ok','x']){const b=m.querySelector(`[data-v="${v}"]`);if(b){b.click();return true;}}const b=m.querySelector('[data-v],button');if(b){b.click();return true;}return true;}
+    if(ingame()){const sc=document.getElementById('shClose');if(sc&&sc.offsetParent){sc.click();return true;}for(const id of ['gMenu','gBack','gHome','gPause','back','pauseBtn']){const b=document.getElementById(id);if(b&&b.offsetParent){b.click();return true;}}const b=document.querySelector('.hb2');if(b){b.click();return true;}}return false;}
+  addEventListener('popstate',e=>{if(!guard)return;guard=false;if(handle()){setTimeout(arm,60);}else{history.back();}});
+  const mo=new MutationObserver(()=>arm());const start=()=>{mo.observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class']});const m=document.getElementById('modal');if(m)mo.observe(m,{attributes:true,attributeFilter:['class']});};
+  if(document.body)start();else addEventListener('DOMContentLoaded',start);})();
+
+
+/* ======================= GRUNDLAGEN ======================= */
+const fmtN=n=>Math.round(n).toLocaleString('de-DE');
+const fmtE=n=>{if(!isFinite(n))return '∞ €';const a=Math.abs(n);return (n<0?'−':'')+(a>=1e6?(a/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mio. €':fmtN(a)+' €');};
+
+function hashS(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TY={
+  bus:{n:'Bus',e:'🚌',r:150,fare:2,base:24,stop:300,trk:0,own:1500,col:'#2e9e4f',sign:'H',sc:'#ffd600',si:'#1b7a3a',lp:'Linie '},
+  tram:{n:'Tram',e:'🚋',r:190,fare:2.6,base:28,stop:2500,trk:6,own:6000,col:'#e53935',sign:'T',sc:'#e53935',si:'#fff',lp:'Tram '},
+  u:{n:'U-Bahn',e:'🚇',r:250,fare:3.2,base:46,stop:15000,trk:35,own:40000,col:'#1e63d6',sign:'U',sc:'#1e63d6',si:'#fff',lp:'U'}};
+const MODELS=[
+  {id:'b0',t:'bus',n:'Kleinbus',y:2015,sp:1.2,cap:22,ac:1,fuel:.7,pr:9000,lv:1},
+  {id:'b1',t:'bus',n:'Oldie-Bus',y:1984,sp:.9,cap:45,ac:0,fuel:1.8,pr:6000,lv:1},
+  {id:'b2',t:'bus',n:'Stadtbus Classic',y:2002,sp:1.05,cap:60,ac:0,fuel:1.25,pr:17000,lv:1},
+  {id:'b3',t:'bus',n:'Stadtbus Neo',y:2022,sp:1.1,cap:70,ac:1,fuel:.9,pr:28000,lv:3},
+  {id:'b4',t:'bus',n:'Gelenkbus',y:2012,sp:1.0,cap:105,ac:1,fuel:1.45,pr:36000,lv:5},
+  {id:'b5',t:'bus',n:'Doppeldecker',y:2010,sp:.95,cap:95,ac:1,fuel:1.35,pr:34000,lv:6},
+  {id:'b6',t:'bus',n:'Elektrobus',y:2025,sp:1.15,cap:75,ac:1,fuel:.45,pr:52000,lv:8},
+  {id:'b7',t:'bus',n:'Schnellbus Express',y:2024,sp:1.45,cap:55,ac:1,fuel:1.1,pr:48000,lv:10},
+  {id:'t1',t:'tram',n:'Oldtimer-Tram',y:1959,sp:.85,cap:90,ac:0,fuel:1.5,pr:30000,lv:1},
+  {id:'t2',t:'tram',n:'Tram Classic',y:1995,sp:1.0,cap:150,ac:0,fuel:1.05,pr:55000,lv:1},
+  {id:'t3',t:'tram',n:'Niederflur-Tram',y:2018,sp:1.1,cap:185,ac:1,fuel:.8,pr:82000,lv:6},
+  {id:'t4',t:'tram',n:'Lange Tram XL',y:2024,sp:1.05,cap:270,ac:1,fuel:.9,pr:115000,lv:12},
+  {id:'u1',t:'u',n:'U-Bahn Typ A',y:1971,sp:1.25,cap:420,ac:0,fuel:1.6,pr:120000,lv:1},
+  {id:'u2',t:'u',n:'U-Bahn Typ B',y:1995,sp:1.4,cap:520,ac:0,fuel:1.15,pr:180000,lv:1},
+  {id:'u3',t:'u',n:'U-Bahn Typ C',y:2020,sp:1.55,cap:720,ac:1,fuel:.8,pr:265000,lv:10},
+  {id:'u4',t:'u',n:'U-Bahn Turbo',y:2026,sp:1.9,cap:620,ac:1,fuel:.9,pr:340000,lv:16}];
+const MD=Object.fromEntries(MODELS.map(m=>[m.id,m]));
+const LCOL=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1','#d81b60','#6d4c41','#3949ab','#7cb342','#f4511e','#00897b','#5e35b1','#c0ca33','#546e7a','#ffb300'];
+const POIT={S:['🏛️','Sehenswürdigkeiten',3],K:['🏥','Krankenhäuser',4],St:['🏟️','Stadien',5],E:['🏬','Einkaufszentren',4],Sc:['🏫','Schulen',2.5],Kg:['🧸','Kindergärten',1],A:['🩺','Ärzte',1.2],R:['🍽️','Restaurants',1],M:['🛒','Supermärkte',1.5],B:['🏊','Schwimmbäder',2],P:['🌳','Parks',1.2],V:['⚽','Vereine',1]};
+
+/* ======================= ORTE ======================= */
+// id|Name|Einwohner|x|y|Nachbarn|Fluss|Stadtteile|Bushaltestellen|Tramhaltestellen|U-Bahnhöfe|Orte von Interesse|Welt
+const P=[
+{id:'landshut',n:'Landshut',pop:73065,x:500,y:540,nb:'ergolding,essenbach,altdorf,kumhausen,moosburg',riv:'Isar',
+ d:'Altstadt,Nikola,Wolfgang,Peter und Paul,Achdorf,Berg,Schönbrunn,Münchnerau,Frauenberg,Hascherkeller,Löschenbrand',
+ bus:'Altstadt,Ländtor,Hauptbahnhof,Dreifaltigkeitsplatz,Bismarckplatz,Neustadt,Seligenthal,Nikola,St. Jodok,Klinikum,Hochschule,Achdorf,Berg,Hofberg,Wolfgang,Peter und Paul,Schönbrunn,Münchnerau,Frauenberg,Moniberg,Eisstadion,Rennweg,Hascherkeller,Löschenbrand,Stethaimerstraße',
+ poi:'S:Burg Trausnitz|S:Martinskirche|S:Stadtresidenz|K:Klinikum Landshut|K:Kinderkrankenhaus St. Marien|Sc:Hans-Leinberger-Gymnasium|Sc:Hochschule Landshut|St:Eisstadion am Gutenbergweg|B:Stadtbad Landshut|P:Hofgarten|E:Einkaufszentrum Nord'},
+{id:'ergolding',n:'Ergolding',pop:13100,x:575,y:495,nb:'landshut,essenbach',riv:'Isar',d:'Ergolding,Piflas,Oberglaim,Unterglaim,Kopfham',
+ bus:'Rathaus,Kirche,Piflas,Oberglaim,Unterglaim,Kopfham,Gewerbegebiet,Schulzentrum',poi:'S:Pfarrkirche St. Peter|B:Freibad Ergolding|Sc:Grundschule Ergolding'},
+{id:'essenbach',n:'Essenbach',pop:12600,x:625,y:430,nb:'landshut,ergolding,ergoldsbach,dingolfing',riv:'Isar',d:'Essenbach,Altheim,Mirskofen,Ohu,Gaden',
+ bus:'Bahnhof,Marktplatz,Rathaus,Altheim,Mirskofen,Ohu,Gaden,Schule',poi:'S:Isarkraftwerk|Sc:Mittelschule Essenbach'},
+{id:'ergoldsbach',n:'Ergoldsbach',pop:8300,x:570,y:330,nb:'essenbach,neufahrn,rottenburg',riv:'Kleine Laber',d:'Ergoldsbach,Kläham,Martinshaun,Paindlkofen,Jellenkofen,Langenhettenbach,Prinkofen',
+ bus:'Marktplatz,Bahnhof,Rathaus,Kirche,Schule,Siedlung,Kläham,Martinshaun,Paindlkofen,Jellenkofen,Langenhettenbach,Prinkofen',poi:'S:Pfarrkirche St. Peter und Paul|Sc:Grundschule Ergoldsbach|Sc:Mittelschule Ergoldsbach|V:TSV Ergoldsbach|B:Freibad Ergoldsbach'},
+{id:'neufahrn',n:'Neufahrn i. NB',pop:4300,x:505,y:265,nb:'ergoldsbach,rottenburg,ziegetsdorf',riv:'Große Laber',d:'Neufahrn,Hofendorf,Piegendorf,Ascholtshausen',
+ bus:'Bahnhof,Marktplatz,Schloss,Schule,Hofendorf,Piegendorf,Ascholtshausen',poi:'S:Schloss Neufahrn'},
+{id:'rottenburg',n:'Rottenburg a. d. Laaber',pop:9100,x:385,y:340,nb:'ergoldsbach,neufahrn,hohenthann',riv:'Große Laber',d:'Rottenburg,Oberotterbach,Pattendorf,Inkofen,Oberroning,Niederhatzkofen',
+ bus:'Stadtplatz,Rathaus,Schule,Freibad,Oberotterbach,Pattendorf,Inkofen,Oberroning,Niederhatzkofen',poi:'B:Freibad Rottenburg|Sc:Realschule Rottenburg'},
+{id:'hohenthann',n:'Hohenthann',pop:4100,x:395,y:430,nb:'rottenburg,altdorf',riv:'Kleine Laber',d:'Hohenthann,Schmatzhausen,Andermannsdorf,Weihenstephan',
+ bus:'Rathaus,Kirche,Schule,Schmatzhausen,Andermannsdorf,Weihenstephan',poi:''},
+{id:'altdorf',n:'Altdorf',pop:11500,x:430,y:505,nb:'landshut,hohenthann',riv:'Pfettrach',d:'Altdorf,Eugenbach,Pfettrach',
+ bus:'Rathaus,Kirche,Eugenbach,Pfettrach,Schulzentrum,Gewerbegebiet',poi:'B:Freibad Altdorf'},
+{id:'kumhausen',n:'Kumhausen',pop:5300,x:545,y:625,nb:'landshut,vilsbiburg',riv:'Klötzlmühlbach',d:'Kumhausen,Preisenberg,Götzdorf,Hachelstuhl,Obergangkofen',
+ bus:'Rathaus,Kirche,Preisenberg,Götzdorf,Hachelstuhl,Obergangkofen',poi:''},
+{id:'vilsbiburg',n:'Vilsbiburg',pop:12600,x:625,y:705,nb:'kumhausen,dingolfing',riv:'Große Vils',d:'Vilsbiburg,Achldorf,Seyboldsdorf,Frauensattling,Wolferding',
+ bus:'Stadtplatz,Bahnhof,Krankenhaus,Schulzentrum,Freibad,Achldorf,Seyboldsdorf,Frauensattling,Wolferding',poi:'S:Wallfahrtskirche Maria Hilf|K:Krankenhaus Vilsbiburg|B:Freibad Vilsbiburg'},
+{id:'dingolfing',n:'Dingolfing',pop:20100,x:740,y:470,nb:'essenbach,vilsbiburg',riv:'Isar',d:'Altstadt,Höll,Teisbach,Frauenbiburg,Sossau',
+ bus:'Bahnhof,Marienplatz,Rathaus,Krankenhaus,Autowerk,Teisbach,Frauenbiburg,Höll,Sossau',poi:'S:Herzogsburg|K:Krankenhaus Dingolfing|E:Einkaufszentrum Dingolfing'},
+{id:'moosburg',n:'Moosburg a. d. Isar',pop:19200,x:385,y:625,nb:'landshut,freising',riv:'Isar',d:'Altstadt,Neustadt,Aich,Pfrombach,Thonstetten',
+ bus:'Stadtplatz,Bahnhof,Kastulusmünster,Neustadt,Aich,Pfrombach,Thonstetten,Schulzentrum',poi:'S:Kastulusmünster|B:Freibad Moosburg'},
+{id:'freising',n:'Freising',pop:49500,x:300,y:690,nb:'moosburg,muenchen',riv:'Isar',d:'Altstadt,Domberg,Lerchenfeld,Neustift,Vötting,Weihenstephan,Attaching,Tüntenhausen',
+ bus:'Marienplatz,Bahnhof,Domberg,Lerchenfeld,Neustift,Vötting,Weihenstephan,Klinikum,Isarstraße,Attaching,Tüntenhausen',poi:'S:Mariendom|S:Weihenstephan|K:Klinikum Freising|B:Freisinger Freibad|P:Luitpoldanlage|St:Stadion Savoyer Au'},
+{id:'muenchen',n:'München',pop:1512000,x:200,y:810,nb:'freising',riv:'Isar',d:'Altstadt,Maxvorstadt,Schwabing,Haidhausen,Au,Giesing,Sendling,Neuhausen,Nymphenburg,Bogenhausen,Pasing,Moosach,Milbertshofen,Trudering,Perlach',
+ bus:'Marienplatz,Chinesischer Turm,Tierpark Hellabrunn,Nymphenburg,Maillingerstraße,Herkomerplatz,Ostfriedhof,Wettersteinplatz,Pasing Bahnhof,Moosach Bahnhof,Trudering Bahnhof',
+ tram:'Karlsplatz,Sendlinger Tor,Isartor,Hauptbahnhof Nord,Max-Weber-Platz,Romanplatz,Rotkreuzplatz,Leonrodplatz,Scheidplatz,Effnerplatz,Ostbahnhof,Maxmonument,Tegernseer Landstraße,Elisabethplatz,Hohenzollernplatz,Westfriedhof,Ackermannbogen,Pasing',
+ u:'Marienplatz,Odeonsplatz,Karlsplatz (Stachus),Hauptbahnhof,Sendlinger Tor,Universität,Giselastraße,Münchner Freiheit,Max-Weber-Platz,Ostbahnhof,Goetheplatz,Implerstraße,Rotkreuzplatz,Scheidplatz,Olympiazentrum,Kolumbusplatz,Silberhornstraße,Innsbrucker Ring,Arabellapark,Neuperlach Zentrum,Messestadt Ost,Fröttmaning,Moosach,Pasing,Garching',
+ poi:'S:Frauenkirche|S:Marienplatz|S:Deutsches Museum|S:Schloss Nymphenburg|S:Viktualienmarkt|S:Tierpark Hellabrunn|P:Englischer Garten|P:Olympiapark|P:Westpark|St:Arena Fröttmaning|St:Olympiastadion|K:Klinikum rechts der Isar|K:Klinikum Großhadern|B:Müller’sches Volksbad|B:Olympia-Schwimmhalle|E:Einkaufszentrum Pasing|E:Einkaufszentrum Riem'},
+{id:'ziegetsdorf',n:'Ziegetsdorf',pop:4200,x:470,y:170,nb:'neufahrn,regensburg',riv:'Kaulbach',d:'Ziegetsdorf,Neuprüll,Ziegetsdorfer Höhe,Königswiesen-Süd',
+ bus:'Ziegetsdorf Mitte,Neuprüll,Augsburger Straße,Ziegetsdorfer Höhe,Königswiesen-Süd,Friedhof,Universität Süd',poi:'Sc:Grundschule Ziegetsdorf'},
+{id:'regensburg',n:'Regensburg',pop:157400,x:540,y:110,nb:'ziegetsdorf,straubing',riv:'Donau',d:'Altstadt,Stadtamhof,Kumpfmühl,Prüfening,Königswiesen,Reinhausen,Burgweinting,Kasernenviertel,Galgenberg,Westenviertel,Steinweg',
+ bus:'Hauptbahnhof,Arnulfsplatz,Dachauplatz,Albertstraße,Bismarckplatz,Domplatz,Universität,Klinikum,Prüfening,Königswiesen,Stadtamhof,Reinhausen,Burgweinting,Kumpfmühl,Westbad,Jahnstadion,Galgenberg,Steinweg,Kasernenviertel,Wernerwerkstraße',
+ poi:'S:Dom St. Peter|S:Steinerne Brücke|S:Altes Rathaus|S:Schloss Thurn und Taxis|K:Universitätsklinikum|K:Krankenhaus Barmherzige Brüder|St:Jahnstadion|Sc:Universität Regensburg|B:Westbad|P:Stadtpark|P:Dörnbergpark|E:Einkaufszentrum Weichs'},
+{id:'straubing',n:'Straubing',pop:48700,x:770,y:170,nb:'regensburg',riv:'Donau',d:'Altstadt,Alburg,Ittling,Kagers,Sossau,Ostenviertel',
+ bus:'Bahnhof,Stadtplatz,Ludwigsplatz,Theresienplatz,Klinikum,Alburg,Ittling,Kagers,Tiergarten,Am Hagen',poi:'S:Stadtturm|S:Tiergarten Straubing|S:Volksfestplatz am Hagen|K:Klinikum St. Elisabeth|St:Eisstadion am Pulverturm|B:Aquatherm'},
+/* ---------- Welt (nur mit Flughafen) ---------- */
+{id:'berlin',n:'Berlin',pop:3780000,x:1210,y:170,nb:'muenchen,hamburg,london',w:1,riv:'Spree',d:'Mitte,Kreuzberg,Prenzlauer Berg,Friedrichshain,Charlottenburg,Schöneberg,Neukölln,Wedding,Tempelhof,Spandau,Pankow',
+ bus:'Brandenburger Tor,Reichstag,Unter den Linden,Bellevue,Siegessäule,Checkpoint Charlie,Hackescher Markt',
+ tram:'Alexanderplatz,Hackescher Markt,Hauptbahnhof,Prenzlauer Allee,Eberswalder Straße,Warschauer Straße,Mollstraße,Landsberger Allee',
+ u:'Alexanderplatz,Potsdamer Platz,Friedrichstraße,Stadtmitte,Zoologischer Garten,Kottbusser Tor,Hermannplatz,Gleisdreieck,Wittenbergplatz,Nollendorfplatz,Mehringdamm,Warschauer Straße,Eberswalder Straße,Kurfürstendamm,Leopoldplatz,Tempelhof,Rathaus Spandau,Pankow',
+ poi:'S:Brandenburger Tor|S:Fernsehturm|S:Reichstag|S:Museumsinsel|S:East Side Gallery|P:Tiergarten|P:Tempelhofer Feld|St:Olympiastadion|K:Charité|E:Einkaufszentrum Alexanderplatz'},
+{id:'hamburg',n:'Hamburg',pop:1910000,x:1150,y:60,nb:'berlin',w:1,riv:'Elbe',d:'Altstadt,St. Pauli,HafenCity,Altona,Eimsbüttel,Barmbek,Wandsbek,Harburg,Winterhude,Eppendorf',
+ bus:'Rathausmarkt,Fischmarkt,Reeperbahn,Hafentor,Gänsemarkt',
+ u:'Jungfernstieg,Hauptbahnhof Süd,Rathaus,Baumwall,Landungsbrücken,St. Pauli,Feldstraße,Sternschanze,Schlump,Kellinghusenstraße,Barmbek,Wandsbek Markt,Überseequartier,HafenCity Universität,Hagenbecks Tierpark,Ohlsdorf',
+ poi:'S:Elbphilharmonie|S:Michel|S:Speicherstadt|S:Landungsbrücken|P:Planten un Blomen|P:Stadtpark|St:Volksparkstadion|K:Universitätsklinikum Eppendorf'},
+{id:'wien',n:'Wien',pop:2000000,x:1360,y:560,nb:'muenchen,istanbul',w:1,riv:'Donau',d:'Innere Stadt,Leopoldstadt,Landstraße,Wieden,Mariahilf,Josefstadt,Favoriten,Ottakring,Hietzing,Döbling,Floridsdorf,Donaustadt',
+ bus:'Heldenplatz,Michaelerplatz,Albertina,Naschmarkt',tram:'Oper,Burgring,Dr.-Karl-Renner-Ring,Schottentor,Börse,Schwedenplatz,Stubentor,Schwarzenbergplatz,Prater Hauptallee',
+ u:'Stephansplatz,Karlsplatz,Westbahnhof,Praterstern,Schwedenplatz,Schottenring,Volkstheater,Museumsquartier,Schönbrunn,Hietzing,Rathaus,Floridsdorf,Kagran,Donauinsel,Stadion,Reumannplatz,Hauptbahnhof,Ottakring,Simmering,Seestadt',
+ poi:'S:Stephansdom|S:Schloss Schönbrunn|S:Riesenrad|S:Hofburg|P:Prater|P:Stadtpark|St:Ernst-Happel-Stadion|K:Allgemeines Krankenhaus'},
+{id:'paris',n:'Paris',pop:2100000,x:1110,y:450,nb:'muenchen,london',w:1,riv:'Seine',d:'Le Marais,Montmartre,Quartier Latin,Saint-Germain,Montparnasse,Belleville,Bastille,Champs-Élysées,La Défense,Batignolles',
+ bus:'Tour Eiffel,Champ de Mars,Pont Neuf,Hôtel de Ville',tram:'Porte de Versailles,Porte d’Orléans,Cité Universitaire,Porte d’Italie,Porte de Vincennes,Porte de la Chapelle',
+ u:'Châtelet,Gare du Nord,Bastille,République,Opéra,Concorde,Charles de Gaulle–Étoile,Trocadéro,Bir-Hakeim,Montparnasse–Bienvenüe,Saint-Michel,Odéon,Louvre–Rivoli,Pigalle,Abbesses,Nation,Gare de Lyon,Place d’Italie,Invalides,La Défense',
+ poi:'S:Eiffelturm|S:Louvre|S:Notre-Dame|S:Triumphbogen|S:Sacré-Cœur|P:Jardin du Luxembourg|P:Tuilerien|St:Parc des Princes|K:Hôpital Pitié-Salpêtrière'},
+{id:'london',n:'London',pop:8900000,x:1090,y:300,nb:'berlin,paris,newyork',w:1,riv:'Themse',d:'Westminster,Soho,Camden,City of London,Southwark,Kensington,Chelsea,Greenwich,Islington,Brixton,Canary Wharf',
+ bus:'Trafalgar Square,Big Ben,Marble Arch,St Paul’s,Aldwych',
+ u:'King’s Cross St. Pancras,Oxford Circus,Piccadilly Circus,Leicester Square,Waterloo,Victoria,Westminster,Bank,Liverpool Street,Paddington,Baker Street,Camden Town,Green Park,Tower Hill,London Bridge,Covent Garden,Euston,Canary Wharf,Wembley Park,Brixton',
+ poi:'S:Big Ben|S:Tower Bridge|S:Buckingham Palace|S:London Eye|S:Tower of London|P:Hyde Park|P:Regent’s Park|St:Wembley-Stadion|K:St Thomas’ Hospital'},
+{id:'istanbul',n:'Istanbul',pop:15600000,x:1500,y:700,nb:'wien,tokio',w:1,riv:'Bosporus',d:'Fatih,Beyoğlu,Beşiktaş,Kadıköy,Üsküdar,Şişli,Sarıyer,Eminönü,Balat,Ortaköy',
+ bus:'Taksim Meydanı,Ortaköy,Bebek,Beşiktaş İskele',tram:'Sultanahmet,Eminönü,Karaköy,Kabataş,Beyazıt–Kapalıçarşı,Gülhane,Laleli,Tophane,Zeytinburnu',
+ u:'Taksim,Şişhane,Yenikapı,Levent,Mecidiyeköy,Osmanbey,Gayrettepe,Aksaray,Üsküdar,Kadıköy,Ayrılık Çeşmesi,Sirkeci,Vezneciler,Haliç',
+ poi:'S:Hagia Sophia|S:Blaue Moschee|S:Galataturm|S:Topkapı-Palast|S:Großer Basar|P:Gülhane-Park|St:Olympiastadion Istanbul'},
+{id:'newyork',n:'New York',pop:8300000,x:1150,y:820,nb:'london,tokio',w:1,riv:'Hudson',d:'Midtown,Harlem,Brooklyn,Queens,Bronx,SoHo,Chinatown,Financial District,Upper East Side,Williamsburg,Chelsea',
+ bus:'5th Avenue,Broadway,Battery Park,Rockefeller Center',
+ u:'Times Sq–42 St,Grand Central–42 St,34 St–Penn Station,Union Sq–14 St,Wall St,Fulton St,Canal St,Brooklyn Bridge–City Hall,59 St–Columbus Circle,125 St,Herald Sq,Bowling Green,South Ferry,Lexington Av/59 St,86 St,Coney Island,Jamaica Center,Flushing–Main St',
+ poi:'S:Freiheitsstatue|S:Empire State Building|S:Brooklyn Bridge|S:Times Square|S:Metropolitan Museum|P:Central Park|P:Prospect Park|St:Baseball-Stadion Bronx|K:Mount Sinai Hospital'},
+{id:'tokio',n:'Tokio',pop:14000000,x:1520,y:900,nb:'istanbul,newyork',w:1,riv:'Sumida',d:'Shinjuku,Shibuya,Chiyoda,Chuo,Minato,Taito,Sumida,Toshima,Meguro,Setagaya,Odaiba',
+ bus:'Kaminarimon,Odaiba Kaihin-koen,Tokyo Big Sight,Roppongi Hills',tram:'Waseda,Otsuka-ekimae,Oji-ekimae,Arakawa-yuenchimae,Minowabashi,Machiya-ekimae,Higashi-ikebukuro',
+ u:'Shinjuku,Shibuya,Ikebukuro,Ueno,Tokio Hauptbahnhof,Ginza,Akihabara,Asakusa,Roppongi,Meiji-jingumae,Omotesando,Otemachi,Nihombashi,Kasumigaseki,Shimbashi,Ebisu,Nakano,Oshiage,Tsukiji,Iidabashi',
+ poi:'S:Tokyo Tower|S:Senso-ji-Tempel|S:Skytree|S:Kaiserpalast|S:Meiji-Schrein|S:Shibuya-Kreuzung|P:Ueno-Park|P:Shinjuku Gyoen|St:Nationalstadion|K:Universitätsklinik Tokio'}];
+const PB=Object.fromEntries(P.map(p=>[p.id,p]));
+P.forEach(p=>{p.nbs=p.nb.split(',');});
+P.forEach(p=>p.nbs.forEach(q=>{if(PB[q]&&!PB[q].nbs.includes(p.id))PB[q].nbs.push(p.id);}));
+const priceOf=p=>p.id==='landshut'?0:Math.round((5000+Math.sqrt(p.pop)*120)/1000)*1000;
+const popEff=p=>p.pop<200000?p.pop:200000*(1+Math.log10(p.pop/200000));
+const fareF=p=>p.w?1.6:(p.pop>100000?1.3:p.pop>30000?1.15:1);
+
+/* ======================= KARTEN-ERZEUGUNG ======================= */
+const STREETS='Hauptstraße,Bahnhofstraße,Lindenstraße,Gartenstraße,Schulstraße,Bergstraße,Kirchplatz,Friedhof,Sportplatz,Waldstraße,Am Anger,Rosenstraße,Mühlweg,Feldstraße,Birkenweg,Industriestraße,Ringstraße,Sonnenstraße,Kastanienallee,Wiesenweg,Marktstraße,Lerchenweg,Ahornweg,Brunnenstraße,Talstraße'.split(',');
+const GEN={R:['Gasthaus zur Post','Pizzeria Bella Italia','Gasthof Krone','Döner-Imbiss','Ristorante Venezia','Wirtshaus am Markt','Café Sonnenschein','Asia-Restaurant Lotus','Burger-Grill','Restaurant Olympia','Biergarten','Eisdiele Dolomiti','Imbiss am Bahnhof','Steakhaus','Sushi-Bar','Bäckerei-Café'],
+ A:['Hausarzt Dr. Huber','Kinderarzt Dr. Maier','Zahnarzt Dr. Schmid','Augenarzt Dr. Wagner','Hautarzt Dr. Bauer','Praxis Dr. Fischer','Ärztehaus','Apotheke am Markt'],
+ Kg:['Kindergarten St. Martin','Kita Regenbogen','Kindergarten Sonnenschein','Kita Pusteblume','Kindergarten Arche Noah','Waldkindergarten'],
+ M:['Supermarkt','Discounter','Getränkemarkt','Bio-Markt','Wochenmarkt','Drogerie']};
+function genCity(p){
+  const R=rng(hashS(p.id)),rad=300+260*Math.log10(p.pop/2000+1),village=p.pop<16000&&!p.w;
+  const dn=p.d.split(','),D=[];
+  if(village){D.push({n:dn[0],x:0,y:0,s:rad*.45,r:rad*.72,main:1});
+    for(let i=1;i<dn.length;i++){const a=i/(dn.length-1)*Math.PI*2+R()*.7,dd=rad*(1.45+R()*.8);D.push({n:dn[i],x:Math.cos(a)*dd,y:Math.sin(a)*dd,s:75,r:95+R()*55});}}
+  else{D.push({n:dn[0],x:0,y:0,s:rad*.33,r:rad*.42,main:1});
+    for(let i=1;i<dn.length;i++){const a=i*2.399+R()*.5,dd=rad*(.38+.55*Math.sqrt(i/dn.length))*(.9+R()*.2);D.push({n:dn[i],x:Math.cos(a)*dd,y:Math.sin(a)*dd,s:rad*.17,r:rad*.3});}}
+  let B=0;D.forEach(d=>B=Math.max(B,Math.hypot(d.x,d.y)+d.r));B=Math.max(B,rad)+160;
+  // Fluss
+  const th=R()*Math.PI,ct=Math.cos(th),st=Math.sin(th),rw=p.pop>500000?70:p.pop>40000?48:26,ph=R()*6,amp=rad*(.12+R()*.12),off=(R()-.5)*rad*.4;
+  const fv=u=>off+amp*Math.sin(u/(rad*.55)+ph)+amp*.4*Math.sin(u/(rad*.21)+ph*2);
+  const toUV=(x,y)=>[x*ct+y*st,-x*st+y*ct];
+  const riv=[];for(let u=-B*1.5;u<=B*1.5;u+=30){const v=fv(u);riv.push([u*ct-v*st,u*st+v*ct]);}
+  const side=(x,y)=>{const [u,v]=toUV(x,y);return v-fv(u);};
+  // Knoten
+  const g=village?58:p.pop>400000?82:68,nodes=[],gidx=new Map(),ph2=R()*6,ph3=R()*6;
+  const inside=(x,y)=>{const r=Math.hypot(x,y),a=Math.atan2(y,x);
+    if(!village&&r<rad*(.86+.13*Math.sin(a*3+ph2)+.08*Math.sin(a*7+ph3)))return true;
+    for(const d of D){if(Math.hypot(x-d.x,y-d.y)<d.r*(.85+.25*Math.sin(Math.atan2(y-d.y,x-d.x)*4+ph2)))return true;}return false;};
+  const n0=Math.ceil(B/g);
+  for(let i=-n0;i<=n0;i++)for(let j=-n0;j<=n0;j++){const x=i*g+(R()-.5)*g*.42,y=j*g+(R()-.5)*g*.42;
+    if(!inside(x,y))continue;if(Math.abs(side(x,y))<rw/2+10)continue;gidx.set(i+','+j,nodes.length);nodes.push({x,y,i,j});}
+  const adj=nodes.map(()=>[]),E=[];
+  const addE=(a,b,k)=>{if(a===b||adj[a].some(e=>e.to===b))return;const l=Math.hypot(nodes[a].x-nodes[b].x,nodes[a].y-nodes[b].y);adj[a].push({to:b,l,e:E.length});adj[b].push({to:a,l,e:E.length});E.push({a,b,k:k||0});};
+  const cross=(a,b)=>Math.sign(side(nodes[a].x,nodes[a].y))!==Math.sign(side(nodes[b].x,nodes[b].y));
+  nodes.forEach((nd,a)=>{for(const [di,dj,pr] of [[1,0,.92],[0,1,.92],[1,1,.06],[1,-1,.04]]){const b=gidx.get((nd.i+di)+','+(nd.j+dj));if(b===undefined)continue;
+    const cpr=Math.hypot(nd.x,nd.y)<rad*.5?Math.min(1,pr+.06):pr;if(R()>cpr)continue;if(cross(a,b)&&R()>.16)continue;addE(a,b,0);}});
+  // Landstraßen zu Ortsteilen
+  const nearest=(x,y,filt)=>{let bi=-1,bd=1e18;nodes.forEach((n,i)=>{if(filt&&!filt(i))return;const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;bi=i;}});return bi;};
+  // Zusammenhang herstellen
+  const comp=()=>{const c=new Int32Array(nodes.length).fill(-1);let k=0;for(let s=0;s<nodes.length;s++){if(c[s]>=0)continue;const q=[s];c[s]=k;while(q.length){const x=q.pop();for(const e of adj[x])if(c[e.to]<0){c[e.to]=k;q.push(e.to);}}k++;}return [c,k];};
+  for(let guard=0;guard<80;guard++){const [c,k]=comp();if(k<=1)break;const cnt=new Array(k).fill(0);c.forEach(v=>cnt[v]++);let main=cnt.indexOf(Math.max(...cnt));
+    let sm=-1;for(let i=0;i<k;i++)if(i!==main&&(sm<0||cnt[i]>cnt[sm]))sm=i;
+    let ba=-1,bb=-1,bd=1e18;for(let a=0;a<nodes.length;a++){if(c[a]!==sm)continue;for(let b=0;b<nodes.length;b++){if(c[b]!==main)continue;const d=(nodes[a].x-nodes[b].x)**2+(nodes[a].y-nodes[b].y)**2;if(d<bd){bd=d;ba=a;bb=b;}}}
+    const dist=Math.sqrt(bd);
+    if(dist>g*1.8){// Landstraße mit Zwischenpunkten
+      const m=Math.ceil(dist/g),A=nodes[ba],Bn=nodes[bb];let prev=ba;const wob=(R()-.5)*dist*.25;
+      for(let s=1;s<m;s++){const t=s/m,x=A.x+(Bn.x-A.x)*t-(Bn.y-A.y)/dist*wob*Math.sin(t*Math.PI),y=A.y+(Bn.y-A.y)*t+(Bn.x-A.x)/dist*wob*Math.sin(t*Math.PI);
+        nodes.push({x,y,land:1});adj.push([]);addE(prev,nodes.length-1,2);prev=nodes.length-1;}
+      addE(prev,bb,2);}else addE(ba,bb,1);}
+  // Dichte
+  nodes.forEach(n=>{let v=.12;for(const d of D)v+=Math.exp(-((n.x-d.x)**2+(n.y-d.y)**2)/(2*d.s*d.s))*(d.main?1:.65);n.den=n.land?.03:v;});
+  const C={p,rad,B,village,D,nodes,adj,E,riv,rw,side};
+  // Hauptstraßen
+  const ctr=nearest(0,0,i=>!nodes[i].land);C.ctr=ctr;
+  D.forEach(d=>{const t=nearest(d.x,d.y,i=>!nodes[i].land);const path=dijk(C,ctr,t);if(path)for(let k=1;k<path.length;k++){const e=adj[path[k-1]].find(e=>e.to===path[k]);if(E[e.e].k===0)E[e.e].k=1;}});
+  // Haltestellen
+  const used=[],stops=[],isUsed=(x,y,md)=>used.some(u=>(u.x-x)**2+(u.y-y)**2<md*md);
+  function place(list,t,md,want){const res=[];const cand=nodes.map((n,i)=>i).filter(i=>!nodes[i].land);
+    const ordered=cand.map(i=>({i,s:nodes[i].den*(.55+R()*.9)})).sort((a,b)=>b.s-a.s);
+    const pickAt=(x,y)=>{let bi=-1,bd=1e18;for(const i of cand){const n=nodes[i];if(isUsed(n.x,n.y,md*.7))continue;const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;bi=i;}}return bi;};
+    const names=list.slice();while(names.length<want)names.push(null);
+    const free=[];// erst Namen mit Ortsteil-Bezug
+    names.forEach((nm,k)=>{const dd=nm&&D.find(d=>nm.includes(d.n)&&!d.main);if(dd){const i=pickAt(dd.x,dd.y);if(i>=0){res.push({i,nm});used.push(nodes[i]);return;}}free.push(nm);});
+    const picks=[];for(const o of ordered){if(picks.length>=free.length)break;const n=nodes[o.i];if(isUsed(n.x,n.y,md))continue;picks.push(o.i);used.push(n);}
+    picks.sort((a,b)=>Math.hypot(nodes[a].x,nodes[a].y)-Math.hypot(nodes[b].x,nodes[b].y));
+    let gk=0;picks.forEach((i,k)=>{let nm=free[k];if(!nm){const d=D.reduce((b,d)=>Math.hypot(nodes[i].x-d.x,nodes[i].y-d.y)<Math.hypot(nodes[i].x-b.x,nodes[i].y-b.y)?d:b,D[0]);
+      nm=p.w?d.n+' '+['Mitte','Nord','Süd','Ost','West','Markt','Park','Brücke'][gk%8]:(D.length>1&&R()<.5?d.n+', ':'')+STREETS[(hashS(p.id)+gk*7)%STREETS.length];gk++;
+      while(stops.some(s=>s.n===nm)||res.some(r=>r.nm===nm))nm+=' II';}res.push({i,nm});});
+    res.forEach((r,k)=>stops.push({id:t[0]+stops.length,n:r.nm,t,x:nodes[r.i].x,y:nodes[r.i].y,node:r.i,real:1}));}
+  const sp=p.pop>400000?1.25:1;
+  const busL=(p.bus||'').split(',').filter(Boolean),wantB=clamp(Math.round(8+Math.sqrt(p.pop)/12),10,46);
+  const uL=(p.u||'').split(',').filter(Boolean),trL=(p.tram||'').split(',').filter(Boolean);
+  if(uL.length)place(uL,'u',150*sp,uL.length);used.length=0;
+  if(trL.length)place(trL,'tram',105*sp,trL.length);used.length=0;
+  place(busL,'bus',92*sp,Math.max(wantB,busL.length));
+  C.stops=stops;
+  // Orte von Interesse
+  const pois=[],dnL=D.map(d=>d.n),pn=p.n.replace(/ (i\.|a\.).*$/,'');
+  const real=(p.poi||'').split('|').filter(Boolean).map(s=>{const k=s.indexOf(':');return {k:s.slice(0,k),n:s.slice(k+1)};});
+  const f=clamp(p.pop/10000,.6,9),cnt={R:Math.round(3*f),A:Math.round(2*f),Kg:Math.round(1.5*f),M:Math.round(2*f),Sc:Math.round(1.4*f),V:Math.round(1+f*.7),B:p.pop>20000?2:1,P:Math.round(1+f*.5),K:p.pop>15000?1:0,E:p.pop>40000?Math.round(f*.3):0,St:p.pop>30000?1:0,S:village?2:0};
+  const gen=(k,i)=>{const d=dnL[i%dnL.length];switch(k){case 'Sc':return [`Grundschule ${d}`,`Mittelschule ${pn}`,`Realschule ${pn}`,`Gymnasium ${pn}`,`Grundschule ${d}`][i%5]+(i>=5?' '+(i-3):'');
+    case 'V':return [`TSV ${pn}`,`FC ${pn}`,`SV ${d}`,`Schützenverein ${d}`,`Tennisclub ${pn}`,`Turnverein ${pn}`,`Eishockey-Club ${pn}`][i%7];
+    case 'B':return [`Freibad ${pn}`,`Hallenbad ${pn}`][i%2];case 'P':return [`Stadtpark ${d}`,`Bürgerpark`,`Spielplatz ${d}`,`Volkspark ${d}`][i%4];
+    case 'K':return `Krankenhaus ${pn}`;case 'E':return `Einkaufszentrum ${d}`;case 'St':return village?`Sportplatz ${pn}`:`Stadion ${pn}`;case 'S':return [`Rathaus ${pn}`,`Maibaum ${pn}`][i%2];
+    default:{const L=GEN[k];return L[(i+hashS(p.id))%L.length]+(i>=L.length?' '+d:'');}}};
+  const all=real.slice();for(const k in cnt){const have=real.filter(r=>r.k===k).length;for(let i=have;i<cnt[k];i++)all.push({k,n:gen(k,i)});}
+  const ncand=nodes.map((n,i)=>i).filter(i=>!nodes[i].land);
+  all.forEach((o,k)=>{let best=-1,bs=-1;for(let t=0;t<14;t++){const i=ncand[Math.floor(R()*ncand.length)],n=nodes[i];let s=o.k==='S'?n.den*2:o.k==='St'||o.k==='P'?(1.2-n.den)+R():n.den+R()*.6;
+      if(pois.some(q=>(q.x-n.x)**2+(q.y-n.y)**2<50*50))s-=2;if(s>bs){bs=s;best=i;}}
+    const n=nodes[best];const ox=(R()-.5)*30,oy=(R()-.5)*30;pois.push({k:o.k,n:o.n,x:n.x+ox,y:n.y+oy,r:o.k==='P'?50+R()*70:0});});
+  C.pois=pois;
+  // Nachfrage-Raster
+  const cs=50,nx=Math.ceil(2*B/cs),ny=nx,dem=new Float32Array(nx*ny);
+  const splat=(x,y,v,rr)=>{const cx=Math.floor((x+B)/cs),cy=Math.floor((y+B)/cs);for(let a=-rr;a<=rr;a++)for(let b=-rr;b<=rr;b++){const X=cx+a,Y=cy+b;if(X<0||Y<0||X>=nx||Y>=ny)continue;const w=Math.exp(-(a*a+b*b)/(rr*rr*.6));dem[Y*nx+X]+=v*w;}};
+  nodes.forEach(n=>splat(n.x,n.y,n.den,2));
+  pois.forEach(o=>splat(o.x,o.y,POIT[o.k][2]*.45,2));
+  let sum=0;for(const v of dem)sum+=v;const norm=popEff(p)*.15/sum;for(let i=0;i<dem.length;i++)dem[i]*=norm;
+  let mx=0;for(const v of dem)mx=Math.max(mx,v);
+  Object.assign(C,{cs,nx,ny,dem,dmax:mx});
+  buildPaths(C);return C;}
+function dijk(C,s,t){const n=C.nodes.length,dist=new Float64Array(n).fill(Infinity),prev=new Int32Array(n).fill(-1);dist[s]=0;const h=[[0,s]];
+  const push=(it)=>{h.push(it);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p;}};
+  const pop=()=>{const top=h[0],last=h.pop();if(h.length){h[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<h.length&&h[l][0]<h[m][0])m=l;if(r<h.length&&h[r][0]<h[m][0])m=r;if(m===i)break;[h[m],h[i]]=[h[i],h[m]];i=m;}}return top;};
+  while(h.length){const [d,u]=pop();if(u===t)break;if(d>dist[u])continue;for(const e of C.adj[u]){const nd=d+e.l*(C.E[e.e].k?0.8:1);if(nd<dist[e.to]){dist[e.to]=nd;prev[e.to]=u;push([nd,e.to]);}}}
+  if(!isFinite(dist[t]))return null;const path=[];for(let v=t;v>=0;v=prev[v])path.push(v);return path.reverse();}
+function buildPaths(C){const N=C.nodes;
+  const urb=new Path2D();N.forEach(n=>{if(n.land)return;urb.moveTo(n.x+44,n.y);urb.arc(n.x,n.y,44,0,7);});
+  const rd=[new Path2D(),new Path2D(),new Path2D()];C.E.forEach(e=>{const a=N[e.a],b=N[e.b];rd[e.k].moveTo(a.x,a.y);rd[e.k].lineTo(b.x,b.y);});
+  const rv=new Path2D();C.riv.forEach((q,i)=>i?rv.lineTo(q[0],q[1]):rv.moveTo(q[0],q[1]));
+  const pk=new Path2D();C.pois.forEach(o=>{if(o.k!=='P')return;const R=rng(hashS(o.n));for(let a=0;a<=12;a++){const an=a/12*Math.PI*2,rr=o.r*(.8+R()*.35);const x=o.x+Math.cos(an)*rr,y=o.y+Math.sin(an)*rr;a?pk.lineTo(x,y):pk.moveTo(x,y);}pk.closePath();});
+  Object.assign(C,{pUrb:urb,pRd:rd,pRiv:rv,pPark:pk});}
+
+/* ======================= SPIELSTAND ======================= */
+let S=null,C=null,CITY={},mode='city',sel=null,build=null,placing=null,speed=1,last=0,acc=0,RV={x:800,y:480,z:.7};
+const cam={x:0,y:0,z:.6};
+function newState(sand){return {v:1,sand:!!sand,money:sand?Infinity:40000,stars:sand?Infinity:0,xp:0,un:{tram:!!sand,u:!!sand},air:null,owned:{landshut:1},cur:'landshut',day:1,min:6*60,aw:{},st:{pax:0,own:0,linesBuilt:0,ren:0},cities:{},lay:{dist:1,stops:1,veh:1,S:1,K:1,St:1,E:1,Sc:1,Kg:1,A:1,R:1,M:1,B:1,P:1,V:1},fuelP:1,today:{inc:0,fuel:0,maint:0,pax:0},yday:null,hist:[]};}
+const SKEY=()=>S.sand?'btm-sand':'btm-norm';
+function save(){if(!S)return;const o=JSON.parse(JSON.stringify(S,(k,v)=>v===Infinity?'INF':v));KIT.set(SKEY(),o);}
+function load(sand){const o=KIT.get(sand?'btm-sand':'btm-norm',null);if(!o)return null;return JSON.parse(JSON.stringify(o),(k,v)=>v==='INF'?Infinity:v);}
+const lvl=()=>S.sand?50:Math.min(50,1+Math.floor(Math.sqrt(S.xp/400)));
+const cs=id=>S.cities[id]||(S.cities[id]={stops:[],ren:{},lines:[],nid:1,last:null,pax:0});
+const canPay=c=>S.sand||S.money>=c;
+const pay=c=>{if(!S.sand)S.money-=c;};
+function getCity(id){if(!CITY[id])CITY[id]=genCity(PB[id]);return CITY[id];}
+
+/* ---------- Haltestellen & Linien ---------- */
+function stopsOf(C){const st=cs(C.p.id);const L=C.stops.concat(st.stops.map(s=>({...s,own:1,node:s.t==='u'?-1:nearNode(C,s.x,s.y)})));
+  if(S.air===C.p.id&&C.air)L.push(...C.air.stops);L.forEach(s=>{s.name=st.ren[s.id]||s.n;});return L;}
+function nearNode(C,x,y){let bi=-1,bd=1e18;C.nodes.forEach((n,i)=>{const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;bi=i;}});return bi;}
+function setupAirport(C){if(C.air)return;const R=rng(hashS(C.p.id+'air'));const a=R()*Math.PI*2,d=C.rad*1.05;let x=Math.cos(a)*d,y=Math.sin(a)*d;
+  const ni=nearNode(C,x,y);const n=C.nodes[ni];x=n.x+Math.cos(a)*90;y=n.y+Math.sin(a)*90;
+  C.air={x,y,a,stops:[{id:'ab',n:'Flughafen',t:'bus',x:n.x,y:n.y,node:ni,real:1},{id:'at',n:'Flughafen (Tram)',t:'tram',x:n.x+20,y:n.y+20,node:ni,real:1},{id:'au',n:'Flughafen (U-Bahn)',t:'u',x:x,y:y,node:-1,real:1}]};
+  const cx=Math.floor((x+C.B)/C.cs),cy=Math.floor((y+C.B)/C.cs);for(let a2=-3;a2<=3;a2++)for(let b=-3;b<=3;b++){const X=cx+a2,Y=cy+b;if(X>=0&&Y>=0&&X<C.nx&&Y<C.ny)C.dem[Y*C.nx+X]+=C.dmax*.35*Math.exp(-(a2*a2+b*b)/5);}}
+function enterCity(id){S.cur=id;C=getCity(id);if(S.air===id)setupAirport(C);C.sl=stopsOf(C);C.sb=Object.fromEntries(C.sl.map(s=>[s.id,s]));
+  C.sl.forEach(s=>s.w=s.w||0);C.lines=cs(id).lines.map(l=>mkLine(l)).filter(Boolean);recalc();cam.x=0;cam.y=0;cam.z=fitZ();mode='city';sel=null;build=null;placing=null;ui();}
+function fitZ(){const cv=$('#cv');return clamp(Math.min(cv.clientWidth,cv.clientHeight-150)/((C.village?C.B*.85:C.rad)*2.2),.12,1.5);}
+function routePts(t,a,b){if(t==='u'||a.node<0||b.node<0)return [[a.x,a.y],[b.x,b.y]];const path=dijk(C,a.node,b.node);if(!path)return [[a.x,a.y],[b.x,b.y]];
+  const pts=[[a.x,a.y]];path.forEach(i=>pts.push([C.nodes[i].x,C.nodes[i].y]));pts.push([b.x,b.y]);return pts;}
+function lineGeom(t,ids,loop){const st=ids.map(i=>C.sb[i]).filter(Boolean);if(st.length<2)return null;const seq=loop?st.concat([st[0]]):st;
+  const pts=[],stopD=[];let cum=[0],len=0;
+  for(let k=0;k<seq.length-1;k++){const seg=routePts(t,seq[k],seq[k+1]);if(k===0){pts.push(seg[0]);stopD.push(0);}
+    for(let q=1;q<seg.length;q++){const pr=pts[pts.length-1];const l=Math.hypot(seg[q][0]-pr[0],seg[q][1]-pr[1]);if(l<.01&&q<seg.length-1)continue;len+=l;pts.push(seg[q]);cum.push(len);}
+    if(!loop||k<seq.length-2)stopD.push(len);}
+  return {pts,cum,len,stopD,st};}
+function mkLine(l){const g=lineGeom(l.t,l.st,l.loop);if(!g)return null;const L={d:l,...g,veh:[],td:{pax:0,inc:0}};spawnVeh(L);return L;}
+function spawnVeh(L){const n=L.d.veh.length;const old=L.veh;L.veh=L.d.veh.map((m,k)=>{if(old[k]&&old[k].m===m)return old[k];
+  const u=(k/n)*(L.d.loop?L.len:L.len*2);let d=u,dir=1;if(!L.d.loop&&u>L.len){d=2*L.len-u;dir=-1;}const v={m,d,dir,dw:0,pax:0};v.ni=nextIdx(L,v);return v;});}
+function nextIdx(L,v){const sd=L.stopD,n=sd.length;if(L.d.loop){for(let i=0;i<n;i++)if(sd[i]>v.d+.1)return i;return 0;}
+  if(v.dir===1){for(let i=0;i<n;i++)if(sd[i]>v.d+.1)return i;v.dir=-1;return n-2;}for(let i=n-1;i>=0;i--)if(sd[i]<v.d-.1)return i;v.dir=1;return 1;}
+function posAt(L,d){const c=L.cum;let lo=0,hi=c.length-1;while(lo<hi-1){const m=(lo+hi)>>1;if(c[m]<=d)lo=m;else hi=m;}const a=L.pts[lo],b=L.pts[Math.min(lo+1,L.pts.length-1)],seg=(c[lo+1]||c[lo])-c[lo];const t=seg>0?(d-c[lo])/seg:0;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])];}
+function persist(){cs(S.cur).lines=C.lines.map(L=>L.d);}
+function recalc(){// Einzugsbereiche
+  const served=new Map();C.lines.forEach(L=>L.st.forEach(s=>{const k=served.get(s.id)||{s,lines:0,n:0};k.lines++;k.n=Math.max(k.n,L.st.length);served.set(s.id,k);}));
+  C.sl.forEach(s=>{s.catch=0;s.lines=0;});const arr=[...served.values()];C.cov=new Uint8Array(C.nx*C.ny);
+  for(let Y=0;Y<C.ny;Y++)for(let X=0;X<C.nx;X++){const v=C.dem[Y*C.nx+X];const x=X*C.cs-C.B+C.cs/2,y=Y*C.cs-C.B+C.cs/2;let best=null,bd=1e18;
+    for(const k of arr){const r=TY[k.s.t].r,d=(k.s.x-x)**2+(k.s.y-y)**2;if(d<r*r&&d/(r*r)<bd){bd=d/(r*r);best=k;}}if(best){best.s.catch+=v*(1-bd*.5);C.cov[Y*C.nx+X]=1;}}
+  arr.forEach(k=>{k.s.lines=k.lines;k.s.catch*=Math.min(1,(k.n-1)/4)*(k.lines>1?1.2:1);});
+  C.heat=null;}
+/* ======================= SIMULATION ======================= */
+const HF=[.05,.03,.03,.03,.1,.4,.9,1.6,1.45,.95,.8,.8,.85,.8,.85,1,1.4,1.5,1.1,.8,.6,.45,.3,.15];const HFA=HF.reduce((a,b)=>a+b)/24;
+function sim(dt){S.min+=dt;const h=Math.floor(S.min/60)%24,hf=HF[h]/HFA;
+  C.sl.forEach(s=>{if(!s.lines)return;s.w=Math.min(s.w+s.catch/1440*hf*dt,900);});
+  const ff=fareF(C.p);
+  C.lines.forEach(L=>{const T=TY[L.d.t];L.veh.forEach(v=>{const m=MD[v.m];if(!m)return;if(v.dw>0){v.dw-=dt;return;}
+    const spd=T.base*m.sp*dt,n=L.stopD.length;let tgt=L.d.loop?(v.ni===0?L.len:L.stopD[v.ni]):L.stopD[v.ni];let dist=L.d.loop?tgt-v.d:(tgt-v.d)*v.dir;if(dist<0)dist=0;
+    const mv=Math.min(spd,dist);S.today.fuel+=mv*m.fuel*.0067*S.fuelP*(T===TY.u?1.6:1);if(!S.sand)S.money-=mv*m.fuel*.0067*S.fuelP*(T===TY.u?1.6:1);
+    if(spd<dist){v.d+=spd*(L.d.loop?1:v.dir);return;}
+    v.d=L.d.loop?(tgt>=L.len?0:tgt):tgt;const i=v.ni,s=L.st[i];
+    const rem=L.d.loop?n/2:(v.dir===1?n-1-i:i);const al=rem<=0?v.pax:Math.min(v.pax,Math.round(v.pax/(rem+1)*1.3));v.pax-=al;
+    const bo=Math.min(Math.floor(s.w),m.cap-v.pax);if(bo>0){v.pax+=bo;s.w-=bo;const inc=bo*T.fare*ff*(m.ac?1.1:1);if(!S.sand)S.money+=inc;S.today.inc+=inc;S.today.pax+=bo;L.td.pax+=bo;L.td.inc+=inc;S.st.pax+=bo;S.xp+=bo;cs(S.cur).pax+=bo;}
+    v.dw=1+bo/60;
+    if(L.d.loop)v.ni=(i+1)%n;else if(v.dir===1){if(i===n-1){v.dir=-1;v.ni=n-2;}else v.ni=i+1;}else{if(i===0){v.dir=1;v.ni=1;}else v.ni=i-1;}});});
+  if(S.min>=1440){S.min-=1440;dayEnd();}}
+function dayEnd(){let maint=0;Object.entries(S.cities).forEach(([id,c])=>c.lines.forEach(l=>l.veh.forEach(m=>maint+=MD[m].pr*.0025)));
+  S.today.maint=maint;if(!S.sand)S.money-=maint;
+  const prof=S.today.inc-S.today.fuel-S.today.maint;cs(S.cur).last={inc:S.today.inc,prof};
+  let passive=0;Object.keys(S.owned).forEach(id=>{if(id===S.cur)return;const c=S.cities[id];if(c&&c.last&&c.lines.length)passive+=Math.max(0,c.last.prof)*.7;});
+  if(!S.sand)S.money+=passive;
+  S.yday={...S.today,passive,prof:prof+passive};S.hist.push(Math.round(prof+passive));if(S.hist.length>14)S.hist.shift();
+  S.today={inc:0,fuel:0,maint:0,pax:0};C.lines.forEach(L=>{L.yd=L.td;L.td={pax:0,inc:0};});S.day++;S.fuelP=+(0.85+Math.random()*.35).toFixed(2);
+  toast(`🌙 Tag ${S.day-1} vorbei: ${S.yday.prof>=0?'+':''}${fmtE(S.yday.prof)} Gewinn${passive>0?` (davon ${fmtE(passive)} aus anderen Orten)`:''}`);
+  if(!S.sand)KIT.hs(S.st.pax,{unit:'Fahrgäste'});checkAw();save();}
+
+/* ======================= AUSZEICHNUNGEN ======================= */
+const nLines=()=>Object.values(S.cities).reduce((a,c)=>a+c.lines.length,0);
+const nVeh=()=>Object.values(S.cities).reduce((a,c)=>a+c.lines.reduce((b,l)=>b+l.veh.length,0),0);
+const hasT=t=>Object.values(S.cities).some(c=>c.lines.some(l=>l.t===t));
+const maxStops=()=>Math.max(0,...Object.values(S.cities).flatMap(c=>c.lines.map(l=>l.st.length)));
+const AW=[
+ ['l1','🚏','Erste Linie','Baue deine erste Linie',1,()=>nLines()>=1],
+ ['l3','🗺️','Drei Linien','Betreibe 3 Linien',1,()=>nLines()>=3],
+ ['l5','🌟','Linien-Profi','Betreibe 5 Linien',2,()=>nLines()>=5],
+ ['l10','🏅','Netz-Meister','Betreibe 10 Linien',3,()=>nLines()>=10],
+ ['l20','👑','Verkehrs-König','Betreibe 20 Linien',5,()=>nLines()>=20],
+ ['p100','🧍','Erste Fahrgäste','100 Fahrgäste befördert',1,()=>S.st.pax>=100],
+ ['p1k','👪','Beliebt','1.000 Fahrgäste befördert',2,()=>S.st.pax>=1000],
+ ['p10k','🏙️','Stadtgespräch','10.000 Fahrgäste befördert',3,()=>S.st.pax>=1e4],
+ ['p100k','🎉','Riesen-Andrang','100.000 Fahrgäste befördert',5,()=>S.st.pax>=1e5],
+ ['p1m','🌍','Millionen-Netz','1 Million Fahrgäste befördert',8,()=>S.st.pax>=1e6],
+ ['o1','🔨','Selbst gebaut','Baue eine eigene Haltestelle',1,()=>S.st.own>=1],
+ ['o10','🏗️','Baumeister','Baue 10 eigene Haltestellen',2,()=>S.st.own>=10],
+ ['v5','🚌','Kleine Flotte','Besitze 5 Fahrzeuge',1,()=>nVeh()>=5],
+ ['v20','🚍','Große Flotte','Besitze 20 Fahrzeuge',2,()=>nVeh()>=20],
+ ['v50','🚦','Riesen-Flotte','Besitze 50 Fahrzeuge',4,()=>nVeh()>=50],
+ ['c2','📍','Neuer Ort','Schalte einen zweiten Ort frei',1,()=>Object.keys(S.owned).length>=2],
+ ['c5','🧭','Entdecker','Besitze 5 Orte',3,()=>Object.keys(S.owned).length>=5],
+ ['c10','🗾','Ganz Niederbayern','Besitze 10 Orte',5,()=>Object.keys(S.owned).length>=10],
+ ['cw','✈️','Weltweit','Schalte eine Weltstadt frei',5,()=>Object.keys(S.owned).some(id=>PB[id].w)],
+ ['tr','🚋','Erste Tram','Baue eine Tram-Linie',2,()=>hasT('tram')],
+ ['ub','🚇','Erste U-Bahn','Baue eine U-Bahn-Linie',3,()=>hasT('u')],
+ ['air','🛫','Flughafen','Baue einen Flughafen',3,()=>!!S.air],
+ ['m100','💶','Wohlhabend','Habe 100.000 € auf dem Konto',2,()=>S.money>=1e5],
+ ['m1m','💰','Millionär','Habe 1 Million € auf dem Konto',4,()=>S.money>=1e6],
+ ['s15','📏','Lange Linie','Eine Linie mit 15 Haltestellen',2,()=>maxStops()>=15],
+ ['d5k','📈','Guter Tag','5.000 € Gewinn an einem Tag',2,()=>S.yday&&S.yday.prof>=5000],
+ ['d50k','🚀','Super-Tag','50.000 € Gewinn an einem Tag',4,()=>S.yday&&S.yday.prof>=5e4],
+ ['ren','✏️','Namensgeber','Benenne eine Linie um',1,()=>S.st.ren>=1],
+ ['all3','🎖️','Alles dabei','Bus, Tram und U-Bahn in einem Ort',3,()=>Object.values(S.cities).some(c=>['bus','tram','u'].every(t=>c.lines.some(l=>l.t===t)))]];
+function checkAw(){if(S.sand)return;let got=0;AW.forEach(a=>{if(!S.aw[a[0]]&&a[5]()){S.aw[a[0]]=1;S.stars+=a[4];got+=a[4];toast(`${a[1]} Auszeichnung „${a[2]}“: +${a[4]} ⭐`);}});
+  if(got){sWin();confetti();save();}}
+
+/* ======================= ZEICHNEN ======================= */
+const cv=$('#cv'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;}
+addEventListener('resize',()=>{if(S)resize();});
+const dark=()=>document.documentElement.dataset.theme!=='light';
+function pal(){return dark()?{land:'#1d242d',urb:'#262e39',rd:'#3b4656',rc:'#283140',mj:'#7a6a3a',mc:'#4a4026',ld:'#4a5466',wat:'#1a3a5c',park:'#1f3b2a',txt:'#d7dee8',halo:'#1d242d',dist:'#8fa3bd'}
+  :{land:'#f1efe9',urb:'#e7e3da',rd:'#ffffff',rc:'#d4cec3',mj:'#fbd97a',mc:'#e3b54f',ld:'#ffffff',wat:'#a7d3ec',park:'#c3e6c0',txt:'#3c4043',halo:'#ffffff',dist:'#7a6f62'};}
+const w2s=(x,y)=>[(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2];
+const s2w=(x,y)=>[(x-W/2)/cam.z+cam.x,(y-H/2)/cam.z+cam.y];
+function txt(t,x,y,sz,col,halo,bold=800){ctx.font=`${bold} ${sz}px system-ui,sans-serif`;ctx.lineWidth=3;ctx.strokeStyle=halo;ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);}
+function heatImg(){if(C.heat)return C.heat;const c=document.createElement('canvas');c.width=C.nx;c.height=C.ny;const g=c.getContext('2d'),im=g.createImageData(C.nx,C.ny);let mx=0;
+  for(let i=0;i<C.dem.length;i++)if(!C.cov[i])mx=Math.max(mx,C.dem[i]);
+  for(let i=0;i<C.dem.length;i++){const v=C.cov[i]?C.dem[i]*.15:C.dem[i],t=Math.pow(clamp(v/(mx||1),0,1),1.5);if(t<.03)continue;im.data[i*4]=255;im.data[i*4+1]=Math.round(255*(1-t)*.95);im.data[i*4+2]=Math.round(255*(1-t)*.95);im.data[i*4+3]=Math.round(40+170*t);}
+  g.putImageData(im,0,0);C.heat=c;return c;}
+function drawCity(){const p=pal(),z=cam.z;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=p.land;ctx.fillRect(0,0,W,H);
+  ctx.setTransform(DPR*z,0,0,DPR*z,DPR*(W/2-cam.x*z),DPR*(H/2-cam.y*z));
+  ctx.fillStyle=p.urb;ctx.fill(C.pUrb);if(S.lay.P){ctx.fillStyle=p.park;ctx.fill(C.pPark);}
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=p.wat;ctx.lineWidth=C.rw;ctx.stroke(C.pRiv);
+  if(build){ctx.imageSmoothingEnabled=true;ctx.drawImage(heatImg(),-C.B,-C.B,C.nx*C.cs,C.ny*C.cs);}
+  const mw=Math.max(1/z,1);
+  ctx.strokeStyle=p.rc;ctx.lineWidth=Math.max(9,2.4/z);ctx.stroke(C.pRd[0]);ctx.strokeStyle=p.mc;ctx.lineWidth=Math.max(13,3.4/z);ctx.stroke(C.pRd[1]);ctx.strokeStyle=p.rc;ctx.lineWidth=Math.max(9,2.6/z);ctx.stroke(C.pRd[2]);
+  ctx.strokeStyle=p.rd;ctx.lineWidth=Math.max(6.5,1.5/z);ctx.stroke(C.pRd[0]);ctx.strokeStyle=p.ld;ctx.lineWidth=Math.max(6.5,1.7/z);ctx.stroke(C.pRd[2]);ctx.strokeStyle=p.mj;ctx.lineWidth=Math.max(10,2.4/z);ctx.stroke(C.pRd[1]);
+  if(C.air&&S.air===C.p.id){const a=C.air;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.a);ctx.fillStyle=dark()?'#2b3442':'#dcd7ce';ctx.fillRect(-120,-70,240,140);ctx.fillStyle=dark()?'#55606f':'#9aa0a6';ctx.fillRect(-110,-12,220,24);ctx.restore();}
+  // Linien
+  C.lines.forEach(L=>{const sel2=sel&&sel.line===L;ctx.strokeStyle=L.d.c;ctx.globalAlpha=sel&&sel.line&&!sel2?.35:.92;ctx.lineWidth=Math.max(L.d.t==='u'?9:7,(sel2?5:3.5)/z);if(L.d.t==='u')ctx.setLineDash([Math.max(22,8/z),Math.max(8,3/z)]);
+    ctx.beginPath();L.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();ctx.setLineDash([]);});ctx.globalAlpha=1;
+  if(build&&build.st.length){const g=build.prev;if(g){ctx.strokeStyle=build.c;ctx.globalAlpha=.85;ctx.lineWidth=Math.max(8,4/z);ctx.setLineDash([Math.max(16,6/z),Math.max(10,4/z)]);ctx.beginPath();g.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}}
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  // Stadtteile
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  if(S.lay.dist){C.D.forEach(d=>{const [x,y]=w2s(d.x,d.y);if(x<-100||x>W+100||y<-50||y>H+50)return;txt(d.n.toUpperCase(),x,y-(d.main?28:0),clamp(11+z*6,10,18),p.dist,p.halo,700);});}
+  // Fluss
+  const rm=C.riv[Math.floor(C.riv.length*.55)];{const [x,y]=w2s(rm[0],rm[1]);if(z>.25)txt(C.p.riv,x,y,12,dark()?'#6fa8d8':'#3b7fb8',p.halo,700);}
+  // Orte von Interesse
+  const showAll=z>.55;C.pois.forEach(o=>{if(!S.lay[o.k])return;const big='S K St E'.includes(o.k);if(!showAll&&!big&&!(o.k==='P'&&z>.3))return;const [x,y]=w2s(o.x,o.y);if(x<-30||x>W+30||y<-30||y>H+30)return;
+    ctx.font='15px system-ui';ctx.fillText(POIT[o.k][0],x,y);if(z>.9||(big&&z>.45))txt(o.n,x,y+15,10.5,p.txt,p.halo,700);});
+  if(C.air&&S.air===C.p.id){const [x,y]=w2s(C.air.x,C.air.y);ctx.font='26px system-ui';ctx.fillText('✈️',x,y);txt('Flughafen '+C.p.n,x,y+22,12,p.txt,p.halo);}
+  // Haltestellen
+  const sz=clamp(5+z*6,5,11);const bt=build?build.t:placing?placing.t:null;
+  C.sl.forEach(s=>{const dim=bt&&s.t!==bt;if(!S.lay.stops&&!s.lines&&!bt)return;const [x,y]=w2s(s.x,s.y);if(x<-20||x>W+20||y<-20||y>H+20)return;const T=TY[s.t];
+    ctx.globalAlpha=dim?.25:1;const inB=build&&build.st.includes(s.id);const r=sz*(inB?1.35:1)*(s.t==='u'?1.15:1);
+    if(s.t==='u'){ctx.fillStyle=T.sc;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(x-r,y-r,2*r,2*r);}
+    else{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=T.sc;ctx.fill();ctx.strokeStyle=s.t==='bus'?'#1b7a3a':'#fff';ctx.lineWidth=1.6;ctx.stroke();}
+    if(r>=7){ctx.fillStyle=T.si;ctx.font=`900 ${Math.round(r*1.15)}px system-ui`;ctx.fillText(T.sign,x,y+.5);}
+    if(s.own){ctx.beginPath();ctx.arc(x+r,y-r,2.6,0,7);ctx.fillStyle='#ff6d00';ctx.fill();}
+    if(inB||(z>.95)||(sel&&sel.stop===s)||(bt===s.t&&z>.5)){txt(s.name,x,y-r-8,11,p.txt,p.halo,800);}
+    if(s.lines&&s.w>=1&&z>.6){txt('🧍'+Math.floor(s.w),x,y+r+9,10,p.txt,p.halo,700);}
+    if(build&&inB){const k=build.st.indexOf(s.id)+1;ctx.fillStyle='#000a';ctx.beginPath();ctx.arc(x-r-6,y-r-4,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 9px system-ui';ctx.fillText(k,x-r-6,y-r-4);}
+    ctx.globalAlpha=1;});
+  // Fahrzeuge
+  if(S.lay.veh)C.lines.forEach(L=>L.veh.forEach(v=>{const [wx,wy,an]=posAt(L,v.d);const [x,y]=w2s(wx,wy);if(x<-20||x>W+20||y<-20||y>H+20)return;const m=MD[v.m];
+    const lw=L.d.t==='u'?16:L.d.t==='tram'?13:10,s=clamp(z*1.6,1,1.8);ctx.save();ctx.translate(x,y);ctx.rotate(an);ctx.scale(s,s);ctx.fillStyle=L.d.c;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.roundRect(-lw/2,-4,lw,8,2.5);ctx.fill();ctx.stroke();const f=v.pax/m.cap;ctx.fillStyle=f>.85?'#ff5252':f>.5?'#ffd740':'#69f0ae';ctx.fillRect(lw/2-4,-2,2.5,4);ctx.restore();}));
+  // Ortsname
+  if(z<.35){const [x,y]=w2s(0,0);txt(C.p.n,x,y+40,20,p.txt,p.halo,900);txt('👥 '+fmtN(C.p.pop)+' Einwohner',x,y+60,12,p.txt,p.halo,700);}}
+function drawRegion(){const p=pal();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=dark()?'#16202b':'#e9efe6';ctx.fillRect(0,0,W,H);
+  const z=RV.z,tx=x=>(x-RV.x)*z+W/2,ty=y=>(y-RV.y)*z+H/2;
+  ctx.fillStyle=dark()?'#1c2a38':'#dde7f0';ctx.beginPath();ctx.roundRect(tx(1030),ty(10),1600*z-1030*z+60*z,980*z,24*z);ctx.fill();
+  ctx.textAlign='center';ctx.textBaseline='middle';txt('🌍 WELT – nur mit Flughafen',tx(1320),ty(30),clamp(14*z+4,10,18),dark()?'#8fb4dc':'#45698f',p.halo,900);
+  txt('NIEDERBAYERN & OBERBAYERN',tx(500),ty(30),clamp(14*z+4,10,18),dark()?'#9bc79b':'#4f7a4f',p.halo,900);
+  // Fluss Isar & Donau angedeutet
+  ctx.strokeStyle=p.wat;ctx.lineCap='round';ctx.lineWidth=Math.max(3,9*z);ctx.beginPath();[[150,860],[260,700],[380,640],[500,560],[620,450],[760,470],[900,420]].forEach((q,i)=>i?ctx.lineTo(tx(q[0]),ty(q[1])):ctx.moveTo(tx(q[0]),ty(q[1])));ctx.stroke();
+  ctx.beginPath();[[300,60],[450,90],[540,120],[650,140],[780,180],[950,230]].forEach((q,i)=>i?ctx.lineTo(tx(q[0]),ty(q[1])):ctx.moveTo(tx(q[0]),ty(q[1])));ctx.stroke();
+  const seen=new Set();P.forEach(a=>a.nbs.forEach(bid=>{const b=PB[bid],k=[a.id,bid].sort().join();if(seen.has(k))return;seen.add(k);const fl=a.w||b.w;
+    ctx.strokeStyle=fl?(dark()?'#5d7ea3':'#7a9cc2'):(dark()?'#5a5f4a':'#c9b98a');ctx.lineWidth=Math.max(2,(fl?3:6)*z);if(fl)ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(tx(a.x),ty(a.y));ctx.lineTo(tx(b.x),ty(b.y));ctx.stroke();ctx.setLineDash([]);}));
+  P.forEach(q=>{const x=tx(q.x),y=ty(q.y),own=S.owned[q.id],can=!own&&canUnlock(q);const r=clamp((6+Math.log10(q.pop)*2.2)*z*1.4,6,22);
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=own?'#2fbf71':can?'#ffb300':(dark()?'#4b5563':'#b0b6be');ctx.fill();ctx.lineWidth=q.id===S.cur?4:2;ctx.strokeStyle=q.id===S.cur?'#fff':'#0006';ctx.stroke();
+    ctx.font=`${Math.round(r)}px system-ui`;ctx.fillText(own?'✓':can?'🔓':'🔒',x,y+1);
+    if(S.air===q.id){ctx.font='16px system-ui';ctx.fillText('✈️',x+r+8,y-r);}
+    txt(q.n,x,y+r+11,clamp(12*z+3,10,15),p.txt,p.halo,900);txt('👥 '+fmtN(q.pop),x,y+r+25,clamp(10*z+2,9,12),p.txt,p.halo,700);
+    if(can)txt(S.sand?'gratis':fmtE(priceOf(q)),x,y-r-10,11,'#e08a00',p.halo,900);});}
+function canUnlock(q){if(S.owned[q.id])return false;if(q.w&&!S.air&&!S.sand)return false;return q.nbs.some(id=>S.owned[id])||S.sand;}
+function frame(t){requestAnimationFrame(frame);if(!S||$('#gameScr').classList.contains('hidden'))return;const dt=Math.min(.1,(t-last)/1000||0);last=t;
+  const gm=[0,2,4,6,8][speed]*dt;acc+=gm;let it=0;while(acc>0&&it<40){const st=Math.min(acc,.5);sim(st);acc-=st;it++;}acc=Math.min(acc,1);
+  if(mode==='region')drawRegion();else drawCity();hudTick+=dt;if(hudTick>.25){hudTick=0;hud();}}
+let hudTick=0;
+
+/* ======================= EINGABE ======================= */
+const ptrs=new Map();let pinch=null,drag=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1)drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:mode==='region'?RV.z:cam.z};drag=null;}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const V=mode==='region'?RV:cam;
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];V.z=clamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,mode==='region'?.3:.1,mode==='region'?2.5:3);return;}
+  if(drag){const dx=e.clientX-drag.lx,dy=e.clientY-drag.ly;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;if(drag.moved){V.x-=dx/V.z;V.y-=dy/V.z;}drag.lx=e.clientX;drag.ly=e.clientY;}});
+const pend=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag&&!drag.moved&&e.type==='pointerup'){const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top);}if(ptrs.size===0)drag=null;};
+cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+cv.addEventListener('wheel',e=>{e.preventDefault();const V=mode==='region'?RV:cam;const f=e.deltaY<0?1.15:1/1.15;V.z=clamp(V.z*f,mode==='region'?.3:.1,mode==='region'?2.5:3);},{passive:false});
+function hitStop(x,y,t){let best=null,bd=22*22;C.sl.forEach(s=>{if(t&&s.t!==t)return;const [sx,sy]=w2s(s.x,s.y);const d=(sx-x)**2+(sy-y)**2;if(d<bd){bd=d;best=s;}});return best;}
+function tap(x,y){
+  if(mode==='region'){const z=RV.z;let best=null,bd=30*30;P.forEach(q=>{const d=((q.x-RV.x)*z+W/2-x)**2+((q.y-RV.y)*z+H/2-y)**2;if(d<bd){bd=d;best=q;}});if(best)placeInfo(best);return;}
+  if(build){const s=hitStop(x,y,build.t);if(!s){toast(`Tippe auf eine ${TY[build.t].n}-Haltestelle (${TY[build.t].sign}).`);return;}
+    const i=build.st.indexOf(s.id);if(i===0&&build.st.length>=3){build.loop=true;tone(880,.1);finishBuild();return;}
+    if(i>=0){if(i===build.st.length-1){build.st.pop();}else{toast('Diese Haltestelle ist schon in der Linie.');return;}}else{build.st.push(s.id);tone(660+build.st.length*20,.06);}
+    build.prev=lineGeom(build.t,build.st,false);bbar();return;}
+  if(placing){const [wx,wy]=s2w(x,y);doPlace(wx,wy);return;}
+  const s=hitStop(x,y);if(s){stopInfo(s);return;}
+  // Fahrzeug?
+  let bv=null,bd=18*18;C.lines.forEach(L=>L.veh.forEach(v=>{const [wx,wy]=posAt(L,v.d),[sx,sy]=w2s(wx,wy),d=(sx-x)**2+(sy-y)**2;if(d<bd){bd=d;bv={L,v};}}));
+  if(bv){const m=MD[bv.v.m];toast(`${TY[bv.L.d.t].e} <b>${esc(bv.L.d.n)}</b> · ${m.n} · 🧍 ${bv.v.pax}/${m.cap}`);sel={line:bv.L};return;}
+  let po=null;bd=16*16;C.pois.forEach(o=>{if(!S.lay[o.k])return;const [sx,sy]=w2s(o.x,o.y),d=(sx-x)**2+(sy-y)**2;if(d<bd){bd=d;po=o;}});
+  if(po){toast(`${POIT[po.k][0]} <b>${esc(po.n)}</b> – zieht Fahrgäste an`);return;}
+  if(C.air&&S.air===C.p.id){const [sx,sy]=w2s(C.air.x,C.air.y);if(Math.hypot(sx-x,sy-y)<30){toast(`✈️ Flughafen ${C.p.n} – von hier fliegst du zu Weltstädten!`);return;}}
+  sel=null;}
+
+/* ======================= OBERFLÄCHE ======================= */
+function toast(t){const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),4200);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+function hud(){$('#hCity').innerHTML=`📍 ${esc(C.p.n)} · 👥 ${fmtN(C.p.pop)}`;$('#hMoney').textContent='💶 '+fmtE(S.money);$('#hMoney').classList.toggle('neg',S.money<0);
+  $('#hStars').textContent='⭐ '+(S.sand?'∞':S.stars);$('#hLv').textContent='🎖️ Lv '+lvl();const m=Math.floor(S.min),h=Math.floor(m/60)%24;
+  $('#hTime').textContent=`📅 Tag ${S.day} · ${String(h).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;for(let i=0;i<5;i++)$('#sp'+i).classList.toggle('on',speed===i);}
+for(let i=0;i<5;i++)$('#sp'+i).onclick=()=>{speed=i;hud();};
+const TABS=[['orte','🗺️','Orte'],['linie','➕','Linie bauen'],['halt','🚏','Haltestelle'],['linien','📋','Linien'],['fz','🚌','Fahrzeuge'],['shop','🛍️','Freischalten'],['aw','⭐','Erfolge'],['lay','👁️','Ansicht'],['bil','📊','Bilanz']];
+let tab=null;
+function ui(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>openTab(b.dataset.t));$('#gBack').classList.toggle('hidden',mode!=='region');bbar();hud();}
+function closeSheet2(){$('#sheet').classList.add('hidden');tab=null;$('#tabs').querySelectorAll('button').forEach(b=>b.classList.remove('on'));}
+$('#shClose').onclick=closeSheet2;
+function sheet(title,html,bind){$('#shTitle').innerHTML=title;$('#shBody').innerHTML=html;$('#sheet').classList.remove('hidden');if(bind)bind($('#shBody'));}
+function openTab(t){if(tab===t&&!$('#sheet').classList.contains('hidden')){closeSheet2();return;}tab=t;$('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t!=='orte'&&mode==='region'){mode='city';ui();tab=t;}
+  ({orte:tabOrte,linie:tabLinie,halt:tabHalt,linien:tabLinien,fz:tabFz,shop:tabShop,aw:tabAw,lay:tabLay,bil:tabBil})[t]();}
+function typeBtns(cur,cb){return Object.entries(TY).map(([k,T])=>{const ok=k==='bus'||S.un[k];return `<button class="small ${cur===k?'primary':''}" data-ty="${k}" ${ok?'':'disabled'}>${T.e} ${T.n}${ok?'':' 🔒'}</button>`;}).join('');}
+/* ---- Orte ---- */
+function tabOrte(){mode='region';RV.x=860;RV.y=470;RV.z=clamp(Math.min(W/1560,(H-160)/960),.3,2);closeSheet2();tab='orte';ui();toast('🗺️ Tippe auf einen Ort: grün = deins, orange = freischaltbar.');}
+$('#gBack').onclick=()=>{mode='city';ui();};
+function placeInfo(q){const own=S.owned[q.id],can=canUnlock(q),pr=priceOf(q);
+  const info=`<h2>${q.w?'🌍':'📍'} ${esc(q.n)}</h2><p>👥 <b>${fmtN(q.pop)}</b> Einwohner · Fluss: ${esc(q.riv)}<br>🚌 ${(q.bus||'').split(',').filter(Boolean).length} echte Bushaltestellen${q.tram?` · 🚋 ${q.tram.split(',').length} Tramhaltestellen`:''}${q.u?` · 🚇 ${q.u.split(',').length} U-Bahnhöfe`:''}<br>Nachbarorte: ${q.nbs.map(i=>esc(PB[i].n)).join(', ')}</p>`;
+  if(own){modal(info+`<div class="row"><button data-v="0">Schließen</button><button class="primary" data-v="go">${q.id===S.cur?'Zurück zur Karte':'Hinfahren 🚌'}</button></div>`).then(v=>{if(v==='go'){if(q.id!==S.cur){persist();save();enterCity(q.id);}else{mode='city';ui();}}});}
+  else if(can){modal(info+`<p>${q.w?'✈️ Erreichbar über deinen Flughafen.':'Liegt neben einem deiner Orte.'}</p><div class="row"><button data-v="0">Abbrechen</button><button class="primary" data-v="buy">🔓 Freischalten ${S.sand?'(gratis)':'für '+fmtE(pr)}</button></div>`).then(v=>{if(v!=='buy')return;
+      if(!canPay(pr)){infoBox(`<p>Dir fehlen noch <b>${fmtE(pr-S.money)}</b>.</p>`);return;}pay(pr);S.owned[q.id]=1;tone(880,.15);sWin();toast(`🎉 ${esc(q.n)} freigeschaltet!`);checkAw();save();placeInfo(q);});}
+  else infoBox(info+`<p>🔒 ${q.w&&!S.air?'Für Weltstädte brauchst du zuerst einen <b>Flughafen</b> (🛍️ Freischalten) und einen freigeschalteten Nachbarort.':'Schalte zuerst einen Nachbarort frei.'}</p>`);}
+/* ---- Linie bauen ---- */
+function tabLinie(){if(mode==='region'){mode='city';}sheet('➕ Neue Linie bauen',`<p>Welche Art von Linie?</p><div class="row wrap">${typeBtns(null)}</div>
+  <p style="font-size:13px;color:var(--mut)">Danach tippst du die Haltestellen nacheinander an. Rot auf der Karte = hier wollen besonders viele Leute mitfahren, weiß = wenig. Tippst du am Ende wieder auf die erste Haltestelle, wird es eine Ringlinie.</p>`,b=>b.querySelectorAll('[data-ty]').forEach(x=>x.onclick=()=>startBuild(x.dataset.ty)));}
+function nextName(t){const used=new Set(C.lines.map(L=>L.d.n));let i=1;const pre=TY[t].lp;while(used.has(pre+i))i++;return pre+i;}
+function startBuild(t){closeSheet2();placing=null;build={t,st:[],c:LCOL[C.lines.length%LCOL.length],prev:null,loop:false};const z=cam.z;if(z>.6)cam.z=.5;bbar();toast(`${TY[t].e} Tippe die ${TY[t].n}-Haltestellen der Reihe nach an.`);}
+function buildCost(t,g,n){return n*TY[t].stop+(g?g.len*TY[t].trk:0);}
+function bbar(){const b=$('#bbar');if(build){const g=build.prev,c=buildCost(build.t,g,build.st.length);
+    b.innerHTML=`<span class="t">${TY[build.t].e} ${build.st.length} Haltestellen${g?` · ${(g.len/200).toFixed(1).replace('.',',')} km`:''} · Baukosten ${fmtE(c)}</span><button class="small" id="bUndo">↩</button><button class="small" id="bX">✕</button><button class="small primary" id="bOk" ${build.st.length<2?'disabled':''}>✓ Fertig</button>`;
+    b.classList.remove('hidden');$('#bUndo').onclick=()=>{build.st.pop();build.prev=lineGeom(build.t,build.st,false);bbar();};$('#bX').onclick=()=>{build=null;bbar();};$('#bOk').onclick=finishBuild;}
+  else if(placing){b.innerHTML=`<span class="t">${TY[placing.t].e} Tippe auf die Karte, wo die neue ${TY[placing.t].n}-${placing.t==='u'?'Station':'Haltestelle'} hin soll (${fmtE(TY[placing.t].own)})</span><button class="small" id="bX">✕ Fertig</button>`;b.classList.remove('hidden');$('#bX').onclick=()=>{placing=null;bbar();};}
+  else b.classList.add('hidden');}
+function modelPick(t,cur){return `<div class="mgrid">${MODELS.filter(m=>m.t===t).map(m=>{const lock=m.lv>lvl();return `<div class="mcard ${m.id===cur?'on':''} ${lock?'lock':''}" data-m="${m.id}"><span class="me">${TY[t].e}</span><b>${m.n}</b><br>
+  📅 ${m.y} ${m.y<2000?'(alt)':m.y>=2020?'(neu)':''} · ${m.ac?'❄️ Klima':'🥵 ohne Klima'}<br>
+  <div class="sb">🏎️<i><u style="width:${m.sp/2*100}%"></u></i></div><div class="sb">🧍<i><u style="width:${Math.min(100,m.cap/(t==='u'?720:t==='tram'?270:105)*100)}%"></u></i></div>
+  👥 ${m.cap} Plätze · ⛽ ${(m.fuel*1.34*(t==='u'?1.6:1)).toFixed(2).replace('.',',')} €/km<br><b>${fmtE(m.pr)}</b>${lock?` · 🔒 ab Level ${m.lv}`:''}</div>`;}).join('')}</div>`;}
+function finishBuild(){if(!build||build.st.length<2)return;const t=build.t,ids=build.st.slice(),loop=build.loop,g=lineGeom(t,ids,loop),cost=buildCost(t,g,ids.length);
+  let name=nextName(t),col=build.c,mid=MODELS.find(m=>m.t===t&&m.lv<=lvl()&&(m.id==='b2'||m.id==='t2'||m.id==='u1'))?.id||MODELS.find(m=>m.t===t).id,cnt=clamp(Math.round(g.len/1600),1,3);while(cnt>1&&!canPay(cost+MD[mid].pr*cnt))cnt--;
+  const total=()=>cost+MD[mid].pr*cnt;
+  modal(`<h2>${TY[t].e} Linie fertigstellen</h2><div class="lbl">Name</div><input class="inp" id="lnN" maxlength="24" value="${esc(name)}">
+    <div class="lbl">Farbe</div><div class="cols">${LCOL.map(c=>`<button class="chipc ${c===col?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+    <div class="lbl">Fahrzeug-Modell</div>${modelPick(t,mid)}
+    <div class="lbl">Anzahl Fahrzeuge</div><div class="row"><button class="small" id="cm">−</button><b id="cn" style="min-width:30px;text-align:center">${cnt}</b><button class="small" id="cp">+</button></div>
+    <p id="lnSum"></p><div class="row"><button data-v="0">Abbrechen</button><button class="primary" id="lnOk">✓ Bauen</button></div>`,(box,close)=>{
+    const upd=()=>{box.querySelector('#cn').textContent=cnt;box.querySelector('#lnSum').innerHTML=`Strecke ${(g.len/200).toFixed(1).replace('.',',')} km · ${ids.length} Haltestellen${loop?' · 🔁 Ringlinie':''}<br>Bau ${fmtE(cost)} + Fahrzeuge ${fmtE(MD[mid].pr*cnt)} = <b>${fmtE(total())}</b>`;};
+    box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;box.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));});
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock'))return;mid=b.dataset.m;box.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));upd();});
+    box.querySelector('#cm').onclick=()=>{cnt=Math.max(1,cnt-1);upd();};box.querySelector('#cp').onclick=()=>{cnt=Math.min(20,cnt+1);upd();};upd();
+    box.querySelector('#lnOk').onclick=()=>{if(!canPay(total())){toast(`💸 Zu wenig Geld – dir fehlen ${fmtE(total()-S.money)}.`);return;}
+      pay(total());const d={id:'L'+(cs(S.cur).nid++),n:(box.querySelector('#lnN').value.trim()||name).slice(0,24),c:col,t,st:ids,loop,veh:Array(cnt).fill(mid)};
+      const L=mkLine(d);C.lines.push(L);persist();recalc();build=null;bbar();S.st.linesBuilt++;close('ok');tone(523,.1);tone(784,.15,.1);toast(`✅ ${TY[t].e} <b>${esc(d.n)}</b> fährt jetzt!`);checkAw();save();};});}
+/* ---- Haltestelle bauen ---- */
+function tabHalt(){sheet('🚏 Eigene Haltestelle bauen',`<p>Du kannst überall eigene Haltestellen bauen – auch Tram- und U-Bahn-Stationen in Orten, die so etwas in echt nicht haben!</p><div class="row wrap">${typeBtns(null)}</div>
+  <div class="kv"><span>🚌 Bushaltestelle</span><b>${fmtE(TY.bus.own)}</b><span>🚋 Tramhaltestelle</span><b>${fmtE(TY.tram.own)}</b><span>🚇 U-Bahnhof</span><b>${fmtE(TY.u.own)}</b></div>`,b=>b.querySelectorAll('[data-ty]').forEach(x=>x.onclick=()=>{closeSheet2();build=null;placing={t:x.dataset.ty};bbar();}));}
+function doPlace(wx,wy){const t=placing.t,T=TY[t];let x=wx,y=wy,node=-1;
+  if(t!=='u'){node=nearNode(C,wx,wy);const n=C.nodes[node];if(Math.hypot(n.x-wx,n.y-wy)>70/Math.max(cam.z,.4)){toast('🛣️ Bitte direkt an einer Straße bauen.');return;}x=n.x;y=n.y;}
+  else if(Math.abs(C.side(x,y))<C.rw/2){toast('🌊 Nicht mitten im Fluss!');return;}
+  if(Math.hypot(x,y)>C.B){toast('Zu weit draußen.');return;}
+  if(C.sl.some(s=>s.t===t&&Math.hypot(s.x-x,s.y-y)<35)){toast('Hier steht schon eine Haltestelle.');return;}
+  if(!canPay(T.own)){toast(`💸 Zu wenig Geld (${fmtE(T.own)}).`);return;}
+  const st=cs(S.cur),def=`${C.p.n.replace(/ (i\.|a\.).*$/,'')} ${t==='u'?'U-Bahnhof':'Haltestelle'} ${st.stops.length+1}`;
+  modal(`<h2>${T.e} Neue ${t==='u'?'Station':'Haltestelle'}</h2><div class="lbl">Name</div><input class="inp" id="hN" maxlength="28" value="${esc(def)}"><p>Kosten: <b>${fmtE(T.own)}</b></p><div class="row"><button data-v="0">Abbrechen</button><button class="primary" id="hOk">✓ Bauen</button></div>`,(box,close)=>{
+    setTimeout(()=>box.querySelector('#hN').select(),50);
+    box.querySelector('#hOk').onclick=()=>{pay(T.own);const s={id:'c'+(st.nid++),n:box.querySelector('#hN').value.trim()||def,t,x,y};st.stops.push(s);const so={...s,own:1,node,name:s.n,w:0};C.sl.push(so);C.sb[s.id]=so;S.st.own++;close('ok');tone(700,.1);toast(`${T.e} <b>${esc(s.n)}</b> gebaut! Jetzt mit ➕ eine Linie bauen.`);checkAw();save();};});}
+function stopInfo(s){sel={stop:s};const T=TY[s.t],lines=C.lines.filter(L=>L.st.includes(s));
+  modal(`<h2>${T.e} ${esc(s.name)}</h2><p>${T.n}-${s.t==='u'?'Station':'Haltestelle'}${s.real?' · echte Haltestelle':s.own?' · selbst gebaut':''}</p>
+    <div class="kv"><span>🧍 Wartende Fahrgäste</span><b>${Math.floor(s.w||0)}</b><span>📈 Nachfrage pro Tag</span><b>${fmtN(s.catch||0)}</b><span>🚏 Linien</span><b>${lines.length?lines.map(L=>`<span class="lb" style="background:${L.d.c}">${esc(L.d.n)}</span>`).join(' '):'keine'}</b></div>
+    <div class="row wrap"><button class="small" id="sRen">✏️ Umbenennen</button>${s.own?'<button class="small" id="sDel">🗑️ Abreißen</button>':''}<button class="primary small" data-v="0">OK</button></div>`,(box,close)=>{
+    box.querySelector('#sRen').onclick=()=>{close();renameStop(s);};const d=box.querySelector('#sDel');if(d)d.onclick=async()=>{close();
+      if(lines.length&&!await confirmBox(`Die Haltestelle wird von ${lines.length} Linie(n) benutzt und dort entfernt. Abreißen?`,'Abreißen'))return;
+      const st=cs(S.cur);st.stops=st.stops.filter(x=>x.id!==s.id);C.sl=C.sl.filter(x=>x!==s);delete C.sb[s.id];
+      C.lines.forEach(L=>{L.d.st=L.d.st.filter(i=>i!==s.id);});C.lines=C.lines.map(L=>L.d.st.length>=2?mkLine(L.d):null).filter(Boolean);persist();recalc();save();toast('🗑️ Abgerissen.');};});}
+function renameStop(s){modal(`<h2>✏️ Haltestelle umbenennen</h2><input class="inp" id="rn" maxlength="28" value="${esc(s.name)}"><div class="row"><button data-v="0">Abbrechen</button><button class="primary" id="rOk">Speichern</button></div>`,(box,close)=>{
+  box.querySelector('#rOk').onclick=()=>{const v=box.querySelector('#rn').value.trim();if(v){s.name=v;cs(S.cur).ren[s.id]=v;const o=cs(S.cur).stops.find(x=>x.id===s.id);if(o)o.n=v;save();}close();};});}
+/* ---- Linien ---- */
+function tabLinien(){if(!C.lines.length){sheet('📋 Deine Linien',`<p>Du hast in ${esc(C.p.n)} noch keine Linie. Tippe unten auf <b>➕ Linie bauen</b>!</p>`);return;}
+  sheet(`📋 Linien in ${esc(C.p.n)}`,C.lines.map((L,k)=>{const y=L.yd||{pax:0,inc:0};const cnt={};L.d.veh.forEach(m=>cnt[m]=(cnt[m]||0)+1);
+    return `<div class="lcard"><div class="lh"><span class="lb" style="background:${L.d.c}">${esc(L.d.n)}</span><b>${TY[L.d.t].e} ${esc(L.st[0].name)} ⇄ ${esc(L.st[L.st.length-1].name)}${L.d.loop?' 🔁':''}</b></div>
+    <div style="font-size:12.5px;color:var(--mut);margin:5px 0">${L.st.length} Haltestellen · ${(L.len/200).toFixed(1).replace('.',',')} km · Heute 🧍 ${fmtN(L.td.pax)} · ${fmtE(L.td.inc)} · Gestern ${fmtN(y.pax)}<br>${Object.entries(cnt).map(([m,c])=>`${c}× ${MD[m].n}`).join(', ')}</div>
+    <div class="row wrap"><button class="small" data-a="show" data-k="${k}">🔍 Zeigen</button><button class="small" data-a="ren" data-k="${k}">✏️ Name</button><button class="small" data-a="col" data-k="${k}">🎨 Farbe</button><button class="small" data-a="add" data-k="${k}">➕ Fahrzeug</button><button class="small" data-a="sub" data-k="${k}" ${L.d.veh.length<2?'disabled':''}>➖ Fahrzeug</button><button class="small" data-a="del" data-k="${k}">🗑️</button></div></div>`;}).join(''),
+    b=>b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>lineAct(x.dataset.a,C.lines[+x.dataset.k])));}
+async function lineAct(a,L){if(a==='show'){sel={line:L};const xs=L.pts.map(q=>q[0]),ys=L.pts.map(q=>q[1]);cam.x=(Math.min(...xs)+Math.max(...xs))/2;cam.y=(Math.min(...ys)+Math.max(...ys))/2;cam.z=clamp(Math.min(W/(Math.max(...xs)-Math.min(...xs)+200),H*.55/(Math.max(...ys)-Math.min(...ys)+200)),.15,1.6);closeSheet2();return;}
+  if(a==='ren'){modal(`<h2>✏️ Linie umbenennen</h2><input class="inp" id="rn" maxlength="24" value="${esc(L.d.n)}"><div class="row"><button data-v="0">Abbrechen</button><button class="primary" id="rOk">Speichern</button></div>`,(box,close)=>{
+    box.querySelector('#rOk').onclick=()=>{const v=box.querySelector('#rn').value.trim();if(v){L.d.n=v.slice(0,24);S.st.ren++;persist();checkAw();save();}close();tabLinien();};});return;}
+  if(a==='col'){modal(`<h2>🎨 Farbe für ${esc(L.d.n)}</h2><div class="cols">${LCOL.map(c=>`<button class="chipc ${c===L.d.c?'on':''}" data-v="${c}" style="background:${c}"></button>`).join('')}</div>`).then(v=>{if(v){L.d.c=v;persist();save();tabLinien();}});return;}
+  if(a==='add'){let mid=L.d.veh[0];modal(`<h2>➕ Fahrzeug für ${esc(L.d.n)}</h2>${modelPick(L.d.t,mid)}<div class="row"><button data-v="0">Abbrechen</button><button class="primary" id="aOk">Kaufen</button></div>`,(box,close)=>{
+    box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock'))return;mid=b.dataset.m;box.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('#aOk').textContent='Kaufen für '+fmtE(MD[mid].pr);});
+    box.querySelector('#aOk').textContent='Kaufen für '+fmtE(MD[mid].pr);
+    box.querySelector('#aOk').onclick=()=>{if(!canPay(MD[mid].pr)){toast('💸 Zu wenig Geld.');return;}pay(MD[mid].pr);L.d.veh.push(mid);spawnVeh(L);persist();close();tone(660,.1);checkAw();save();tabLinien();};});return;}
+  if(a==='sub'){const cnt=[...new Set(L.d.veh)];let mid=cnt[0];if(cnt.length>1){mid=await modal(`<h2>➖ Welches Fahrzeug verkaufen?</h2>${cnt.map(m=>`<button class="small" data-v="${m}" style="margin:3px">${MD[m].n} (+${fmtE(MD[m].pr*.5)})</button>`).join('')}<div class="row"><button data-v="0">Abbrechen</button></div>`);if(!mid||mid==='0')return;}
+    const i=L.d.veh.lastIndexOf(mid);L.d.veh.splice(i,1);if(!S.sand)S.money+=MD[mid].pr*.5;L.veh=[];spawnVeh(L);persist();save();toast(`💶 ${MD[mid].n} verkauft: +${fmtE(MD[mid].pr*.5)}`);tabLinien();return;}
+  if(a==='del'){if(!await confirmBox(`Linie <b>${esc(L.d.n)}</b> wirklich löschen? Du bekommst 50 % der Fahrzeugpreise zurück.`,'Löschen'))return;
+    const back=L.d.veh.reduce((s,m)=>s+MD[m].pr*.5,0);if(!S.sand)S.money+=back;C.lines=C.lines.filter(x=>x!==L);persist();recalc();save();toast(`🗑️ Gelöscht, +${fmtE(back)}`);tabLinien();}}
+/* ---- Fahrzeuge ---- */
+function tabFz(){const own={};Object.values(S.cities).forEach(c=>c.lines.forEach(l=>l.veh.forEach(m=>own[m]=(own[m]||0)+1)));
+  sheet('🚌 Fahrzeug-Katalog',`<p style="font-size:13px;color:var(--mut)">Neue Fahrzeuge verbrauchen weniger Sprit, alte sind billiger. Mit Klimaanlage zahlen die Fahrgäste 10 % mehr. Spritpreis heute: <b>${S.fuelP.toLocaleString('de-DE')}×</b>. Kaufen kannst du über 📋 Linien → ➕ Fahrzeug.</p>
+  ${Object.entries(TY).map(([t,T])=>`<div class="lbl">${T.e} ${T.n}${t!=='bus'&&!S.un[t]?' 🔒 (unter 🛍️ Freischalten)':''}</div>${modelPick(t).replace(/<b>([^<]*€)<\/b>/g,(m0,a)=>m0)}`).join('')}
+  <div class="lbl">Deine Flotte (${nVeh()})</div><p>${Object.entries(own).map(([m,c])=>`${c}× ${MD[m].n}`).join(' · ')||'Noch keine Fahrzeuge.'}</p>`);}
+/* ---- Freischalten ---- */
+function tabShop(){const it=[['tram','🚋','Tram','Straßenbahn-Linien auf Schienen – viel mehr Platz als ein Bus.',5,0],['u','🚇','U-Bahn','Schnelle Züge unter der Erde – riesige Kapazität.',12,0],['air','✈️','Flughafen','Ein kleiner Flughafen in diesem Ort. Damit kannst du Weltstädte wie Berlin, Paris, New York und Tokio freischalten.',20,150000]];
+  sheet('🛍️ Mit Sternen freischalten',`<p>Sterne ⭐ bekommst du für Auszeichnungen (siehe ⭐ Erfolge). Du hast <b>${S.sand?'∞':S.stars} ⭐</b>.</p>${it.map(([k,e,n,tx,st,mo])=>{const done=k==='air'?!!S.air:S.un[k];
+    return `<div class="lcard"><div class="lh"><span style="font-size:30px">${e}</span><b>${n}<br><small style="color:var(--mut);font-weight:600">${tx}</small></b></div><div class="row" style="margin-top:6px">${done?`<b class="good">✅ ${k==='air'?'Gebaut in '+esc(PB[S.air].n):'Freigeschaltet'}</b>`:`<button class="primary small" data-k="${k}" data-s="${st}" data-m="${mo}">Kaufen: ${st} ⭐${mo?' + '+fmtE(mo):''}${k==='air'?' (in '+esc(C.p.n)+')':''}</button>`}</div></div>`;}).join('')}`,
+    b=>b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k,st=+x.dataset.s,mo=+x.dataset.m;if(!S.sand&&S.stars<st){toast(`⭐ Dir fehlen noch ${st-S.stars} Sterne.`);return;}if(!canPay(mo)){toast('💸 Zu wenig Geld.');return;}
+      if(!S.sand)S.stars-=st;pay(mo);if(k==='air'){S.air=C.p.id;setupAirport(C);C.sl=stopsOf(C);C.sb=Object.fromEntries(C.sl.map(s=>[s.id,s]));C.sl.forEach(s=>s.w=s.w||0);recalc();}else S.un[k]=true;sWin();confetti();toast(`🎉 ${k==='air'?'Flughafen gebaut!':TY[k].n+' freigeschaltet!'}`);checkAw();save();tabShop();}));}
+/* ---- Erfolge ---- */
+function tabAw(){const n=AW.filter(a=>S.aw[a[0]]).length;sheet(`⭐ Auszeichnungen (${n}/${AW.length})`,S.sand?'<p>🏖️ Im Sandbox-Modus gibt es keine Auszeichnungen – du hast ja schon unendlich Sterne!</p>':`<div class="lst">${AW.map(a=>`<div class="li ${S.aw[a[0]]?'done':'off'}"><span class="e">${a[1]}</span><div><b>${a[2]}</b><small>${a[3]}</small></div><b>${S.aw[a[0]]?'✅':''} +${a[4]} ⭐</b></div>`).join('')}</div>`);}
+/* ---- Ansicht ---- */
+function tabLay(){const L=[['dist','🏘️ Stadtteil-Namen'],['stops','🚏 Alle Haltestellen'],['veh','🚌 Fahrzeuge'],...Object.entries(POIT).map(([k,v])=>[k,v[0]+' '+v[1]])];
+  sheet('👁️ Was soll die Karte zeigen?',`<div class="tg">${L.map(([k,n])=>`<button class="${S.lay[k]?'on':''}" data-k="${k}">${S.lay[k]?'✅':'⬜'} ${n}</button>`).join('')}</div>`,b=>b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{S.lay[x.dataset.k]=!S.lay[x.dataset.k];save();tabLay();}));}
+/* ---- Bilanz ---- */
+function tabBil(){const t=S.today,y=S.yday,lv=lvl(),nx=Math.pow(lv,2)*400,pv=Math.pow(lv-1,2)*400;
+  sheet('📊 Bilanz & Statistik',`<div class="kv"><span>Heute Einnahmen</span><b class="good">${fmtE(t.inc)}</b><span>Heute Sprit/Strom</span><b class="bad">−${fmtE(t.fuel)}</b><span>Heute Fahrgäste</span><b>${fmtN(t.pax)}</b><span>Spritpreis heute</span><b>${S.fuelP.toLocaleString('de-DE')}×</b>
+  ${y?`<span>Gestern Gewinn</span><b class="${y.prof>=0?'good':'bad'}">${fmtE(y.prof)}</b><span>Gestern Wartung</span><b>−${fmtE(y.maint)}</b><span>Gestern aus anderen Orten</span><b>${fmtE(y.passive)}</b>`:''}
+  <span>Fahrgäste insgesamt</span><b>${fmtN(S.st.pax)}</b><span>Linien / Fahrzeuge</span><b>${nLines()} / ${nVeh()}</b><span>Orte</span><b>${Object.keys(S.owned).length} von ${P.length}</b></div>
+  <div class="lbl">🎖️ Level ${lv}${lv<50?` – noch ${fmtN(Math.max(0,nx-S.xp))} Fahrgäste bis Level ${lv+1}`:' (höchstes Level)'}</div><div class="pbar"><i style="width:${lv>=50?100:clamp((S.xp-pv)/(nx-pv)*100,0,100)}%"></i></div>
+  ${S.hist.length?`<div class="lbl">Gewinn der letzten Tage</div><div style="display:flex;align-items:flex-end;gap:3px;height:60px">${S.hist.map(v=>{const m=Math.max(1,...S.hist.map(Math.abs));return `<i style="flex:1;height:${Math.max(3,Math.abs(v)/m*58)}px;background:${v>=0?'#2fbf71':'#e0453a'};border-radius:3px"></i>`;}).join('')}</div>`:''}
+  <p style="font-size:12.5px;color:var(--mut)">Tipp: Orte, die du gerade nicht anschaust, verdienen trotzdem weiter (70 % vom letzten Tagesgewinn).</p>`);}
+
+/* ======================= MENÜ ======================= */
+function menu(){document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');
+  const n=load(false),s=load(true);
+  $('#mBtns').innerHTML=`<button class="mbtn primary" id="mN"><span class="e">🚌</span><div><b>Normal spielen</b><small>${n?`Weiter: Tag ${n.day} · ${fmtE(n.money)} · ${Object.keys(n.owned).length} Orte`:'Mit 40.000 € in Landshut starten – Geld verdienen, Sterne sammeln, Orte freischalten.'}</small></div></button>
+   <button class="mbtn" id="mS"><span class="e">🏖️</span><div><b>Sandbox</b><small>Unendlich Geld und Sterne, höchstes Level, alles frei – bau einfach, was du willst!</small></div></button>
+   ${n||s?`<button class="small" id="mR" style="margin-top:12px">🗑️ Spielstand löschen …</button>`:''}`;
+  $('#mN').onclick=()=>start(false);$('#mS').onclick=()=>start(true);
+  const r=$('#mR');if(r)r.onclick=async()=>{const v=await modal(`<h2>🗑️ Spielstand löschen</h2><p>Welchen Spielstand möchtest du neu anfangen?</p><div class="row wrap"><button data-v="0">Abbrechen</button>${n?'<button data-v="n">Normal</button>':''}${s?'<button data-v="s">Sandbox</button>':''}</div>`);
+    if(v==='n'||v==='s'){if(await confirmBox('Wirklich löschen? Das kann man nicht rückgängig machen.','Löschen')){KIT.set(v==='n'?'btm-norm':'btm-sand',null);menu();}}};}
+function start(sand){S=load(sand)||newState(sand);if(sand){S.money=Infinity;S.stars=Infinity;S.un={tram:true,u:true};}
+  Object.assign(S.lay,{...newState(sand).lay,...S.lay});
+  document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();
+  enterCity(S.owned[S.cur]?S.cur:'landshut');speed=1;checkAw();
+  if(!KIT.get('btm-seen',false)){KIT.set('btm-seen',true);setTimeout(showHelp,300);}}
+$('#gHome').onclick=()=>{if(mode==='region'){mode='city';ui();return;}persist();save();build=null;placing=null;closeSheet2();menu();};
+setInterval(()=>{if(S&&!$('#gameScr').classList.contains('hidden')){persist();save();}},20000);
+addEventListener('pagehide',()=>{if(S&&C){persist();save();}});
+window.onTheme=()=>{};
+KIT.noFit=true;
+
+window.HELP=`<h2>🚌 Bus &amp; Tram Manager – Anleitung</h2><p>💡 Spielidee von <b>Isajah &amp; Ilyas</b></p>
+<p><b>Ziel:</b> Werde das größte Nahverkehrs-Unternehmen der Welt – angefangen mit Buslinien in Landshut.</p>
+<h3>1. Linie bauen ➕</h3><p>Wähle Bus, Tram oder U-Bahn und tippe die Haltestellen nacheinander an. Auf der Karte siehst du dabei, wo viele Leute mitfahren wollen: <b>rot = sehr viele</b>, weiß = wenige. Mit „✓ Fertig“ gibst du der Linie einen Namen, eine Farbe und kaufst Fahrzeuge. Tippst du zum Schluss wieder die erste Haltestelle an, entsteht eine Ringlinie.</p>
+<h3>2. Echte und eigene Haltestellen 🚏</h3><p>Auf der Karte sind echte Haltestellen eingezeichnet (🟡 H = Bus, 🔴 T = Tram, 🟦 U = U-Bahn). Mit „🚏 Haltestelle“ baust du überall eigene – auch Tram und U-Bahn in Orten wie Ergoldsbach.</p>
+<h3>3. Fahrzeuge 🚌</h3><p>Jedes Modell ist anders: schnell oder langsam, viel oder wenig Platz, alt oder neu, mit oder ohne Klimaanlage. Alte Fahrzeuge sind billig, brauchen aber mehr Sprit. Mit Klimaanlage zahlen die Fahrgäste mehr.</p>
+<h3>4. Geld 💶 und Sterne ⭐</h3><p>Jeder Fahrgast bringt Geld. Sprit und Wartung kosten Geld. Für Auszeichnungen (z. B. 5 Linien) bekommst du Sterne – damit kaufst du <b>Tram</b> (5 ⭐), <b>U-Bahn</b> (12 ⭐) und einen <b>Flughafen</b> (20 ⭐).</p>
+<h3>5. Neue Orte 🗺️</h3><p>Du kannst immer einen Ort freischalten, der neben einem deiner Orte liegt: Landshut → Essenbach → Ergoldsbach → Neufahrn → Ziegetsdorf → Regensburg … Weltstädte wie Berlin, Paris, New York und Tokio brauchst du einen Flughafen.</p>
+<h3>6. Ansicht 👁️ und Tempo ⏩</h3><p>Blende Stadtteil-Namen, Schulen, Ärzte, Parks und vieles mehr ein oder aus. Oben stellst du Pause, 1×, 2×, 3× oder 4× Tempo ein. Mit zwei Fingern zoomst du, mit einem verschiebst du die Karte.</p>
+<h3>🏖️ Sandbox</h3><p>Unendlich Geld und Sterne, höchstes Level und alle Orte frei.</p>`;
+requestAnimationFrame(frame);menu();
+
+initHelp('bus-tram-manager');
+</script>
+</body>
+</html>

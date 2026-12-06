@@ -22,6 +22,9 @@ Live: https://spiele.kompassapps.de (GitHub Pages aus diesem Repo, Branch `main`
   - Hilfsskripte (`qgen/`, `slf_words.py`, `maze.py`) enthalten teils noch alte absolute Pfade `/home/claude/build/…` – vor Benutzung anpassen.
 
 ## Spiele (Auswahl der neuesten)
+Bus & Tram Manager (`src/bustram.html`, Idee Isajah & Ilyas: Karte im Stil eines Kartendienstes, 25 Orte (Landshut, Essenbach, Ergoldsbach … München, Regensburg, Weltstädte nur mit Flughafen), echte Haltestellen, eigene Haltestellen, Nachfrage-Karte beim Linienbau, Sterne für Auszeichnungen → Tram 5⭐/U-Bahn 12⭐/Flughafen 20⭐, Modelle alt/neu/Klima/Spritverbrauch, Tempo ❚❚/1×–4×, Sandbox; nur Solo).
+Liefer-Simulator (`src/liefer.html`, Idee Isajah: Draufsicht-Fahren, 10 Fahrzeuge, 6 Paketarten, 7 Gebiete, Lager-Ausbau, Mitarbeiter, Stil/Firma, Modi Zeit/Großauftrag/Express/Marathon, online Team-Lieferung bis 4).
+Zurück-Taste (Handy): `kit.js`/`online.js` enthalten am Ende einen History-Wächter – schließt erst online-Fenster, Kit-Modal, `#shClose`-Blatt, dann im Spiel `#gMenu/#gBack/#gHome/#gPause/#back`.
 Neu (Dez. 2026, „Ausgesucht von Tekin“): Mal-Rätsel, Autoscooter-Arena, Dino-Park, Bowling, Zombie-Schule, Weihnachts-Postamt (Adventskalender 1–24), Piraten-Seeschlacht, Fliesen-Puzzle (60 Level), Pizza-Bäckerei, Eisenbahn-Bauer (12 Level + Baukasten). Sternen-Abwehr (Weltraum-Schießspiel wie früher, Idee von Tekin).
 Spielhallen-Klassiker (Idee von Tekin, alle mit `_baukasten/arcade.js`): Ping-Pong-Duell, Mauerbrecher, Asteroiden-Sturm, Raketen-Schild, Fass-Kletterer, Frosch-Hüpfer, Raupen-Jagd, Buddel-Held, Block-Regen.
 Dino-Überleben (`src/dino.html`, Idee Isajah: 8 Dinos, 7 Gebiete, Hunger/Energie, Upgrades, Fähigkeiten, seltene Tiere, Geheimhöhlen, Aufgaben).
