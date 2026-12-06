@@ -44,6 +44,7 @@ h1{font-size:30px;font-weight:900;margin:8px 2px 2px;letter-spacing:-.3px}.brand
 .hs{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;min-height:150px;border:1px solid #ffffff1c;box-shadow:0 12px 30px rgba(0,0,0,.35);isolation:isolate;transition:transform .2s}
 .hs:hover{transform:translateY(-3px)}.hs .hart .big{font-size:96px;right:8%}.hs h3{margin:0;font-size:20px;font-weight:900;text-shadow:0 2px 8px #0009}.hs small{opacity:.9;font-weight:800;text-shadow:0 2px 6px #0009}
 .hs .bolt{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#0006;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pcard{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--card) 85%,#a35cff),var(--card));border:1px solid var(--line);margin:0 0 16px;cursor:pointer;flex-wrap:wrap}.pcard:empty{display:none}.pcard .pav{width:58px;height:58px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 0 3px var(--acc);flex:0 0 auto}.pcard .pi{flex:1;min-width:150px}.pcard .pi b{font-size:17px}.pcard .pi small{color:var(--mut);font-weight:700}.pcard .pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px;max-width:260px}.pcard .pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4dd2,#3a8bff)}.pcard .fr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pcard .fr span{font-size:12px;color:var(--mut);font-weight:800;margin-right:2px}.pcard .fa{width:40px;height:40px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--line);cursor:pointer;position:relative}.pcard .fa i{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#2fbf71;border:2px solid var(--card)}
 /* Werkzeuge */
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 #q{flex:1;min-width:180px;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);outline:none}#q:focus{border-color:var(--acc)}
@@ -117,6 +118,7 @@ button,.gc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout
   <div class="topline"><p class="hello" id="hello"></p><a class="tbtn2" href="#erfolge" style="margin-left:auto">🏅<span class="tl"> Erfolge</span></a><a class="tbtn2" href="bestenliste/">🏆<span class="tl"> Bestenliste</span></a><button class="tbtn" id="btnMusic" title="Entspannende Musik an/aus">🎵</button><button class="tbtn" id="btnTheme" title="Hell / Dunkel">☀️</button></div>
   <h1 class="brand">♾️ <span>Infinity Games</span></h1>
   <p class="sub">Unendlich viele Spiele für die ganze Familie – einfach antippen und losspielen. <span class="nm">💡 Name von Isajah</span></p>
+  <div class="pcard" id="pcard"></div>
   <div class="hero" id="hero"></div>
   <div id="onlineBox"></div>
   <div class="tools">
@@ -769,10 +771,17 @@ function musTick(){const c=MUS.ctx;if(!c||!MUS.on)return;const beat=60/70;while(
 mb.onclick=()=>{MUS.on=!MUS.on;try{localStorage.setItem('bs-music',JSON.stringify(MUS.on));}catch(e){}musUI();if(MUS.on)musStart();else musStop();};
 musUI();if(MUS.on){const go=()=>{musStart();removeEventListener('pointerdown',go);removeEventListener('keydown',go);};addEventListener('pointerdown',go);addEventListener('keydown',go);}
 document.addEventListener('visibilitychange',()=>{if(!MUS.ctx||!MUS.on)return;if(document.hidden)MUS.ctx.suspend();else MUS.ctx.resume();});
+
+/* ---------- Spielerprofil ---------- */
+function drawProfile(){const O=window.ONLINE;const el=document.getElementById('pcard');if(!O||!O.profileData){el.innerHTML='';return;}const P=O.profileData();const pct=Math.max(0,Math.min(100,(P.xp-P.lo)/Math.max(1,P.hi-P.lo)*100));const me=O.me;
+  const fr=me?Object.entries(O.friends||{}).slice(0,10):[];
+  el.innerHTML=`<div class="pav">${esc(me?me.av||'🙂':'🙂')}</div><div class="pi"><b>${esc(me?me.name:'Mein Profil')}</b> <small>· ⭐ Level ${P.lv}</small><div class="pbar"><i style="width:${pct}%"></i></div><small>${P.games} Spiele · ${P.badges.length} Abzeichen · ${Object.keys(P.recs).length} Rekorde${me?'':' · 🔑 anmelden, damit Freunde dein Profil sehen'}</small></div>${fr.length?`<div class="fr"><span>👥 Freunde</span>${fr.map(([id,f])=>`<div class="fa" data-prof="${id}" title="${esc(f.name)}">${esc(((O.presence||{})[id]||{}).av||f.av||'🙂')}${O.status&&O.status(id).on?'<i></i>':''}</div>`).join('')}</div>`:''}`;
+  el.onclick=e=>{if(e.target.closest('[data-prof]'))return;if(!me){O.openPanel('login','Melde dich an – dann können deine Freunde dein Profil sehen.');return;}O.showProfile();};}
+addEventListener('load',()=>{const t=()=>{const O=window.ONLINE;if(!O){setTimeout(t,300);return;}drawProfile();O.ready&&O.ready.then(drawProfile);O.on&&O.on('change',drawProfile);};t();});
 /* Online: Beliebtheit + Platz 1 */
 function onlineBoot(){const O=window.ONLINE;if(!O){setTimeout(onlineBoot,400);return;}if(!O.available)return;O.ready.then(async()=>{ONL.me=O.me;try{const sc=await O.B.get('scores')||{};const pop={};let first=0;for(const [g,v] of Object.entries(sc)){const rows=Object.entries(v||{}).filter(([u,r])=>r&&r.s>0);pop[g]=rows.length;if(O.me&&rows.length){rows.sort((a,b)=>a[1].l==1?a[1].s-b[1].s:b[1].s-a[1].s);if(rows[0][0]===O.me.uid)first=1;}}ONL.first=first;if(Object.values(pop).some(n=>n>=2))drawHero(pop);}catch(e){}drawBadges();});if(O.on)O.on('change',()=>{ONL.me=O.me;drawBadges();});}
 addEventListener('load',onlineBoot);
 </script>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=10"></script>
 </body>
 </html>

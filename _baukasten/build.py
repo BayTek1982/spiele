@@ -24,7 +24,7 @@ TPL='''<!DOCTYPE html>
 {body}
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
 </div>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=10"></script>
 <script>
 {kjs}
 {js}

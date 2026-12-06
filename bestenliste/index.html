@@ -93,7 +93,7 @@ function drawGrid(){const g=document.getElementById('grid');if(!Object.keys(GAME
   ids.sort((a,b)=>(b===OPEN)-(a===OPEN)||list(b).length-list(a).length||GAMES[a].n.localeCompare(GAMES[b].n,'de'));
   g.innerHTML=ids.map(id=>{const L=list(id),open=id===OPEN,n=open?50:3,m=me();const myI=L.findIndex(x=>x.uid===m);
     return `<div class="gc ${open?'open':''}" id="g-${id}"><div class="gh">${icon(id)}<b><a href="/${id}/" style="color:inherit">${esc(GAMES[id].n)}</a></b><span class="cnt">${L.length} Spieler</span></div>
-    ${L.length?L.slice(0,n).map((x,i)=>`<div class="row ${x.uid===m?'me':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1+'.'}</span><span style="font-size:20px">${esc(x.a||'🦊')}</span><b>${esc(x.n)}${x.uid===m?' (du)':''}</b><span class="sc">${num(x)}</span></div>`).join(''):'<div class="empty">Noch keine Einträge – sei der Erste! 🚀</div>'}
+    ${L.length?L.slice(0,n).map((x,i)=>`<div class="row ${x.uid===m?'me':''}" data-prof="${x.uid}" style="cursor:pointer"><span class="rk">${['🥇','🥈','🥉'][i]||i+1+'.'}</span><span style="font-size:20px">${esc(x.a||'🦊')}</span><b>${esc(x.n)}${x.uid===m?' (du)':''}</b><span class="sc">${num(x)}</span></div>`).join(''):'<div class="empty">Noch keine Einträge – sei der Erste! 🚀</div>'}
     ${myI>=n?`<div class="row me"><span class="rk">${myI+1}.</span><span style="font-size:20px">${esc(L[myI].a||'🦊')}</span><b>${esc(L[myI].n)} (du)</b><span class="sc">${num(L[myI])}</span></div>`:''}
     ${L.length>3?`<button class="btn more" data-open="${id}">${open?'▲ Weniger':'▼ Alle '+L.length+' anzeigen'}</button>`:''}</div>`;}).join('')||'<p class="note">Nichts gefunden.</p>';
   g.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{OPEN=OPEN===b.dataset.open?null:b.dataset.open;drawGrid();if(OPEN)document.getElementById('g-'+OPEN).scrollIntoView({behavior:'smooth',block:'start'});});
@@ -111,5 +111,5 @@ function drawWho(){const O=window.ONLINE,w=document.getElementById('who');if(!O|
 function boot(){const O=window.ONLINE;if(!O){setTimeout(boot,300);return;}drawWho();loadAll();if(O.on)O.on('change',()=>{drawWho();syncMine();drawGrid();});if(O.ready)O.ready.then(()=>{drawWho();syncMine();});}
 addEventListener('load',boot);
 </script>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=9"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=10"></script>
 </body></html>

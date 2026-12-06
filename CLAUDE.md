@@ -28,6 +28,10 @@ Dino-Überleben (`src/dino.html`, Idee Isajah: 8 Dinos, 7 Gebiete, Hunger/Energi
 Zoo-Manager (`src/zoo.html`, Idee Isajah: Gitter-Aufbau, 30 Tierarten, 7 Gehegearten, Besucher, Personal, Futter, Forschung, Land, 20 Aufgaben).
 Turm-Kampf (`src/turmkampf.html`, Idee Isajah: 4 Farben, 9 Turmarten, Modi 1v1/2v2/Alle gegen alle/Training/Turnier/Endlos, 6 Karten, Ränge, Medaillen; nur gegen Bots – online fehlt noch).
 Paint Wars (`src/paintwars.html`, Idee Isajah: Farb-Teamkampf, Modi Teamkampf/Jeder gegen jeden/Farb-Challenge/Goldene Zone, 6 Karten, 5 Extras, Skins/Farbmuster/Effekte, Level, Tagesaufgaben; online bis 8 mit Bots – Schüsse laufen als Ringpuffer über `NET.live`, Gastgeber rechnet Bots und Endergebnis).
+Darts Champion (`src/darts.html`, Idee Isajah: Ziehen-und-Loslassen-Wurf mit Zittern, 501/301/701 Double-Out, Around the Clock, Highscore, Cricket, Bots in 4 Stufen, 5 Turniere, Ausrüstung/Arenen, online bis 4).
+Fusion Animals (`src/fusion.html`, Idee Isajah: 50 Grundtiere + 1225 Fusionen (halb/halb gezeichnet), Eier mit Chancen, Tierbuch mit Silhouetten, Tierinsel mit 7 Gebieten, Level bis 20, 5 Minispiele, Shop, Tagesaufgaben).
+Football Manager Ultimate (`src/fmanager.html`, Idee Isajah: Verein gründen, Packs mit Chancen, Spielerkarten Bronze–Legende, 5 Formationen, Taktik, Live-Simulation, Liga mit Auf-/Abstieg über 8 Ligen, Turniere, Transfermarkt, Stadion, Training, Erfolge, Freundschaftsspiel online).
+Prop Hunt (`src/prophunt.html`, Idee Isajah: Draufsicht, 6 Karten mit Räumen, Verwandeln in Gegenstände, Sucher mit Taschenlampen-Sicht, je 4 Fähigkeiten, Bots in 3 Stufen, Modi Normal/Team/Chaos/Nur Bots, online bis 8).
 Auto-Fußball (Idee Isajah: Autos spielen Fußball, Garage, 4 Arenen, Turniere, Rangliste, online bis 6; Menü „👥 Online mit Freunden“: Gastgeber wählt Automatisch/Zusammen gegen Computer/2 gegen 2/3 gegen 3/1 gegen 1 und teilt Teams ein – übertragen per `NET.put('cfg')`).
 U-Bahn-Manager (Idee Isajah, Mega Edition: München U1–U8 mit echten Stationen + 10 Städte, Zug-Shop, Strom, Personal, Leitstelle, Tickets, Wetter, Ereignisse, 3 Speicherplätze; nur Solo).
 Bahnhof-Manager (Idee Isajah, Aufbau wie Bayazit-Stadt: Gleise, Bahnhöfe, 9 Züge, Strom/Wasser).
@@ -40,6 +44,9 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 - `KIT.hs(punkte,{low,unit})` speichert Rekorde; `KIT.set` meldet Schlüssel mit `rec`/`best`/`hi` automatisch. Angemeldet → Upload nach Firebase `scores/<spiel>/<uid>`.
 - Jedes Spiel hat oben einen 🏆-Knopf (`KIT.board()`), Rekorde gehen automatisch online (`KIT.hs`, Brett-/Knobelspiele zählen Siege mit `KIT.win(n,einheit)`). Nicht angemeldet → Hinweis „Anmelden“ (`KIT.nudge`), nach dem Anmelden lädt `KIT.sync()` alle Rekorde hoch. Zeit-/Zug-Rekorde (Sudoku, Paare, Wortsuche) nutzen `KIT.noAuto=true`. Schach, Ärgere dich nicht, Tic-Tac-Toe: `online/hs-lite.js` (`HSL.win()`).
 - `/bestenliste/` zeigt alle Spiele mit Top 3 (aufklappbar bis 50), Suche, Filter, `?spiel=<ordner>` öffnet ein Spiel. Firebase-Regeln dafür stehen in `online/firebase-regeln.json` (Abschnitt `scores`).
+
+## Spielerprofil
+- `online/online.js`: `ONLINE.profileData()` (aus localStorage: Level/EP, Lieblingsspiele, gespielte Spiele, Abzeichen, Rekorde), `ONLINE.publishProfile()` schreibt nach `users/<uid>/profile` (vorhandene Regeln reichen), `ONLINE.showProfile(uid)` zeigt es. Jedes Element mit `data-prof="<uid>"` öffnet das Profil (Freundeskarte, Bestenliste, 🏆-Liste im Spiel, Profilkarte auf der Startseite).
 
 ## Offene Punkte
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.
