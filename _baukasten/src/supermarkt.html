@@ -1,0 +1,546 @@
+@title=Supermarkt-Imperium
+@folder=supermarkt-imperium
+@acc=#ff5c8a
+@ink=#2a0010
+@emoji=🛒
+@h1=Supermarkt-<b>Imperium</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.mbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:16px;margin-top:8px}.mbtn .e{font-size:34px}.mbtn small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px}
+.inp{width:100%;font:inherit;font-weight:800;font-size:16px;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);box-sizing:border-box}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:#2b2f36;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:6px;left:6px;right:6px;z-index:5;display:flex;flex-wrap:wrap;gap:5px;align-items:center;pointer-events:none}.hud>*{pointer-events:auto}
+.hc{background:#22101ae6;color:#fff;border:1px solid #ffffff22;border-radius:11px;padding:5px 9px;font-weight:900;font-size:12.5px;white-space:nowrap}
+.hb{width:36px;height:36px;border-radius:11px;border:1px solid #ffffff33;background:#22101ae6;color:#fff;font-size:16px;padding:0}
+.spd{display:flex;gap:3px}.spd button{height:32px;min-width:32px;padding:0 6px;border-radius:9px;font-size:11.5px;background:#22101ae6;color:#fff;border:1px solid #ffffff33;font-weight:900}.spd button.on{background:var(--acc);color:var(--acc-ink)}
+.hsp{flex:1}
+.tasks{position:absolute;left:6px;top:50px;z-index:4;background:#22101ae0;color:#fff;border-radius:12px;padding:6px 9px;font-size:11.5px;font-weight:800;max-width:min(52vw,300px);line-height:1.5}
+.tasks .ok{color:#7CFFB2}
+.toasts{position:absolute;top:92px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:9;pointer-events:none;width:min(92vw,420px)}
+.tst{background:#22101af0;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;box-shadow:0 6px 20px #0006;animation:tin .25s;text-align:center}@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;gap:3px;overflow-x:auto;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--acc);scrollbar-width:none}
+.tabs button{flex:0 0 auto;width:62px;height:56px;border-radius:12px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.tabs button span{font-size:22px;line-height:1}.tabs button small{font-size:9.5px;font-weight:800;color:var(--mut)}.tabs button.on{background:var(--acc);border-color:var(--acc)}.tabs button.on small{color:var(--acc-ink)}
+.sheet{position:absolute;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));z-index:7;max-height:56vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0008;padding:6px 12px 14px;color:var(--txt)}
+.shh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--card);padding:6px 0;z-index:2}.shh b{font-size:16px}
+.bbar{position:absolute;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;background:#22101af0;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;font-size:13px}.bbar .t{flex:1;min-width:150px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.pal button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;font-size:11.5px;line-height:1.25;text-align:center}.pal button span{font-size:24px}.pal button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.pal button small{color:var(--mut);font-weight:700}.pal button.on small{color:var(--acc-ink)}
+.ctab{display:flex;gap:5px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}.ctab button{flex:0 0 auto;padding:6px 10px;font-size:12.5px}.ctab button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.lst{display:grid;gap:6px}.li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}.li .e{font-size:24px}.li div.m{flex:1;min-width:0}.li small{color:var(--mut);display:block}.li.done{border-color:#ffd23f}.li.off{opacity:.55}
+.pr{display:flex;align-items:center;gap:3px}.pr b{min-width:58px;text-align:center;font-size:13px}.pr button{padding:4px 8px;font-size:13px;min-width:30px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:8px 0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.pbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:5px 0}.pbar i{display:block;height:100%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.chips button{padding:6px 10px;font-size:13px}.chips button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.cc{width:32px;height:32px;border-radius:50%;padding:0!important;border:3px solid transparent}.cc.on{border-color:var(--txt)!important}
+.lbl{font-weight:900;font-size:13px;margin:10px 0 5px}.good{color:#2fbf71;font-weight:800}.bad{color:#e0453a;font-weight:800}
+.scan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px;padding:10px;border-radius:14px;background:#6d4c41;margin:8px 0}.scan button{font-size:32px;width:58px;height:58px;padding:0;border-radius:12px;background:#fff8;border:2px solid #fff}
+.scanned{display:flex;flex-wrap:wrap;gap:3px;min-height:34px;font-size:22px;justify-content:center;padding:6px;border-radius:12px;background:var(--card2)}
+.scr{font-family:'JetBrains Mono',monospace;background:#0b2a12;color:#5dff8a;border-radius:10px;padding:8px 12px;font-size:20px;font-weight:900;text-align:right}
+.big{font-size:56px;text-align:center}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
+  <section id="menuScr"><div class="card"><h2>🛒 Supermarkt-Imperium</h2>
+    <p>Vom kleinen Laden zum riesigen Einkaufsimperium! Stelle Regale auf, bestelle Waren, bediene Kunden an der Kasse, stelle Mitarbeiter ein und baue bis zum Einkaufszentrum und Hypermarkt aus.</p><div id="mBtns"></div></div></section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc" id="hMoney"></div><div class="hc" id="hStars"></div><div class="hc" id="hLv"></div><div class="hc" id="hCust"></div><div class="hc" id="hSat"></div>
+      <span class="hsp"></span><div class="hc" id="hTime"></div><div class="spd"><button id="sp0">❚❚</button><button id="sp1">1×</button><button id="sp2">2×</button><button id="sp3">3×</button></div></div>
+    <div class="tasks" id="tasks"></div><div class="toasts" id="toasts"></div><div class="bbar hidden" id="bbar"></div>
+    <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
+    <div class="tabs" id="tabs"></div>
+  </section>
+<!--/body-->
+<!--js-->
+/* ======================= DATEN ======================= */
+const fmtN=n=>Math.round(n).toLocaleString('de-DE');
+const fmtE=n=>!isFinite(n)?'∞ €':(n<0?'−':'')+Math.abs(n).toLocaleString('de-DE',{minimumFractionDigits:Math.abs(n)<100?2:0,maximumFractionDigits:Math.abs(n)<100?2:0})+' €';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const rnd=a=>a[Math.floor(Math.random()*a.length)];
+// Abteilungen: id, Name, Emoji, Level, Kosten, Regaltyp
+const CATS=[['obst','Obst & Gemüse','🍎',1,0,'obst'],['back','Backwaren','🥖',1,0,'back'],['grund','Nudeln, Reis & Co.','🍝',1,0,'regal'],['getr','Getränke','🥤',1,0,'getr'],['suess','Süßigkeiten','🍫',2,400,'regal'],['milch','Milchprodukte','🥛',3,800,'kuehl'],['fleisch','Fleisch & Wurst','🌭',4,1300,'kuehl'],['tk','Tiefkühl','🧊',5,1800,'truhe'],['drog','Drogerie','🧴',6,2500,'regal'],['haus','Haushaltswaren','🧺',8,4000,'regal'],['spiel','Spielwaren','🧸',10,6000,'regal'],['elek','Elektronik','🎧',12,10000,'regal']];
+const CB=Object.fromEntries(CATS.map(c=>[c[0],c]));
+// Produkt: id|Name|Emoji|Abteilung|Einkauf|Verkauf|Nachfrage
+const PRODS=`apfel|Äpfel|🍎|obst|.3|.69|1
+banane|Bananen|🍌|obst|.25|.59|1
+erdbeere|Erdbeeren|🍓|obst|1.2|2.49|.7
+tomate|Tomaten|🍅|obst|.6|1.29|.8
+karotte|Karotten|🥕|obst|.4|.89|.7
+salat|Salat|🥬|obst|.5|1.19|.6
+orange|Orangen|🍊|obst|.35|.79|.8
+brot|Brot|🍞|back|1|2.29|1
+broetchen|Brötchen|🥖|back|.12|.35|1
+brezel|Brezeln|🥨|back|.3|.75|.8
+kuchen|Kuchen|🍰|back|2|4.99|.5
+nudeln|Nudeln|🍝|grund|.5|1.19|.9
+reis|Reis|🍚|grund|.7|1.59|.7
+mehl|Mehl|🌾|grund|.35|.79|.4
+zucker|Zucker|🧂|grund|.4|.99|.4
+wasser|Wasser|💧|getr|.15|.39|1
+cola|Cola|🥤|getr|.5|1.19|1
+limo|Limonade|🍋|getr|.45|1.09|.8
+saft|Saft|🧃|getr|.7|1.69|.8
+eistee|Eistee|🧋|getr|.5|1.19|.7
+power|Power-Drink (Attrappe)|🔋|getr|.6|1.49|.5
+shake|Milchgetränk|🍼|getr|.6|1.39|.5
+schoko|Schokolade|🍫|suess|.5|1.29|1
+chips|Chips|🍟|suess|.6|1.49|.9
+kekse|Kekse|🍪|suess|.7|1.59|.8
+bonbon|Bonbons|🍬|suess|.4|.99|.6
+lolli|Lollis|🍭|suess|.2|.59|.6
+milch|Milch|🥛|milch|.55|1.19|1
+kaese|Käse|🧀|milch|1.1|2.49|.8
+joghurt|Joghurt|🥣|milch|.3|.69|.9
+butter|Butter|🧈|milch|.9|1.99|.7
+eier|Eier|🥚|milch|1|2.29|.8
+wurst|Würstchen|🌭|fleisch|1.3|2.99|.8
+schinken|Schinken|🥓|fleisch|1.5|3.49|.7
+huhn|Hähnchen|🍗|fleisch|2.5|5.49|.6
+pizza|Tiefkühlpizza|🍕|tk|1.2|2.79|1
+eis|Eiscreme|🍨|tk|1.3|2.99|.8
+gemuese|TK-Gemüse|🥦|tk|.8|1.79|.5
+fisch|Fischstäbchen|🐟|tk|1.4|2.99|.6
+shampoo|Shampoo|🧴|drog|1|2.49|.6
+zahn|Zahnpasta|🪥|drog|.6|1.49|.7
+seife|Seife|🧼|drog|.4|.99|.6
+klopapier|Klopapier|🧻|drog|1.5|3.29|.9
+wasch|Waschmittel|🧺|haus|3|6.99|.5
+schwamm|Schwämme|🧽|haus|.5|1.29|.5
+pfanne|Küchenutensilien|🍳|haus|6|12.99|.3
+kerze|Kerzen|🕯️|haus|1|2.49|.4
+teddy|Teddybär|🧸|spiel|6|14.99|.35
+ball|Ball|⚽|spiel|4|8.99|.4
+puzzle|Puzzle|🧩|spiel|5|11.99|.35
+auto|Spielzeugauto|🚗|spiel|3|7.99|.4
+kopfh|Kopfhörer|🎧|elek|15|34.99|.25
+handy|Handy|📱|elek|90|199|.08
+birne|Glühbirnen|💡|elek|1.5|3.99|.4
+batt|Batterien|🔋|elek|2|4.99|.5
+konsole|Spielkonsole|🎮|elek|150|329|.05
+lebk|Lebkuchenherz|💝|back|1|2.49|.9
+stollen|Christstollen|🍞|back|3|6.99|.6
+niko|Schoko-Nikolaus|🎅|suess|.8|1.99|.9`.split('\n').map(l=>{const a=l.split('|');return {id:a[0],n:a[1],e:a[2],c:a[3],buy:+a[4],sell:+a[5],dem:+a[6]};});
+const PB=Object.fromEntries(PRODS.map(p=>[p.id,p]));
+const XMAS=['lebk','stollen','niko'];
+// Einrichtung: Art, Name, Emoji, Gruppe, Preis, Level, Extra
+const ITEMS={
+ regal:{n:'Regal',e:'🗄️',g:'Regale',pr:150,lv:1,cap:24,sh:'regal'},getr:{n:'Getränkeregal',e:'🍾',g:'Regale',pr:220,lv:1,cap:36,sh:'getr'},obst:{n:'Obststand',e:'🧺',g:'Regale',pr:180,lv:1,cap:30,sh:'obst'},back:{n:'Brotregal',e:'🥐',g:'Regale',pr:200,lv:1,cap:30,sh:'back'},
+ kuehl:{n:'Kühlregal',e:'❄️',g:'Regale',pr:600,lv:3,cap:28,sh:'kuehl',pow:1},truhe:{n:'Tiefkühltruhe',e:'🧊',g:'Regale',pr:800,lv:5,cap:28,sh:'truhe',pow:1.5},grossregal:{n:'Großes Regal',e:'🏬',g:'Regale',pr:900,lv:7,cap:60,sh:'regal'},
+ kasse:{n:'Normale Kasse',e:'🧾',g:'Kassen',pr:400,lv:1,sp:1},kasse2:{n:'Große Kasse',e:'💶',g:'Kassen',pr:1200,lv:4,sp:1.5},express:{n:'Expresskasse (max. 5 Artikel)',e:'⚡',g:'Kassen',pr:900,lv:3,sp:1.6,max:5},sb:{n:'Selbstbedienungskasse',e:'🤖',g:'Kassen',pr:2500,lv:6,sp:.8,self:1},scanner:{n:'Moderne Scannerkasse',e:'📡',g:'Kassen',pr:4500,lv:10,sp:2.4},
+ pflanze:{n:'Pflanze',e:'🪴',g:'Deko',pr:60,lv:1,deco:2},bank:{n:'Sitzbank',e:'🪑',g:'Deko',pr:120,lv:2,deco:3},schild:{n:'Werbeschild',e:'🪧',g:'Deko',pr:150,lv:2,deco:2,ad:1},lampe:{n:'Deckenlampe',e:'💡',g:'Deko',pr:200,lv:3,deco:3,pow:.2},ballon:{n:'Luftballons',e:'🎈',g:'Deko',pr:90,lv:1,deco:2},palme:{n:'Palme',e:'🌴',g:'Deko',pr:400,lv:6,deco:5},
+ baum:{n:'Weihnachtsbaum',e:'🎄',g:'Deko',pr:300,lv:1,deco:6,ev:'xmas'},
+ brunnen:{n:'Springbrunnen',e:'⛲',g:'Stern-Deko',pr:0,st:4,lv:1,deco:12},statue:{n:'Goldene Statue',e:'🏆',g:'Stern-Deko',pr:0,st:6,lv:1,deco:15},aquarium:{n:'Aquarium',e:'🐠',g:'Stern-Deko',pr:0,st:5,lv:1,deco:14},karussell:{n:'Kinderkarussell',e:'🎠',g:'Stern-Deko',pr:0,st:8,lv:1,deco:20},rolltreppe:{n:'Rolltreppe',e:'🛗',g:'Stern-Deko',pr:0,st:10,lv:1,deco:18},
+ wand:{n:'Wand',e:'🧱',g:'Bauen',pr:40,lv:1,wall:1},tuer:{n:'Tür',e:'🚪',g:'Bauen',pr:80,lv:1,door:1},
+ ofen:{n:'Eigene Bäckerei',e:'🔥',g:'Produktion',pr:6000,lv:7,rec:[['mehl',2],['brot',3]],t:6},kond:{n:'Konditorei',e:'🎂',g:'Produktion',pr:9000,lv:9,rec:[['mehl',1],['kuchen',1],['zucker',1]],t:8},presse:{n:'Saftpresse',e:'🍹',g:'Produktion',pr:7000,lv:8,rec:[['orange',3],['saft',2]],t:6},pizzaofen:{n:'Pizza-Produktion',e:'🍕',g:'Produktion',pr:10000,lv:11,rec:[['mehl',1],['pizza',2],['tomate',1]],t:8},fabrik:{n:'Süßigkeitenfabrik',e:'🏭',g:'Produktion',pr:15000,lv:13,rec:[['zucker',2],['bonbon',4]],t:7}};
+const SHELF=k=>!!ITEMS[k].sh,CHECK=k=>ITEMS[k].g==='Kassen';
+const STAGES=[['Kleiner Laden',10,8,0,1,0],['Normaler Supermarkt',14,10,3000,3,0],['Großer Supermarkt',18,12,10000,6,0],['Supermarkt mit Abteilungen',22,13,25000,9,2],['Riesiger Supermarkt',26,15,60000,12,4],['Einkaufszentrum',26,15,150000,15,10],['Hypermarkt',32,18,400000,20,20]];
+const JOBS={kass:['Kassierer','🧑‍💼','Arbeitet an einer Kasse – du musst nicht selbst scannen.',60],ein:['Regaleinräumer','🧑‍🔧','Füllt leere Regale aus dem Lager auf.',55],lag:['Lagerarbeiter','👷','Nimmt Lieferungen an und bringt sie ins Lager.',50],lief:['Liefermitarbeiter','🚚','Bestellt automatisch nach, wenn Waren knapp werden.',70],rein:['Reinigungskraft','🧹','Hält den Laden sauber.',45],chef:['Marktleiter','🎩','Kunden sind zufriedener und kaufen mehr (+10 %).',150]};
+const NAMES=['Anna','Ben','Clara','Deniz','Emma','Finn','Greta','Hasan','Ida','Jonas','Kim','Leon','Mia','Noah','Olga','Paul','Rosa','Sami','Tina','Umut','Vera','Yusuf','Zoe','Lukas','Elif'];
+const SUPS=[['spar','Großhandel Sparfuchs','Billig, aber langsam',.85,90],['blitz','Lieferdienst Blitz','Normaler Preis, sehr schnell',1,25],['hof','Hof Sonnenfeld','Frisch vom Bauernhof (Obst, Backwaren, Milch, Fleisch)',.9,45]];
+const CARTS=[['korb','Einkaufskorb','🧺',5,50,1],['wagen','Einkaufswagen','🛒',15,120,1],['gwagen','Großer Einkaufswagen','🛒',30,260,4],['fwagen','Familien-Einkaufswagen','👪',25,320,5],['mwagen','Moderner Einkaufswagen','✨',22,450,8]];
+const LUP=[['platz','📦','Mehr Lagerplatz','+150 Lagerplatz',500],['regal','🗄️','Größere Lagerregale','+100 Lagerplatz',800],['tempo','⚙️','Schnellere Warenverarbeitung','Lieferungen kommen schneller ins Lager',700],['tore','🚪','Größere Lagertore','Mehr Waren pro Lieferung',600],['plaetze','🅿️','Mehr Lieferplätze','Mehr Lieferungen gleichzeitig',600],['sort','🤖','Automatische Sortiermaschinen','Regale werden auch ohne Personal langsam aufgefüllt',3000]];
+const PARK=[['plaetze','🚗','Mehr Parkplätze','+6 Kunden gleichzeitig',400],['behind','♿','Behindertenparkplätze','+Zufriedenheit',300],['station','🛒','Einkaufswagenstationen','Kunden kommen schneller',350],['rad','🚲','Fahrradständer','+3 Kunden gleichzeitig',200],['licht','💡','Beleuchtung','+Zufriedenheit',300],['baeume','🌳','Bäume','+Zufriedenheit',250],['deko','🎪','Dekorationen','+Zufriedenheit',400],['laden','🔌','E-Ladestationen','+Kunden & Einnahmen',1200]];
+const MALL=[['baecker','🥐','Bäckerei',20000],['elektro','📺','Elektronikgeschäft',40000],['spielz','🧸','Spielzeugladen',30000],['kleid','👕','Kleidungsgeschäft',35000],['rest','🍽️','Restaurant',45000],['cafe','☕','Café',25000],['eis','🍦','Eisdiele',22000],['drog','🧴','Drogerie',28000]];
+const FLOORS=[['#d9d4c7','Fliesen hell',0],['#b9c6cf','Fliesen blau',200],['#c8a27a','Holzboden',500],['#e8e8e8','Marmor',1500],['#9ccc65','Grüner Boden',300],['#f8bbd0','Rosa Boden',300],['#5c6bc0','Nachtblau',800]];
+const WALLS=[['#8d6e63','Braun'],['#546e7a','Grau'],['#e57373','Rot'],['#4db6ac','Türkis'],['#ffb74d','Orange'],['#9575cd','Lila']];
+const LOGOS=['🛒','🍎','⭐','🦁','🐝','🌻','💎','🏪','🥨','🌈'];
+const UNIS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#212121'];
+const OFFERS=[['obst','20 % auf Obst & Gemüse',.2],['getr','Getränke-Woche (−15 %)',.15],['suess','Süßigkeiten-Angebot (−20 %)',.2],['all','Wochenangebot: alles −10 %',.1],['milch','Milch-Tage (−15 %)',.15],['tk','Tiefkühl-Aktion (−20 %)',.2]];
+
+/* ======================= SPIELSTAND ======================= */
+let S=null,G=null;
+function newState(sand){const st={v:1,sand:!!sand,money:sand?Infinity:2500,stars:sand?Infinity:0,xp:0,stage:0,name:'Mein Supermarkt',logo:'🛒',floor:0,wall:0,uni:'#e53935',cartCol:'#e53935',
+  items:[],lager:{},prices:{},cats:{obst:1,back:1,grund:1,getr:1},staff:[],carts:{korb:3,wagen:2},lup:{platz:0,regal:0,tempo:0,tore:0,plaetze:0,sort:0},park:{plaetze:0,behind:0,station:0,rad:0,licht:0,baeume:0,deko:0,laden:0},mall:{},
+  orders:[],offers:[],ads:0,day:1,min:7*60,aw:{},tasks:[],tk:{sold:0,served:0,fill:0,earn:0,hire:0,dept:0,drinks:0},st:{cust:0,sold:0,inc:0,exp:0,bySale:{},byCat:{},angry:0},dirt:[],sat:70,ownFloor:{0:1},yday:null,nid:1};
+  if(sand){CATS.forEach(c=>st.cats[c[0]]=1);st.stage=6;FLOORS.forEach((f,i)=>st.ownFloor[i]=1);st.carts={korb:10,wagen:10,gwagen:5,fwagen:5,mwagen:5};}
+  const W=STAGES[st.stage][1],H=STAGES[st.stage][2];const add=(k,x,y,p)=>st.items.push({id:st.nid++,k,x,y,p:p||null,s:p?ITEMS[k].cap:0});
+  add('kasse',2,H-3);add('obst',2,2,'apfel');add('obst',3,2,'banane');add('back',5,2,'brot');add('back',6,2,'broetchen');add('regal',2,4,'nudeln');add('getr',W-3,3,'wasser');add('getr',W-3,4,'cola');add('pflanze',W-2,H-2);
+  ['apfel','banane','brot','broetchen','nudeln','wasser','cola'].forEach(p=>st.lager[p]=25);return st;}
+const SK=()=>S.sand?'sm-sand':'sm-norm';
+const save=()=>{if(!S)return;KIT.set(SK(),JSON.parse(JSON.stringify(S,(k,v)=>v===Infinity?'INF':v)));};
+const load=sand=>{const o=KIT.get(sand?'sm-sand':'sm-norm',null);return o?JSON.parse(JSON.stringify(o),(k,v)=>v==='INF'?Infinity:v):null;};
+const lvl=()=>S.sand?30:Math.min(30,1+Math.floor(Math.sqrt(S.xp/60)));
+const canPay=c=>S.sand||S.money>=c;const pay=c=>{if(!S.sand){S.money-=c;S.st.exp+=c;}};
+const earn=(c)=>{if(!S.sand)S.money+=c;S.st.inc+=c;S.tk.earn+=c;};
+const dims=()=>({W:STAGES[S.stage][1],H:STAGES[S.stage][2]});
+const price=p=>S.prices[p]??PB[p].sell;
+const xmas=()=>new Date().getMonth()===11;
+const event=()=>{const m=new Date().getMonth(),d=new Date().getDate();if(S.day<=2)return ['🎉','Große Eröffnungsfeier','Mehr Kunden zum Start!',1.3];if(m===11)return ['🎄','Weihnachtsmarkt-Woche','Lebkuchen, Stollen und Schoko-Nikoläuse verkaufen sich super!',1.25];if(m===10&&d>=22)return ['🛍️','Black-Friday-Woche','Viele Schnäppchenjäger kommen!',1.3];if(m===9)return ['🎃','Herbst-Fest','Kürbis-Deko und gute Laune!',1.1];if(m===3)return ['🐰','Osterangebote','Ostereier-Suche im Laden!',1.15];if(m>=5&&m<=7)return ['☀️','Sommerangebote','Getränke und Eis sind gefragt!',1.15];if(S.day%30===0)return ['🎂','Jubiläumsaktion','Dein Laden feiert Geburtstag!',1.25];return null;};
+const catOK=p=>S.cats[PB[p].c]&&(!XMAS.includes(p)||xmas()||S.sand);
+
+/* ======================= RASTER & WEGE ======================= */
+function itemAt(x,y){return S.items.find(i=>i.x===x&&i.y===y);}
+function wallAt(x,y){const {W,H}=dims();if(x<0||y<0||x>=W||y>=H)return true;if(y===H-1&&(x===Math.floor(W/2)||x===Math.floor(W/2)-1))return false;if(y===0&&x===W-2)return false;return x===0||y===0||x===W-1||y===H-1;}
+function passable(x,y){if(wallAt(x,y))return false;const it=itemAt(x,y);return !it||ITEMS[it.k].door;}
+let gridCache=null;const invalidate=()=>{gridCache=null;};
+function bfs(sx,sy,goal){const {W,H}=dims(),prev=new Int32Array(W*H).fill(-2),q=[sy*W+sx];prev[sy*W+sx]=-1;
+  while(q.length){const c=q.shift(),x=c%W,y=(c/W)|0;if(goal(x,y)){const path=[];for(let v=c;v>=0;v=prev[v])path.push([v%W,(v/W)|0]);return path.reverse();}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const k=ny*W+nx;if(prev[k]!==-2||!passable(nx,ny))continue;prev[k]=c;q.push(k);}}return null;}
+const nextTo=(it)=>(x,y)=>Math.abs(x-it.x)+Math.abs(y-it.y)===1;
+const entrance=()=>{const {W,H}=dims();return [Math.floor(W/2),H-1];};
+
+/* ======================= SIMULATION ======================= */
+const T=40;
+function newGame(){G={cust:[],staffA:[],trucks:[],me:{x:entrance()[0],y:entrance()[1]-1,path:[],job:null},spawnT:0,fx:[],sat:{fill:1,avail:1,wait:1,clean:1,price:1,deco:.5},miss:0,missN:0,prodT:{},sortT:0,dirtT:0};
+  syncStaff();}
+function syncStaff(){G.staffA=S.staff.map((s,i)=>{const old=G.staffA&&G.staffA.find(a=>a.id===s.id);if(old)return old;const [ex,ey]=[dims().W-2,1];return {id:s.id,x:ex,y:ey,path:[],task:null,t:0};});
+  // Kassierer zuordnen
+  const cks=S.items.filter(i=>CHECK(i.k)&&!ITEMS[i.k].self);S.staff.filter(s=>s.job==='kass').forEach(s=>{if(!cks.find(c=>c.id===s.ck))s.ck=null;});
+  S.staff.filter(s=>s.job==='kass'&&!s.ck).forEach(s=>{const free=cks.find(c=>!S.staff.some(o=>o.job==='kass'&&o.ck===c.id));if(free)s.ck=free.id;});}
+const maxCust=()=>{let c=0;for(const k in S.carts)c+=S.carts[k];return Math.min(c,6+S.park.plaetze*6+S.park.rad*3+S.stage*3);};
+const staffOf=j=>S.staff.filter(s=>s.job===j);
+function cartFor(n){const order=n<=5?['korb','wagen','mwagen','gwagen','fwagen']:n<=15?['wagen','mwagen','fwagen','gwagen']:['gwagen','fwagen','mwagen'];for(const k of order){const used=G.cust.filter(c=>c.cart===k).length;if(used<(S.carts[k]||0))return k;}return null;}
+function spawnCustomer(){const types=[['normal','🙂',4,8,1],['gross','🤑',12,20,1],['schnell','🏃',2,4,1.7],['stamm','😊',5,9,1],['fam','👨‍👩‍👧',9,15,.9],['liste','📝',6,9,1]];const ty=rnd(types);
+  const avail=[...new Set(S.items.filter(i=>SHELF(i.k)&&i.p&&catOK(i.p)).map(i=>i.p))];if(!avail.length)return;
+  const n=ty[2]+Math.floor(Math.random()*(ty[3]-ty[2]+1));const cart=cartFor(n);if(!cart){return;}
+  const want=[];const all=PRODS.filter(p=>catOK(p.id));
+  for(let i=0;i<n;i++){let p;if(ty[0]==='liste'||Math.random()<.75){p=rnd(avail);}else p=rnd(all).id;const pr=PB[p];const f=Math.pow(pr.sell/price(p),2.2)*(1+offerOf(p)*2)*(XMAS.includes(p)?1.5:1);if(Math.random()<pr.dem*f*1.1)want.push(p);}
+  if(!want.length)want.push(rnd(avail));
+  const [ex,ey]=entrance();G.cust.push({x:ex,y:ey+1.5,ty:ty[0],e:ty[1],sp:ty[4],want,got:[],path:[],state:'in',t:0,cart,pat:0,col:['#ff8a80','#82b1ff','#b9f6ca','#ffd180','#ea80fc','#a7ffeb'][Math.floor(Math.random()*6)]});}
+const offerOf=p=>{let o=0;S.offers.forEach(f=>{const d=OFFERS.find(x=>x[0]===f.c);if(d&&(d[0]==='all'||d[0]===PB[p].c))o=Math.max(o,d[2]);});return o;};
+function walk(a,dt,spd){if(!a.path.length)return true;const [tx,ty]=a.path[0];const dx=tx-a.x,dy=ty-a.y,d=Math.hypot(dx,dy),s=spd*dt;if(d<=s){a.x=tx;a.y=ty;a.path.shift();return !a.path.length;}a.x+=dx/d*s;a.y+=dy/d*s;return false;}
+function goTo(a,goal){const p=bfs(Math.round(clamp(a.x,0,99)),Math.round(clamp(a.y,0,dims().H-1)),goal);if(p){a.path=p.slice(1);return true;}return false;}
+function checkoutsFor(c){return S.items.filter(i=>CHECK(i.k)&&(!ITEMS[i.k].max||c.got.length<=ITEMS[i.k].max)&&passable(i.x,i.y+1));}
+function queueOf(k){return G.cust.filter(c=>c.ck===k.id&&(c.state==='queue'||c.state==='pay'));}
+function step(dt){// dt = Spielminuten
+  S.min+=dt;const open=S.min>=7*60&&S.min<22*60,mov=dt*2.4;
+  // Kunden erzeugen
+  const ev=event(),chef=staffOf('chef').length?1.1:1;
+  const rate=open?(1.2+S.stage*.9)*(.35+S.sat/100)*(1+S.ads*.12+S.items.filter(i=>ITEMS[i.k].ad).length*.04)*(1+S.offers.length*.1)*(ev?ev[3]:1)*(1+S.park.station*.08+S.park.laden*.06)*(1+Object.values(S.mall).reduce((a,b)=>a+b,0)*.03)*chef:0;
+  G.spawnT+=rate*dt/4;while(G.spawnT>=1){G.spawnT--;if(G.cust.length<maxCust())spawnCustomer();}
+  // Kunden
+  for(const c of G.cust){c.t+=dt;
+    if(c.state==='in'){c.y-=mov*.6;if(c.y<=entrance()[1]-.01){c.y=entrance()[1];c.state='shop';}continue;}
+    if(c.state==='shop'){if(c.path.length){walk(c,dt,mov*c.sp);continue;}
+      if(c.target){const it=S.items.find(i=>i.id===c.target);c.target=null;if(it&&it.p===c.cur&&it.s>0){it.s--;c.got.push(c.cur);G.fx.push({x:it.x,y:it.y,t:1,e:PB[c.cur].e});}else{c.missed=(c.missed||0)+1;}c.want.shift();c.wait=.8;continue;}
+      if(c.wait>0){c.wait-=dt;continue;}
+      if(c.want.length){const p=c.want[0];const shelves=S.items.filter(i=>SHELF(i.k)&&i.p===p&&i.s>0);if(!shelves.length){c.want.shift();c.missed=(c.missed||0)+1;G.missN++;continue;}
+        const it=shelves.sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y))[0];if(goTo(c,nextTo(it))){c.target=it.id;c.cur=p;}else{c.want.shift();}continue;}
+      // zur Kasse
+      if(!c.got.length){c.state='out';goTo(c,(x,y)=>x===entrance()[0]&&y===entrance()[1]);S.st.angry++;continue;}
+      const cks=checkoutsFor(c);if(!cks.length){c.state='out';c.mad=1;goTo(c,(x,y)=>x===entrance()[0]&&y===entrance()[1]);S.st.angry++;toast('😠 Ein Kunde findet keine Kasse!');continue;}
+      const k=cks.sort((a,b)=>queueOf(a).length-queueOf(b).length)[0];c.ck=k.id;c.state='toq';goTo(c,(x,y)=>x===k.x&&y===k.y+1);continue;}
+    if(c.state==='toq'){if(walk(c,dt,mov*c.sp))c.state='queue';continue;}
+    if(c.state==='queue'||c.state==='pay'){const k=S.items.find(i=>i.id===c.ck);if(!k){c.state='shop';continue;}const q=queueOf(k);const idx=q.indexOf(c);c.qy=k.y+1+idx*.55;c.pat+=dt;
+      if(idx===0){c.state='pay';const staffed=S.staff.find(s=>s.job==='kass'&&s.ck===k.id),self=ITEMS[k.k].self;
+        if(staffed||self){const sp=ITEMS[k.k].sp*(staffed?(.8+staffed.lv*.25):1);c.scan=(c.scan||0)+dt*sp*1.3;if(c.scan>=c.got.length*.35+.5)payOut(c,k,staffed?1:0);}
+        else c.bell=1;}
+      if(c.pat>120){c.state='out';c.mad=1;S.st.angry++;goTo(c,(x,y)=>x===entrance()[0]&&y===entrance()[1]);toast('😤 Ein Kunde hat zu lange gewartet und ist gegangen!');}continue;}
+    if(c.state==='out'){if(walk(c,dt,mov*c.sp)){c.state='gone';}continue;}}
+  G.cust=G.cust.filter(c=>c.state!=='gone');
+  // Schmutz
+  G.dirtT+=dt;if(G.dirtT>14&&S.dirt.length<12){G.dirtT=0;if(G.cust.length&&Math.random()<.5+G.cust.length*.03){const c=rnd(G.cust);if(c.state==='shop'){S.dirt.push({x:Math.round(c.x),y:Math.round(c.y),e:rnd(['💦','🍂','🧃','📄'])});}}}
+  // Lieferungen
+  S.orders.forEach(o=>{if(o.eta>0)o.eta-=dt;if(o.eta<=0&&!o.here){o.here=1;toast(`🚚 Lieferung da: ${o.q}× ${PB[o.p].e} ${PB[o.p].n} – ${staffOf('lag').length?'wird angenommen':'tippe auf den LKW'}`);}
+    if(o.here&&staffOf('lag').length){o.un=(o.un||0)+dt*(1+S.lup.tempo*.4)*staffOf('lag').length;if(o.un>4)acceptOrder(o,true);}});
+  // Personal
+  staffTick(dt);
+  // Produktion
+  S.items.filter(i=>ITEMS[i.k].rec).forEach(i=>{const R=ITEMS[i.k];G.prodT[i.id]=(G.prodT[i.id]||0)+dt;if(G.prodT[i.id]<R.t)return;G.prodT[i.id]=0;const ins=R.rec.filter((r,k)=>k!==1),out=R.rec[1];
+    if(ins.every(([p,n])=>(S.lager[p]||0)>=n)&&lagerUsed()+out[1]<=lagerCap()){ins.forEach(([p,n])=>S.lager[p]-=n);S.lager[out[0]]=(S.lager[out[0]]||0)+out[1];G.fx.push({x:i.x,y:i.y,t:1.2,e:PB[out[0]].e});}});
+  // Automatische Sortiermaschinen
+  if(S.lup.sort){G.sortT+=dt;if(G.sortT>8/S.lup.sort){G.sortT=0;const sh=S.items.filter(i=>SHELF(i.k)&&i.p&&i.s<ITEMS[i.k].cap&&(S.lager[i.p]||0)>0)[0];if(sh)refill(sh,4);}}
+  // Mall
+  if(S.stage>=5){let m=0;for(const k in S.mall)m+=S.mall[k];if(m&&open)earn(m*.9*dt);}
+  // Zufriedenheit
+  const sh=S.items.filter(i=>SHELF(i.k)&&i.p);G.sat.fill=sh.length?sh.reduce((a,i)=>a+i.s/ITEMS[i.k].cap,0)/sh.length:0;
+  const qs=S.items.filter(i=>CHECK(i.k)).map(k=>queueOf(k).length);G.sat.wait=qs.length?clamp(1-Math.max(0,Math.max(...qs)-2)*.15,0,1):0;
+  G.sat.clean=clamp(1-S.dirt.length*.08,0,1);const pr=sh.map(i=>price(i.p)/PB[i.p].sell);G.sat.price=pr.length?clamp(1.6-pr.reduce((a,b)=>a+b,0)/pr.length*.6-(pr.reduce((a,b)=>a+b,0)/pr.length>1?.0:0),0,1):1;
+  G.sat.avail=clamp(1-G.missN*.02,0,1);G.missN*=Math.pow(.97,dt);
+  const deco=S.items.reduce((a,i)=>a+(ITEMS[i.k].deco||0),0)+S.park.behind*3+S.park.licht*2+S.park.baeume*2+S.park.deko*3;G.sat.deco=clamp(.35+deco/(40+S.stage*25),0,1);
+  const target=(G.sat.fill*25+G.sat.avail*15+G.sat.wait*20+G.sat.clean*15+G.sat.price*15+G.sat.deco*10)*chef;S.sat+=(clamp(target,0,100)-S.sat)*Math.min(1,dt*.02);
+  if(S.min>=24*60){S.min-=24*60;dayEnd();}
+  if(!open&&S.min>=22*60&&!G.closedMsg){G.closedMsg=1;toast('🌙 Der Laden schließt – neue Kunden kommen erst morgen um 7 Uhr.');}if(open)G.closedMsg=0;
+  G.fx=G.fx.filter(f=>(f.t-=dt*.6)>0);}
+function payOut(c,k,staffed,bonus){let sum=0;c.got.forEach(p=>{const pr=price(p)*(1-offerOf(p));sum+=pr;S.st.bySale[p]=(S.st.bySale[p]||0)+1;S.st.byCat[PB[p].c]=(S.st.byCat[PB[p].c]||0)+pr;if(PB[p].c==='getr')S.tk.drinks++;});
+  if(bonus)sum+=bonus;earn(sum);S.st.sold+=c.got.length;S.st.cust++;S.tk.sold+=c.got.length;S.tk.served++;S.xp+=Math.round(c.got.length*1.5+2);
+  const happy=!c.missed?'😄':c.missed<3?'🙂':'😕';G.fx.push({x:k.x,y:k.y,t:1.4,e:happy+' +'+fmtE(sum)});c.state='out';c.ck=null;goTo(c,(x,y)=>x===entrance()[0]&&y===entrance()[1]);tone(1046,.05);if(!G.lv0)G.lv0=lvl();const L=lvl();if(L>G.lv0){G.lv0=L;toast(`⭐ Level ${L}! Neue Sachen freigeschaltet.`);sWin();}checkAll();}
+function lagerCap(){return 200+S.lup.platz*150+S.lup.regal*100;}
+function lagerUsed(){let n=0;for(const k in S.lager)n+=S.lager[k];return n;}
+function refill(it,max){const cap=ITEMS[it.k].cap,have=S.lager[it.p]||0,n=Math.min(cap-it.s,have,max||999);if(n<=0)return 0;it.s+=n;S.lager[it.p]-=n;S.tk.fill++;return n;}
+function acceptOrder(o,auto){const n=Math.min(o.q,lagerCap()-lagerUsed());if(n<o.q&&!auto)toast(`📦 Lager voll! Nur ${n} von ${o.q} passen rein.`);S.lager[o.p]=(S.lager[o.p]||0)+n;S.orders=S.orders.filter(x=>x!==o);if(!auto){tone(660,.08);toast(`📦 ${n}× ${PB[o.p].e} ins Lager gebracht.`);}}
+function staffTick(dt){const mov=dt*2.4;
+  G.staffA.forEach(a=>{const s=S.staff.find(x=>x.id===a.id);if(!s)return;const spd=mov*(.9+s.lv*.2);
+    if(s.job==='kass'){const k=S.items.find(i=>i.id===s.ck);if(k&&!a.path.length&&(Math.round(a.x)!==k.x||Math.round(a.y)!==k.y-1)){if(passable(k.x,k.y-1))goTo(a,(x,y)=>x===k.x&&y===k.y-1);else {a.x=k.x;a.y=k.y-.6;}}walk(a,dt,spd);return;}
+    if(a.path.length){if(walk(a,dt,spd)&&a.task){const t=a.task;a.task=null;
+        if(t.k==='fill'){const it=S.items.find(i=>i.id===t.id);if(it)refill(it,6+s.lv*4);}
+        if(t.k==='clean'){S.dirt=S.dirt.filter(d=>!(d.x===t.x&&d.y===t.y));}}return;}
+    a.t-=dt;if(a.t>0)return;a.t=2;
+    if(s.job==='ein'){const it=S.items.filter(i=>SHELF(i.k)&&i.p&&i.s<ITEMS[i.k].cap*.6&&(S.lager[i.p]||0)>0).sort((x,y)=>x.s/ITEMS[x.k].cap-y.s/ITEMS[y.k].cap)[0];if(it&&goTo(a,nextTo(it)))a.task={k:'fill',id:it.id};}
+    if(s.job==='rein'&&S.dirt.length){const d=S.dirt[0];if(goTo(a,(x,y)=>Math.abs(x-d.x)+Math.abs(y-d.y)<=1))a.task={k:'clean',x:d.x,y:d.y};else S.dirt.shift();}
+    if(s.job==='lief'){a.t=15;const need=[...new Set(S.items.filter(i=>SHELF(i.k)&&i.p).map(i=>i.p))].filter(p=>(S.lager[p]||0)<10&&!S.orders.some(o=>o.p===p));
+      need.slice(0,1+s.lv).forEach(p=>placeOrder(p,20+s.lv*10+S.lup.tore*10,'blitz',true));}
+    if(s.job==='lag'||s.job==='chef'){if(Math.random()<.5)goTo(a,(x,y)=>Math.random()<.02);}});}
+function placeOrder(p,q,sup,auto){const S0=SUPS.find(x=>x[0]===sup);const cost=PB[p].buy*q*S0[3];if(!canPay(cost)){if(!auto)toast('💸 Zu wenig Geld für diese Bestellung.');return false;}
+  if(S.orders.length>=3+S.lup.plaetze*2){if(!auto)toast('🅿️ Alle Lieferplätze belegt – warte, bis eine Lieferung angekommen ist.');return false;}
+  pay(cost);const cold=['milch','fleisch','tk'].includes(PB[p].c);const veh=cold?['❄️','Kühltransporter']:q<=50?['🚐','Kleiner Lieferwagen']:q<=150?['🚚','LKW']:['🚛','Großer Sattelzug'];
+  S.orders.push({id:S.nid++,p,q,eta:S0[4]*(1-S.lup.tempo*.08),veh});if(!auto)toast(`📝 Bestellt: ${q}× ${PB[p].e} für ${fmtE(cost)} – ${veh[0]} ${veh[1]} kommt.`);return true;}
+function dayEnd(){let sal=0;S.staff.forEach(s=>sal+=JOBS[s.job][3]*(1+(s.lv-1)*.4));const pow=S.items.reduce((a,i)=>a+(ITEMS[i.k].pow||0),0)*12+20+S.stage*15;const maint=S.items.length*1.5+S.stage*10;
+  const total=sal+pow+maint;pay(total);S.offers=S.offers.filter(o=>--o.d>0);
+  S.yday={sal,pow,maint,inc:S.st.inc-(S.lastInc||0),cust:S.st.cust-(S.lastCust||0)};S.lastInc=S.st.inc;S.lastCust=S.st.cust;S.day++;
+  toast(`🌅 Tag ${S.day-1}: Einnahmen ${fmtE(S.yday.inc)}, Kosten ${fmtE(total)} (Gehälter, Strom, Wartung)`);if(!S.sand){KIT.hs(S.st.cust,{unit:'Kunden'});}newTasks(true);checkAll();save();}
+
+/* ======================= AUFGABEN & ERFOLGE ======================= */
+const TT=[['sold','Verkaufe {n} Produkte',[30,60,100,200]],['served','Bediene {n} Kunden',[10,25,50,100]],['fill','Fülle {n}-mal Regale auf',[5,10,20]],['earn','Verdiene {n} €',[300,1000,5000,15000]],['drinks','Verkaufe {n} Getränke',[20,50,100]],['hire','Stelle {n} Mitarbeiter ein',[1,2,5]],['dept','Eröffne {n} neue Abteilung',[1]],['sat','Erreiche {n} % Zufriedenheit',[70,80,90]]];
+function newTasks(all){if(all)S.tasks=S.tasks.filter(t=>!t.done);while(S.tasks.length<3){const t=rnd(TT);if(S.tasks.some(x=>x.k===t[0]))continue;if(t[0]==='dept'&&CATS.every(c=>S.cats[c[0]]))continue;const n=t[2][Math.min(t[2].length-1,Math.floor(Math.random()*Math.min(t[2].length,1+Math.floor(lvl()/4))))];
+  S.tasks.push({k:t[0],n,txt:t[1].replace('{n}',fmtN(n)),base:t[0]==='sat'?0:S.tk[t[0]],rew:Math.round((80+n*(t[0]==='earn'?.15:t[0]==='sat'?8:6))*(1+lvl()*.1)),xp:30+lvl()*8});}}
+function taskProg(t){return t.k==='sat'?S.sat:S.tk[t.k]-t.base;}
+const AW=[['open','🏪','Erster Supermarkt eröffnet','Starte dein Supermarkt-Imperium',1,()=>true],['s100','🛍️','100 Produkte verkauft','',1,()=>S.st.sold>=100],['s1k','📦','1.000 Produkte verkauft','',2,()=>S.st.sold>=1000],['c100','👥','100 Kunden bedient','',1,()=>S.st.cust>=100],['c1k','🎉','1.000 Kunden bedient','',3,()=>S.st.cust>=1000],['c10k','🏆','10.000 Kunden bedient','',5,()=>S.st.cust>=1e4],
+ ['r10','🗄️','10 Regale aufgestellt','',1,()=>S.items.filter(i=>SHELF(i.k)).length>=10],['r40','🏬','40 Regale aufgestellt','',3,()=>S.items.filter(i=>SHELF(i.k)).length>=40],['d1','🚪','Erste Abteilung eröffnet','',1,()=>Object.keys(S.cats).length>=5],['d10','🗂️','10 Abteilungen freigeschaltet','',3,()=>Object.keys(S.cats).length>=10],['dall','🌈','Alle Produktkategorien','',5,()=>CATS.every(c=>S.cats[c[0]])],
+ ['h1','🧑‍💼','Ersten Mitarbeiter eingestellt','',1,()=>S.staff.length>=1],['h10','👨‍👩‍👧‍👦','10 Mitarbeiter','',3,()=>S.staff.length>=10],['m10k','💰','10.000 € verdient','',2,()=>S.st.inc>=1e4],['m100k','🤑','100.000 € verdient','',4,()=>S.st.inc>=1e5],['big','🏢','Großen Supermarkt gebaut','',2,()=>S.stage>=2],['mall','🏙️','Einkaufszentrum eröffnet','',5,()=>S.stage>=5],['hyper','🌟','Hypermarkt gebaut','',8,()=>S.stage>=6],
+ ['sat90','😍','90 % Zufriedenheit','',3,()=>S.sat>=90],['prod','🔥','Eigene Produktion gestartet','',2,()=>S.items.some(i=>ITEMS[i.k].rec)]];
+function checkAll(){S.tasks.forEach(t=>{if(!t.done&&taskProg(t)>=t.n){t.done=1;earn(t.rew);S.xp+=t.xp;toast(`✅ Aufgabe geschafft: ${t.txt} → +${fmtE(t.rew)}, +${t.xp} XP`);tone(880,.1);tone(1175,.12,.1);}});
+  if(S.tasks.every(t=>t.done)){newTasks(true);}
+  if(S.sand)return;AW.forEach(a=>{if(!S.aw[a[0]]&&a[5]()){S.aw[a[0]]=1;S.stars+=a[4];toast(`${a[1]} Auszeichnung „${a[2]}“: +${a[4]} ⭐`);sWin();confetti();}});}
+
+/* ======================= ZEICHNEN ======================= */
+const cv=$('#cv'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1;const cam={x:0,y:0,z:1};
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;}
+addEventListener('resize',()=>{if(S)resize();});
+function fitCam(){const d=dims();const ww=(d.W+(S.stage>=5?7:0))*T,hh=(d.H+9)*T;cam.z=clamp(Math.min(W/ww,(H-140)/hh),.35,1.6);cam.x=(d.W*T)/2-(S.stage>=5?3.5*T:0);cam.y=(d.H*T)/2+1.5*T;}
+const w2s=(x,y)=>[(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2];const s2w=(x,y)=>[(x-W/2)/cam.z+cam.x,(y-H/2)/cam.z+cam.y];
+function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${clamp(Math.round((n>>16)*f),0,255)},${clamp(Math.round((n>>8&255)*f),0,255)},${clamp(Math.round((n&255)*f),0,255)})`;}
+function emo(e,x,y,s){ctx.font=`${s}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,x,y);}
+function draw(){const d=dims(),fl=FLOORS[S.floor][0],wl=WALLS[S.wall][0];ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#7cb342';ctx.fillRect(0,0,W,H);
+  ctx.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*(H/2-cam.y*cam.z));
+  // Straße oben & Lager
+  ctx.fillStyle='#555b63';ctx.fillRect(-20*T,-5*T,60*T,2.2*T);ctx.fillStyle='#fff';for(let x=-20;x<40;x+=2)ctx.fillRect(x*T,-3.95*T,T,4);
+  ctx.fillStyle='#90a4ae';ctx.fillRect((d.W-6)*T,-2.6*T,6*T,2.6*T);ctx.fillStyle='#607d8b';ctx.fillRect((d.W-6)*T,-2.6*T,6*T,.4*T);ctx.fillStyle='#fff';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText(`📦 LAGER ${fmtN(lagerUsed())}/${fmtN(lagerCap())}`,(d.W-3)*T,-1.6*T);
+  const box=Math.min(12,Math.ceil(lagerUsed()/lagerCap()*12));for(let i=0;i<box;i++){ctx.fillStyle=['#c8a27a','#b08560','#d7b48f'][i%3];ctx.fillRect((d.W-5.7+(i%6)*.9)*T,(-1.15+Math.floor(i/6)*.5)*T,.75*T,.4*T);}
+  S.orders.forEach((o,i)=>{const arrived=o.here,x=arrived?(d.W-7-i*2.4)*T:(d.W-7-i*2.4)*T-Math.max(0,o.eta)*4;if(x<-22*T)return;emo(o.veh[0],x,-3.5*T,34);if(arrived){emo(PB[o.p].e,x,-4.5*T,16);ctx.fillStyle='#ffd600';ctx.font='900 11px system-ui';ctx.fillText('Antippen!',x,-2.6*T);}});
+  // Parkplatz unten
+  const py=d.H*T;ctx.fillStyle='#616161';ctx.fillRect(-1*T,py+.3*T,(d.W+2)*T,6*T);ctx.strokeStyle='#fff';ctx.lineWidth=2;const spots=4+S.park.plaetze*3;
+  for(let i=0;i<spots;i++){const x=(i%Math.floor(d.W/1.3))*1.3*T,y=py+1*T+Math.floor(i/Math.floor(d.W/1.3))*2.4*T;ctx.strokeRect(x,y,1.2*T,2*T);if((i*7+S.day)%3!==0)emo(['🚗','🚙','🚕','🛻'][i%4],x+.6*T,y+1*T,26);if(S.park.behind&&i===0)emo('♿',x+.6*T,y+.4*T,14);if(S.park.laden&&i===1)emo('🔌',x+.2*T,y+.3*T,14);}
+  if(S.park.rad)emo('🚲',-.4*T,py+1*T,24);if(S.park.station)emo('🛒',(d.W+.4)*T,py+1*T,24);for(let i=0;i<S.park.baeume*2;i++)emo('🌳',(-1+i*3.1)*T,py+6.6*T,26);if(S.park.licht)for(let i=0;i<3;i++)emo('🏮',(i*d.W/3)*T+T,py+.5*T,14);if(S.park.deko)emo('🎪',(d.W+.5)*T,py+4*T,30);
+  // Einkaufszentrum
+  if(S.stage>=5){ctx.fillStyle='#cfd8dc';ctx.fillRect(-7*T,0,6.6*T,d.H*T);MALL.forEach(([k,e,n],i)=>{const y=i*(d.H/8)*T;const own=S.mall[k];ctx.fillStyle=own?'#fff':'#b0bec5';ctx.fillRect(-6.8*T,y+3,6.2*T,(d.H/8)*T-6);emo(e,-6*T,y+(d.H/16)*T,22);ctx.fillStyle='#37474f';ctx.font='800 11px system-ui';ctx.textAlign='left';ctx.fillText(own?`${n} · Stufe ${own}`:`${n} (frei)`,-5.3*T,y+(d.H/16)*T);ctx.textAlign='center';});}
+  // Boden
+  for(let y=0;y<d.H;y++)for(let x=0;x<d.W;x++){ctx.fillStyle=(x+y)%2?fl:shade(fl,.93);ctx.fillRect(x*T,y*T,T,T);}
+  // Wände
+  for(let y=0;y<d.H;y++)for(let x=0;x<d.W;x++){if(!wallAt(x,y))continue;ctx.fillStyle=wl;ctx.fillRect(x*T,y*T-8,T,T+8);ctx.fillStyle=shade(wl,1.25);ctx.fillRect(x*T,y*T-8,T,8);}
+  const [ex,ey]=entrance();ctx.fillStyle='#b3e5fc';ctx.fillRect((ex-1)*T,ey*T+T-8,2*T,8);ctx.fillStyle='#fff';ctx.font='900 12px system-ui';ctx.fillText('EINGANG',ex*T,(ey+1)*T+12);
+  // Schild über dem Laden
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(d.W*T/2-110,-.2*T-26,220,24,10);ctx.fill();ctx.fillStyle='#c2185b';ctx.font='900 14px system-ui';ctx.fillText(S.logo+' '+S.name,d.W*T/2,-.2*T-13);
+  // Schmutz
+  S.dirt.forEach(dd=>emo(dd.e,dd.x*T+T/2,dd.y*T+T/2,18));
+  // Gegenstände
+  const sorted=S.items.slice().sort((a,b)=>a.y-b.y);
+  for(const it of sorted){const I=ITEMS[it.k],x=it.x*T,y=it.y*T;
+    if(I.wall){ctx.fillStyle=wl;ctx.fillRect(x,y-8,T,T+8);ctx.fillStyle=shade(wl,1.25);ctx.fillRect(x,y-8,T,8);continue;}
+    if(I.door){ctx.fillStyle='#a1887f';ctx.fillRect(x+4,y+4,T-8,T-8);emo('🚪',x+T/2,y+T/2,20);continue;}
+    if(I.sh){const base={regal:'#8d6e63',getr:'#5d4037',obst:'#a1887f',back:'#bf8f5f',kuehl:'#b3e5fc',truhe:'#e1f5fe'}[I.sh]||'#8d6e63';ctx.fillStyle='#0003';ctx.fillRect(x+4,y+6,T-4,T-4);ctx.fillStyle=base;ctx.fillRect(x+2,y-6,T-4,T+2);ctx.fillStyle=shade(base,1.2);ctx.fillRect(x+2,y-6,T-4,6);
+      if(it.k==='grossregal'){ctx.fillStyle='#ffcc80';ctx.fillRect(x+2,y-10,T-4,4);}
+      if(it.p){const f=it.s/I.cap,n=Math.ceil(f*6);for(let k=0;k<n;k++)emo(PB[it.p].e,x+8+(k%3)*12,y+2+Math.floor(k/3)*13,12);if(f<.25){ctx.fillStyle=f===0?'#e53935':'#ff9800';ctx.beginPath();ctx.arc(x+T-6,y-4,6,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 9px system-ui';ctx.fillText('!',x+T-6,y-4);}}
+      else{ctx.fillStyle='#fff8';ctx.font='900 10px system-ui';ctx.fillText('leer',x+T/2,y+T/2);}continue;}
+    if(CHECK(it.k)){ctx.fillStyle='#0003';ctx.fillRect(x+4,y+6,T-4,T-4);ctx.fillStyle='#455a64';ctx.fillRect(x+2,y,T-4,T-4);ctx.fillStyle='#263238';ctx.fillRect(x+4,y+4,T-8,8);emo(I.e,x+T/2,y+T/2+4,16);
+      const st=S.staff.find(s=>s.job==='kass'&&s.ck===it.id);const q=queueOf(it);if(q.length&&q[0].state==='pay'&&!st&&!I.self){const b=1+Math.sin(performance.now()/150)*.15;emo('🔔',x+T/2,y-12,18*b);}continue;}
+    if(I.rec){ctx.fillStyle='#78909c';ctx.fillRect(x+2,y-4,T-4,T);emo(I.e,x+T/2,y+T/2-2,22);continue;}
+    emo(I.e,x+T/2,y+T/2,I.deco>10?30:24);}
+  // Personal
+  G.staffA.forEach(a=>{const s=S.staff.find(x=>x.id===a.id);if(!s)return;const x=a.x*T+T/2,y=a.y*T+T/2;ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(x,y+10,9,4,0,0,7);ctx.fill();ctx.fillStyle=S.uni;ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();emo(JOBS[s.job][1],x,y-2,16);});
+  // Kunden
+  G.cust.forEach(c=>{const yy=(c.state==='queue'||c.state==='pay')&&c.qy?c.qy:c.y,x=c.x*T+T/2,y=yy*T+T/2;ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(x,y+10,9,4,0,0,7);ctx.fill();
+    ctx.fillStyle=S.cartCol;ctx.fillRect(x+6,y-2,12,9);ctx.strokeStyle='#333';ctx.lineWidth=1;ctx.strokeRect(x+6,y-2,12,9);if(c.got.length)emo(PB[c.got[c.got.length-1]].e,x+12,y-4,9);
+    ctx.fillStyle=c.col;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();emo(c.mad?'😠':c.e,x,y,14);});
+  // Spieler
+  const me=G.me,mx=me.x*T+T/2,my=me.y*T+T/2;ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(mx,my+12,11,5,0,0,7);ctx.fill();ctx.fillStyle='#ffd600';ctx.beginPath();ctx.arc(mx,my,12,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();emo('🧑',mx,my,16);emo('👑',mx,my-14,11);
+  // Effekte
+  G.fx.forEach(f=>{ctx.globalAlpha=clamp(f.t,0,1);ctx.font='900 13px system-ui';ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=3;const yy=f.y*T-(1.4-f.t)*30;ctx.strokeText(f.e,f.x*T+T/2,yy);ctx.fillText(f.e,f.x*T+T/2,yy);ctx.globalAlpha=1;});
+  // Baumodus Raster
+  if(B.mode){ctx.strokeStyle='#ffffff55';ctx.lineWidth=1;for(let x=1;x<d.W-1;x++)for(let y=1;y<d.H-1;y++)ctx.strokeRect(x*T,y*T,T,T);if(B.hover){ctx.fillStyle=B.ok?'#2fbf7155':'#e5393555';ctx.fillRect(B.hover[0]*T,B.hover[1]*T,T,T);}}}
+
+/* ======================= EINGABE ======================= */
+const ptrs=new Map();let pinch=null,drag=null;const B={mode:null,k:null,hover:null,ok:false};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1)drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false};else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null;}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];cam.z=clamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,.3,2.5);return;}
+  if(drag){const dx=e.clientX-drag.lx,dy=e.clientY-drag.ly;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;if(drag.moved){cam.x-=dx/cam.z;cam.y-=dy/cam.z;}drag.lx=e.clientX;drag.ly=e.clientY;}});
+const pend=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag&&!drag.moved&&e.type==='pointerup'){const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top);}if(!ptrs.size)drag=null;};
+cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.z=clamp(cam.z*(e.deltaY<0?1.12:1/1.12),.3,2.5);},{passive:false});
+function tap(sx,sy){const [wx,wy]=s2w(sx,sy),tx=Math.floor(wx/T),ty=Math.floor(wy/T),d=dims();
+  if(B.mode==='place'){placeAt(tx,ty);return;}if(B.mode==='del'){const it=itemAt(tx,ty);if(it)removeItem(it);return;}if(B.mode==='move'){moveTap(tx,ty);return;}
+  // Lieferung
+  for(let i=0;i<S.orders.length;i++){const o=S.orders[i];if(!o.here)continue;const x=(d.W-7-i*2.4)*T;if(Math.abs(wx-x)<T&&Math.abs(wy+3.5*T)<T){acceptOrder(o);return;}}
+  if(wy<0&&wx>(d.W-6)*T&&wx<d.W*T){openTab('lager');return;}
+  if(S.stage>=5&&wx<-.4*T&&wx>-7*T&&wy>0&&wy<d.H*T){openTab('mall');return;}
+  if(wy>d.H*T){openTab('park');return;}
+  const dd=S.dirt.find(q=>q.x===tx&&q.y===ty);if(dd){meGo(()=>{S.dirt=S.dirt.filter(q=>q!==dd);tone(500,.06);toast('🧹 Sauber!');},(x,y)=>Math.abs(x-dd.x)+Math.abs(y-dd.y)<=1);return;}
+  const it=itemAt(tx,ty);if(it){if(SHELF(it.k))shelfPanel(it);else if(CHECK(it.k))checkoutTap(it);else if(ITEMS[it.k].rec)prodPanel(it);else toast(`${ITEMS[it.k].e} ${ITEMS[it.k].n}`);return;}
+  const c=G.cust.find(c=>Math.hypot(c.x-wx/T+.5,(c.qy&&c.state!=='shop'?c.qy:c.y)-wy/T+.5)<.5);if(c){toast(`${c.e} Kunde (${{normal:'normal',gross:'Großeinkäufer',schnell:'schnell',stamm:'Stammkunde',fam:'Familie',liste:'mit Einkaufsliste'}[c.ty]}) · 🛒 ${c.got.length} Artikel${c.want.length?` · sucht noch ${c.want.length}`:''}`);return;}
+  if(passable(tx,ty))meGo(null,(x,y)=>x===tx&&y===ty);}
+function meGo(fn,goal){if(goTo(G.me,goal))G.me.job=fn;else if(fn)fn();}
+
+/* ======================= OBERFLÄCHE ======================= */
+function toast(t){const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3800);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+let speed=1;for(let i=0;i<4;i++)$('#sp'+i).onclick=()=>{speed=i;hud();};
+function hud(){$('#hMoney').textContent='💶 '+fmtE(S.money);$('#hStars').textContent='⭐ '+(S.sand?'∞':S.stars);$('#hLv').textContent=`🎖️ Lv ${lvl()}`;$('#hCust').textContent=`👥 ${G.cust.length}/${maxCust()}`;
+  const s=Math.round(S.sat);$('#hSat').textContent=(s>=75?'😄':s>=50?'🙂':s>=30?'😐':'😠')+' '+s+' %';const m=Math.floor(S.min);$('#hTime').textContent=`📅 Tag ${S.day} · ${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+  for(let i=0;i<4;i++)$('#sp'+i).classList.toggle('on',speed===i);const ev=event();
+  $('#tasks').innerHTML=(ev?`<div>${ev[0]} ${ev[1]}</div>`:'')+S.tasks.map(t=>`<div class="${t.done?'ok':''}">${t.done?'✅':'🎯'} ${t.txt} (${fmtN(Math.min(t.n,taskProg(t)))}/${fmtN(t.n)})</div>`).join('');}
+const TABS=[['bau','🔨','Bauen'],['sort','🥫','Sortiment'],['best','📝','Bestellen'],['lager','📦','Lager'],['team','👷','Team'],['laden','🏬','Ausbau'],['werbung','🏷️','Angebote'],['park','🚗','Parkplatz'],['mall','🏙️','Zentrum'],['stil','🎨','Gestalten'],['aw','⭐','Erfolge'],['stat','📊','Statistik']];let tab=null;
+function ui(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>openTab(b.dataset.t));bbar();hud();}
+function closeSheet2(){$('#sheet').classList.add('hidden');tab=null;$('#tabs').querySelectorAll('button').forEach(b=>b.classList.remove('on'));}
+$('#shClose').onclick=closeSheet2;
+function sheet(title,html,bind){$('#shTitle').innerHTML=title;$('#shBody').innerHTML=html;$('#sheet').classList.remove('hidden');if(bind)bind($('#shBody'));}
+function openTab(t,keep){if(!keep&&tab===t&&!$('#sheet').classList.contains('hidden')){closeSheet2();return;}tab=t;$('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ({bau:tBau,sort:tSort,best:tBest,lager:tLager,team:tTeam,laden:tLaden,werbung:tWerbung,park:tPark,mall:tMall,stil:tStil,aw:tAw,stat:tStat})[t]();}
+const refresh=()=>{if(tab)openTab(tab,true);};
+function bbar(){const b=$('#bbar');if(!B.mode){b.classList.add('hidden');return;}const I=B.k&&ITEMS[B.k];
+  b.innerHTML=`<span class="t">${B.mode==='place'?`${I.e} ${I.n} – tippe auf ein freies Feld${I.pr?' ('+fmtE(I.pr)+')':''}`:B.mode==='del'?'🗑️ Tippe auf etwas zum Abreißen (50 % zurück)':B.move?'📍 Tippe auf das neue Feld':'↔️ Tippe auf etwas zum Verschieben'}</span><button class="small primary" id="bX">✓ Fertig</button>`;b.classList.remove('hidden');$('#bX').onclick=()=>{B.mode=null;B.move=null;bbar();};}
+/* ---- Bauen ---- */
+let bauG='Regale';
+function tBau(){const groups=['Regale','Kassen','Deko','Stern-Deko','Bauen','Produktion'];
+  sheet('🔨 Baumodus',`<div class="ctab">${groups.map(g=>`<button class="${bauG===g?'on':''}" data-g="${g}">${g}</button>`).join('')}<button data-tool="move">↔️ Verschieben</button><button data-tool="del">🗑️ Abreißen</button></div>
+  <div class="pal">${Object.entries(ITEMS).filter(([k,I])=>I.g===bauG&&(!I.ev||xmas()||S.sand)).map(([k,I])=>{const lock=I.lv>lvl();return `<button data-k="${k}" ${lock?'disabled':''}><span>${I.e}</span>${I.n}<small>${lock?`🔒 Level ${I.lv}`:I.st?`${I.st} ⭐`:fmtE(I.pr)}${I.cap?` · ${I.cap} Plätze`:''}${I.rec?` · ${I.rec.filter((r,i)=>i!==1).map(r=>r[1]+'× '+PB[r[0]].e).join('+')} → ${I.rec[1][1]}× ${PB[I.rec[1][0]].e}`:''}</small></button>`;}).join('')}</div>
+  <p style="font-size:12.5px;color:var(--mut)">Tipp: Kunden brauchen freie Wege zu den Regalen und unter jeder Kasse ein freies Feld zum Anstellen.</p>`,b=>{
+  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{bauG=x.dataset.g;tBau();});b.querySelectorAll('[data-tool]').forEach(x=>x.onclick=()=>{B.mode=x.dataset.tool;B.move=null;closeSheet2();bbar();});
+  b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{B.mode='place';B.k=x.dataset.k;closeSheet2();bbar();});});}
+function inside(x,y){const d=dims();return x>=1&&y>=1&&x<=d.W-2&&y<=d.H-2;}
+function blocksPath(x,y){// Prüft, ob Eingang und Lagertür verbunden bleiben
+  const tmp={id:-1,k:'regal',x,y};S.items.push(tmp);const [ex,ey]=entrance();const d=dims();const ok=!!bfs(ex,ey,(a,b)=>a===d.W-2&&b===0);S.items.pop();return !ok;}
+async function placeAt(x,y){const I=ITEMS[B.k];if(!inside(x,y)||itemAt(x,y)){toast('Hier ist kein Platz.');return;}const [ex,ey]=entrance();if(y===ey-1&&Math.abs(x-ex+.5)<1.5){toast('🚪 Der Eingang muss frei bleiben.');return;}
+  if(!I.door&&blocksPath(x,y)){toast('🚧 Dann wäre der Weg vom Eingang zum Lager versperrt!');return;}
+  if(I.st){if(!S.sand&&S.stars<I.st){toast(`⭐ Dafür brauchst du ${I.st} Sterne.`);return;}if(!S.sand)S.stars-=I.st;}else{if(!canPay(I.pr)){toast(`💸 Kostet ${fmtE(I.pr)}.`);return;}pay(I.pr);}
+  const it={id:S.nid++,k:B.k,x,y,p:null,s:0};S.items.push(it);tone(600,.06);invalidate();syncStaff();
+  if(I.sh){const p=await pickProduct(it);if(p){it.p=p;const n=refill(it);toast(`${I.e} ${PB[p].e} ${PB[p].n}${n?` – ${n} eingeräumt`:' – Lager leer, bitte bestellen!'}`);}}
+  if(CHECK(B.k)&&!passable(x,y+1))toast('⚠️ Unter der Kasse muss ein freies Feld zum Anstellen sein!');checkAll();save();}
+function removeItem(it){const I=ITEMS[it.k];if(CHECK(it.k)&&S.items.filter(i=>CHECK(i.k)).length===1){toast('Du brauchst mindestens eine Kasse.');return;}
+  if(it.p&&it.s)S.lager[it.p]=(S.lager[it.p]||0)+it.s;if(!S.sand){S.money+=I.pr*.5;}if(I.st&&!S.sand)S.stars+=I.st;S.items=S.items.filter(i=>i!==it);invalidate();syncStaff();tone(300,.08);save();}
+function moveTap(x,y){if(!B.move){const it=itemAt(x,y);if(it){B.move=it;bbar();}return;}const it=B.move;if(!inside(x,y)||itemAt(x,y)){toast('Hier ist kein Platz.');return;}const ox=it.x,oy=it.y;it.x=x;it.y=y;
+  const [ex,ey]=entrance(),d=dims();if(!bfs(ex,ey,(a,b)=>a===d.W-2&&b===0)){it.x=ox;it.y=oy;toast('🚧 Dann wäre der Weg versperrt!');return;}B.move=null;invalidate();syncStaff();save();bbar();}
+function pickProduct(it){const sh=ITEMS[it.k].sh;const list=PRODS.filter(p=>catOK(p.id)&&(CB[p.c][5]===sh||(sh==='regal'&&CB[p.c][5]==='regal')||(sh==='kuehl'&&['milch','fleisch','getr'].includes(p.c))||(sh==='getr'&&p.c==='getr')||(it.k==='grossregal'&&CB[p.c][5]==='regal')));
+  if(!list.length){toast('Für dieses Regal hast du noch keine passende Abteilung.');return Promise.resolve(null);}
+  return modal(`<h2>${ITEMS[it.k].e} Was soll ins Regal?</h2><div class="pal">${list.map(p=>`<button data-v="${p.id}"><span>${p.e}</span>${p.n}<small>Lager: ${S.lager[p.id]||0}</small></button>`).join('')}</div><div class="row"><button data-v="0">Später</button></div>`).then(v=>v&&v!=='0'?v:null);}
+function shelfPanel(it){const I=ITEMS[it.k],p=it.p&&PB[it.p];
+  modal(`<h2>${I.e} ${I.n}</h2>${p?`<p style="font-size:30px;text-align:center;margin:4px">${p.e}</p><p style="text-align:center"><b>${p.n}</b> · ${it.s}/${I.cap} im Regal · Lager: ${S.lager[it.p]||0}</p><div class="pbar"><i style="width:${it.s/I.cap*100}%"></i></div>
+  <div class="kv"><span>Einkaufspreis</span><b>${fmtE(p.buy)}</b><span>Dein Verkaufspreis</span><b>${fmtE(price(it.p))}</b><span>Gewinn pro Stück</span><b class="${price(it.p)>p.buy?'good':'bad'}">${fmtE(price(it.p)-p.buy)}</b></div>`:'<p>Dieses Regal ist noch leer.</p>'}
+  <div class="row wrap"><button class="small primary" id="fill" ${p?'':'disabled'}>📥 Auffüllen</button><button class="small" id="chg">🔄 Produkt wechseln</button><button class="small" id="ord" ${p?'':'disabled'}>📝 Nachbestellen</button><button class="small" data-v="0">Schließen</button></div>`,(box,close)=>{
+  box.querySelector('#fill').onclick=()=>{close();if(!(S.lager[it.p]>0)){toast('📦 Davon ist nichts mehr im Lager – bitte nachbestellen!');return;}meGo(()=>{const n=refill(it);toast(n?`📥 ${n}× ${p.e} eingeräumt.`:'Regal ist schon voll.');tone(700,.06);checkAll();},nextTo(it));};
+  box.querySelector('#chg').onclick=async()=>{close();const np=await pickProduct(it);if(np){if(it.p&&it.s)S.lager[it.p]=(S.lager[it.p]||0)+it.s;it.p=np;it.s=0;refill(it);save();}};
+  box.querySelector('#ord').onclick=()=>{close();orderDlg(it.p);};});}
+function prodPanel(it){const I=ITEMS[it.k],ins=I.rec.filter((r,i)=>i!==1),out=I.rec[1];infoBox(`<h2>${I.e} ${I.n}</h2><p>Stellt alle ${I.t} Spielminuten <b>${out[1]}× ${PB[out[0]].e} ${PB[out[0]].n}</b> her.</p><p>Zutaten aus dem Lager: ${ins.map(([p,n])=>`${n}× ${PB[p].e} ${PB[p].n} (da: ${S.lager[p]||0})`).join(', ')}</p><p style="font-size:13px;color:var(--mut)">Selbst hergestellte Waren landen im Lager und kosten dich nur die Zutaten!</p>`);}
+/* ---- Kasse (interaktiv) ---- */
+function checkoutTap(k){const q=queueOf(k),staffed=S.staff.find(s=>s.job==='kass'&&s.ck===k.id),I=ITEMS[k.k];
+  if(!q.length||q[0].state!=='pay'){toast(`${I.e} ${I.n}${staffed?` – ${staffed.name} arbeitet hier`:I.self?' – Kunden zahlen selbst':' – gerade kein Kunde da'}`);return;}
+  if(staffed||I.self){toast(staffed?`🧑‍💼 ${staffed.name} kassiert gerade.`:'🤖 Der Kunde zahlt selbst.');return;}
+  const c=q[0];meGo(()=>scanGame(c,k),(x,y)=>x===k.x&&y===k.y-1||Math.abs(x-k.x)+Math.abs(y-k.y)===1);}
+function scanGame(c,k){if(c.state!=='pay')return;const items=c.got.map((p,i)=>({p,i,done:0}));let sum=0;const t0=performance.now();const prevSp=speed;speed=0;
+  modal(`<h2>🧾 Kasse – Artikel scannen!</h2><p style="text-align:center;font-size:13px">Tippe jeden Artikel an, um ihn über den Scanner zu ziehen.</p><div class="scr" id="sum">0,00 €</div><div class="scan" id="band">${items.map(o=>`<button data-i="${o.i}">${PB[o.p].e}</button>`).join('')}</div>
+  <div style="text-align:center;font-size:28px">📡</div><div class="scanned" id="done"></div><div class="row"><button class="small" data-v="x">Später</button><button class="primary" id="pay" disabled>💳 Kassieren</button></div>`,(box,close)=>{
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const o=items[+b.dataset.i];if(o.done)return;o.done=1;b.style.visibility='hidden';sum+=price(o.p)*(1-offerOf(o.p));box.querySelector('#sum').textContent=fmtE(sum);box.querySelector('#done').insertAdjacentHTML('beforeend',PB[o.p].e);tone(1600,.04,0,'square',.1);
+    if(items.every(x=>x.done)){const p=box.querySelector('#pay');p.disabled=false;p.textContent=`💳 ${fmtE(sum)} kassieren`;}});
+  box.querySelector('#pay').onclick=()=>{const sec=(performance.now()-t0)/1000,tip=sec<items.length*.9+2?Math.round(sum*.1*100)/100:0;close('ok');speed=prevSp;payOut(c,k,0,tip);toast(tip?`⚡ Super schnell! Trinkgeld: +${fmtE(tip)}`:'💳 Bezahlt – danke für den Einkauf!');tone(523,.08);tone(784,.12,.08);};}).then(v=>{if(v!=='ok')speed=prevSp;});}
+/* ---- Sortiment ---- */
+let sortC='alle';
+function tSort(){const cats=CATS.filter(c=>S.cats[c[0]]);const list=PRODS.filter(p=>catOK(p.id)&&(sortC==='alle'||p.c===sortC));
+  sheet('🥫 Sortiment & Preise',`<div class="ctab"><button class="${sortC==='alle'?'on':''}" data-c="alle">Alle</button>${cats.map(c=>`<button class="${sortC===c[0]?'on':''}" data-c="${c[0]}">${c[2]} ${c[1]}</button>`).join('')}</div>
+  <div class="lst">${list.map(p=>{const pr=price(p.id),f=pr/p.sell,dem=p.dem*Math.pow(1/f,2.2);return `<div class="li"><span class="e">${p.e}</span><div class="m"><b>${p.n}</b><small>Einkauf ${fmtE(p.buy)} · Gewinn ${fmtE(pr-p.buy)} · Lager ${S.lager[p.id]||0} · Nachfrage ${dem>.9?'🔥 hoch':dem>.5?'👍 mittel':'👎 niedrig'}${offerOf(p.id)?' · 🏷️ Angebot':''}</small></div>
+  <div class="pr"><button data-d="${p.id}" data-s="-1">−</button><b>${fmtE(pr)}</b><button data-d="${p.id}" data-s="1">+</button></div><button class="small" data-o="${p.id}">📝</button></div>`;}).join('')}</div>`,b=>{
+  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{sortC=x.dataset.c;tSort();});b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const p=x.dataset.d;const st=PB[p].sell>20?1:.1;S.prices[p]=Math.max(.05,Math.round((price(p)+st*x.dataset.s)*100)/100);tSort();});
+  b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>orderDlg(x.dataset.o));});}
+/* ---- Bestellen ---- */
+function orderDlg(p){let q=50,sup='blitz';const P=PB[p];const fresh=['obst','back','milch','fleisch'].includes(P.c);
+  modal(`<h2>📝 ${P.e} ${P.n} bestellen</h2><p>Im Lager: ${S.lager[p]||0} · Platz frei: ${lagerCap()-lagerUsed()}</p><div class="lbl">Menge</div><div class="chips" id="qq">${[10,25,50,100,200,400].map(n=>`<button data-q="${n}" class="${n===q?'on':''}">${n}</button>`).join('')}</div>
+  <div class="lbl">Lieferant</div><div class="lst" id="ss">${SUPS.filter(s=>s[0]!=='hof'||fresh).map(s=>`<button class="li" data-s="${s[0]}" style="text-align:left"><span class="e">${s[0]==='spar'?'🐷':s[0]==='blitz'?'⚡':'🌾'}</span><div class="m"><b>${s[1]}</b><small>${s[2]} · ${Math.round(s[4]*(1-S.lup.tempo*.08))} Min.</small></div><b>${fmtE(P.buy*s[3])}/Stk.</b></button>`).join('')}</div>
+  <p id="os"></p><div class="row"><button data-v="0">Abbrechen</button><button class="primary" id="oOk">Bestellen</button></div>`,(box,close)=>{
+  const upd=()=>{const s=SUPS.find(x=>x[0]===sup);box.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',+b.dataset.q===q));box.querySelectorAll('[data-s]').forEach(b=>b.style.borderColor=b.dataset.s===sup?'var(--acc)':'');
+    const veh=['milch','fleisch','tk'].includes(P.c)?'❄️ Kühltransporter':q<=50?'🚐 Kleiner Lieferwagen':q<=150?'🚚 LKW':'🚛 Großer Sattelzug';box.querySelector('#os').innerHTML=`Kosten: <b>${fmtE(P.buy*s[3]*q)}</b> · ${veh}`;};
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;upd();});box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sup=b.dataset.s;upd();});upd();
+  box.querySelector('#oOk').onclick=()=>{if(placeOrder(p,q,sup)){close();save();refresh();}};});}
+function tBest(){const low=[...new Set(S.items.filter(i=>SHELF(i.k)&&i.p).map(i=>i.p))].sort((a,b)=>(S.lager[a]||0)-(S.lager[b]||0));
+  sheet('📝 Waren bestellen',`<p style="font-size:13px;color:var(--mut)">Bestellte Waren kommen per LKW oben an der Straße an. Tippe auf den LKW, um sie ins Lager zu bringen (oder stelle Lagerarbeiter ein). Lieferplätze: ${S.orders.length}/${3+S.lup.plaetze*2}</p>
+  ${S.orders.length?`<div class="lbl">🚚 Unterwegs</div><div class="lst">${S.orders.map(o=>`<div class="li"><span class="e">${o.veh[0]}</span><div class="m"><b>${o.q}× ${PB[o.p].e} ${PB[o.p].n}</b><small>${o.here?'✅ Angekommen – antippen zum Annehmen':`kommt in ${Math.ceil(o.eta)} Min.`}</small></div>${o.here?`<button class="small primary" data-a="${o.id}">Annehmen</button>`:''}</div>`).join('')}</div>`:''}
+  <div class="lbl">Waren in deinen Regalen</div><div class="lst">${low.map(p=>`<div class="li"><span class="e">${PB[p].e}</span><div class="m"><b>${PB[p].n}</b><small>Lager: ${S.lager[p]||0}${(S.lager[p]||0)<10?' · ⚠️ knapp':''}</small></div><button class="small" data-o="${p}">📝 Bestellen</button></div>`).join('')||'<p>Noch keine Regale mit Waren.</p>'}</div>
+  <div class="lbl">Alle Produkte</div><div class="pal">${PRODS.filter(p=>catOK(p.id)).map(p=>`<button data-o="${p.id}"><span>${p.e}</span>${p.n}<small>${S.lager[p.id]||0} im Lager</small></button>`).join('')}</div>`,b=>{
+  b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>orderDlg(x.dataset.o));b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const o=S.orders.find(o=>o.id==x.dataset.a);if(o)acceptOrder(o);tBest();});});}
+/* ---- Lager ---- */
+const upCost=(b,L)=>Math.round(b*Math.pow(1.85,L));
+function upRow(list,obj,max){return list.map(([k,e,n,d,b])=>{const L=obj[k]||0,c=upCost(b,L);return `<div class="li"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${d} · Stufe ${L}/${max}</small></div>${L>=max?'<b class="good">MAX</b>':`<button class="small primary" data-u="${k}" data-c="${c}">${fmtE(c)}</button>`}</div>`;}).join('');}
+function tLager(){const items=Object.entries(S.lager).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  sheet('📦 Dein Lager',`<div class="kv"><span>Belegt</span><b>${fmtN(lagerUsed())} / ${fmtN(lagerCap())}</b></div><div class="pbar"><i style="width:${lagerUsed()/lagerCap()*100}%"></i></div>
+  <div class="pal">${items.map(([p,n])=>`<button disabled style="opacity:1"><span>${PB[p].e}</span>${PB[p].n}<small>${n} Stück</small></button>`).join('')||'<p>Das Lager ist leer.</p>'}</div><div class="lbl">⬆️ Lager verbessern</div><div class="lst">${upRow(LUP,S.lup,5)}</div>`,b=>b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const c=+x.dataset.c;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.lup[x.dataset.u]++;tone(700,.1);save();tLager();}));}
+/* ---- Team ---- */
+function tTeam(){sheet(`👷 Mitarbeiter (${S.staff.length})`,`<div class="lst">${S.staff.map(s=>`<div class="li"><span class="e">${JOBS[s.job][1]}</span><div class="m"><b>${s.name} – ${JOBS[s.job][0]}</b><small>${'⭐'.repeat(s.lv)} · Gehalt ${fmtE(JOBS[s.job][3]*(1+(s.lv-1)*.4))}/Tag${s.job==='kass'?` · ${s.ck?'an Kasse '+(S.items.filter(i=>CHECK(i.k)).findIndex(i=>i.id===s.ck)+1):'keine freie Kasse'}`:''}</small></div>${s.lv<3?`<button class="small" data-tr="${s.id}">🎓 ${fmtE(200*s.lv)}</button>`:''}${s.job==='kass'?`<button class="small" data-ck="${s.id}">🔄</button>`:''}<button class="small" data-f="${s.id}">❌</button></div>`).join('')||'<p>Noch keine Mitarbeiter – du machst alles selbst.</p>'}</div>
+  <div class="lbl">➕ Einstellen</div><div class="lst">${Object.entries(JOBS).map(([k,j])=>`<div class="li"><span class="e">${j[1]}</span><div class="m"><b>${j[0]}</b><small>${j[2]} · ${fmtE(j[3])}/Tag</small></div><button class="small primary" data-h="${k}">Einstellen</button></div>`).join('')}</div>
+  <div class="lbl">👕 Kleidung der Mitarbeiter</div><div class="chips">${UNIS.map(c=>`<button class="cc ${S.uni===c?'on':''}" data-u="${c}" style="background:${c}"></button>`).join('')}</div>`,b=>{
+  b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{const j=x.dataset.h;if(S.staff.length>=4+S.stage*3){toast(`🏬 Für mehr Mitarbeiter brauchst du einen größeren Laden (max. ${4+S.stage*3}).`);return;}const c=JOBS[j][3]*2;if(!canPay(c)){toast(`💸 Einstellen kostet ${fmtE(c)}.`);return;}pay(c);S.staff.push({id:S.nid++,job:j,name:rnd(NAMES),lv:1,ck:null});S.tk.hire++;syncStaff();tone(700,.1);checkAll();save();tTeam();});
+  b.querySelectorAll('[data-f]').forEach(x=>x.onclick=async()=>{if(!await confirmBox('Mitarbeiter wirklich entlassen?','Entlassen'))return;S.staff=S.staff.filter(s=>s.id!=x.dataset.f);syncStaff();save();tTeam();});
+  b.querySelectorAll('[data-tr]').forEach(x=>x.onclick=()=>{const s=S.staff.find(s=>s.id==x.dataset.tr),c=200*s.lv;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);s.lv++;save();tTeam();});
+  b.querySelectorAll('[data-ck]').forEach(x=>x.onclick=()=>{const s=S.staff.find(s=>s.id==x.dataset.ck);const cks=S.items.filter(i=>CHECK(i.k)&&!ITEMS[i.k].self);const i=cks.findIndex(c=>c.id===s.ck);s.ck=cks[(i+1)%cks.length]?.id||null;S.staff.filter(o=>o!==s&&o.job==='kass'&&o.ck===s.ck).forEach(o=>o.ck=null);syncStaff();save();tTeam();});
+  b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{S.uni=x.dataset.u;save();tTeam();});});}
+/* ---- Ausbau & Abteilungen ---- */
+function tLaden(){const nx=STAGES[S.stage+1];sheet('🏬 Supermarkt erweitern',`<p>Aktuell: <b>${S.stage+1}. ${STAGES[S.stage][0]}</b> (${STAGES[S.stage][1]}×${STAGES[S.stage][2]} Felder)</p>
+  ${nx?`<div class="li"><span class="e">🏗️</span><div class="m"><b>${S.stage+2}. ${nx[0]}</b><small>${nx[1]}×${nx[2]} Felder${S.stage+1===5?' · Einkaufszentrum mit 8 Geschäften':''}${S.stage+1===6?' · der größte Markt von allen':''} · ab Level ${nx[4]}${nx[5]?` · ${nx[5]} ⭐`:''}</small></div><button class="small primary" id="up">${fmtE(nx[3])}</button></div>`:'<p class="good">🌟 Du hast schon den Hypermarkt!</p>'}
+  <div class="lbl">🗂️ Abteilungen</div><div class="lst">${CATS.map(c=>{const own=S.cats[c[0]],lock=c[3]>lvl();return `<div class="li ${own?'':'off'}"><span class="e">${c[2]}</span><div class="m"><b>${c[1]}</b><small>${PRODS.filter(p=>p.c===c[0]&&!XMAS.includes(p.id)).map(p=>p.e).join(' ')} · Regal: ${ITEMS[c[5]].n}</small></div>${own?'<b class="good">✅</b>':lock?`🔒 Lv ${c[3]}`:`<button class="small primary" data-c="${c[0]}">${fmtE(c[4])}</button>`}</div>`;}).join('')}</div>
+  <div class="lbl">🛒 Einkaufswagen & Körbe (${Object.values(S.carts).reduce((a,b)=>a+b,0)})</div><div class="lst">${CARTS.map(([k,n,e,cap,pr,lv])=>`<div class="li"><span class="e">${e}</span><div class="m"><b>${n}</b><small>bis ${cap} Artikel · du hast ${S.carts[k]||0}</small></div>${lv>lvl()?`🔒 Lv ${lv}`:`<button class="small" data-cart="${k}" data-p="${pr}">+1 ${fmtE(pr)}</button>`}</div>`).join('')}</div>`,b=>{
+  const u=b.querySelector('#up');if(u)u.onclick=()=>{if(lvl()<nx[4]){toast(`🔒 Erst ab Level ${nx[4]}.`);return;}if(!S.sand&&S.stars<nx[5]){toast(`⭐ Du brauchst ${nx[5]} Sterne.`);return;}if(!canPay(nx[3])){toast('💸 Zu wenig Geld.');return;}pay(nx[3]);if(!S.sand)S.stars-=nx[5];
+    const oldW=STAGES[S.stage][1],oldH=STAGES[S.stage][2];S.stage++;const d=dims();S.items.forEach(i=>{if(i.y>=oldH-2)i.y+=d.H-oldH;if(i.x>=oldW-2)i.x+=d.W-oldW;});invalidate();fitCam();sWin();confetti();toast(`🎉 Willkommen im ${STAGES[S.stage][0]}!`);checkAll();save();tLaden();};
+  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const c=CB[x.dataset.c];if(!canPay(c[4])){toast('💸 Zu wenig Geld.');return;}pay(c[4]);S.cats[c[0]]=1;S.tk.dept++;sWin();toast(`🎉 Neue Abteilung: ${c[2]} ${c[1]}! Stelle ein ${ITEMS[c[5]].n} auf.`);checkAll();save();tLaden();});
+  b.querySelectorAll('[data-cart]').forEach(x=>x.onclick=()=>{const p=+x.dataset.p;if(!canPay(p)){toast('💸 Zu wenig Geld.');return;}pay(p);S.carts[x.dataset.cart]=(S.carts[x.dataset.cart]||0)+1;save();tLaden();});});}
+/* ---- Angebote ---- */
+function tWerbung(){const ev=event();sheet('🏷️ Angebote & Werbung',`${ev?`<div class="li done"><span class="e">${ev[0]}</span><div class="m"><b>Event: ${ev[1]}</b><small>${ev[2]}</small></div></div>`:''}
+  <div class="lbl">Sonderangebote (gelten 3 Tage)</div><div class="lst">${OFFERS.map(([c,n,p])=>{const on=S.offers.find(o=>o.c===c);const ok=c==='all'||S.cats[c];return `<div class="li ${ok?'':'off'}"><span class="e">🏷️</span><div class="m"><b>${n}</b><small>Mehr Kunden kaufen diese Waren – aber weniger Gewinn pro Stück.</small></div>${on?`<b class="good">noch ${on.d} T.</b>`:ok?`<button class="small primary" data-o="${c}">${fmtE(150+S.stage*80)}</button>`:'🔒'}</div>`;}).join('')}</div>
+  <div class="lbl">📣 Werbung</div><div class="li"><span class="e">📰</span><div class="m"><b>Werbekampagne Stufe ${S.ads}</b><small>Zeitung, Radio, Plakate: +12 % Kunden pro Stufe. Werbeschilder im Laden helfen auch!</small></div>${S.ads>=5?'<b class="good">MAX</b>':`<button class="small primary" id="ad">${fmtE(upCost(600,S.ads))}</button>`}</div>`,b=>{
+  b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const c=150+S.stage*80;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.offers.push({c:x.dataset.o,d:3});toast('🏷️ Angebot läuft!');save();tWerbung();});
+  const a=b.querySelector('#ad');if(a)a.onclick=()=>{const c=upCost(600,S.ads);if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.ads++;save();tWerbung();};});}
+/* ---- Parkplatz ---- */
+function tPark(){sheet('🚗 Parkplatz & Außenbereich',`<p style="font-size:13px;color:var(--mut)">Mehr Parkplätze = mehr Kunden gleichzeitig. Gerade möglich: ${maxCust()} Kunden.</p><div class="lst">${upRow(PARK,S.park,5)}</div>`,b=>b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const c=+x.dataset.c;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.park[x.dataset.u]++;tone(700,.1);save();tPark();}));}
+/* ---- Einkaufszentrum ---- */
+function tMall(){if(S.stage<5){sheet('🏙️ Einkaufszentrum',`<p>🔒 Ab Ausbaustufe <b>6. Einkaufszentrum</b> kannst du hier eigene Geschäfte eröffnen: ${MALL.map(m=>m[1]+' '+m[2]).join(', ')}.</p>`);return;}
+  sheet('🏙️ Dein Einkaufszentrum',`<p style="font-size:13px;color:var(--mut)">Jedes Geschäft verdient Geld, solange der Laden offen ist, und lockt mehr Kunden an. Mehr Stufen = mehr Personal und mehr Umsatz.</p><div class="lst">${MALL.map(([k,e,n,pr])=>{const L=S.mall[k]||0,c=L?upCost(pr*.4,L):pr;return `<div class="li"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${L?`Stufe ${L}/5 · ${fmtE(L*.9*60)} pro Stunde`:'noch nicht eröffnet'}</small></div>${L>=5?'<b class="good">MAX</b>':`<button class="small primary" data-m="${k}" data-c="${c}">${L?'⬆️':'Eröffnen'} ${fmtE(c)}</button>`}</div>`;}).join('')}</div>`,b=>b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{const c=+x.dataset.c;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.mall[x.dataset.m]=(S.mall[x.dataset.m]||0)+1;sWin();save();tMall();}));}
+/* ---- Gestalten ---- */
+function tStil(){sheet('🎨 Supermarkt gestalten',`<div class="lbl">Name</div><input class="inp" id="nm" maxlength="24" value="${esc(S.name)}"><div class="lbl">Logo</div><div class="chips">${LOGOS.map(l=>`<button class="${S.logo===l?'on':''}" data-l="${l}">${l}</button>`).join('')}</div>
+  <div class="lbl">Boden</div><div class="chips">${FLOORS.map((f,i)=>`<button class="${S.floor===i?'on':''}" data-f="${i}"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${f[0]};vertical-align:middle"></span> ${f[1]}${S.ownFloor[i]?'':' · '+fmtE(f[2])}</button>`).join('')}</div>
+  <div class="lbl">Wandfarbe</div><div class="chips">${WALLS.map((w,i)=>`<button class="cc ${S.wall===i?'on':''}" data-w="${i}" style="background:${w[0]}" title="${w[1]}"></button>`).join('')}</div>
+  <div class="lbl">Einkaufswagen-Design</div><div class="chips">${['#e53935','#1e88e5','#43a047','#ffd600','#8e24aa','#90a4ae','#ff6f00'].map(c=>`<button class="cc ${S.cartCol===c?'on':''}" data-cc="${c}" style="background:${c}"></button>`).join('')}</div>
+  <p style="font-size:13px;color:var(--mut)">Regale, Kühlschränke, Pflanzen, Bänke, Lampen und Werbeschilder findest du im 🔨 Baumodus.</p>`,b=>{
+  b.querySelector('#nm').onchange=e=>{S.name=e.target.value.trim()||'Mein Supermarkt';save();};b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{S.logo=x.dataset.l;save();tStil();});
+  b.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{const i=+x.dataset.f;if(!S.ownFloor[i]){if(!canPay(FLOORS[i][2])){toast('💸 Zu wenig Geld.');return;}pay(FLOORS[i][2]);S.ownFloor[i]=1;}S.floor=i;save();tStil();});
+  b.querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>{S.wall=+x.dataset.w;save();tStil();});b.querySelectorAll('[data-cc]').forEach(x=>x.onclick=()=>{S.cartCol=x.dataset.cc;save();tStil();});});}
+/* ---- Erfolge ---- */
+function tAw(){const n=AW.filter(a=>S.aw[a[0]]).length;sheet(`⭐ Auszeichnungen (${n}/${AW.length})`,S.sand?'<p>🏖️ Im Sandbox-Modus hast du schon unendlich Sterne.</p>':`<p style="font-size:13px;color:var(--mut)">Sterne bekommst du nur für besondere Erfolge. Du brauchst sie für Stern-Deko (🔨 Bauen) und für die großen Ausbaustufen.</p><div class="lst">${AW.map(a=>`<div class="li ${S.aw[a[0]]?'done':'off'}"><span class="e">${a[1]}</span><div class="m"><b>${a[2]}</b></div><b>${S.aw[a[0]]?'✅ ':''}+${a[4]} ⭐</b></div>`).join('')}</div>`);}
+/* ---- Statistik ---- */
+function tStat(){const top=Object.entries(S.st.bySale).sort((a,b)=>b[1]-a[1]).slice(0,5),cat=Object.entries(S.st.byCat).sort((a,b)=>b[1]-a[1]).slice(0,5);const L=lvl(),a=Math.pow(L-1,2)*60,b2=Math.pow(L,2)*60;
+  sheet('📊 Statistik',`<div class="kv"><span>Kunden insgesamt</span><b>${fmtN(S.st.cust)}</b><span>Verkaufte Produkte</span><b>${fmtN(S.st.sold)}</b><span>Einnahmen</span><b class="good">${fmtE(S.st.inc)}</b><span>Ausgaben</span><b class="bad">${fmtE(S.st.exp)}</b><span>Gewinn</span><b>${fmtE(S.st.inc-S.st.exp)}</b>
+  <span>Mitarbeiter</span><b>${S.staff.length}</b><span>Regale</span><b>${S.items.filter(i=>SHELF(i.k)).length}</b><span>Abteilungen</span><b>${Object.keys(S.cats).length}/${CATS.length}</b><span>Größe</span><b>${STAGES[S.stage][0]}</b><span>Zufriedenheit</span><b>${Math.round(S.sat)} %</b><span>Verärgerte Kunden</span><b>${fmtN(S.st.angry)}</b></div>
+  <div class="lbl">😊 Zufriedenheit im Detail</div><div class="kv">${[['Volle Regale',G.sat.fill],['Waren verfügbar',G.sat.avail],['Kurze Wartezeit',G.sat.wait],['Sauberkeit',G.sat.clean],['Gute Preise',G.sat.price],['Schöner Laden',G.sat.deco]].map(([n,v])=>`<span>${n}</span><b>${Math.round(v*100)} %</b>`).join('')}</div>
+  <div class="lbl">🏆 Beliebteste Produkte</div><p>${top.map(([p,n])=>`${PB[p].e} ${PB[p].n} (${fmtN(n)})`).join(' · ')||'–'}</p><div class="lbl">💶 Umsatzstärkste Abteilungen</div><p>${cat.map(([c,v])=>`${CB[c][2]} ${CB[c][1]} (${fmtE(v)})`).join(' · ')||'–'}</p>
+  ${S.yday?`<div class="lbl">Gestern</div><div class="kv"><span>Einnahmen</span><b>${fmtE(S.yday.inc)}</b><span>Kunden</span><b>${fmtN(S.yday.cust)}</b><span>Gehälter</span><b>${fmtE(S.yday.sal)}</b><span>Strom</span><b>${fmtE(S.yday.pow)}</b><span>Wartung</span><b>${fmtE(S.yday.maint)}</b></div>`:''}
+  <div class="lbl">🎖️ Level ${L}</div><div class="pbar"><i style="width:${L>=30?100:clamp((S.xp-a)/(b2-a)*100,0,100)}%"></i></div>`);}
+
+/* ======================= SCHLEIFE ======================= */
+let last=0,hudT=0;
+function frame(t){requestAnimationFrame(frame);if(!S||!G||$('#gameScr').classList.contains('hidden'))return;const dt=Math.min(.1,(t-last)/1000||0);last=t;
+  const gm=[0,1,2,3][speed]*dt;let rem=gm;while(rem>0){const s=Math.min(rem,.25);step(s);rem-=s;}
+  if(G.me.path.length){if(walk(G.me,dt,4.5)&&G.me.job){const j=G.me.job;G.me.job=null;j();}}
+  draw();hudT+=dt;if(hudT>.3){hudT=0;hud();}}
+function menu(){document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');const n=load(false),s=load(true);
+  $('#mBtns').innerHTML=`<button class="mbtn primary" id="mN"><span class="e">🛒</span><div><b>Normal spielen</b><small>${n?`Weiter: Tag ${n.day} · ${fmtE(n.money)} · ${STAGES[n.stage][0]}`:'Starte mit 2.500 € und einem kleinen Laden.'}</small></div></button>
+  <button class="mbtn" id="mS"><span class="e">🏖️</span><div><b>Sandbox</b><small>Unendlich Geld, höchstes Level, alles freigeschaltet – bau deinen perfekten Markt!</small></div></button>${n||s?'<button class="small" id="mR" style="margin-top:12px">🗑️ Spielstand löschen …</button>':''}`;
+  $('#mN').onclick=()=>start(false);$('#mS').onclick=()=>start(true);const r=$('#mR');if(r)r.onclick=async()=>{const v=await modal(`<h2>🗑️ Spielstand löschen</h2><div class="row wrap"><button data-v="0">Abbrechen</button>${n?'<button data-v="n">Normal</button>':''}${s?'<button data-v="s">Sandbox</button>':''}</div>`);if((v==='n'||v==='s')&&await confirmBox('Wirklich löschen?','Löschen')){KIT.set(v==='n'?'sm-norm':'sm-sand',null);menu();}};}
+function start(sand){S=load(sand)||newState(sand);if(sand){S.money=Infinity;S.stars=Infinity;}newGame();if(!S.tasks.length)newTasks();document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();fitCam();speed=1;ui();checkAll();
+  if(!KIT.get('sm-seen',false)){KIT.set('sm-seen',true);setTimeout(showHelp,300);}}
+$('#gHome').onclick=()=>{if(B.mode){B.mode=null;bbar();return;}save();closeSheet2();menu();};
+setInterval(()=>{if(S&&G&&!$('#gameScr').classList.contains('hidden'))save();},15000);addEventListener('pagehide',()=>save());
+
+/* ======================= ONLINE: KASSEN-DUELL ======================= */
+let DUEL=null;
+function duelStart(){const items=PRODS.filter(p=>!XMAS.includes(p.id));DUEL={pts:0,t:60,cust:0};let cur=[];const next=()=>{cur=Array.from({length:3+Math.floor(Math.random()*5)},()=>rnd(items));};next();
+  modal(`<h2>🏁 Kassen-Duell</h2><p style="text-align:center">Scanne in 60 Sekunden so viele Einkäufe wie möglich!</p><div class="scr" id="dT">60 s · 0 Punkte</div><div class="scan" id="dB"></div><div class="row"><button class="primary" id="dPay" disabled>💳 Kassieren</button></div>`,(box,close)=>{
+    const render=()=>{box.querySelector('#dB').innerHTML=cur.map((p,i)=>`<button data-i="${i}">${p.e}</button>`).join('');box.querySelector('#dPay').disabled=true;box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{b.style.visibility='hidden';b.dataset.d=1;DUEL.pts+=1;tone(1600,.03,0,'square',.08);if([...box.querySelectorAll('[data-i]')].every(x=>x.dataset.d))box.querySelector('#dPay').disabled=false;upd();});};
+    const upd=()=>box.querySelector('#dT').textContent=`${Math.ceil(DUEL.t)} s · ${DUEL.pts} Punkte`;render();
+    box.querySelector('#dPay').onclick=()=>{DUEL.pts+=3;DUEL.cust++;tone(784,.08);next();render();upd();};
+    const iv=setInterval(()=>{DUEL.t-=.2;upd();if(DUEL.t<=0){clearInterval(iv);close('end');duelEnd();}},200);},false);}
+function duelEnd(){const p=DUEL?DUEL.pts:0;infoBox(`<div class="big">🏁</div><h2 style="text-align:center">${p} Punkte!</h2><p style="text-align:center">${DUEL?DUEL.cust:0} Kunden kassiert.</p>`);return p;}
+if(window.NET&&NET.supported&&NET.supported()){NET.race({title:'Supermarkt Kassen-Duell',unit:'Punkte',start:()=>duelStart(),score:()=>DUEL?DUEL.pts:0,ends:{duelEnd:()=>DUEL?DUEL.pts:0}});}
+
+window.HELP=`<h2>🛒 Supermarkt-Imperium – Anleitung</h2><p>💡 Spielidee von <b>Isajah</b></p>
+<p><b>Ziel:</b> Vom kleinen Laden zum riesigen Einkaufsimperium mit Einkaufszentrum und Hypermarkt!</p>
+<h3>1. Waren & Regale</h3><p>Im 🔨 <b>Baumodus</b> stellst du Regale auf und wählst, was hinein soll. Waren holst du aus dem <b>Lager</b> (oben). Ist das Lager leer, bestellst du unter 📝 <b>Bestellen</b> – ein LKW bringt die Ware. Tippe auf den LKW, um sie ins Lager zu bringen.</p>
+<h3>2. Kunden & Kasse</h3><p>Kunden nehmen Waren aus den Regalen und stellen sich an der Kasse an. Wenn eine 🔔 Glocke erscheint, tippe auf die Kasse und scanne die Artikel selbst – schnelles Scannen gibt Trinkgeld! Oder stelle Kassierer ein.</p>
+<h3>3. Preise</h3><p>Unter 🥫 <b>Sortiment</b> legst du die Preise fest. Teuer = mehr Gewinn, aber weniger Käufer.</p>
+<h3>4. Zufriedenheit 😊</h3><p>Volle Regale, kurze Schlangen, ein sauberer Laden (tippe auf Flecken 💦), faire Preise und Deko machen Kunden glücklich – dann kommen mehr.</p>
+<h3>5. Wachsen</h3><p>Stelle Mitarbeiter ein 👷, eröffne neue Abteilungen und vergrößere den Laden 🏬 bis zum Einkaufszentrum und Hypermarkt. Mit ⭐ Sternen aus Auszeichnungen kaufst du besondere Deko.</p>
+<h3>Steuerung</h3><p>Karte mit einem Finger verschieben, mit zwei Fingern zoomen. Tippe auf ein Feld, um mit deiner Figur 🧑👑 dorthin zu laufen.</p>`;
+KIT.noFit=true;requestAnimationFrame(frame);menu();
+<!--/js-->
