@@ -1,0 +1,365 @@
+@title=Spielzeug-Fabrik
+@folder=spielzeug-fabrik
+@acc=#ffb703
+@ink=#2a1a00
+@emoji=🧸
+@h1=Spielzeug-<b>Fabrik</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.cover{width:100%;border-radius:16px;display:block;margin-bottom:10px;box-shadow:0 8px 30px #0006}
+.mbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:16px;margin-top:8px}.mbtn .e{font-size:34px}.mbtn.primary small{color:inherit;opacity:.85}.mbtn small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px}
+body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{max-width:none;padding:0}
+body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #menuScr,body.ingame #raceBtn{display:none!important}
+#gameScr{position:fixed;inset:0;background:#6aa84f;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:6px;left:6px;right:6px;z-index:5;display:flex;flex-wrap:wrap;gap:5px;align-items:center;pointer-events:none}.hud>*{pointer-events:auto}
+.hc{background:#231700e6;color:#fff;border:1px solid #ffffff22;border-radius:11px;padding:5px 9px;font-weight:900;font-size:12.5px;white-space:nowrap}
+.hb{width:36px;height:36px;border-radius:11px;border:1px solid #ffffff33;background:#231700e6;color:#fff;font-size:16px;padding:0}
+.spd{display:flex;gap:3px}.spd button{height:32px;min-width:32px;padding:0 6px;border-radius:9px;font-size:11.5px;background:#231700e6;color:#fff;border:1px solid #ffffff33;font-weight:900}.spd button.on{background:var(--acc);color:var(--acc-ink)}
+.hsp{flex:1}
+.info{position:absolute;left:6px;top:50px;z-index:4;background:#231700e0;color:#fff;border-radius:12px;padding:6px 9px;font-size:11.5px;font-weight:800;max-width:min(54vw,310px);line-height:1.5}.info .w{color:#ffcf6b}
+.toasts{position:absolute;top:92px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:9;pointer-events:none;width:min(92vw,420px)}
+.tst{background:#231700f0;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;box-shadow:0 6px 20px #0006;animation:tin .25s;text-align:center}@keyframes tin{from{transform:translateY(-8px);opacity:0}}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;gap:3px;overflow-x:auto;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--acc);scrollbar-width:none}
+.tabs button{flex:0 0 auto;width:62px;height:56px;border-radius:12px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.tabs button span{font-size:22px;line-height:1}.tabs button small{font-size:9.5px;font-weight:800;color:var(--mut)}.tabs button.on{background:var(--acc);border-color:var(--acc)}.tabs button.on small{color:var(--acc-ink)}
+.sheet{position:absolute;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));z-index:7;max-height:56vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0008;padding:6px 12px 14px;color:var(--txt)}
+.shh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--card);padding:6px 0;z-index:2}.shh b{font-size:16px}
+.bbar{position:absolute;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:6;background:#231700f0;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800;font-size:13px}.bbar .t{flex:1;min-width:150px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.pal button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;font-size:11.5px;line-height:1.25;text-align:center}.pal button span{font-size:24px}.pal button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.pal button small{color:var(--mut);font-weight:700}
+.ctab{display:flex;gap:5px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}.ctab button{flex:0 0 auto;padding:6px 10px;font-size:12.5px}.ctab button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.lst{display:grid;gap:6px}.li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}.li .e{font-size:24px}.li div.m{flex:1;min-width:0}.li small{color:var(--mut);display:block}.li.done{border-color:#ffd23f}.li.off{opacity:.55}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:8px 0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.pbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:5px 0}.pbar i{display:block;height:100%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.chips button{padding:6px 10px;font-size:13px}.chips button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.cc{width:32px;height:32px;border-radius:50%;padding:0!important;border:3px solid transparent}.cc.on{border-color:var(--txt)!important}
+.lbl{font-weight:900;font-size:13px;margin:10px 0 5px}.good{color:#2fbf71;font-weight:800}.bad{color:#e0453a;font-weight:800}.big{font-size:56px;text-align:center}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
+  <section id="menuScr"><div class="card"><img class="cover" src="titel.jpg" alt="Spielzeug-Fabrik"><h2>🧸 Spielzeug-Fabrik</h2>
+    <p>Baue aus einer kleinen Halle ein riesiges Spielzeug-Unternehmen! Lege Förderbänder, stelle Maschinen auf, verwandle Rohstoffe in Bauklötze, Teddys, Roboter und mehr – und liefere sie mit deinen LKWs aus.</p><div id="mBtns"></div></div></section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc" id="hMoney"></div><div class="hc" id="hLv"></div><div class="hc" id="hVal"></div>
+      <span class="hsp"></span><div class="hc" id="hTime"></div><div class="spd"><button id="sp0">❚❚</button><button id="sp1">1×</button><button id="sp2">2×</button><button id="sp3">3×</button></div></div>
+    <div class="info" id="info"></div><div class="toasts" id="toasts"></div><div class="bbar hidden" id="bbar"></div>
+    <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
+    <div class="tabs" id="tabs"></div>
+  </section>
+<!--/body-->
+<!--js-->
+/* ======================= DATEN ======================= */
+const fmtN=n=>Math.round(n).toLocaleString('de-DE');const fmtE=n=>!isFinite(n)?'∞ €':(n<0?'−':'')+fmtN(Math.abs(n))+' €';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const MATS={kunststoff:['Kunststoff','🟦',2],stoff:['Stoff','🧶',2],holz:['Holz','🪵',2],metall:['Metall','🔩',3],farbe:['Farbe','🎨',2],elektronik:['Elektronik','🔌',6],karton:['Verpackungsmaterial','📄',1]};
+// id, Name, Emoji, Grundpreis, Level, Maschine, Rezept, Sekunden
+const TOYS=[['kloetze','Bauklötze','🧱',14,1,'kunst',{kunststoff:2},3],['auto','Spielzeugauto','🚗',22,1,'autom',{kunststoff:1,metall:1},4],['teddy','Teddybär','🧸',28,2,'naeh',{stoff:2},4],
+ ['dino','Dinosaurier-Figur','🦖',26,3,'kunst',{kunststoff:2,farbe:1},4],['puppe','Puppe','🪆',34,4,'naeh',{stoff:1,kunststoff:1,farbe:1},5],['zug','Spielzeugzug','🚂',44,5,'autom',{metall:2,holz:1},5],
+ ['pluesch','Plüschhase','🐰',30,5,'naeh',{stoff:2,farbe:1},4],['flieger','Flugzeug','✈️',48,6,'autom',{metall:1,kunststoff:1,farbe:1},5],['brett','Brettspiel','🎲',40,7,'druck',{holz:1,farbe:1,karton:1},5],
+ ['action','Actionfigur','🦸',44,8,'kunst',{kunststoff:2,farbe:2},5],['roboter','Roboter','🤖',80,10,'robo',{metall:2,elektronik:1,kunststoff:1},7],['rc','Ferngesteuertes Auto','🏎️',95,12,'robo',{kunststoff:2,elektronik:1,metall:1},7],
+ ['nuss','Nussknacker','💂',55,1,'druck',{holz:2,farbe:1},5,'xmas'],['xteddy','Weihnachts-Teddy','🎅',60,1,'naeh',{stoff:2,farbe:1},5,'xmas']].map(a=>({id:a[0],n:a[1],e:a[2],pr:a[3],lv:a[4],m:a[5],rec:a[6],t:a[7],ev:a[8]}));
+const TB=Object.fromEntries(TOYS.map(t=>[t.id,t]));
+const ITEMS={
+ band:{n:'Förderband',e:'➡️',g:'Bänder',pr:20,lv:1,belt:1,sp:1},turbo:{n:'Turbo-Förderband',e:'⏩',g:'Bänder',pr:70,lv:6,belt:1,sp:1.8},sort:{n:'Sortiermaschine (Weiche)',e:'🔀',g:'Bänder',pr:900,lv:4,sorter:1},
+ quelle:{n:'Rohstoff-Ausgabe',e:'📥',g:'Bänder',pr:300,lv:1,src:1},rampe:{n:'Verladerampe',e:'🚛',g:'Bänder',pr:600,lv:1,sink:1},
+ kunst:{n:'Kunststoffmaschine',e:'🏭',g:'Maschinen',pr:800,lv:1,prod:1,col:'#42a5f5'},autom:{n:'Spielzeugauto-Maschine',e:'🚙',g:'Maschinen',pr:1200,lv:1,prod:1,col:'#ef5350'},naeh:{n:'Plüschtier-Nähmaschine',e:'🧵',g:'Maschinen',pr:1500,lv:2,prod:1,col:'#ec407a'},
+ druck:{n:'Druckmaschine',e:'🖨️',g:'Maschinen',pr:2500,lv:7,prod:1,col:'#8d6e63'},robo:{n:'Roboter-Montagemaschine',e:'🦾',g:'Maschinen',pr:6000,lv:10,prod:1,col:'#7e57c2'},
+ lack:{n:'Lackiermaschine',e:'🎨',g:'Maschinen',pr:1800,lv:3,paint:1,col:'#26a69a'},pack:{n:'Verpackungsmaschine',e:'📦',g:'Maschinen',pr:1500,lv:2,pack:1,sp:1,col:'#ffa726'},packx:{n:'Automatische Verpackungsstraße',e:'🏗️',g:'Maschinen',pr:5000,lv:9,pack:1,sp:2.5,col:'#ff7043'},
+ pflanze:{n:'Pflanze',e:'🪴',g:'Deko',pr:50,lv:1},ballon:{n:'Luftballons',e:'🎈',g:'Deko',pr:80,lv:1},fahne:{n:'Firmenfahne',e:'🚩',g:'Deko',pr:120,lv:2},bank:{n:'Pausenbank',e:'🪑',g:'Deko',pr:150,lv:2},kaffee:{n:'Kaffeeautomat',e:'☕',g:'Deko',pr:300,lv:3},baum:{n:'Weihnachtsbaum',e:'🎄',g:'Deko',pr:250,lv:1,ev:'xmas'},
+ rteddy:{n:'Riesen-Teddy',e:'🧸',g:'Belohnungen',pr:0,lv:1,rw:'t100'},brunnen:{n:'Springbrunnen',e:'⛲',g:'Belohnungen',pr:0,lv:1,rw:'m10k'},pokal:{n:'Goldener Pokal',e:'🏆',g:'Belohnungen',pr:0,lv:1,rw:'auf10'},rakete:{n:'Spielzeug-Rakete',e:'🚀',g:'Belohnungen',pr:0,lv:1,rw:'t1k'},karussell:{n:'Karussell',e:'🎠',g:'Belohnungen',pr:0,lv:1,rw:'fx'}};
+const STAGES=[['Kleine Halle',12,9,0,1],['Mittlere Halle',16,11,5000,3],['Große Halle',20,13,20000,6],['Zweite Produktionshalle',24,15,60000,9],['Mega-Fabrik',28,17,150000,13],['Spielzeug-Imperium',32,19,400000,17]];
+const AREAS=[['rlager','📦','Größeres Rohstofflager','+150 Platz für Rohstoffe',600],['flager','🏬','Größeres Fertigwarenlager','+100 Platz für Spielzeug',600],['stock','🏢','Zusätzliches Stockwerk','+2 Reihen Platz in der Halle',4000],['buero','💼','Büros','+5 % Einnahmen, mehr Manager',1500],['rampe','🅿️','Laderampen','Mehr Fahrzeuge gleichzeitig unterwegs',1200],['park','🚗','Parkplätze','+3 Mitarbeiter möglich',800],['laden','🏪','Eigener Fabrikverkauf','Verkauft Spielzeug automatisch',2500],['online','💻','Online-Shop','Verkauft Spielzeug automatisch im Internet',4000],['forsch','🔬','Forschungsabteilung','Schaltet die Forschung frei',3000]];
+const RES=[['speed','⚡','Besonders schnelle Maschinen','Alle Maschinen +25 % schneller',5000,3],['serie','🆕','Neue Spielzeugserie','Alle Spielzeuge 2 Level früher',8000,4],['eco','♻️','Umweltfreundliche Verpackungen','Verpackte Spielzeuge +15 % wert, weniger Karton',6000,3],['robot','🤖','Automatische Produktionsroboter','Maschinen gehen fast nie kaputt',9000,5],['material','💎','Hochwertige Spielzeugmaterialien','Alle Spielzeuge +20 % wert',12000,5],['band','⏩','Schnellere Förderbänder','Alle Bänder +40 % schneller',4000,2],['doppel','✖️','Doppel-Produktion','Maschinen machen oft 2 Spielzeuge auf einmal',15000,6]];
+const JOBS={prod:['Produktionsmitarbeiter','👷','Maschinen arbeiten 6 % schneller.',60],lag:['Lagerarbeiter','🧑‍🏭','Bestellt Rohstoffe automatisch nach.',55],pack:['Verpackungsmitarbeiter','📦','Verpacken geht schneller, weniger Karton.',55],fahr:['Lieferfahrer','🚚','Lieferungen sind schneller da.',65],tech:['Techniker','🔧','Repariert kaputte Maschinen sofort.',70],chef:['Manager','🎩','+8 % auf alle Einnahmen.',150]};
+const VEH=[['van','Kleiner Lieferwagen','🚐',25,0,1],['trans','Transporter','🚐',50,3000,3],['lkw','LKW','🚚',120,9000,6],['sattel','Großer Sattelzug','🚛',300,25000,10]];
+const VCOL=['#ffffff','#e53935','#1e88e5','#43a047','#ffb300','#8e24aa','#212121'];
+const CUST=['Spielwaren Huber','Spielzeugladen Sonnenschein','Kaufhaus Weber','Kindergarten Regenbogen','Online-Bestellung','Freizeitpark Abenteuerland','Spielzeugkette Kunterbunt','Geburtstagsfeier Familie Maier','Schule am Park','Großhändler Nord','Kinderklinik Lachfalte','Ferienlager Wolkenburg'];
+const NAMES=['Anna','Ben','Clara','Deniz','Emma','Finn','Greta','Hasan','Ida','Jonas','Kim','Leon','Mia','Noah','Olga','Paul','Rosa','Sami','Tina','Umut','Yusuf','Zoe','Elif','Lukas'];
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]];const ARW=['➡','⬇','⬅','⬆'];
+
+/* ======================= SPIELSTAND ======================= */
+let S=null,G=null,RACE=false;
+const xmas=()=>new Date().getMonth()===11;
+function newState(sand){const st={v:1,sand:!!sand,money:sand?Infinity:3000,xp:0,stage:sand?5:0,ar:{rlager:0,flager:0,stock:0,buero:0,rampe:0,park:0,laden:0,online:0,forsch:sand?1:0},res:{},resNow:null,
+  items:[],raw:{kunststoff:80,metall:40,stoff:0,holz:0,farbe:0,elektronik:0,karton:20},goods:{},staff:[],veh:[{id:1,k:'van',col:'#ffffff',up:0}],orders:[],dels:[],day:1,min:8*60,aw:{},nid:10,
+  st:{made:0,sold:0,inc:0,exp:0,ord:0,byToy:{}},dem:{},vcol:'#ffffff',name:'Bunte Spielzeugwerke'};
+  if(sand){Object.keys(MATS).forEach(k=>st.raw[k]=200);RES.forEach(r=>st.res[r[0]]=1);}
+  const add=(k,x,y,d,extra)=>st.items.push(Object.assign({id:st.nid++,k,x,y,d:d||0},extra||{}));
+  add('quelle',1,3,0,{mat:'kunststoff'});for(let x=2;x<=4;x++)add('band',x,3,0);add('kunst',5,3,0,{toy:'kloetze'});for(let x=6;x<=8;x++)add('band',x,3,0);add('rampe',9,3,0);
+  add('quelle',1,6,0,{mat:'kunststoff'});add('quelle',2,7,3,{mat:'metall'});for(let x=2;x<=4;x++)if(x!==2)add('band',x,6,0);add('band',2,6,0);add('autom',5,6,0,{toy:'auto'});for(let x=6;x<=8;x++)add('band',x,6,0);add('rampe',9,6,0);
+  add('pflanze',10,1,0);newDayDemand(st);return st;}
+function newDayDemand(st){TOYS.forEach(t=>st.dem[t.id]=+(0.8+Math.random()*.5).toFixed(2));}
+const SK=()=>RACE?null:S.sand?'sf-sand':'sf-norm';
+const save=()=>{if(!S||RACE)return;KIT.set(SK(),JSON.parse(JSON.stringify(S,(k,v)=>v===Infinity?'INF':v)));};
+const load=sand=>{const o=KIT.get(sand?'sf-sand':'sf-norm',null);return o?JSON.parse(JSON.stringify(o),(k,v)=>v==='INF'?Infinity:v):null;};
+const lvl=()=>S.sand?25:Math.min(25,1+Math.floor(Math.sqrt(S.xp/80)));
+const canPay=c=>S.sand||S.money>=c;const pay=c=>{if(!S.sand){S.money-=c;S.st.exp+=c;}};
+const earn=c=>{c*=(1+S.ar.buero*.05)*(S.staff.some(s=>s.job==='chef')?1.08:1);if(!S.sand)S.money+=c;S.st.inc+=c;return c;};
+const dims=()=>({W:STAGES[S.stage][1],H:STAGES[S.stage][2]+S.ar.stock*2});
+const toyLv=t=>Math.max(1,t.lv-(S.res.serie?2:0));
+const toyOK=t=>(t.ev!=='xmas'||xmas()||S.sand)&&toyLv(t)<=lvl();
+const rawCap=()=>300+S.ar.rlager*150;const goodsCap=()=>150+S.ar.flager*100;
+const rawUsed=()=>Object.values(S.raw).reduce((a,b)=>a+b,0);const goodsUsed=()=>Object.values(S.goods).reduce((a,b)=>a+b,0);
+function toyVal(id,l,pk){return TB[id].pr*(S.dem[id]||1)*(l?1.3:1)*(pk?(S.res.eco?1.65:1.5):1)*(S.res.material?1.2:1);}
+const gkey=(id,l,pk)=>id+'|'+(l?1:0)+'|'+(pk?1:0);
+const gparse=k=>{const [id,l,pk]=k.split('|');return {id,l:+l,pk:+pk};};
+function fabWert(){return S.items.reduce((a,i)=>a+(ITEMS[i.k].pr||0)*(1+(i.up?i.up.s+i.up.b+i.up.m:0)*.3),0)+S.veh.reduce((a,v)=>a+VEH.find(x=>x[0]===v.k)[4],0)+STAGES.slice(0,S.stage+1).reduce((a,s)=>a+s[3],0)+(isFinite(S.money)?S.money:0);}
+
+/* ======================= RASTER ======================= */
+const at=(x,y)=>S.items.find(i=>i.x===x&&i.y===y);
+let IDX=new Map();const reindex=()=>{IDX=new Map(S.items.map(i=>[i.x+','+i.y,i]));};const tileAt=(x,y)=>IDX.get(x+','+y);
+const inside=(x,y)=>{const d=dims();return x>=0&&y>=0&&x<d.W&&y<d.H;};
+
+/* ======================= SIMULATION ======================= */
+// Gegenstand auf dem Band: {t:'m'|'t', id, l, pk}
+function mSpeed(it){const I=ITEMS[it.k];return (1+(it.up?it.up.s:0)*.25)*(S.res.speed?1.25:1)*(1+S.staff.filter(s=>s.job==='prod').reduce((a,s)=>a+.06*s.lv,0))*(I.sp||1);}
+function accepts(it,item,fromDir){const I=ITEMS[it.k];if(it.broken)return false;
+  if(I.belt)return !it.item&&!(fromDir!=null&&(fromDir+2)%4===it.d&&false);
+  if(I.sink)return true;
+  if(I.sorter)return !it.item;
+  if(I.prod){if(item.t!=='m'||!it.toy)return false;return !!TB[it.toy].rec[item.id];}
+  if(I.paint)return item.t==='t'&&!item.l&&!it.item&&!(it.out&&it.out.length);
+  if(I.pack)return item.t==='t'&&!item.pk&&!it.item&&!(it.out&&it.out.length);
+  return false;}
+function give(it,item){const I=ITEMS[it.k];
+  if(I.belt){it.item=item;it.p=0;return;}
+  if(I.sink){if(item.t==='m'){S.raw[item.id]=(S.raw[item.id]||0)+1;return;}const k=gkey(item.id,item.l,item.pk);if(goodsUsed()<goodsCap()){S.goods[k]=(S.goods[k]||0)+1;}else{G.full=1;}it.flash=1;return;}
+  if(I.sorter){it.item=item;it.p=0;return;}
+  if(I.prod){it.buf=it.buf||{};const need=TB[it.toy].rec[item.id];if((it.buf[item.id]||0)<need*3)it.buf[item.id]=(it.buf[item.id]||0)+1;else S.raw[item.id]=(S.raw[item.id]||0)+1;return;}
+  if(I.paint||I.pack){it.item=item;it.p=0;}}
+function pushOut(it,item,dir){const [dx,dy]=DIR[dir];const n=tileAt(it.x+dx,it.y+dy);if(!n||!accepts(n,item,dir))return false;give(n,item);return true;}
+function step(dt){// dt in Sekunden Spielzeit
+  S.min+=dt;if(S.min>=1440){S.min-=1440;dayEnd();}
+  const bsp=S.res.band?1.4:1,moved=new Set();
+  for(const it of S.items){const I=ITEMS[it.k];
+    if(it.broken)continue;
+    // Bänder
+    if(I.belt&&it.item&&!moved.has(it)){it.p=Math.min(1,it.p+dt*1.6*I.sp*bsp);if(it.p>=1){const item=it.item;it.item=null;if(pushOut(it,item,it.d)){const [dx,dy]=DIR[it.d];const n=tileAt(it.x+dx,it.y+dy);if(n)moved.add(n);}else it.item=item;}continue;}
+    if(I.sorter&&it.item){it.p=Math.min(1,it.p+dt*2);if(it.p>=1){const item=it.item;it.item=null;const dirs=it.alt?[(it.d+1)%4,it.d]:[it.d,(it.d+1)%4];let ok=false;for(const d of dirs){if(pushOut(it,item,d)){ok=true;break;}}if(ok)it.alt=!it.alt;else it.item=item;}continue;}
+    // Rohstoff-Ausgabe
+    if(I.src){it.t=(it.t||0)+dt*(1+(it.up?it.up.s:0)*.3);if(it.t<1.1)continue;it.t=0;if(!(S.raw[it.mat]>0)){it.empty=1;if(S.staff.some(s=>s.job==='lag'))autoOrder(it.mat);continue;}it.empty=0;
+      if(pushOut(it,{t:'m',id:it.mat},it.d)){S.raw[it.mat]--;}continue;}
+    // Produktionsmaschinen
+    if(I.prod){it.out=it.out||[];if(it.out.length){if(pushOut(it,it.out[0],it.d))it.out.shift();else{it.block=1;continue;}}it.block=0;if(!it.toy)continue;const T=TB[it.toy];it.buf=it.buf||{};
+      if(!it.run){const ok=Object.entries(T.rec).every(([m,n])=>(it.buf[m]||0)>=n);if(ok){Object.entries(T.rec).forEach(([m,n])=>{const save=Math.random()<(it.up?it.up.m:0)*.1;it.buf[m]-=save?Math.max(0,n-1):n;});it.run=0.0001;}}
+      if(it.run){it.run+=dt*mSpeed(it)/T.t;if(it.run>=1){it.run=0;const n=1+((it.up&&it.up.b&&Math.random()<it.up.b*.2)||(S.res.doppel&&Math.random()<.3)?1:0);for(let k=0;k<n;k++)it.out.push({t:'t',id:it.toy,l:0,pk:0});S.st.made+=n;G.made+=n;S.st.byToy[it.toy]=(S.st.byToy[it.toy]||0)+n;S.xp+=2*n;
+        G.fx.push({x:it.x,y:it.y,e:T.e,t:1});if(!S.res.robot&&Math.random()<.004&&!RACE){it.broken=1;toast(`🔧 ${I.n} ist kaputt gegangen!`);}}}continue;}
+    // Lackieren / Verpacken
+    if(I.paint||I.pack){it.out=it.out||[];if(it.out.length){if(pushOut(it,it.out[0],it.d))it.out.shift();continue;}if(!it.item)continue;
+      const need=I.paint?'farbe':'karton';if(!(S.raw[need]>0)){it.empty=1;continue;}it.empty=0;const spd=I.pack?(1+S.staff.filter(s=>s.job==='pack').length*.3):1;
+      it.p+=dt*mSpeed(it)*spd/(I.paint?2.2:1.8);if(it.p>=1){if(!(I.pack&&S.res.eco&&Math.random()<.3))S.raw[need]--;const o=it.item;it.item=null;if(I.paint)o.l=1;else o.pk=1;it.out.push(o);G.fx.push({x:it.x,y:it.y,e:I.paint?'✨':'📦',t:.8});}}}
+  // Kaputte Maschinen
+  if(S.staff.some(s=>s.job==='tech'))S.items.forEach(i=>{if(i.broken){i.broken=0;toast(`🔧 Techniker hat ${ITEMS[i.k].n} repariert.`);}});
+  // Automatischer Verkauf
+  const auto=S.ar.laden*.05+S.ar.online*.08;if(auto>0){G.autoT=(G.autoT||0)+dt*auto;while(G.autoT>=1){G.autoT--;const keys=Object.keys(S.goods).filter(k=>S.goods[k]>0);if(!keys.length)break;const k=rnd(keys),g=gparse(k);S.goods[k]--;const v=earn(toyVal(g.id,g.l,g.pk)*(S.ar.online?1.05:1));S.st.sold++;S.xp+=1;G.fx.push({x:-1.5,y:dims().H+1,e:'+'+fmtE(v),t:1});}}
+  // Lieferungen
+  S.dels.forEach(d=>{d.t-=dt*(1+S.staff.filter(s=>s.job==='fahr').length*.25);});const done=S.dels.filter(d=>d.t<=0);done.forEach(d=>{S.dels=S.dels.filter(x=>x!==d);const v=earn(d.rew);S.xp+=d.xp;S.st.ord++;toast(`✅ Auftrag für ${d.c} geliefert: +${fmtE(v)}, +${d.xp} XP`);sWin();checkAll();});
+  // Aufträge erzeugen
+  G.ordT=(G.ordT||0)+dt;if(G.ordT>90&&S.orders.length<3+Math.floor(lvl()/4)){G.ordT=0;newOrder();}
+  // Forschung
+  if(S.resNow){S.resNow.t-=dt;if(S.resNow.t<=0){S.res[S.resNow.k]=1;toast(`🔬 Forschung fertig: ${RES.find(r=>r[0]===S.resNow.k)[2]}!`);S.resNow=null;sWin();confetti();save();}}
+  // Arbeiter
+  G.workers.forEach(w=>{if(!w.tx||Math.hypot(w.tx-w.x,w.ty-w.y)<.1){w.wait=(w.wait||0)-dt;if(w.wait>0)return;const m=S.items.filter(i=>ITEMS[i.k].prod||ITEMS[i.k].pack||ITEMS[i.k].src);const tg=m.length?rnd(m):{x:1,y:1};w.tx=tg.x+(Math.random()<.5?.6:-.6);w.ty=tg.y+.6;w.wait=2+Math.random()*3;return;}
+    const dx=w.tx-w.x,dy=w.ty-w.y,d=Math.hypot(dx,dy),s=Math.min(d,dt*1.4);w.x+=dx/d*s;w.y+=dy/d*s;});
+  G.fx=G.fx.filter(f=>(f.t-=dt*.7)>0);
+  G.chk=(G.chk||0)+dt;if(G.chk>3){G.chk=0;checkAll();}}
+function autoOrder(m){if((S.ord||{})[m])return;const n=Math.min(60,rawCap()-rawUsed());if(n<10)return;const c=MATS[m][2]*n;if(!canPay(c))return;pay(c);S.raw[m]=(S.raw[m]||0)+n;toast(`🧑‍🏭 Lagerarbeiter hat ${n}× ${MATS[m][1]} ${MATS[m][0]} nachbestellt.`);}
+function newOrder(){const ok=TOYS.filter(t=>toyOK(t));if(!ok.length)return;const t=rnd(ok),big=Math.random()<.25,maxV=Math.max(...S.veh.map(v=>VEH.find(x=>x[0]===v.k)[3]));
+  const q=Math.min(maxV,Math.round((big?20:5)+Math.random()*(big?40:15)*(1+lvl()*.15)));const pk=Math.random()<.5+lvl()*.02,l=lvl()>=4&&Math.random()<.3;
+  const bday=Math.random()<.15,ev=xmas()&&Math.random()<.4;const rew=Math.round(q*toyVal(t.id,l,pk)*(big?1.5:1.3)*(ev?1.3:1));
+  S.orders.push({id:S.nid++,c:bday?'🎂 Geburtstagsbestellung':ev?'🎄 Weihnachts-Bestellung':rnd(CUST),toy:t.id,q,l,pk,rew,xp:Math.round(q*2+10),dl:S.day+(big?3:2)});toast(`📬 Neuer Auftrag: ${q}× ${t.e} ${t.n}${pk?' (verpackt)':''}`);}
+function dayEnd(){let sal=0;S.staff.forEach(s=>sal+=JOBS[s.job][3]*(1+(s.lv-1)*.4));const pow=S.items.filter(i=>{const I=ITEMS[i.k];return I.prod||I.paint||I.pack;}).length*8+15;pay(sal+pow);
+  const late=S.orders.filter(o=>o.dl<S.day+1);if(late.length)toast(`⌛ ${late.length} Auftrag/Aufträge verpasst.`);S.orders=S.orders.filter(o=>o.dl>=S.day+1);S.day++;newDayDemand(S);
+  S.yday={sal,pow};toast(`🌅 Tag ${S.day}: Gehälter ${fmtE(sal)}, Strom ${fmtE(pow)} bezahlt. Neue Nachfrage am Markt!`);if(!S.sand)KIT.hs(Math.round(fabWert()),{unit:'€ Fabrikwert'});save();}
+
+/* ======================= ERFOLGE ======================= */
+const AW=[['t10','🧱','Erste Spielzeuge','10 Spielzeuge hergestellt',()=>S.st.made>=10],['t100','🧸','Fleißige Fabrik','100 Spielzeuge hergestellt – Belohnung: Riesen-Teddy',()=>S.st.made>=100],['t1k','🚀','Massenproduktion','1.000 Spielzeuge – Belohnung: Spielzeug-Rakete',()=>S.st.made>=1000],['t10k','🌟','Spielzeug-Gigant','10.000 Spielzeuge',()=>S.st.made>=1e4],
+ ['auf1','📬','Erster Auftrag','Einen Auftrag ausgeliefert',()=>S.st.ord>=1],['auf10','🏆','Zuverlässig','10 Aufträge – Belohnung: Goldener Pokal',()=>S.st.ord>=10],['auf50','🚛','Liefer-Profi','50 Aufträge ausgeliefert',()=>S.st.ord>=50],
+ ['m10k','⛲','Gutes Geschäft','10.000 € verdient – Belohnung: Springbrunnen',()=>S.st.inc>=1e4],['m100k','💰','Spielzeug-Millionär (fast)','100.000 € verdient',()=>S.st.inc>=1e5],['m1m','🤑','Millionär','1 Million € verdient',()=>S.st.inc>=1e6],
+ ['h1','👷','Erster Mitarbeiter','Jemanden eingestellt',()=>S.staff.length>=1],['h10','👨‍👩‍👧‍👦','Großes Team','10 Mitarbeiter',()=>S.staff.length>=10],['v3','🚚','Fuhrpark','3 Lieferfahrzeuge',()=>S.veh.length>=3],
+ ['all','🎁','Alle Spielzeuge','Jedes normale Spielzeug einmal hergestellt',()=>TOYS.filter(t=>!t.ev).every(t=>S.st.byToy[t.id])],['fx','🎠','Fabrik-König','Mega-Fabrik erreicht – Belohnung: Karussell',()=>S.stage>=4],['r3','🔬','Erfinder','3 Forschungen abgeschlossen',()=>Object.keys(S.res).length>=3],['m30','🏭','Maschinenpark','30 Maschinen und Bänder',()=>S.items.length>=30]];
+function checkAll(){if(S.sand||RACE)return;AW.forEach(a=>{if(!S.aw[a[0]]&&a[4]()){S.aw[a[0]]=1;S.xp+=50;toast(`${a[1]} Erfolg: ${a[2]}!`);sWin();confetti();}});const L=lvl();if(G.lv0&&L>G.lv0){toast(`⭐ Level ${L}! Neue Spielzeuge und Maschinen freigeschaltet.`);sWin();}G.lv0=L;}
+
+/* ======================= ZEICHNEN ======================= */
+const T=44,cv=$('#cv'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1;const cam={x:0,y:0,z:1};
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;}
+addEventListener('resize',()=>{if(S)resize();});
+function fitCam(){const d=dims();cam.z=clamp(Math.min(W/((d.W+5)*T),(H-150)/((d.H+5)*T)),.3,1.6);cam.x=(d.W*T)/2-1.5*T;cam.y=(d.H*T)/2+1.2*T;}
+const s2w=(x,y)=>[(x-W/2)/cam.z+cam.x,(y-H/2)/cam.z+cam.y];
+function emo(e,x,y,s){ctx.font=`${s}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,x,y);}
+function itemEmo(o){return o.t==='m'?MATS[o.id][1]:TB[o.id].e;}
+function drawItem(o,x,y){if(o.pk){ctx.fillStyle='#c8a27a';ctx.fillRect(x-11,y-11,22,22);ctx.strokeStyle='#8d6e63';ctx.lineWidth=2;ctx.strokeRect(x-11,y-11,22,22);ctx.fillStyle='#8d6e63';ctx.fillRect(x-11,y-2,22,4);emo(itemEmo(o),x,y-1,12);return;}
+  if(o.l){ctx.fillStyle='#fff59d88';ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fill();}emo(itemEmo(o),x,y,o.t==='m'?16:20);}
+function draw(now){const d=dims();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#6aa84f';ctx.fillRect(0,0,W,H);
+  ctx.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*(H/2-cam.y*cam.z));
+  // Hof, Straße, Lager
+  ctx.fillStyle='#9e9e9e';ctx.fillRect(-4*T,-1*T,(d.W+5)*T,(d.H+4.6)*T);ctx.fillStyle='#555b63';ctx.fillRect(-12*T,(d.H+3.6)*T,(d.W+30)*T,1.6*T);ctx.fillStyle='#fff';for(let x=-12;x<d.W+18;x+=2)ctx.fillRect(x*T,(d.H+4.35)*T,T,4);
+  ctx.fillStyle='#78909c';ctx.fillRect(-3.8*T,0,3.4*T,d.H*T*.5);ctx.fillStyle='#fff';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.fillText('ROHSTOFFE',-2.1*T,.5*T);
+  Object.entries(S.raw).filter(([k,v])=>v>0).slice(0,7).forEach(([k,v],i)=>{emo(MATS[k][1],-3.2*T,(1.2+i*.62)*T,16);ctx.fillStyle='#fff';ctx.font='800 11px system-ui';ctx.textAlign='left';ctx.fillText(fmtN(v),-2.85*T,(1.2+i*.62)*T);ctx.textAlign='center';});
+  ctx.fillStyle='#8d6e63';ctx.fillRect(-3.8*T,d.H*T*.5+6,3.4*T,d.H*T*.5-6);ctx.fillStyle='#fff';ctx.fillText('SPIELZEUG',-2.1*T,d.H*T*.5+.5*T);
+  const gs=Object.entries(S.goods).filter(([k,v])=>v>0).slice(0,7);gs.forEach(([k,v],i)=>{const g=gparse(k);emo(TB[g.id].e+(g.pk?'📦':''),-3*T,d.H*T*.5+(1.2+i*.62)*T,14);ctx.fillStyle='#fff';ctx.font='800 11px system-ui';ctx.textAlign='left';ctx.fillText(fmtN(v),-2.3*T,d.H*T*.5+(1.2+i*.62)*T);ctx.textAlign='center';});
+  // Laderampen & Fahrzeuge
+  S.veh.forEach((v,i)=>{const del=S.dels.find(x=>x.v===v.id);const V=VEH.find(x=>x[0]===v.k);let x=(1+i*2.2)*T,y=(d.H+2.2)*T;if(del){const f=del.t/del.t0;x=(d.W+3+ (1-Math.abs(f*2-1))*10)*T;y=(d.H+4.3)*T;}
+    ctx.save();ctx.translate(x,y);ctx.fillStyle=v.col;ctx.fillRect(-T*.7,-T*.4,T*1.4,T*.8);ctx.strokeStyle='#333';ctx.lineWidth=2;ctx.strokeRect(-T*.7,-T*.4,T*1.4,T*.8);emo(V[2],0,0,24);ctx.restore();});
+  // Halle
+  ctx.fillStyle='#455a64';ctx.fillRect(-8,-8,d.W*T+16,d.H*T+16);
+  for(let y=0;y<d.H;y++)for(let x=0;x<d.W;x++){ctx.fillStyle=(x+y)%2?'#cfd8dc':'#c5ced3';ctx.fillRect(x*T,y*T,T,T);}
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(d.W*T/2-120,-34,240,24,10);ctx.fill();ctx.fillStyle='#e65100';ctx.font='900 14px system-ui';ctx.fillText('🧸 '+S.name,d.W*T/2,-22);
+  const tt=now/1000;
+  for(const it of S.items){const I=ITEMS[it.k],x=it.x*T,y=it.y*T,cx=x+T/2,cy=y+T/2;
+    if(I.belt){ctx.fillStyle=it.k==='turbo'?'#37474f':'#546e7a';ctx.fillRect(x+3,y+3,T-6,T-6);ctx.save();ctx.beginPath();ctx.rect(x+3,y+3,T-6,T-6);ctx.clip();ctx.strokeStyle=it.k==='turbo'?'#ffca28':'#90a4ae';ctx.lineWidth=2;
+      const off=((tt*(it.k==='turbo'?50:28)*(S.res.band?1.4:1)*(speed?1:0))%12);const [dx,dy]=DIR[it.d];for(let k=-2;k<6;k++){const o=k*12+off-6;ctx.beginPath();if(dx){const xx=dx>0?x+o:x+T-o;ctx.moveTo(xx,y+6);ctx.lineTo(xx+dx*5,cy);ctx.lineTo(xx,y+T-6);}else{const yy=dy>0?y+o:y+T-o;ctx.moveTo(x+6,yy);ctx.lineTo(cx,yy+dy*5);ctx.lineTo(x+T-6,yy);}ctx.stroke();}ctx.restore();continue;}
+    if(I.sorter||I.src||I.sink){ctx.fillStyle=I.src?'#81c784':I.sink?'#ffb74d':'#9575cd';ctx.fillRect(x+2,y+2,T-4,T-4);emo(I.src?MATS[it.mat][1]:I.e,cx,cy-2,20);
+      ctx.fillStyle='#000a';ctx.font='900 12px system-ui';const [dx,dy]=DIR[it.d];ctx.fillText(ARW[it.d],cx+dx*14,cy+dy*14);if(I.sorter){const [ex,ey]=DIR[(it.d+1)%4];ctx.fillText(ARW[(it.d+1)%4],cx+ex*14,cy+ey*14);}
+      if(I.src&&it.empty){emo('⚠️',x+T-8,y+8,13);}if(I.sink&&it.flash){it.flash=0;ctx.strokeStyle='#ffeb3b';ctx.lineWidth=3;ctx.strokeRect(x+2,y+2,T-4,T-4);}continue;}
+    if(I.prod||I.paint||I.pack){const work=(it.run||it.item)&&!it.broken&&speed;const sh=work?Math.sin(tt*30)*1.2:0;ctx.fillStyle='#0003';ctx.fillRect(x+5,y+7,T-4,T-4);ctx.fillStyle=I.col;ctx.fillRect(x+2+sh,y-4,T-4,T);ctx.fillStyle='#ffffff33';ctx.fillRect(x+2+sh,y-4,T-4,8);
+      emo(I.e,cx+sh,cy-6,18);if(I.prod&&it.toy)emo(TB[it.toy].e,cx+sh,cy+11,13);const [dx,dy]=DIR[it.d];ctx.fillStyle='#fff';ctx.font='900 11px system-ui';ctx.fillText(ARW[it.d],cx+dx*16,cy+dy*16-2);
+      if(it.run){ctx.fillStyle='#0006';ctx.fillRect(x+5,y+T-7,T-10,4);ctx.fillStyle='#76ff03';ctx.fillRect(x+5,y+T-7,(T-10)*it.run,4);}
+      if(work&&Math.floor(tt*4)%2)emo('💨',x+T-6,y-6,10);
+      if(it.broken)emo('🔧',cx,y-10,18);else if(it.block)emo('⛔',x+T-8,y,12);else if(it.empty)emo('⚠️',x+T-8,y,12);
+      if(I.prod&&it.toy&&!it.run&&!it.block){const T0=TB[it.toy];const miss=Object.entries(T0.rec).find(([m,n])=>((it.buf||{})[m]||0)<n);if(miss&&Math.floor(tt*1.5)%2)emo(MATS[miss[0]][1],x+8,y-2,11);}continue;}
+    emo(I.e,cx,cy,it.k==='rteddy'||it.k==='karussell'?34:26);}
+  // Gegenstände auf Bändern
+  for(const it of S.items){const I=ITEMS[it.k];if((I.belt||I.sorter)&&it.item){const [dx,dy]=DIR[it.d];const p=it.p-.5;drawItem(it.item,it.x*T+T/2+dx*p*T,it.y*T+T/2+dy*p*T);}
+    if((I.paint||I.pack)&&it.item)drawItem(it.item,it.x*T+T/2,it.y*T+T/2+2);}
+  // Arbeiter
+  G.workers.forEach(w=>{const x=w.x*T+T/2,y=w.y*T+T/2,b=Math.sin(tt*8+w.id)*1.5;ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(x,y+10,8,3,0,0,7);ctx.fill();ctx.fillStyle=w.c;ctx.beginPath();ctx.arc(x,y+b,9,0,7);ctx.fill();emo(w.e,x,y-1+b,13);});
+  G.fx.forEach(f=>{ctx.globalAlpha=clamp(f.t,0,1);ctx.font='900 14px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.fillStyle='#fff';const yy=f.y*T-(1-f.t)*30;ctx.strokeText(f.e,f.x*T+T/2,yy);ctx.fillText(f.e,f.x*T+T/2,yy);ctx.globalAlpha=1;});
+  if(B.mode){ctx.strokeStyle='#ffffff66';ctx.lineWidth=1;for(let x=0;x<d.W;x++)for(let y=0;y<d.H;y++)ctx.strokeRect(x*T,y*T,T,T);}
+  // Tag & Nacht
+  const h=S.min/60,night=h<6?.5:h<8?.5-(h-6)*.25:h>20?Math.min(.5,(h-20)*.25):0;if(night>0){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=`rgba(10,20,60,${night})`;ctx.fillRect(0,0,W,H);}}
+
+/* ======================= EINGABE ======================= */
+const ptrs=new Map();let pinch=null,drag=null;const B={mode:null,k:null,d:0};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){drag={sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false,paint:B.mode==='place'&&ITEMS[B.k].belt,last:null};}
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};drag=null;}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];cam.z=clamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,.3,2.5);const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;cam.x-=(cx-pinch.cx)/cam.z;cam.y-=(cy-pinch.cy)/cam.z;pinch.cx=cx;pinch.cy=cy;return;}
+  if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;
+  if(drag.paint&&drag.moved){const r=cv.getBoundingClientRect();const [wx,wy]=s2w(e.clientX-r.left,e.clientY-r.top);const tx=Math.floor(wx/T),ty=Math.floor(wy/T);
+    if(!drag.last){const [sx,sy]=s2w(drag.sx-r.left,drag.sy-r.top);drag.last=[Math.floor(sx/T),Math.floor(sy/T)];}
+    const [lx,ly]=drag.last;if(tx!==lx||ty!==ly){if(Math.abs(tx-lx)+Math.abs(ty-ly)===1){const dir=DIR.findIndex(([a,b])=>a===tx-lx&&b===ty-ly);const prev=tileAt(lx,ly);if(prev&&ITEMS[prev.k].belt){prev.d=dir;}else placeAt(lx,ly,dir,true);placeAt(tx,ty,dir,true);B.d=dir;}drag.last=[tx,ty];}return;}
+  if(drag.moved){cam.x-=(e.clientX-drag.lx)/cam.z;cam.y-=(e.clientY-drag.ly)/cam.z;}drag.lx=e.clientX;drag.ly=e.clientY;});
+const pend=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(drag&&!drag.moved&&e.type==='pointerup'){const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top);}if(drag&&drag.paint&&drag.moved)save();if(!ptrs.size)drag=null;};
+cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.z=clamp(cam.z*(e.deltaY<0?1.12:1/1.12),.3,2.5);},{passive:false});
+function tap(sx,sy){const [wx,wy]=s2w(sx,sy),tx=Math.floor(wx/T),ty=Math.floor(wy/T),d=dims();
+  if(B.mode==='place'){placeAt(tx,ty,B.d);return;}if(B.mode==='del'){const it=tileAt(tx,ty);if(it)removeItem(it);return;}if(B.mode==='rot'){const it=tileAt(tx,ty);if(it){it.d=(it.d+1)%4;tone(500,.04);save();}return;}
+  if(wx<-.2*T&&wx>-4*T){openTab(wy<d.H*T*.5?'roh':'verkauf');return;}if(wy>d.H*T+.5*T){openTab('auftr');return;}
+  const it=tileAt(tx,ty);if(!it)return;const I=ITEMS[it.k];
+  if(it.broken){const c=Math.round((I.pr||100)*.1);if(!canPay(c)){toast('💸 Zu wenig Geld für die Reparatur.');return;}pay(c);it.broken=0;tone(700,.08);toast(`🔧 Repariert für ${fmtE(c)}.`);return;}
+  if(I.prod||I.paint||I.pack)machinePanel(it);else if(I.src)srcPanel(it);else if(I.sink)openTab('verkauf');else toast(`${I.e} ${I.n}${I.belt?' – zum Drehen: 🔨 Bauen → 🔄 Drehen':''}`);}
+
+/* ======================= OBERFLÄCHE ======================= */
+function toast(t){if(!$('#toasts'))return;const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3800);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+let speed=1;for(let i=0;i<4;i++)$('#sp'+i).onclick=()=>{speed=i;hud();};
+function hud(){$('#hMoney').textContent='💶 '+fmtE(S.money);$('#hLv').textContent='⭐ Lv '+lvl();$('#hVal').textContent='🏭 Wert '+fmtE(fabWert());const m=Math.floor(S.min);
+  $('#hTime').textContent=`${m<360||m>1200?'🌙':'☀️'} Tag ${S.day} · ${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;for(let i=0;i<4;i++)$('#sp'+i).classList.toggle('on',speed===i);
+  const broken=S.items.filter(i=>i.broken).length,empty=S.items.filter(i=>i.empty).length,run=S.items.filter(i=>i.run||(i.item&&!ITEMS[i.k].belt)).length;
+  $('#info').innerHTML=(RACE?`<div class="w">🏁 Wettbewerb: ${Math.ceil(RACE.t)} s · ${G.made} Spielzeuge</div>`:'')+`<div>⚙️ ${run} Maschinen arbeiten${broken?` · <span class="w">🔧 ${broken} kaputt</span>`:''}${empty?` · <span class="w">⚠️ Material fehlt</span>`:''}</div><div>📦 Rohstoffe ${fmtN(rawUsed())}/${fmtN(rawCap())} · 🧸 Lager ${fmtN(goodsUsed())}/${fmtN(goodsCap())}</div>`+
+   (S.orders.length?`<div>📬 ${S.orders.length} Aufträge${S.dels.length?` · 🚚 ${S.dels.length} unterwegs`:''}</div>`:'')+(S.resNow?`<div>🔬 Forschung: ${Math.ceil(S.resNow.t/60)} Min.</div>`:'');}
+const TABS=[['bau','🔨','Bauen'],['roh','📦','Rohstoffe'],['verkauf','💶','Verkauf'],['auftr','📬','Aufträge'],['fz','🚚','Fahrzeuge'],['team','👷','Team'],['fabrik','🏭','Fabrik'],['forsch','🔬','Forschung'],['aw','🏆','Erfolge'],['stat','📊','Statistik']];let tab=null;
+function ui(){$('#tabs').innerHTML=TABS.filter(t=>!RACE||['bau','roh','stat'].includes(t[0])).map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join('');$('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>openTab(b.dataset.t));bbar();hud();}
+function closeSheet2(){$('#sheet').classList.add('hidden');tab=null;$('#tabs').querySelectorAll('button').forEach(b=>b.classList.remove('on'));}
+$('#shClose').onclick=closeSheet2;
+function sheet(title,html,bind){$('#shTitle').innerHTML=title;$('#shBody').innerHTML=html;$('#sheet').classList.remove('hidden');if(bind)bind($('#shBody'));}
+function openTab(t,keep){if(!keep&&tab===t&&!$('#sheet').classList.contains('hidden')){closeSheet2();return;}tab=t;$('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  ({bau:tBau,roh:tRoh,verkauf:tVerkauf,auftr:tAuftr,fz:tFz,team:tTeam,fabrik:tFabrik,forsch:tForsch,aw:tAw,stat:tStat})[t]();}
+function bbar(){const b=$('#bbar');if(!B.mode){b.classList.add('hidden');return;}const I=B.k&&ITEMS[B.k];
+  b.innerHTML=`<span class="t">${B.mode==='place'?`${I.e} ${I.n} ${ARW[B.d]} – ${I.belt?'tippen oder mit dem Finger ziehen':'auf ein freies Feld tippen'}`:B.mode==='del'?'🗑️ Tippe zum Abreißen (50 % zurück)':'🔄 Tippe auf etwas zum Drehen'}</span>${B.mode==='place'?`<button class="small" id="bR">🔄 ${ARW[B.d]}</button>`:''}<button class="small primary" id="bX">✓ Fertig</button>`;
+  b.classList.remove('hidden');$('#bX').onclick=()=>{B.mode=null;bbar();};const r=$('#bR');if(r)r.onclick=()=>{B.d=(B.d+1)%4;bbar();};}
+/* ---- Bauen ---- */
+let bauG='Bänder';
+function tBau(){const groups=['Bänder','Maschinen','Deko','Belohnungen'];
+  sheet('🔨 Baumenü',`<div class="ctab">${groups.map(g=>`<button class="${bauG===g?'on':''}" data-g="${g}">${g}</button>`).join('')}<button data-tool="rot">🔄 Drehen</button><button data-tool="del">🗑️ Abreißen</button></div>
+  <div class="pal">${Object.entries(ITEMS).filter(([k,I])=>I.g===bauG&&(!I.ev||xmas()||S.sand)).map(([k,I])=>{const lock=I.rw?!(S.aw[I.rw]||S.sand):I.lv>lvl();const tl=I.prod?TOYS.filter(t=>t.m===k).map(t=>t.e).join(''):'';return `<button data-k="${k}" ${lock?'disabled':''}><span>${I.e}</span>${I.n}<small>${lock?(I.rw?'🏆 Erfolg nötig':`🔒 Level ${I.lv}`):I.pr?fmtE(I.pr):'gratis'}${tl?' · '+tl:''}</small></button>`;}).join('')}</div>
+  <p style="font-size:12.5px;color:var(--mut)">So geht's: 📥 Rohstoff-Ausgabe → ➡️ Förderband → 🏭 Maschine → (🎨 Lackieren) → (📦 Verpacken) → 🚛 Verladerampe. Die Pfeile zeigen, wohin etwas weiterläuft. Förderbänder kannst du mit dem Finger ziehen!</p>`,b=>{
+  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{bauG=x.dataset.g;tBau();});b.querySelectorAll('[data-tool]').forEach(x=>x.onclick=()=>{B.mode=x.dataset.tool;closeSheet2();bbar();});
+  b.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{B.mode='place';B.k=x.dataset.k;closeSheet2();bbar();});});}
+async function placeAt(x,y,d,silent){const I=ITEMS[B.k];if(!inside(x,y)){if(!silent)toast('Das ist außerhalb der Halle.');return;}const ex=tileAt(x,y);if(ex){if(I.belt&&ITEMS[ex.k].belt){ex.d=d;return;}if(!silent)toast('Hier steht schon etwas.');return;}
+  if(!canPay(I.pr)){if(!silent)toast(`💸 Kostet ${fmtE(I.pr)}.`);return;}pay(I.pr);const it={id:S.nid++,k:B.k,x,y,d};S.items.push(it);reindex();tone(I.belt?900:600,.04);
+  if(I.src){it.mat='kunststoff';if(!silent)srcPanel(it);}if(I.prod){const ok=TOYS.filter(t=>t.m===B.k&&toyOK(t));it.toy=ok[0]?.id||null;if(!silent)machinePanel(it);}if(!silent)save();}
+function removeItem(it){const I=ITEMS[it.k];if(!S.sand)S.money+=(I.pr||0)*.5;if(it.item&&it.item.t==='m')S.raw[it.item.id]=(S.raw[it.item.id]||0)+1;S.items=S.items.filter(i=>i!==it);reindex();tone(300,.06);save();}
+function srcPanel(it){modal(`<h2>📥 Rohstoff-Ausgabe</h2><p>Welcher Rohstoff soll aufs Band?</p><div class="pal">${Object.entries(MATS).map(([k,m])=>`<button data-v="${k}" class="${it.mat===k?'on':''}"><span>${m[1]}</span>${m[0]}<small>Lager: ${S.raw[k]||0}</small></button>`).join('')}</div>
+  <div class="lbl">⬆️ Schneller ausgeben (Stufe ${it.up?it.up.s:0}/5)</div><div class="row"><button class="small" id="up" ${it.up&&it.up.s>=5?'disabled':''}>${fmtE(200*Math.pow(1.8,it.up?it.up.s:0))}</button><button data-v="0">Schließen</button></div>`,(box,close)=>{
+  box.querySelector('#up').onclick=()=>{it.up=it.up||{s:0,b:0,m:0};const c=200*Math.pow(1.8,it.up.s);if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);it.up.s++;close();save();};}).then(v=>{if(v&&v!=='0'&&MATS[v]){it.mat=v;save();}});}
+function machinePanel(it){const I=ITEMS[it.k];it.up=it.up||{s:0,b:0,m:0};const ups=[['s','⚡','Höhere Geschwindigkeit','+25 % schneller'],...(I.prod?[['b','✖️','Mehr Produkte gleichzeitig','Chance auf 2 Spielzeuge'],['m','♻️','Weniger Material','Chance, Material zu sparen']]:[])];
+  modal(`<h2>${I.e} ${I.n}</h2>${I.prod?`<div class="lbl">Was soll hergestellt werden?</div><div class="pal">${TOYS.filter(t=>t.m===it.k).map(t=>{const ok=toyOK(t);return `<button data-v="${t.id}" class="${it.toy===t.id?'on':''}" ${ok?'':'disabled'}><span>${t.e}</span>${t.n}<small>${ok?Object.entries(t.rec).map(([m,n])=>n+'× '+MATS[m][1]).join(' ')+' · '+fmtE(t.pr):t.ev?'🎄 nur im Dezember':'🔒 Level '+toyLv(t)}</small></button>`;}).join('')}</div>
+   ${it.toy?`<p>Im Speicher: ${Object.keys(TB[it.toy].rec).map(m=>`${MATS[m][1]} ${(it.buf||{})[m]||0}/${TB[it.toy].rec[m]}`).join(' · ')}</p>`:''}`:I.paint?'<p>Lackiert Spielzeug, das vorbeikommt – es ist dann 30 % mehr wert. Braucht 🎨 Farbe aus dem Lager.</p>':'<p>Verpackt Spielzeug in Kartons – verpackt ist es 50 % mehr wert und viele Kunden wollen es so. Braucht 📄 Verpackungsmaterial.</p>'}
+   <div class="lbl">⬆️ Verbessern</div><div class="lst">${ups.map(([k,e,n,d])=>{const L=it.up[k],c=Math.round(I.pr*.6*Math.pow(1.7,L));return `<div class="li"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${d} · Stufe ${L}/5</small></div>${L>=5?'<b class="good">MAX</b>':`<button class="small primary" data-u="${k}" data-c="${c}">${fmtE(c)}</button>`}</div>`;}).join('')}</div>
+   <div class="row"><button data-v="0">Schließen</button></div>`,(box,close)=>{box.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);it.up[b.dataset.u]++;tone(700,.08);close();save();machinePanel(it);});}).then(v=>{if(v&&TB[v]){if(it.toy!==v){Object.entries(it.buf||{}).forEach(([m,n])=>S.raw[m]=(S.raw[m]||0)+n);it.buf={};it.run=0;}it.toy=v;save();}});}
+/* ---- Rohstoffe ---- */
+function tRoh(){sheet('📦 Rohstoffe bestellen',`<div class="kv"><span>Rohstofflager</span><b>${fmtN(rawUsed())} / ${fmtN(rawCap())}</b></div><div class="pbar"><i style="width:${rawUsed()/rawCap()*100}%"></i></div>
+  <div class="lst">${Object.entries(MATS).map(([k,m])=>`<div class="li"><span class="e">${m[1]}</span><div class="m"><b>${m[0]}</b><small>${fmtE(m[2])} pro Stück · im Lager: ${S.raw[k]||0}</small></div>${[10,50,100].map(n=>`<button class="small" data-m="${k}" data-n="${n}">+${n}</button>`).join('')}</div>`).join('')}</div>
+  <p style="font-size:12.5px;color:var(--mut)">Fehlt ein Rohstoff, bleibt die Rohstoff-Ausgabe stehen (⚠️). Ein Lagerarbeiter bestellt automatisch nach.</p>`,b=>b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{const m=x.dataset.m;const n=Math.min(+x.dataset.n,rawCap()-rawUsed());if(n<=0){toast('📦 Das Rohstofflager ist voll!');return;}const c=MATS[m][2]*n;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.raw[m]=(S.raw[m]||0)+n;tone(600,.05);save();tRoh();}));}
+/* ---- Verkauf ---- */
+function tVerkauf(){const keys=Object.keys(S.goods).filter(k=>S.goods[k]>0);let tot=0;keys.forEach(k=>{const g=gparse(k);tot+=toyVal(g.id,g.l,g.pk)*.8*S.goods[k];});
+  sheet('💶 Spielzeug verkaufen',`<div class="kv"><span>Fertigwarenlager</span><b>${fmtN(goodsUsed())} / ${fmtN(goodsCap())}</b></div><div class="pbar"><i style="width:${goodsUsed()/goodsCap()*100}%"></i></div>
+  <p style="font-size:13px;color:var(--mut)">Der Großhändler kauft sofort alles für 80 % des Preises. Mit eigenem Fabrikverkauf und Online-Shop (🏭 Fabrik) wird automatisch zum vollen Preis verkauft. Für Aufträge (📬) bekommst du am meisten!</p>
+  <div class="lst">${keys.map(k=>{const g=gparse(k),t=TB[g.id];return `<div class="li"><span class="e">${t.e}</span><div class="m"><b>${S.goods[k]}× ${t.n}${g.l?' ✨ lackiert':''}${g.pk?' 📦 verpackt':''}</b><small>${fmtE(toyVal(g.id,g.l,g.pk))} pro Stück · Nachfrage heute ${S.dem[g.id]>=1.1?'🔥 hoch':S.dem[g.id]>=.95?'👍 normal':'👎 niedrig'}</small></div><button class="small" data-s="${k}">Verkaufen</button></div>`;}).join('')||'<p>Noch kein Spielzeug im Lager – lass deine Maschinen arbeiten!</p>'}</div>
+  ${keys.length?`<div class="row" style="margin-top:8px"><button class="primary" id="all">🏪 Alles an Großhändler: ${fmtE(tot)}</button></div>`:''}`,b=>{
+  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const k=x.dataset.s,g=gparse(k);const v=earn(toyVal(g.id,g.l,g.pk)*.8*S.goods[k]);S.st.sold+=S.goods[k];S.goods[k]=0;tone(880,.08);toast(`💶 +${fmtE(v)}`);checkAll();save();tVerkauf();});
+  const a=b.querySelector('#all');if(a)a.onclick=()=>{let v=0;keys.forEach(k=>{const g=gparse(k);v+=toyVal(g.id,g.l,g.pk)*.8*S.goods[k];S.st.sold+=S.goods[k];S.goods[k]=0;});v=earn(v);sWin();toast(`💶 Alles verkauft: +${fmtE(v)}`);checkAll();save();tVerkauf();};});}
+/* ---- Aufträge ---- */
+function haveFor(o){let n=0;Object.keys(S.goods).forEach(k=>{const g=gparse(k);if(g.id===o.toy&&(!o.pk||g.pk)&&(!o.l||g.l))n+=S.goods[k];});return n;}
+function tAuftr(){if(!S.orders.length&&!S.dels.length)newOrder();const freeV=S.veh.filter(v=>!S.dels.some(d=>d.v===v.id)),maxDel=1+S.ar.rampe;
+  sheet('📬 Aufträge',`${S.dels.length?`<div class="lbl">🚚 Unterwegs</div><div class="lst">${S.dels.map(d=>`<div class="li"><span class="e">🚚</span><div class="m"><b>${d.c}</b><small>noch ${Math.ceil(d.t)} Sek. · +${fmtE(d.rew)}</small></div></div>`).join('')}</div>`:''}
+  <div class="lbl">Offene Aufträge (Laderampen: ${S.dels.length}/${maxDel})</div><div class="lst">${S.orders.map(o=>{const t=TB[o.toy],h=haveFor(o);return `<div class="li ${h>=o.q?'done':''}"><span class="e">${t.e}</span><div class="m"><b>${o.c}</b><small>${o.q}× ${t.n}${o.l?' ✨ lackiert':''}${o.pk?' 📦 verpackt':''} · bis Tag ${o.dl} · du hast ${h}</small></div><b>${fmtE(o.rew)}</b>${h>=o.q?`<button class="small primary" data-o="${o.id}">🚚 Liefern</button>`:''}</div>`;}).join('')||'<p>Gerade keine Aufträge – bald kommen neue.</p>'}</div>`,b=>b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const o=S.orders.find(o=>o.id==x.dataset.o);if(S.dels.length>=maxDel){toast('🅿️ Alle Laderampen belegt – baue mehr Laderampen (🏭 Fabrik).');return;}
+    const v=freeV.filter(v=>VEH.find(z=>z[0]===v.k)[3]+(v.up||0)*10>=o.q).sort((a,b)=>VEH.findIndex(z=>z[0]===a.k)-VEH.findIndex(z=>z[0]===b.k))[0];if(!v){toast('🚚 Kein freies Fahrzeug ist groß genug – kauf ein größeres!');return;}
+    let need=o.q;Object.keys(S.goods).sort((a,b)=>gparse(b).pk-gparse(a).pk).forEach(k=>{const g=gparse(k);if(need<=0||g.id!==o.toy||(o.pk&&!g.pk)||(o.l&&!g.l))return;const n=Math.min(need,S.goods[k]);S.goods[k]-=n;need-=n;});
+    const t0=60+Math.random()*40;S.dels.push({v:v.id,c:o.c,rew:o.rew,xp:o.xp,t:t0,t0});S.orders=S.orders.filter(x=>x!==o);tone(600,.08);toast(`🚚 ${VEH.find(z=>z[0]===v.k)[1]} fährt los zu ${o.c}!`);save();tAuftr();}));}
+/* ---- Fahrzeuge ---- */
+function tFz(){sheet('🚚 Lieferfahrzeuge',`<div class="lst">${S.veh.map((v,i)=>{const V=VEH.find(z=>z[0]===v.k);return `<div class="li"><span class="e">${V[2]}</span><div class="m"><b>${V[1]} #${i+1}</b><small>Platz für ${V[3]+(v.up||0)*10} Spielzeuge · ${S.dels.some(d=>d.v===v.id)?'🚚 unterwegs':'🅿️ bereit'}</small><div class="chips" style="margin:4px 0 0">${VCOL.map(c=>`<button class="cc ${v.col===c?'on':''}" data-c="${c}" data-v="${v.id}" style="background:${c};width:24px;height:24px"></button>`).join('')}</div></div>${(v.up||0)<5?`<button class="small" data-u="${v.id}">⬆️ ${fmtE(400*Math.pow(1.8,v.up||0))}</button>`:''}</div>`;}).join('')}</div>
+  <div class="lbl">Neues Fahrzeug kaufen</div><div class="lst">${VEH.map(([k,n,e,cap,pr,lv])=>`<div class="li"><span class="e">${e}</span><div class="m"><b>${n}</b><small>Platz für ${cap} Spielzeuge${lv>lvl()?` · 🔒 Level ${lv}`:''}</small></div>${lv<=lvl()?`<button class="small primary" data-b="${k}" data-p="${pr}">${pr?fmtE(pr):'gratis'}</button>`:''}</div>`).join('')}</div>`,b=>{
+  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{S.veh.find(v=>v.id==x.dataset.v).col=x.dataset.c;save();tFz();});
+  b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const v=S.veh.find(v=>v.id==x.dataset.u),c=400*Math.pow(1.8,v.up||0);if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);v.up=(v.up||0)+1;save();tFz();});
+  b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{if(S.veh.length>=4+S.ar.rampe*2){toast('🅿️ Kein Platz mehr – baue mehr Laderampen.');return;}const p=+x.dataset.p;if(!canPay(p)){toast('💸 Zu wenig Geld.');return;}pay(p);S.veh.push({id:S.nid++,k:x.dataset.b,col:rnd(VCOL),up:0});sWin();checkAll();save();tFz();});});}
+/* ---- Team ---- */
+function syncWorkers(){G.workers=S.staff.map((s,i)=>{const o=(G.workers||[]).find(w=>w.id===s.id);return o||{id:s.id,x:1+i%5,y:1,c:['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa'][i%5],e:JOBS[s.job][1]};});}
+function tTeam(){const cap=4+S.ar.park*3+S.stage;sheet(`👷 Mitarbeiter (${S.staff.length}/${cap})`,`<div class="lst">${S.staff.map(s=>`<div class="li"><span class="e">${JOBS[s.job][1]}</span><div class="m"><b>${s.name} – ${JOBS[s.job][0]}</b><small>${'⭐'.repeat(s.lv)} · ${fmtE(JOBS[s.job][3]*(1+(s.lv-1)*.4))}/Tag</small></div>${s.lv<3?`<button class="small" data-t="${s.id}">🎓 ${fmtE(250*s.lv)}</button>`:''}<button class="small" data-f="${s.id}">❌</button></div>`).join('')||'<p>Noch niemand eingestellt.</p>'}</div>
+  <div class="lbl">➕ Einstellen</div><div class="lst">${Object.entries(JOBS).map(([k,j])=>`<div class="li"><span class="e">${j[1]}</span><div class="m"><b>${j[0]}</b><small>${j[2]} · ${fmtE(j[3])}/Tag</small></div><button class="small primary" data-h="${k}">Einstellen</button></div>`).join('')}</div>`,b=>{
+  b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{if(S.staff.length>=cap){toast('🚗 Kein Platz – baue mehr Parkplätze oder vergrößere die Fabrik.');return;}const c=JOBS[x.dataset.h][3]*2;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.staff.push({id:S.nid++,job:x.dataset.h,name:rnd(NAMES),lv:1});syncWorkers();tone(700,.08);checkAll();save();tTeam();});
+  b.querySelectorAll('[data-f]').forEach(x=>x.onclick=async()=>{if(!await confirmBox('Mitarbeiter entlassen?','Entlassen'))return;S.staff=S.staff.filter(s=>s.id!=x.dataset.f);syncWorkers();save();tTeam();});
+  b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const s=S.staff.find(s=>s.id==x.dataset.t),c=250*s.lv;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);s.lv++;save();tTeam();});});}
+/* ---- Fabrik ---- */
+function tFabrik(){const nx=STAGES[S.stage+1];sheet('🏭 Fabrik erweitern',`<div class="lbl">Name deiner Fabrik</div><input class="inp" id="nm" maxlength="26" value="${esc(S.name)}" style="width:100%;font:inherit;font-weight:800;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);box-sizing:border-box">
+  <p>Aktuell: <b>${STAGES[S.stage][0]}</b> (${dims().W}×${dims().H} Felder)</p>${nx?`<div class="li"><span class="e">🏗️</span><div class="m"><b>${nx[0]}</b><small>${nx[1]}×${nx[2]+S.ar.stock*2} Felder · ab Level ${nx[4]}</small></div><button class="small primary" id="up">${fmtE(nx[3])}</button></div>`:'<p class="good">🌟 Größer geht es nicht!</p>'}
+  <div class="lbl">Fabrikbereiche</div><div class="lst">${AREAS.map(([k,e,n,d,b])=>{const L=S.ar[k],max=k==='forsch'||k==='laden'||k==='online'?(k==='forsch'?1:5):5,c=Math.round(b*Math.pow(1.9,L));return `<div class="li"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${d} · Stufe ${L}/${max}</small></div>${L>=max?'<b class="good">✅</b>':`<button class="small primary" data-a="${k}" data-c="${c}">${fmtE(c)}</button>`}</div>`;}).join('')}</div>`,b=>{
+  b.querySelector('#nm').onchange=e=>{S.name=e.target.value.trim()||'Spielzeugfabrik';save();};
+  const u=b.querySelector('#up');if(u)u.onclick=()=>{if(lvl()<nx[4]){toast(`🔒 Erst ab Level ${nx[4]}.`);return;}if(!canPay(nx[3])){toast('💸 Zu wenig Geld.');return;}pay(nx[3]);S.stage++;fitCam();sWin();confetti();toast(`🎉 ${STAGES[S.stage][0]} gebaut!`);checkAll();save();tFabrik();};
+  b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const c=+x.dataset.c;if(!canPay(c)){toast('💸 Zu wenig Geld.');return;}pay(c);S.ar[x.dataset.a]++;if(x.dataset.a==='stock')fitCam();sWin();save();tFabrik();});});}
+/* ---- Forschung ---- */
+function tForsch(){if(!S.ar.forsch){sheet('🔬 Forschung',`<p>🔒 Baue zuerst eine <b>Forschungsabteilung</b> unter 🏭 Fabrik.</p>`);return;}
+  sheet('🔬 Forschung & Entwicklung',`${S.resNow?`<div class="li done"><span class="e">⏳</span><div class="m"><b>${RES.find(r=>r[0]===S.resNow.k)[2]}</b><small>noch ${Math.ceil(S.resNow.t/60)} Spielminuten</small></div></div>`:''}<div class="lst">${RES.map(([k,e,n,d,c,mins])=>`<div class="li ${S.res[k]?'done':''}"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${d} · dauert ${mins} Spielstunden</small></div>${S.res[k]?'<b class="good">✅</b>':S.resNow?'':`<button class="small primary" data-r="${k}">${fmtE(c)}</button>`}</div>`).join('')}</div>`,b=>b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{const r=RES.find(r=>r[0]===x.dataset.r);if(!canPay(r[4])){toast('💸 Zu wenig Geld.');return;}pay(r[4]);S.resNow={k:r[0],t:r[5]*60};toast(`🔬 Forschung gestartet: ${r[2]}`);save();tForsch();}));}
+function tAw(){const n=AW.filter(a=>S.aw[a[0]]).length;sheet(`🏆 Erfolge (${n}/${AW.length})`,`<div class="lst">${AW.map(a=>`<div class="li ${S.aw[a[0]]?'done':'off'}"><span class="e">${a[1]}</span><div class="m"><b>${a[2]}</b><small>${a[3]}</small></div>${S.aw[a[0]]?'✅':''}</div>`).join('')}</div>`);}
+function tStat(){const top=Object.entries(S.st.byToy).sort((a,b)=>b[1]-a[1]).slice(0,6);sheet('📊 Statistik',`<div class="kv"><span>Hergestellt</span><b>${fmtN(S.st.made)}</b><span>Verkauft</span><b>${fmtN(S.st.sold)}</b><span>Aufträge geliefert</span><b>${fmtN(S.st.ord)}</b><span>Einnahmen</span><b class="good">${fmtE(S.st.inc)}</b><span>Ausgaben</span><b class="bad">${fmtE(S.st.exp)}</b><span>Maschinen & Bänder</span><b>${S.items.length}</b><span>Mitarbeiter</span><b>${S.staff.length}</b><span>Fahrzeuge</span><b>${S.veh.length}</b><span>Fabrikwert</span><b>${fmtE(fabWert())}</b></div>
+  <div class="lbl">Meistproduziert</div><p>${top.map(([t,n])=>`${TB[t].e} ${TB[t].n} (${fmtN(n)})`).join(' · ')||'–'}</p><div class="lbl">Nachfrage heute</div><p>${TOYS.filter(toyOK).map(t=>`${t.e} ${S.dem[t.id]>=1.1?'🔥':S.dem[t.id]>=.95?'👍':'👎'}`).join(' ')}</p>`);}
+
+/* ======================= SCHLEIFE & MENÜ ======================= */
+let last=0,hudT=0;
+function frame(now){requestAnimationFrame(frame);if(!S||!G||$('#gameScr').classList.contains('hidden'))return;const dt=Math.min(.1,(now-last)/1000||0);last=now;
+  let rem=dt*speed;while(rem>0){const s=Math.min(rem,.05);step(s);rem-=s;}
+  if(RACE&&speed){RACE.t-=dt;if(RACE.t<=0){raceEnd();return;}}
+  draw(now);hudT+=dt;if(hudT>.3){hudT=0;hud();}}
+function menu(){document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');const n=load(false),s=load(true);
+  $('#mBtns').innerHTML=`<button class="mbtn primary" id="mN"><span class="e">🏭</span><div><b>Normal spielen</b><small>${n?`Weiter: Tag ${n.day} · ${fmtE(n.money)} · ${STAGES[n.stage][0]}`:'Starte mit 3.000 € und einer kleinen Halle.'}</small></div></button>
+  <button class="mbtn" id="mS"><span class="e">🏖️</span><div><b>Sandbox</b><small>Unbegrenztes Geld, alle Maschinen und Spielzeuge – bau ohne Grenzen!</small></div></button>${n||s?'<button class="small" id="mR" style="margin-top:12px">🗑️ Spielstand löschen …</button>':''}`;
+  $('#mN').onclick=()=>start(false);$('#mS').onclick=()=>start(true);const r=$('#mR');if(r)r.onclick=async()=>{const v=await modal(`<h2>🗑️ Spielstand löschen</h2><div class="row wrap"><button data-v="0">Abbrechen</button>${n?'<button data-v="n">Normal</button>':''}${s?'<button data-v="s">Sandbox</button>':''}</div>`);if((v==='n'||v==='s')&&await confirmBox('Wirklich löschen?','Löschen')){KIT.set(v==='n'?'sf-norm':'sf-sand',null);menu();}};}
+function enter(){G={fx:[],workers:[],made:0};syncWorkers();reindex();document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();fitCam();speed=1;ui();}
+function start(sand){RACE=false;S=load(sand)||newState(sand);if(sand){S.money=Infinity;}enter();checkAll();if(!KIT.get('sf-seen',false)){KIT.set('sf-seen',true);setTimeout(showHelp,300);}}
+$('#gHome').onclick=()=>{if(B.mode){B.mode=null;bbar();return;}if(RACE){raceEnd();return;}save();closeSheet2();menu();};
+setInterval(()=>{if(S&&G&&!RACE&&!$('#gameScr').classList.contains('hidden'))save();},15000);addEventListener('pagehide',()=>save());
+/* ---- Online: Produktionswettbewerb ---- */
+function raceStart(){RACE={t:180};S=newState(false);S.money=4000;S.raw={kunststoff:150,metall:80,stoff:80,holz:40,farbe:60,elektronik:0,karton:60};S.xp=80*16;enter();toast('🏁 Produktionswettbewerb! Wer stellt in 3 Minuten die meisten Spielzeuge her?');}
+function raceEnd(){const n=G?G.made:0;RACE=false;infoBox(`<div class="big">🏁</div><h2 style="text-align:center">${n} Spielzeuge!</h2><p style="text-align:center">So viele hast du im Wettbewerb hergestellt.</p>`);menu();return n;}
+if(window.NET&&NET.supported&&NET.supported()){NET.race({title:'Spielzeug-Produktionswettbewerb',unit:'Spielzeuge',start:()=>raceStart(),score:()=>G?G.made:0,ends:{raceEnd:()=>G?G.made:0}});}
+
+window.HELP=`<img src="titel.jpg" alt="" style="width:100%;border-radius:12px;margin-bottom:8px"><h2>🧸 Spielzeug-Fabrik – Anleitung</h2><p>💡 Spielidee von <b>Isajah</b></p>
+<p><b>Ziel:</b> Mach aus einer kleinen Halle ein riesiges Spielzeug-Unternehmen!</p>
+<h3>1. Die Produktionsstraße</h3><p>📥 <b>Rohstoff-Ausgabe</b> legt Material aufs ➡️ <b>Förderband</b>. Das Band bringt es zur <b>Maschine</b> (z. B. 🏭 Kunststoffmaschine → 🧱 Bauklötze). Das fertige Spielzeug läuft weiter zur 🚛 <b>Verladerampe</b> und kommt ins Lager. Die kleinen Pfeile zeigen immer, wohin es weitergeht.</p>
+<h3>2. Mehr wert</h3><p>🎨 Lackieren (+30 %) und 📦 Verpacken (+50 %) machen Spielzeug wertvoller. Viele Aufträge wollen verpackte Ware.</p>
+<h3>3. Verkaufen</h3><p>💶 Sofort an den Großhändler, automatisch im eigenen Laden und Online-Shop, oder – am besten – 📬 Aufträge mit deinen 🚚 Lieferfahrzeugen ausliefern.</p>
+<h3>4. Wachsen</h3><p>Rohstoffe bestellen 📦, Maschinen verbessern (antippen), Mitarbeiter einstellen 👷, Fabrik erweitern 🏭 und forschen 🔬. Kaputte Maschinen (🔧) antippen zum Reparieren.</p>
+<h3>Steuerung</h3><p>Ein Finger verschiebt die Fabrik, zwei Finger zoomen. Förderbänder kannst du im Baumodus einfach mit dem Finger ziehen!</p>`;
+KIT.noFit=true;requestAnimationFrame(frame);menu();
+<!--/js-->
