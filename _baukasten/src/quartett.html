@@ -1,0 +1,270 @@
+@title=Wissens-Quartett
+@folder=wissens-quartett
+@acc=#4cc9f0
+@ink=#00202b
+@emoji=🃏
+@h1=Wissens-<b>Quartett</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.mbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px;border-radius:16px;margin-top:8px}.mbtn .e{font-size:32px}.mbtn small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px}.mbtn.primary small{color:inherit;opacity:.85}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}.themes button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:14px;color:#fff;border:3px solid transparent;text-shadow:0 1px 3px #0008;font-weight:900}.themes button span{font-size:30px}.themes button small{font-weight:700;opacity:.9}.themes button.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
+.opt{margin:10px 0}.opt .lbl{font-weight:900;font-size:13px;margin-bottom:5px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:7px 12px;font-size:14px}.chips button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.qk{--g1:#3a0ca3;--g2:#4361ee;width:min(300px,44vw);border-radius:16px;padding:7px;background:linear-gradient(160deg,var(--g1),var(--g2));box-shadow:0 6px 18px #0007;color:#fff;flex:0 0 auto;position:relative;user-select:none}
+.qk .hd{display:flex;align-items:center;gap:6px;background:#ffffffe6;color:#1b1b2f;border-radius:10px;padding:4px 7px}.qk .code{font-family:'JetBrains Mono',monospace;font-weight:900;font-size:17px;color:#fff;background:var(--g1);border-radius:7px;padding:1px 6px}.qk .nm{font-weight:900;font-size:14px;line-height:1.15;flex:1}
+.qk .pic{height:96px;margin:6px 0;border-radius:10px;background:radial-gradient(circle at 50% 35%,#ffffff55,#ffffff11 70%);display:flex;align-items:center;justify-content:center;font-size:66px;position:relative}.qk .pic small{position:absolute;bottom:4px;right:7px;font-size:11px;font-weight:800;background:#0006;border-radius:6px;padding:1px 6px}
+.qk .fact{font-size:11.5px;font-weight:700;background:#0004;border-radius:8px;padding:4px 7px;margin-bottom:5px;line-height:1.3;min-height:30px}
+.qk .st{display:flex;align-items:center;gap:6px;background:#fff3c4;color:#2b2200;border-radius:8px;padding:4px 7px;margin-top:4px;font-size:12.5px;font-weight:800;transition:.15s}.qk .st span{flex:1}.qk .st b{font-size:13.5px}
+.qk.pick .st{cursor:pointer;box-shadow:0 0 0 2px #ffd60a}.qk.pick .st:hover{transform:scale(1.03);background:#ffe066}
+.qk .st.sel{background:#ffd60a;box-shadow:0 0 0 3px #fff}.qk .st.win{background:#7CFFB2}.qk .st.lose{background:#ff9a9a}
+.qk.back{display:flex;align-items:center;justify-content:center;min-height:300px;font-size:60px;background:repeating-linear-gradient(45deg,#1b263b 0 12px,#243552 12px 24px);border:3px solid #fff}
+.qk.small{width:150px;padding:5px;font-size:10px}.qk.small .pic{height:56px;font-size:40px}.qk.small .nm{font-size:11.5px}.qk.small .code{font-size:12px}.qk.small .st{font-size:10.5px;padding:2px 5px;margin-top:2px}.qk.small .st b{font-size:11px}.qk.small .fact{display:none}
+.arena{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;align-items:flex-start;margin:8px 0}
+.seat{display:flex;flex-direction:column;align-items:center;gap:5px}.seat .who{font-weight:900;font-size:13px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:3px 10px}.seat .who.turn{border-color:#ffd60a;box-shadow:0 0 12px #ffd60a88}
+.score{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.score div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:5px 10px;font-weight:800;font-size:13px}.score div.turn{border-color:#ffd60a}
+.msg{text-align:center;font-weight:900;font-size:15px;min-height:22px;margin:4px 0}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;justify-items:center}.book .qk{cursor:pointer}.book .qk.unseen{filter:grayscale(.7) brightness(.8)}
+.quiz{text-align:center}.quiz .q{font-size:18px;font-weight:900;margin:10px 0}.quiz .ans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.quiz .ans button{padding:14px 8px;font-size:15px;font-weight:800;text-align:left}.quiz .ans button:disabled{opacity:1}.quiz .ans button.right{background:#2fbf71!important;color:#fff!important}.quiz .ans button.wrong{background:#e0453a!important;color:#fff!important}
+.qbar{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:var(--mut)}
+.cmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.cmp button{background:none;border:0;padding:0}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b> – spielen und dabei echte Fakten lernen</div>
+  <section id="menu"><div class="card"><h2>🃏 Wissens-Quartett</h2><p>Das Kartenspiel mit echten Zahlen und Fakten! Wähle eine Eigenschaft deiner Karte – wer den höheren Wert hat, gewinnt alle Karten der Runde.</p>
+    <div class="opt"><div class="lbl">Thema</div><div class="themes" id="th"></div></div>
+    <button class="mbtn primary" id="mPlay"><span class="e">⚔️</span><div><b>Quartett spielen</b><small>Gegen den Computer – wer am Ende alle Karten hat, gewinnt.</small></div></button>
+    <button class="mbtn" id="mBook"><span class="e">📖</span><div><b>Kartenbuch – Lernen</b><small>Alle Karten mit Fakten in Ruhe anschauen.</small></div></button>
+    <button class="mbtn" id="mQuiz"><span class="e">❓</span><div><b>Wissens-Quiz</b><small>10 Fragen aus dem Thema – wie viel weißt du schon?</small></div></button>
+    <div class="opt"><div class="lbl">Gegner</div><div class="chips" id="oN"></div></div><div class="opt"><div class="lbl">Schwierigkeit</div><div class="chips" id="oD"></div></div><div class="opt"><div class="lbl">Spiellänge</div><div class="chips" id="oL"></div></div>
+    <p id="stats" style="font-size:13px;color:var(--mut)"></p></div></section>
+  <section id="game" class="hidden"><div class="score" id="score"></div><div class="msg" id="msg"></div><div class="arena" id="arena"></div><div class="row" style="justify-content:center"><button class="small" id="gNext" class="hidden">▶ Weiter</button><button class="small" id="back">🏠 Menü</button></div></section>
+  <section id="bookScr" class="hidden"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="bkT"></h2><button class="small" id="bkBack">🏠 Menü</button></div><p id="bkP" style="font-size:13px;color:var(--mut)"></p><div class="book" id="book"></div></div></section>
+  <section id="quizScr" class="hidden"><div class="card quiz"><div class="qbar"><span id="qN"></span><span id="qS"></span></div><div id="qBody"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="small" id="qBack">🏠 Menü</button></div></div></section>
+<!--/body-->
+<!--js-->
+/* ======================= KARTEN-DATEN ======================= */
+// Werte: höher gewinnt
+const TH=[
+{id:'laender',n:'Länder der Welt',e:'🌍',g:['#0b6e4f','#1fa77a'],info:'Hauptstadt',
+ st:[['Einwohner','👥','Mio.',1],['Fläche','🗺️','km²',0],['Höchster Berg','⛰️','m',0],['Nachbarländer','🤝','',0],['Lebenserwartung','❤️','Jahre',1]],
+ c:`Deutschland|🇩🇪|84.5|357588|2962|9|81|Berlin|Hat die meisten Einwohner in der Europäischen Union. Höchster Berg: Zugspitze.
+Österreich|🇦🇹|9.1|83879|3798|8|81.5|Wien|Mehr als 60 % des Landes sind Alpen. Höchster Berg: Großglockner.
+Schweiz|🇨🇭|8.8|41285|4634|5|83.5|Bern|Hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.
+Frankreich|🇫🇷|68.2|551695|4806|8|82.3|Paris|Das meistbesuchte Reiseland der Welt. Höchster Berg: Mont Blanc.
+Italien|🇮🇹|58.9|302073|4806|6|83|Rom|Mitten in Rom liegt ein eigenes kleines Land: der Vatikan.
+Spanien|🇪🇸|48.1|505990|3715|4|83.2|Madrid|Der höchste Berg Spaniens ist der Vulkan Teide auf Teneriffa.
+Slowenien|🇸🇮|2.1|20271|2864|4|81.3|Ljubljana|Mehr als die Hälfte des Landes ist mit Wald bedeckt.
+Türkei|🇹🇷|85.3|783562|5137|8|76|Ankara|Liegt auf zwei Kontinenten: Europa und Asien. Höchster Berg: Ararat.
+Griechenland|🇬🇷|10.4|131957|2918|4|81|Athen|Hat rund 6.000 Inseln. Auf dem Olymp wohnten in den Sagen die Götter.
+Norwegen|🇳🇴|5.5|385207|2469|3|83|Oslo|Im Sommer geht ganz im Norden die Sonne nachts nicht unter.
+Russland|🇷🇺|144|17098246|5642|14|72.5|Moskau|Das größte Land der Erde – es reicht über 11 Zeitzonen.
+Großbritannien|🇬🇧|67.7|243610|1345|1|81|London|Hier fährt man auf der linken Straßenseite.
+USA|🇺🇸|334|9833517|6190|2|77.5|Washington, D.C.|Besteht aus 50 Bundesstaaten. Höchster Berg: Denali in Alaska.
+Kanada|🇨🇦|39.6|9984670|5959|1|82|Ottawa|Hat die längste Küstenlinie aller Länder der Welt.
+Brasilien|🇧🇷|203|8515767|2995|10|76|Brasília|Hier liegt der größte Teil des Amazonas-Regenwalds.
+China|🇨🇳|1410|9596961|8849|14|78|Peking|Die Chinesische Mauer ist mit allen Teilen über 20.000 km lang.
+Indien|🇮🇳|1430|3287263|8586|6|70|Neu-Delhi|Das Land mit den meisten Einwohnern der Welt.
+Japan|🇯🇵|124.5|377975|3776|0|84.5|Tokio|Besteht aus über 14.000 Inseln. Höchster Berg: der Vulkan Fuji.
+Australien|🇦🇺|26.6|7692024|2228|0|83|Canberra|Ein Land und zugleich ein ganzer Kontinent – Heimat der Kängurus.
+Ägypten|🇪🇬|112|1001450|2629|4|70|Kairo|Hier stehen die Pyramiden von Gizeh und fließt der Nil.
+Südafrika|🇿🇦|62|1219090|3450|6|62|Pretoria|Hat gleich drei Hauptstädte: Pretoria, Kapstadt und Bloemfontein.
+Mexiko|🇲🇽|129|1964375|5636|3|75|Mexiko-Stadt|Schon vor über 3.000 Jahren trank man hier Kakao.
+Nepal|🇳🇵|30.5|147516|8849|2|70.5|Kathmandu|Acht der zehn höchsten Berge der Welt liegen in Nepal, auch der Mount Everest.
+Island|🇮🇸|0.39|103000|2110|0|83|Reykjavík|Auf der Insel gibt es über 30 aktive Vulkansysteme und viele heiße Quellen.`},
+{id:'tiere',n:'Tiere',e:'🦁',g:['#9c4a00','#e07a1f'],info:'Lebensraum',
+ st:[['Gewicht','⚖️','kg',2],['Größe','📏','cm',0],['Geschwindigkeit','💨','km/h',1],['Lebensdauer','⏳','Jahre',0],['Babys pro Wurf','🍼','',0]],
+ c:`Afrikanischer Elefant|🐘|6000|650|40|65|1|Savanne|Das schwerste Landtier der Erde. Mit dem Rüssel kann er riechen, greifen und trinken.
+Blauwal|🐋|150000|3000|50|90|1|Ozean|Das größte Tier, das je gelebt hat – sein Herz ist so groß wie ein kleines Auto.
+Gepard|🐆|55|130|110|12|4|Savanne|Das schnellste Landtier – in rund 3 Sekunden von 0 auf 100 km/h.
+Löwe|🦁|190|200|80|14|3|Savanne|Sein Brüllen ist bis zu 8 Kilometer weit zu hören.
+Giraffe|🦒|1200|550|60|25|1|Savanne|Das größte Tier an Land. Ihre Zunge ist bis zu 50 cm lang.
+Eisbär|🐻‍❄️|450|250|40|25|2|Arktis|Unter seinem weißen Fell ist die Haut schwarz – so speichert er Wärme.
+Gorilla|🦍|160|170|40|40|1|Regenwald|Der größte Menschenaffe. Gorillas bauen sich jeden Abend ein neues Schlafnest.
+Rotes Känguru|🦘|85|160|70|22|1|Australien|Kann mit einem Sprung etwa 8 Meter weit springen.
+Kaiserpinguin|🐧|35|115|9|20|1|Antarktis|Der Vater brütet das Ei zwei Monate lang auf seinen Füßen aus.
+Wanderfalke|🦅|1|45|390|15|3|Weltweit|Im Sturzflug das schnellste Tier der Welt.
+Leistenkrokodil|🐊|1000|600|30|70|50|Flüsse und Küsten|Das größte lebende Reptil der Erde.
+Weißer Hai|🦈|1100|500|56|70|7|Ozean|Kann Blut im Wasser über große Entfernungen riechen.
+Großer Tümmler|🐬|300|300|35|40|1|Ozean|Delfine schlafen immer nur mit einer Gehirnhälfte.
+Pferd|🐎|500|240|70|28|1|Bauernhof|Pferde können im Stehen dösen, ohne umzufallen.
+Schäferhund|🐕|35|100|48|12|7|Bei Menschen|Hunde riechen viele tausend Mal besser als wir Menschen.
+Hauskatze|🐈|4.5|46|48|15|4|Bei Menschen|Katzen schlafen bis zu 16 Stunden am Tag.
+Faultier|🦥|5|60|0.3|30|1|Regenwald|So langsam, dass in seinem Fell sogar Algen wachsen.
+Strauß|🪶|120|250|70|40|15|Savanne|Der größte Vogel der Welt – er legt die größten Eier, kann aber nicht fliegen.
+Großer Panda|🐼|100|150|32|20|1|Bambuswald|Frisst bis zu 14 Stunden am Tag Bambus.
+Breitmaulnashorn|🦏|2300|380|50|45|1|Savanne|Sein Horn besteht aus dem gleichen Stoff wie unsere Fingernägel.
+Flusspferd|🦛|1500|400|30|45|1|Flüsse|Kann bis zu 5 Minuten unter Wasser bleiben.
+Wolf|🐺|45|130|60|10|5|Wald|Wölfe leben in Rudeln und heulen, um sich zu verständigen.
+Kolibri|🐦|0.004|9|50|5|2|Amerika|Schlägt bis zu 80-mal pro Sekunde mit den Flügeln und kann rückwärts fliegen.
+Hausmaus|🐁|0.02|9|13|2|6|Weltweit|Passt durch ein Loch, das kaum größer als ein Bleistift ist.`},
+{id:'dinos',n:'Dinosaurier & Urzeit',e:'🦖',g:['#3d5a1e','#7a9a2e'],info:'Nahrung',
+ st:[['Länge','📏','m',1],['Gewicht','⚖️','t',2],['Lebte vor','🕰️','Mio. Jahren',0],['Geschwindigkeit','💨','km/h',0]],
+ c:`Tyrannosaurus rex|🦖|12.3|8.4|67|25|Fleisch|Seine Zähne waren so groß wie Bananen.
+Triceratops|🦏|9|9|67|25|Pflanzen|Sein Kopf mit den drei Hörnern war über 2 Meter lang.
+Stegosaurus|🦕|9|5|152|7|Pflanzen|Sein Gehirn war nur ungefähr so groß wie eine Walnuss.
+Brachiosaurus|🦕|22|40|152|18|Pflanzen|Konnte seinen Kopf so hoch heben wie ein vierstöckiges Haus.
+Velociraptor|🦖|2|0.015|73|40|Fleisch|Hatte Federn und war nur etwa so groß wie ein Truthahn.
+Spinosaurus|🐊|15|7.4|98|20|Fische|Lebte teilweise im Wasser und fing dort Fische.
+Argentinosaurus|🦕|35|70|94|8|Pflanzen|Eines der schwersten Tiere, die je an Land gelebt haben.
+Diplodocus|🦕|26|15|152|12|Pflanzen|Sein langer Schwanz konnte vielleicht wie eine Peitsche knallen.
+Ankylosaurus|🐢|7|6|67|10|Pflanzen|Hatte einen Panzer und am Schwanz eine Keule aus Knochen.
+Allosaurus|🦖|9.5|2.3|152|33|Fleisch|Einer der größten Jäger der Jurazeit.
+Parasaurolophus|🦕|9.5|2.5|76|40|Pflanzen|Mit seinem hohlen Kopfkamm konnte er laute Töne erzeugen.
+Iguanodon|🦕|10|3.5|126|24|Pflanzen|Hatte an jeder Hand einen spitzen Daumenstachel.
+Pteranodon|🦅|7|0.025|86|50|Fische|Kein Dinosaurier, sondern ein Flugsaurier. Länge = Flügelspannweite.
+Mosasaurus|🐋|15|14|70|40|Fische|Ein riesiges Meeresreptil – kein Dinosaurier.
+Compsognathus|🐓|1|0.003|150|64|Kleine Tiere|Einer der kleinsten Dinosaurier – etwa so groß wie ein Huhn.
+Giganotosaurus|🦖|13|8|97|40|Fleisch|Ein Fleischfresser, der sogar etwas länger war als der T. rex.`},
+{id:'weltall',n:'Weltall',e:'🪐',g:['#10002b','#5a189a'],info:'Art',
+ st:[['Durchmesser','⭕','km',0],['Entfernung zur Sonne','☀️','Mio. km',0],['Monde','🌙','',0],['Tageslänge','🕐','Stunden',1],['Temperatur','🌡️','°C',0]],
+ c:`Sonne|☀️|1392700|0|0|609|5500|Stern|In die Sonne würden über eine Million Erden passen.
+Merkur|🪨|4879|58|0|4223|167|Planet|Der kleinste Planet und der sonnennächste.
+Venus|🟠|12104|108|0|2802|464|Planet|Der heißeste Planet – noch heißer als Merkur, wegen ihrer dicken Wolkenhülle.
+Erde|🌍|12742|150|1|24|15|Planet|Der einzige bekannte Planet mit Leben. Etwa 71 % sind mit Wasser bedeckt.
+Mond|🌙|3474|150|0|708|-20|Mond der Erde|Erst zwölf Menschen sind bisher auf dem Mond gelaufen.
+Mars|🔴|6779|228|2|24.6|-63|Planet|Hier steht der höchste Vulkan im Sonnensystem: Olympus Mons, etwa 22 km hoch.
+Jupiter|🟤|139820|778|95|9.9|-110|Planet|Der größte Planet. Der Große Rote Fleck ist ein riesiger Sturm.
+Saturn|🪐|116460|1434|146|10.7|-140|Planet|So leicht, dass er in einer riesigen Badewanne schwimmen würde.
+Uranus|🔵|50724|2871|28|17.2|-195|Planet|Er rollt sozusagen seitlich liegend um die Sonne.
+Neptun|🔷|49244|4495|16|16.1|-200|Planet|Hier wehen die schnellsten Winde im ganzen Sonnensystem.
+Pluto|⚪|2377|5906|5|153|-230|Zwergplanet|Seit 2006 zählt Pluto nicht mehr zu den Planeten, sondern zu den Zwergplaneten.
+Io|🟡|3643|778|0|42.5|-130|Mond des Jupiter|Hat über 400 aktive Vulkane.
+Titan|🟠|5150|1434|0|383|-180|Mond des Saturn|Auf Titan gibt es Seen aus flüssigem Methan.
+Ganymed|🌑|5268|778|0|172|-160|Mond des Jupiter|Der größte Mond im Sonnensystem – sogar größer als Merkur.
+Ceres|🪨|939|414|0|9.1|-105|Zwergplanet|Der größte Himmelskörper im Asteroidengürtel.
+Europa|🧊|3122|778|0|85|-160|Mond des Jupiter|Unter ihrer Eiskruste liegt vermutlich ein riesiger Ozean.`},
+{id:'flug',n:'Flugzeuge',e:'✈️',g:['#023e8a','#0096c7'],info:'Erstflug',
+ st:[['Höchstgeschwindigkeit','💨','km/h',0],['Länge','📏','m',2],['Spannweite','↔️','m',2],['Startgewicht','⚖️','t',1],['Reichweite','🌐','km',0]],
+ c:`Airbus A380|✈️|1020|72.7|79.8|575|15000|2005|Das größte Passagierflugzeug der Welt – mit zwei durchgehenden Etagen.
+Boeing 747 Jumbo-Jet|✈️|988|70.7|64.4|397|13450|1969|Wurde wegen seiner Größe „Jumbo-Jet“ genannt.
+Concorde|🛩️|2180|61.7|25.6|185|7250|1969|Flog mit doppelter Schallgeschwindigkeit von Paris nach New York in rund 3,5 Stunden.
+Airbus A320|✈️|871|37.6|35.8|78|6150|1987|Eines der meistgebauten Passagierflugzeuge für kurze und mittlere Strecken.
+Boeing 737-800|✈️|876|39.5|35.8|79|5400|1997|Die Boeing-737-Familie ist das meistgebaute Verkehrsflugzeug der Welt.
+Antonow An-225|🛫|850|84|88.4|640|4000|1988|Das schwerste Flugzeug, das je gebaut wurde. Es gab nur ein einziges.
+Lockheed SR-71|🛩️|3540|32.7|16.9|78|5400|1964|Das schnellste Flugzeug mit Strahltriebwerken.
+Eurofighter|🛩️|2495|16|10.95|23.5|2900|1994|Ein Kampfflugzeug, gebaut von vier europäischen Ländern zusammen.
+Cessna 172|🛩️|302|8.3|11|1.1|1290|1955|Das meistgebaute Flugzeug der Welt – über 40.000 Stück.
+Boeing 787|✈️|954|57|60.1|228|13530|2009|Besteht zur Hälfte aus leichtem Kohlefaser-Kunststoff.
+Airbus A350|✈️|945|66.8|64.75|283|15000|2013|Kann über 15.000 km weit fliegen – einmal halb um die Welt.
+Wright Flyer|🪁|48|6.4|12.3|0.34|0.26|1903|Das erste Motorflugzeug der Welt. Der erste Flug dauerte nur 12 Sekunden.
+Antonow An-2|🛩️|258|12.4|18.2|5.5|845|1947|Der größte einmotorige Doppeldecker der Welt.
+Lockheed C-130|🛫|592|29.8|40.4|70|3800|1954|Ein Transportflugzeug, das sogar auf Sand und Schotter landen kann.
+Luftschiff Zeppelin NT|🎈|125|75|19.5|10.7|900|1997|Wird von Helium in der Luft gehalten. Spannweite = Durchmesser.
+Solar Impulse 2|☀️|140|22.4|72|2.3|8924|2014|Flog nur mit Sonnenenergie einmal um die ganze Welt.`},
+{id:'bauwerke',n:'Berühmte Bauwerke',e:'🏛️',g:['#6a040f','#d00000'],info:'Land',
+ st:[['Höhe','📐','m',0],['Alter','🕰️','Jahre',0],['Bauzeit','🏗️','Jahre',0]],
+ c:`Eiffelturm|🗼|330|137|2|Frankreich|Wurde 1889 für eine Weltausstellung in Paris gebaut und sollte eigentlich wieder abgerissen werden.
+Burj Khalifa|🏙️|828|16|6|Vereinigte Arabische Emirate|Das höchste Gebäude der Welt. Es hat über 160 Stockwerke.
+Cheops-Pyramide|🔺|139|4586|20|Ägypten|Das älteste der sieben Weltwunder der Antike – und das einzige, das noch steht.
+Freiheitsstatue|🗽|93|140|9|USA|Ein Geschenk von Frankreich an die USA. Ihr Zeigefinger ist über 2 Meter lang.
+Kölner Dom|⛪|157|146|632|Deutschland|An ihm wurde über 600 Jahre lang gebaut – mit einer langen Pause.
+Big Ben|🕰️|96|167|16|Großbritannien|Big Ben ist eigentlich der Name der großen Glocke im Turm.
+Schiefer Turm von Pisa|🗼|56|654|199|Italien|Er neigt sich, weil der Boden darunter zu weich ist.
+Kolosseum|🏟️|48|1946|8|Italien|Hier passten etwa 50.000 Zuschauer hinein.
+Taj Mahal|🕌|73|373|22|Indien|Ein Grabmal aus weißem Marmor, das ein Kaiser für seine Frau bauen ließ.
+Tokyo Skytree|🗼|634|14|4|Japan|Der höchste Fernsehturm der Welt.
+Opernhaus Sydney|🎭|65|53|14|Australien|Das Dach sieht aus wie Segel eines Schiffes.
+Golden Gate Bridge|🌉|227|89|4|USA|Die Brücke ist in einem besonderen Orange gestrichen, damit man sie im Nebel sieht.
+Schloss Neuschwanstein|🏰|65|140|17|Deutschland|König Ludwig II. ließ es bauen. Es wurde nie ganz fertig.
+Chinesische Mauer|🧱|8|2246|1800|China|Mit allen Teilen über 20.000 km lang – an vielen Jahrhunderten gebaut.
+Berliner Fernsehturm|📡|368|57|4|Deutschland|Das höchste Bauwerk Deutschlands.
+Petronas Towers|🏢|452|28|6|Malaysia|Zwei Zwillingstürme, verbunden durch eine Brücke im 41. Stock.`}];
+TH.forEach(t=>{t.cards=t.c.split('\n').map((l,i)=>{const a=l.split('|'),n=t.st.length;return {th:t.id,i,code:'ABCDEFGH'[Math.floor(i/4)]+(i%4+1),n:a[0],e:a[1],v:a.slice(2,2+n).map(Number),info:a[2+n],fact:a[3+n]};});delete t.c;});
+const TB=Object.fromEntries(TH.map(t=>[t.id,t]));
+const fmtV=(t,k,v)=>{const d=t.st[k][3];return v.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});};
+
+/* ======================= EINSTELLUNGEN ======================= */
+let S=Object.assign({th:'laender',n:1,diff:1,len:0,games:0,wins:0,seen:{},quiz:{}},KIT.get('wq-set',{}));const saveS=()=>KIT.set('wq-set',S);
+const BOTS=[['Lena','🦊'],['Max','🐻'],['Ida','🐼'],['Tom','🐯'],['Ali','🦁']];
+function menuUI(){$('#th').innerHTML=TH.map(t=>`<button class="${S.th===t.id?'on':''}" data-t="${t.id}" style="background:linear-gradient(135deg,${t.g[0]},${t.g[1]})"><span>${t.e}</span>${t.n}<small>${t.cards.length} Karten</small></button>`).join('');$('#th').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.th=b.dataset.t;saveS();menuUI();});
+  const ch=(id,list,key)=>{$('#'+id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" class="${S[key]==v?'on':''}">${t}</button>`).join('');$('#'+id).querySelectorAll('button').forEach(b=>b.onclick=()=>{S[key]=+b.dataset.v;saveS();menuUI();});};
+  ch('oN',[[1,'1 Gegner'],[2,'2 Gegner'],[3,'3 Gegner']],'n');ch('oD',[[0,'😊 Leicht'],[1,'🙂 Mittel'],[2,'😈 Schwer']],'diff');ch('oL',[[0,'Bis alle Karten weg sind'],[10,'10 Runden'],[20,'20 Runden']],'len');
+  const seen=Object.keys(S.seen).length,all=TH.reduce((a,t)=>a+t.cards.length,0);$('#stats').innerHTML=`🏆 ${S.wins} Siege von ${S.games} Spielen · 📖 ${seen}/${all} Karten gelernt`;}
+function show(w){['menu','game','bookScr','quizScr'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==w));document.body.classList.toggle('playing',w!=='menu');if(w==='menu')menuUI();window.scrollTo(0,0);}
+function cardHTML(c,opt={}){if(!c)return `<div class="qk back ${opt.small?'small':''}">🃏</div>`;const t=TB[c.th];
+  return `<div class="qk ${opt.small?'small':''} ${opt.pick?'pick':''} ${opt.cls||''}" style="--g1:${t.g[0]};--g2:${t.g[1]}" data-c="${c.th}:${c.i}"><div class="hd"><span class="code">${c.code}</span><span class="nm">${esc(c.n)}</span></div>
+  <div class="pic">${c.e}<small>${t.info}: ${esc(String(c.info))}</small></div><div class="fact">💡 ${esc(c.fact)}</div>
+  ${t.st.map((s,k)=>`<div class="st ${opt.sel===k?'sel':''} ${opt.res&&opt.sel===k?opt.res:''}" data-k="${k}">${s[1]}<span>${s[0]}</span><b>${fmtV(t,k,c.v[k])}${s[2]?' '+s[2]:''}</b></div>`).join('')}</div>`;}
+$('#mPlay').onclick=()=>{const P=[{name:'Du',e:'😎',bot:false}];const pool=BOTS.slice().sort(()=>Math.random()-.5);for(let i=0;i<S.n;i++)P.push({name:pool[i][0],e:pool[i][1],bot:true});online=false;myIdx=0;startGame(P,S.th,Date.now()>>>0,S.len,S.diff);};
+$('#mBook').onclick=()=>book();$('#mQuiz').onclick=()=>quiz();$('#back').onclick=async()=>{if(G&&!G.over&&!await confirmBox('Spiel beenden?','Beenden'))return;if(online){online=false;NET.leave();}G=null;show('menu');};
+$('#bkBack').onclick=()=>show('menu');$('#qBack').onclick=()=>show('menu');
+document.body.insertAdjacentHTML('beforeend','<style>body.playing #raceBtn,body.playing #app>.idea{display:none!important}</style>');
+
+/* ======================= QUARTETT-SPIEL ======================= */
+let G=null,online=false,myIdx=0;
+function mkRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function startGame(P,th,seed,len,diff){const r=mkRng(seed),cards=TB[th].cards.slice();for(let i=cards.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}
+  P.forEach(p=>p.pile=[]);cards.forEach((c,i)=>P[i%P.length].pile.push(c));G={P,th,cur:0,pot:[],round:0,len,diff,phase:'pick',over:false};show('game');turn();}
+const alive=()=>G.P.filter(p=>p.pile.length);
+function rankOf(th,k,v){const vals=TB[th].cards.map(c=>c.v[k]);return vals.filter(x=>x<v).length/(vals.length-1);}
+function turn(){if(!G||G.over)return;G.phase='pick';G.sel=null;render();const p=G.P[G.cur];
+  if(p.bot&&(!online||NET.isHost()))setTimeout(()=>{if(!G||G.phase!=='pick'||G.P[G.cur]!==p)return;const c=p.pile[0],t=TB[G.th];let k;
+    if(G.diff===0)k=Math.floor(Math.random()*t.st.length);else{const ranks=t.st.map((s,i)=>rankOf(G.th,i,c.v[i])+(G.diff===1?Math.random()*.35:0));k=ranks.indexOf(Math.max(...ranks));}pick(k,true);},1300);}
+function pick(k,fromBot){if(!G||G.phase!=='pick')return;if(online)NET.emit({k:'pick',s:k});apply(k);}
+function apply(k){G.phase='show';G.sel=k;G.round++;const pl=alive(),tops=pl.map(p=>p.pile[0]);const best=Math.max(...tops.map(c=>c.v[k]));const win=pl.filter(p=>p.pile[0].v[k]===best);
+  const pool=pl.map(p=>p.pile.shift());const t=TB[G.th];G.last={k,tops:pl.map((p,i)=>({p,c:pool[i]})),win:win.length===1?win[0]:null};
+  if(win.length===1){win[0].pile.push(...pool,...G.pot);const n=pool.length+G.pot.length;G.pot=[];G.cur=G.P.indexOf(win[0]);msg(`${win[0].e} ${esc(win[0].name)} gewinnt mit ${t.st[k][0]} (${fmtV(t,k,best)} ${t.st[k][2]}) und bekommt ${n} Karten!`);tone(win[0]===G.P[myIdx]?880:330,.12);}
+  else{G.pot.push(...pool);msg(`🤝 Gleichstand! Die Karten kommen in die Mitte (${G.pot.length}).`);tone(500,.1);}
+  pool.forEach(c=>{if(G.P[myIdx].pile.includes(c)||true)S.seen[c.th+':'+c.i]=1;});saveS();
+  render(true);const end=alive().length<=1||(G.len&&G.round>=G.len);
+  if(end){setTimeout(gameOver,1800);return;}
+  if(G.P[G.cur].pile.length===0)G.cur=G.P.indexOf(alive()[0]);
+  clearTimeout(G.to);G.to=setTimeout(()=>{if(G&&G.phase==='show')turn();},G.P[myIdx].bot?1500:2600);$('#gNext').classList.remove('hidden');}
+$('#gNext').onclick=()=>{if(G&&G.phase==='show'){clearTimeout(G.to);turn();}};
+function msg(t){$('#msg').innerHTML=t;}
+function gameOver(){G.over=true;const best=Math.max(...G.P.map(p=>p.pile.length));const w=G.P.filter(p=>p.pile.length===best);const iWon=w.length===1&&w[0]===G.P[myIdx];S.games++;if(iWon){S.wins++;KIT.win(1,'Siege');}saveS();if(iWon){sWin();confetti();}
+  modal(`<div style="font-size:54px;text-align:center">${iWon?'🏆':'🃏'}</div><h2 style="text-align:center">${w.length>1?'Unentschieden!':esc(w[0].name)+' gewinnt!'}</h2>${G.P.map(p=>`<p style="text-align:center;font-weight:800">${p.e} ${esc(p.name)}: ${p.pile.length} Karten</p>`).join('')}<div class="row"><button data-v="m">🏠 Menü</button><button class="primary" data-v="a">🔁 Nochmal</button></div>`,null,false).then(v=>{
+    if(v==='a'){if(online){NET.again();return;}$('#mPlay').click();}else{if(online){online=false;NET.leave();}G=null;show('menu');}});}
+function render(reveal){if(!G)return;const t=TB[G.th],me=G.P[myIdx],myTurn=G.cur===myIdx&&G.phase==='pick'&&!me.bot;
+  $('#score').innerHTML=G.P.map((p,i)=>`<div class="${G.cur===i?'turn':''}">${p.e} ${esc(p.name)}: ${p.pile.length} 🃏</div>`).join('')+(G.pot.length?`<div>🤝 Mitte: ${G.pot.length}</div>`:'')+(G.len?`<div>Runde ${Math.min(G.round+1,G.len)}/${G.len}</div>`:'');
+  if(!reveal){if(G.phase==='pick')msg(myTurn?'👉 Du bist dran: Tippe auf eine Eigenschaft deiner Karte!':`⏳ ${G.P[G.cur].e} ${esc(G.P[G.cur].name)} wählt …`);
+    $('#arena').innerHTML=`<div class="seat"><div class="who ${G.cur===myIdx?'turn':''}">${me.e} Deine Karte</div>${me.pile.length?cardHTML(me.pile[0],{pick:myTurn}):cardHTML(null)}</div>`+G.P.map((p,i)=>i===myIdx||!p.pile.length?'':`<div class="seat"><div class="who ${G.cur===i?'turn':''}">${p.e} ${esc(p.name)}</div>${cardHTML(null,{small:G.P.length>2})}</div>`).join('');
+    $('#gNext').classList.add('hidden');if(myTurn)$('#arena').querySelectorAll('.qk.pick .st').forEach(el=>el.onclick=()=>pick(+el.dataset.k));return;}
+  const L=G.last;$('#arena').innerHTML=L.tops.map(({p,c})=>`<div class="seat"><div class="who ${L.win===p?'turn':''}">${p.e} ${esc(p.name)}${L.win===p?' 🏆':''}</div>${cardHTML(c,{sel:L.k,res:L.win===p?'win':L.win?'lose':'',small:L.tops.length>2&&p!==me})}</div>`).join('');}
+
+/* ======================= KARTENBUCH ======================= */
+function book(){const t=TB[S.th];show('bookScr');$('#bkT').textContent=`${t.e} ${t.n}`;const seen=t.cards.filter(c=>S.seen[t.id+':'+c.i]).length;$('#bkP').textContent=`Tippe auf eine Karte, um sie groß zu sehen. Gelernt: ${seen}/${t.cards.length} – im Spiel oder hier angeschaute Karten zählen.`;
+  $('#book').innerHTML=t.cards.map(c=>cardHTML(c,{small:true,cls:S.seen[t.id+':'+c.i]?'':'unseen'})).join('');
+  $('#book').querySelectorAll('.qk').forEach(el=>el.onclick=()=>{const [th,i]=el.dataset.c.split(':');const c=TB[th].cards[+i];S.seen[th+':'+i]=1;saveS();el.classList.remove('unseen');
+    modal(`<div style="display:flex;justify-content:center">${cardHTML(c).replace('width:min(300px,44vw)','')}</div><div class="row" style="justify-content:center;margin-top:8px"><button class="primary" data-v="1">Schließen</button></div>`);});}
+
+/* ======================= QUIZ ======================= */
+let Q=null;
+function quiz(){const t=TB[S.th];Q={t,n:0,ok:0,max:10};show('quizScr');nextQ();}
+function nextQ(){const t=Q.t;if(Q.n>=Q.max){const best=S.quiz[t.id]||0;if(Q.ok>best)S.quiz[t.id]=Q.ok;saveS();KIT.hs(Object.values(S.quiz).reduce((a,b)=>a+b,0),{unit:'Quiz-Punkte'});if(Q.ok>=8){sWin();confetti();}
+    $('#qBody').innerHTML=`<div style="font-size:56px">${Q.ok>=8?'🏆':Q.ok>=5?'👍':'📚'}</div><div class="q">${Q.ok} von ${Q.max} richtig!</div><p>${Q.ok>=8?'Super – du bist ein echter Experte!':Q.ok>=5?'Gut gemacht! Mit dem Kartenbuch wirst du noch besser.':'Schau dir die Karten im Kartenbuch an und versuch es nochmal!'}</p><p style="color:var(--mut)">Bester Wert in diesem Thema: ${Math.max(best,Q.ok)}/10</p><div class="row" style="justify-content:center"><button class="primary" id="qAgain">🔁 Nochmal</button><button id="qBook">📖 Kartenbuch</button></div>`;
+    $('#qAgain').onclick=quiz;$('#qBook').onclick=book;return;}
+  Q.n++;$('#qN').textContent=`Frage ${Q.n}/${Q.max}`;$('#qS').textContent=`✅ ${Q.ok} richtig`;const cards=t.cards,rnd=a=>a[Math.floor(Math.random()*a.length)];const type=Math.random();
+  if(type<.45){// Wer hat mehr?
+    let a,b,k;do{a=rnd(cards);b=rnd(cards);k=Math.floor(Math.random()*t.st.length);}while(a===b||a.v[k]===b.v[k]);const right=a.v[k]>b.v[k]?a:b;
+    $('#qBody').innerHTML=`<div class="q">${t.st[k][1]} Wer hat mehr <u>${t.st[k][0]}</u>?</div><div class="ans">${[a,b].map(c=>`<button data-c="${c.i}"><span style="font-size:28px">${c.e}</span> ${esc(c.n)}</button>`).join('')}</div><div id="qRes"></div>`;
+    bindAns(x=>x===String(right.i),()=>`${a.e} ${esc(a.n)}: <b>${fmtV(t,k,a.v[k])} ${t.st[k][2]}</b> · ${b.e} ${esc(b.n)}: <b>${fmtV(t,k,b.v[k])} ${t.st[k][2]}</b>`);}
+  else if(type<.75){// Welche Karte ist das? (Hinweis = Fakt)
+    const c=rnd(cards);const opts=[c,...cards.filter(x=>x!==c).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+    const hint=t.id==='laender'?`Die Flagge ${c.e} – Hauptstadt: ???`:`💡 ${esc(c.fact.replace(new RegExp(c.n.split(' ')[0],'gi'),'…'))}`;
+    $('#qBody').innerHTML=`<div style="font-size:60px">${t.id==='laender'?c.e:'❓'}</div><div class="q">${t.id==='laender'?'Welches Land hat diese Flagge?':'Wer oder was ist das?'}</div>${t.id==='laender'?'':`<p>${hint}</p>`}<div class="ans">${opts.map((o,i)=>`<button data-c="${o.i}">${'abcd'[i]}) ${esc(o.n)}</button>`).join('')}</div><div id="qRes"></div>`;
+    bindAns(x=>x===String(c.i),()=>`Richtig ist: ${c.e} <b>${esc(c.n)}</b> – ${esc(c.fact)}`);}
+  else{// Info-Frage (Hauptstadt / Lebensraum …)
+    const c=rnd(cards);const infos=[...new Set(cards.map(x=>String(x.info)))].filter(x=>x!==String(c.info));if(infos.length<3){Q.n--;return nextQ();}
+    const opts=[String(c.info),...infos.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+    const q=t.id==='laender'?`Wie heißt die Hauptstadt von ${c.e} ${esc(c.n)}?`:t.id==='flug'?`In welchem Jahr flog ${esc(c.n)} zum ersten Mal?`:t.id==='bauwerke'?`In welchem Land steht ${c.e} ${esc(c.n)}?`:t.id==='weltall'?`Was ist ${c.e} ${esc(c.n)}?`:t.id==='dinos'?`Was fraß ${esc(c.n)}?`:`Wo lebt ${c.e} ${esc(c.n)}?`;
+    $('#qBody').innerHTML=`<div style="font-size:52px">${c.e}</div><div class="q">${q}</div><div class="ans">${opts.map((o,i)=>`<button data-c="${esc(o)}">${'abcd'[i]}) ${esc(o)}</button>`).join('')}</div><div id="qRes"></div>`;
+    bindAns(x=>x===String(c.info),()=>`Richtig ist: <b>${esc(String(c.info))}</b> – ${esc(c.fact)}`);S.seen[t.id+':'+c.i]=1;}}
+function bindAns(isRight,explain){const bs=$('#qBody').querySelectorAll('.ans button');bs.forEach(b=>b.onclick=()=>{const ok=isRight(b.dataset.c);
+  bs.forEach(x=>{x.disabled=true;if(isRight(x.dataset.c))x.classList.add('right');});if(!ok)b.classList.add('wrong');if(ok){Q.ok++;tone(880,.1);}else tone(200,.15);
+  $('#qRes').innerHTML=`<p>${ok?'✅ Richtig!':'❌ Leider falsch.'} ${explain()}</p><button class="primary" id="qNext">Weiter ▶</button>`;$('#qS').textContent=`✅ ${Q.ok} richtig`;$('#qNext').onclick=nextQ;});}
+
+/* ======================= ONLINE ======================= */
+function onlineGo(){online=true;const ps=NET.players();myIdx=ps.findIndex(p=>p.uid===NET.myUid());const cfg=(NET.room&&NET.room.data&&NET.room.data.cfg)||{th:'laender',len:0};
+  startGame(ps.map(p=>({name:p.name,e:p.av||'🙂',bot:false})),cfg.th,NET.seed(),cfg.len,1);
+  clearInterval(window._wqP);window._wqP=setInterval(()=>{if(!online){clearInterval(window._wqP);return;}NET.evPump(ev=>{if(!G)return;if(ev.k==='pick'){const go=()=>{if(G.phase==='show'){clearTimeout(G.to);turn();}if(G.phase==='pick')apply(ev.s);};go();}});},150);}
+if(window.NET&&NET.supported&&NET.supported()){NET.coop({title:'Wissens-Quartett',label:'Online-Duell mit Freunden',note:'2 bis 4 Spieler – das Thema wählt der Gastgeber im Menü.',min:2,max:4,
+  start(){NET.evReset();if(NET.isHost())NET.put('cfg',{th:S.th,len:S.len});setTimeout(onlineGo,NET.isHost()?50:700);},onData(){},stop(){if(online){online=false;G=null;show('menu');}}});}
+
+window.HELP=`<h2>🃏 Wissens-Quartett – Anleitung</h2><p>💡 Ausgesucht von <b>Tekin</b></p>
+<h3>So wird gespielt</h3><p>Alle Karten werden verteilt. Jeder sieht nur seine oberste Karte. Wer dran ist, wählt eine Eigenschaft – zum Beispiel <b>Einwohner</b> oder <b>Geschwindigkeit</b>. Alle vergleichen ihre Werte: <b>Der höchste Wert gewinnt</b> und bekommt alle Karten der Runde. Bei Gleichstand kommen die Karten in die Mitte und der nächste Gewinner bekommt sie dazu.</p>
+<h3>Gewinnen</h3><p>Wer am Ende alle Karten hat – oder nach 10/20 Runden die meisten –, gewinnt.</p>
+<h3>Tipp</h3><p>Merke dir, welche Werte groß sind! Ein Blauwal ist schwerer als alles andere, aber ein Wanderfalke ist schneller.</p>
+<h3>Lernen</h3><p>Im 📖 <b>Kartenbuch</b> kannst du alle Karten mit ihren Fakten anschauen. Im ❓ <b>Quiz</b> prüfst du dein Wissen.</p>
+<h3>Themen</h3><p>🌍 Länder · 🦁 Tiere · 🦖 Dinosaurier · 🪐 Weltall · ✈️ Flugzeuge · 🏛️ Bauwerke. Alle Zahlen sind gerundete Richtwerte.</p>`;
+show('menu');
+<!--/js-->
