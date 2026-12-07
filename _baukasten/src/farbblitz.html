@@ -1,0 +1,178 @@
+@title=Farben-Blitz
+@folder=farben-blitz
+@acc=#ff3d57
+@ink=#2a0008
+@emoji=⚡
+@h1=Farben-<b>Blitz</b>
+<!--css-->
+.idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
+.opt{margin:10px 0}.opt .lbl{font-weight:900;font-size:13px;margin-bottom:5px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:7px 12px;font-size:14px}.chips button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.stat3 div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:7px;text-align:center;font-size:12px;color:var(--mut)}.stat3 b{display:block;font-size:17px;color:var(--txt)}
+#table{position:relative;background:radial-gradient(ellipse at center,#1f7a4a 0%,#145c37 60%,#0d3f26 100%);border-radius:22px;padding:10px;height:clamp(470px,calc(100dvh - 170px),760px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 0 0 40px #0008}
+.opps{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.opp{background:#0006;border:2px solid #ffffff22;border-radius:14px;padding:6px 10px;color:#fff;text-align:center;min-width:110px;transition:.2s}.opp.turn{border-color:#ffd60a;box-shadow:0 0 18px #ffd60a88;transform:scale(1.05)}
+.opp .nm{font-weight:900;font-size:13px}.opp .cnt{font-size:12px;opacity:.85}.opp .backs{display:flex;justify-content:center;margin-top:4px;height:30px}.opp .backs i{width:20px;height:30px;border-radius:4px;background:linear-gradient(135deg,#222,#444);border:1.5px solid #fff;margin-left:-11px;box-shadow:0 1px 3px #0008}.opp .backs i:first-child{margin-left:0}
+.opp .bl{color:#ffd60a;font-weight:900;font-size:12px}
+.mid{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0;position:relative}
+.dirb{position:absolute;inset:-10px;margin:auto;width:210px;height:150px;border-radius:50%;border:3px dashed #ffffff33;pointer-events:none;animation:spin 8s linear infinite}.dirb.ccw{animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.colring{width:24px;height:24px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 12px currentColor}
+.pend{position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:#ff3d57;color:#fff;font-weight:900;border-radius:10px;padding:2px 10px;font-size:14px}
+.kc{--c:#e53935;width:64px;height:96px;border-radius:10px;background:var(--c);border:3px solid #fff;box-shadow:0 3px 8px #0007;position:relative;flex:0 0 auto;color:#fff;font-weight:900;user-select:none;transition:transform .15s,box-shadow .15s}
+.kc .ov{position:absolute;inset:12px 7px;border-radius:50%/40%;background:#fff;transform:rotate(-24deg);display:flex;align-items:center;justify-content:center}
+.kc .ov b{transform:rotate(24deg);font-size:30px;color:var(--c);text-shadow:1px 1px 0 #0003;line-height:1}
+.kc .tl,.kc .br{position:absolute;font-size:13px;line-height:1}.kc .tl{top:4px;left:5px}.kc .br{bottom:4px;right:5px;transform:rotate(180deg)}
+.kc.w{background:#1c1c1c}.kc.w .ov{background:conic-gradient(#e53935 0 25%,#fdd835 0 50%,#43a047 0 75%,#1e88e5 0)}.kc.w .ov b{color:#fff;text-shadow:0 0 4px #000,0 0 4px #000}
+.kc.back{background:linear-gradient(135deg,#222,#3a3a3a)}.kc.back .ov{background:#ff3d57}.kc.back .ov b{color:#fff;font-size:15px}
+.kc.big{width:84px;height:126px}.kc.big .ov b{font-size:40px}.kc.big .tl,.kc.big .br{font-size:16px}
+.hand{display:flex;justify-content:center;padding:18px 6px 6px;overflow-x:auto;min-height:126px}.hand .kc{margin-left:-18px;cursor:pointer}.hand .kc:first-child{margin-left:0}
+.hand .kc.ok{transform:translateY(-14px);box-shadow:0 0 0 3px #ffd60a,0 8px 18px #0009}.hand .kc.no{filter:brightness(.6)}.hand .kc.ok:hover{transform:translateY(-22px)}
+.me{background:#0005;border-radius:16px;padding:6px;border:2px solid transparent}.me.turn{border-color:#ffd60a;box-shadow:0 0 18px #ffd60a66}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;color:#fff;font-weight:800;font-size:14px}
+.bar button{padding:9px 14px}
+.blitz{background:#ffd60a!important;color:#2a2000!important;font-size:18px!important;animation:pulse .5s infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
+.msg{text-align:center;color:#fff;font-weight:800;font-size:14px;min-height:20px;text-shadow:0 1px 3px #000}
+.fly{position:fixed;z-index:50;pointer-events:none;transition:all .35s ease-in-out}
+.cpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cpick button{height:80px;border-radius:16px;font-size:18px;font-weight:900;color:#fff;border:3px solid #fff8}
+.rules h3{margin:12px 0 4px}
+body.playing #raceBtn,body.playing #app>.idea{display:none!important}
+<!--/css-->
+<!--body-->
+  <div class="idea">💡 Ausgesucht von <b>Tekin</b> – ein Kartenspiel zum Ablegen nach Farbe und Zahl</div>
+  <section id="setup"><div class="card">
+    <h2>⚡ Farben-Blitz</h2><p>Lege eine Karte mit gleicher <b>Farbe</b> oder gleicher <b>Zahl</b> ab. Wer zuerst keine Karten mehr hat, gewinnt! Bei der vorletzten Karte schnell auf <b>⚡ Blitz!</b> drücken – sonst gibt's 2 Strafkarten.</p>
+    <div class="opt"><div class="lbl">Gegner (Computer)</div><div class="chips" id="oN"></div></div>
+    <div class="opt"><div class="lbl">Schwierigkeit</div><div class="chips" id="oD"></div></div>
+    <div class="opt"><div class="lbl">Spiellänge</div><div class="chips" id="oL"></div></div>
+    <div class="opt"><div class="lbl">Zusatzregeln</div><div class="chips" id="oR"></div></div>
+    <button class="primary" id="go" style="width:100%;padding:14px;font-size:18px;margin-top:8px">▶ Spiel starten</button>
+    <div class="stat3" id="st"></div>
+  </div></section>
+  <section id="play" class="hidden">
+    <div id="table" data-fit>
+      <div class="opps" id="opps"></div>
+      <div><div class="msg" id="msg"></div>
+        <div class="mid"><div class="dirb" id="dirb"></div><div id="pend"></div>
+          <div id="drawPile" title="Karte ziehen"></div><div id="pile"></div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:11px;font-weight:800"><div class="colring" id="col"></div>Farbe</div></div></div>
+      <div class="me" id="meBox"><div class="bar" id="bar"></div><div class="hand" id="hand"></div></div>
+    </div>
+    <div class="row" style="margin-top:8px;justify-content:center"><button class="small" id="back">🏠 Beenden</button><button class="small" id="rulesBtn">📖 Regeln</button></div>
+  </section>
+<!--/body-->
+<!--js-->
+/* ======================= GRUNDLAGEN ======================= */
+const COL={r:['Rot','#e53935'],y:['Gelb','#f9c80e'],g:['Grün','#43a047'],b:['Blau','#1e88e5']};
+const SYM={skip:'⊘',rev:'⇄',d2:'+2',wild:'★',d4:'+4'};
+const PTS=v=>/^\d$/.test(v)?+v:v==='wild'||v==='d4'?50:20;
+const BOTS=[['Lena','🦊'],['Max','🐻'],['Ida','🐼'],['Tom','🐯'],['Ali','🦁'],['Mia','🐰']];
+let S=Object.assign({n:2,diff:1,len:0,stack:1,seven:0,games:0,wins:0,best:0},KIT.get('fb-set',{}));const saveS=()=>KIT.set('fb-set',S);
+let G=null,online=false,myIdx=0,busy=false;
+function mkRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newDeck(){const d=[];let id=0;for(const c of 'rygb'){d.push({c,v:'0',id:id++});for(let k=0;k<2;k++){for(let n=1;n<=9;n++)d.push({c,v:String(n),id:id++});['skip','rev','d2'].forEach(v=>d.push({c,v,id:id++}));}}for(let k=0;k<4;k++){d.push({c:'w',v:'wild',id:id++});d.push({c:'w',v:'d4',id:id++});}return d;}
+const label=c=>SYM[c.v]||c.v;
+function cardHTML(c,cls=''){if(!c)return `<div class="kc back ${cls}"><div class="ov"><b>⚡</b></div></div>`;const L=c.v==='6'||c.v==='9'?`<u>${c.v}</u>`:label(c);return `<div class="kc ${c.c==='w'?'w':''} ${cls}" style="--c:${c.c==='w'?'#1c1c1c':COL[c.c][1]}" data-id="${c.id}"><span class="tl">${L}</span><div class="ov"><b>${L}</b></div><span class="br">${L}</span></div>`;}
+
+/* ======================= EINSTELLUNGEN ======================= */
+function setupUI(){const ch=(id,list,key)=>{$('#'+id).innerHTML=list.map(([v,t])=>`<button data-v="${v}" class="${S[key]==v?'on':''}">${t}</button>`).join('');$('#'+id).querySelectorAll('button').forEach(b=>b.onclick=()=>{S[key]=+b.dataset.v;saveS();setupUI();});};
+  ch('oN',[[1,'1 Gegner'],[2,'2 Gegner'],[3,'3 Gegner'],[5,'5 Gegner']],'n');ch('oD',[[0,'😊 Leicht'],[1,'🙂 Mittel'],[2,'😈 Schwer']],'diff');ch('oL',[[0,'Eine Runde'],[200,'Bis 200 Punkte'],[500,'Bis 500 Punkte']],'len');
+  $('#oR').innerHTML=[['stack','➕ +2/+4 stapeln'],['seven','7 = Karten tauschen']].map(([k,t])=>`<button data-k="${k}" class="${S[k]?'on':''}">${S[k]?'✅':'⬜'} ${t}</button>`).join('');$('#oR').querySelectorAll('button').forEach(b=>b.onclick=()=>{S[b.dataset.k]=S[b.dataset.k]?0:1;saveS();setupUI();});
+  $('#st').innerHTML=`<div><b>${S.games}</b>Spiele</div><div><b>${S.wins}</b>Siege</div><div><b>${S.games?Math.round(S.wins/S.games*100):0} %</b>Siegquote</div>`;}
+$('#go').onclick=()=>{online=false;const P=[{name:KIT.get('name',null)||'Du',e:'😎',bot:false,pts:0}];const pool=shuffle(BOTS.slice(),Math.random);for(let i=0;i<S.n;i++)P.push({name:pool[i][0],e:pool[i][1],bot:true,pts:0});myIdx=0;startMatch(P,Date.now()>>>0,{stack:S.stack,seven:S.seven,len:S.len,diff:S.diff});};
+$('#back').onclick=async()=>{if(G&&!G.over&&!await confirmBox('Spiel wirklich beenden?','Beenden'))return;if(online){online=false;NET.leave();}G=null;show('setup');};
+$('#rulesBtn').onclick=()=>showHelp();
+function show(w){document.body.classList.toggle('playing',w==='play');if(w==='play')setTimeout(()=>$('#table').scrollIntoView({block:'end',behavior:'smooth'}),50);$('#setup').classList.toggle('hidden',w!=='setup');$('#play').classList.toggle('hidden',w!=='play');if(w==='setup')setupUI();}
+
+/* ======================= SPIELABLAUF ======================= */
+function startMatch(P,seed,rules){G={P,seed,rules,round:0,over:false};newRound();}
+function newRound(){const r=mkRng(G.seed+G.round*7919);G.rng=r;G.round++;G.deck=shuffle(newDeck(),r);G.pile=[];G.P.forEach(p=>{p.hand=[];p.blitz=false;});G.dir=1;G.pend=0;G.drew=null;G.over=false;G.roundOver=false;
+  for(let k=0;k<7;k++)G.P.forEach(p=>p.hand.push(G.deck.pop()));let top;do{top=G.deck.pop();if(top.c==='w'||!/^\d$/.test(top.v)){G.deck.unshift(top);top=null;}}while(!top);G.pile.push(top);G.col=top.c;
+  G.cur=(G.round-1)%G.P.length;show('play');say(`Runde ${G.round} – ${G.P[G.cur].name} beginnt!`);render();turnStart();}
+const next=(i,s=1)=>((i+G.dir*s)%G.P.length+G.P.length)%G.P.length;
+const topC=()=>G.pile[G.pile.length-1];
+function canPlay(c){if(G.pend>0)return G.rules.stack&&((c.v==='d2'&&topC().v==='d2')||c.v==='d4');return c.c==='w'||c.c===G.col||c.v===topC().v;}
+function drawCards(p,n){for(let k=0;k<n;k++){if(!G.deck.length){const t=G.pile.pop();G.deck=shuffle(G.pile.map(c=>c),G.rng);G.pile=[t];if(!G.deck.length)break;}p.hand.push(G.deck.pop());}p.blitz=false;}
+function say(t){$('#msg').innerHTML=t;}
+// Aktionen (lokal und online gleich)
+function act(a){if(!G||G.roundOver)return;const p=G.P[a.p];
+  if(a.k==='play'){const i=p.hand.findIndex(c=>c.id===a.id);if(i<0)return;const c=p.hand.splice(i,1)[0];flyCard(a.p,c);G.pile.push(c);G.col=c.c==='w'?a.col:c.c;G.drew=null;tone(500+Math.random()*200,.05);
+    let skip=0;if(c.v==='skip'){skip=1;say(`⊘ ${G.P[next(a.p)].name} muss aussetzen!`);}
+    if(c.v==='rev'){if(G.P.length===2)skip=1;else G.dir*=-1;say('⇄ Richtungswechsel!');}
+    if(c.v==='d2'||c.v==='d4'){const n=c.v==='d2'?2:4;if(G.rules.stack){G.pend+=n;say(`${label(c)}! ${G.P[next(a.p)].name} muss ${G.pend} ziehen – oder stapeln!`);}else{const v=G.P[next(a.p)];drawCards(v,n);skip=1;say(`${label(c)}! ${v.name} zieht ${n} Karten und setzt aus.`);}}
+    if(c.c==='w')say(`${c.v==='d4'?'+4 – ':''}${p.name} wünscht sich <b style="color:${COL[a.col][1]}">${COL[a.col][0]}</b>`+(G.pend?` · ${G.P[next(a.p)].name} muss ${G.pend} ziehen`:''));
+    if(c.v==='7'&&G.rules.seven&&a.sw!=null&&a.sw!==a.p){const o=G.P[a.sw];[p.hand,o.hand]=[o.hand,p.hand];say(`🔄 ${p.name} tauscht die Karten mit ${o.name}!`);}
+    if(!p.hand.length){roundEnd(a.p);return;}
+    if(p.hand.length===1){if(a.bl)p.blitz=true;}
+    G.cur=next(a.p,1+skip);}
+  else if(a.k==='draw'){if(G.pend>0){drawCards(p,G.pend);say(`${p.name} zieht ${G.pend} Karten.`);G.pend=0;G.cur=next(a.p);}else{drawCards(p,1);const c=p.hand[p.hand.length-1];if(canPlay(c)){G.drew=c.id;}else{G.cur=next(a.p);}}}
+  else if(a.k==='pass'){G.drew=null;G.cur=next(a.p);}
+  else if(a.k==='blitz'){p.blitz=true;say(`⚡ ${p.name} ruft: BLITZ!`);tone(1200,.1);}
+  else if(a.k==='pen'){drawCards(p,2);say(`😱 ${p.name} hat „Blitz!“ vergessen und zieht 2 Karten!`);}
+  render();if(G.cur!==a.p||a.k==='draw'||a.k==='pen')turnStart();}
+function send(a){if(online){a.src=NET.myUid();NET.emit(a);}act(a);}
+function roundEnd(w){G.roundOver=true;const winner=G.P[w];let pts=0;G.P.forEach(p=>p.hand.forEach(c=>pts+=PTS(c.v)));winner.pts+=pts;render(true);sWin();confetti();
+  const done=!G.rules.len||winner.pts>=G.rules.len;if(done){G.over=true;const champ=G.P.reduce((a,b)=>b.pts>a.pts?b:a);const iWon=G.rules.len?champ===G.P[myIdx]:w===myIdx;
+    S.games++;if(iWon){S.wins++;KIT.win(1,'Siege');}saveS();}
+  const rnd0=G.round;setTimeout(()=>{if(!G||!G.roundOver||G.round!==rnd0)return;modal(`<div style="font-size:54px;text-align:center">${w===myIdx?'🏆':'⚡'}</div><h2 style="text-align:center">${esc(winner.name)} ${done&&G.rules.len?'gewinnt das Spiel':'gewinnt die Runde'}!</h2><p style="text-align:center">+${pts} Punkte (Karten der anderen)</p>
+    ${G.rules.len?`<div class="lst">${[...G.P].sort((a,b)=>b.pts-a.pts).map(p=>`<p style="text-align:center;font-weight:800">${p.e} ${esc(p.name)}: ${p.pts} Punkte</p>`).join('')}</div>`:''}
+    <div class="row">${done?`<button data-v="m">🏠 Menü</button><button class="primary" data-v="a">🔁 Nochmal</button>`:`<button class="primary" data-v="n">▶ Nächste Runde</button>`}</div>`,null,false).then(v=>{
+      if(v==='n'){if(online&&!NET.isHost()){say('Warte auf den Gastgeber …');return;}if(online)NET.emit({k:'next'});newRound();}
+      else if(v==='a'){if(online){NET.again();return;}G.P.forEach(p=>p.pts=0);G.seed=(Date.now()>>>0);G.round=0;newRound();}else{if(online){online=false;NET.leave();}G=null;show('setup');}});},900);}
+
+/* ======================= ZUG ======================= */
+let blitzT=null;
+function turnStart(){if(!G||G.roundOver)return;const p=G.P[G.cur];render();
+  if(p.bot&&(!online||NET.isHost())){const tk=G.tk=(G.tk||0)+1,ci=G.cur;setTimeout(()=>{if(G&&G.tk===tk)botMove(ci);},[1200,900,700][G.rules.diff]+Math.random()*400);}}
+function botMove(i){if(!G||G.roundOver||G.cur!==i)return;const p=G.P[i],D=G.rules.diff;
+  let ok=p.hand.filter(canPlay);if(G.drew!=null)ok=ok.filter(c=>c.id===G.drew);
+  if(!ok.length){if(G.drew!=null){send({k:'pass',p:i});return;}send({k:'draw',p:i});return;}
+  let c;const nx=G.P[next(i)];
+  if(D===0)c=ok[Math.floor(Math.random()*ok.length)];
+  else{const score=x=>{let s=0;if(x.c==='w')s-=D===2?8:4;if(x.v==='d4')s-=3;if(['skip','rev','d2'].includes(x.v))s+=nx.hand.length<=3?6:1;if(/^\d$/.test(x.v))s+=+x.v/3;if(x.c!=='w'&&p.hand.filter(h=>h.c===x.c).length>2)s+=2;if(D===2&&nx.hand.length<=2&&(x.v==='d4'||x.v==='d2'))s+=10;return s;};c=ok.sort((a,b)=>score(b)-score(a))[0];}
+  let col=null;if(c.c==='w'){const cnt={r:0,y:0,g:0,b:0};p.hand.forEach(h=>{if(h.c!=='w'&&h.id!==c.id)cnt[h.c]++;});col=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(D===0&&Math.random()<.5)col='rygb'[Math.floor(Math.random()*4)];}
+  let sw=null;if(c.v==='7'&&G.rules.seven){sw=G.P.map((q,k)=>k).filter(k=>k!==i).sort((a,b)=>G.P[a].hand.length-G.P[b].hand.length)[0];}
+  const bl=p.hand.length===2&&Math.random()<[.6,.85,.97][D];send({k:'play',p:i,id:c.id,col,sw,bl});}
+async function humanPlay(c){if(!G||G.roundOver||G.cur!==myIdx||busy)return;const p=G.P[myIdx];if(G.drew!=null&&c.id!==G.drew){say('Du darfst nur die gezogene Karte spielen – oder „Weiter“.');return;}if(!canPlay(c)){tone(150,.1);say(G.pend?`Du musst ${G.pend} Karten ziehen (oder ${G.rules.stack?'stapeln':''}).`:'Diese Karte passt nicht.');return;}
+  busy=true;let col=null,sw=null;if(c.c==='w'){col=await modal(`<h2 style="text-align:center">🎨 Welche Farbe wünschst du dir?</h2><div class="cpick">${Object.entries(COL).map(([k,v])=>`<button data-v="${k}" style="background:${v[1]}">${v[0]}</button>`).join('')}</div>`,null,false);}
+  if(c.v==='7'&&G.rules.seven&&G.P.length>1){const others=G.P.map((q,k)=>k).filter(k=>k!==myIdx);sw=+(await modal(`<h2>🔄 Mit wem tauschst du die Karten?</h2><div class="lst">${others.map(k=>`<button data-v="${k}" style="margin:3px">${G.P[k].e} ${esc(G.P[k].name)} (${G.P[k].hand.length} Karten)</button>`).join('')}</div>`,null,false));}
+  busy=false;const willOne=p.hand.length===2;send({k:'play',p:myIdx,id:c.id,col,sw,bl:willOne&&blitzPressed});blitzPressed=false;
+  if(willOne&&!G.P[myIdx].blitz&&!G.roundOver){clearTimeout(blitzT);blitzT=setTimeout(()=>{if(G&&!G.roundOver&&G.P[myIdx].hand.length===1&&!G.P[myIdx].blitz)send({k:'pen',p:myIdx});},2500);}}
+let blitzPressed=false;
+function humanDraw(){if(!G||G.roundOver||G.cur!==myIdx||busy)return;if(G.drew!=null){send({k:'pass',p:myIdx});return;}send({k:'draw',p:myIdx});}
+function pressBlitz(){const p=G.P[myIdx];if(p.hand.length===2&&G.cur===myIdx){blitzPressed=true;say('⚡ Blitz! Jetzt deine vorletzte Karte ablegen.');render();return;}if(p.hand.length===1&&!p.blitz){send({k:'blitz',p:myIdx});clearTimeout(blitzT);}}
+
+/* ======================= ANZEIGE ======================= */
+function flyCard(pi,c){try{const from=pi===myIdx?document.querySelector(`#hand [data-id="${c.id}"]`):document.querySelector(`.opp[data-p="${pi}"]`),to=$('#pile');if(!from||!to)return;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+  const el=document.createElement('div');el.className='fly';el.innerHTML=cardHTML(c);el.style.left=a.left+'px';el.style.top=a.top+'px';document.body.appendChild(el);requestAnimationFrame(()=>{el.style.left=b.left+'px';el.style.top=b.top+'px';el.style.transform='rotate('+(Math.random()*30-15)+'deg)';});setTimeout(()=>el.remove(),380);}catch(e){}}
+function render(reveal){if(!G)return;const n=G.P.length;
+  const order=[];for(let k=1;k<n;k++)order.push((myIdx+k)%n);
+  $('#opps').innerHTML=order.map(i=>{const p=G.P[i];return `<div class="opp ${G.cur===i&&!G.roundOver?'turn':''}" data-p="${i}"><div class="nm">${p.e} ${esc(p.name)}</div><div class="cnt">${p.hand.length} Karte${p.hand.length===1?'':'n'}${G.rules.len?` · ${p.pts} P.`:''}</div>
+    <div class="backs">${reveal?p.hand.slice(0,8).map(c=>`<span style="font-size:11px;background:${c.c==='w'?'#222':COL[c.c][1]};color:#fff;border-radius:3px;padding:1px 3px;margin:1px">${label(c)}</span>`).join(''):Array.from({length:Math.min(p.hand.length,10)},()=>'<i></i>').join('')}</div>${p.hand.length===1&&p.blitz?'<div class="bl">⚡ BLITZ!</div>':''}</div>`;}).join('');
+  $('#pile').innerHTML=cardHTML(topC(),'big');$('#drawPile').innerHTML=cardHTML(null,'big');$('#drawPile').style.cursor='pointer';
+  $('#col').style.background=COL[G.col]?COL[G.col][1]:'#fff';$('#col').style.color=COL[G.col]?COL[G.col][1]:'#fff';$('#dirb').classList.toggle('ccw',G.dir<0);
+  $('#pend').innerHTML=G.pend?`<div class="pend">+${G.pend}</div>`:'';
+  const me=G.P[myIdx],my=G.cur===myIdx&&!G.roundOver;$('#meBox').classList.toggle('turn',my);
+  const hand=me.hand.slice().sort((a,b)=>('rygbw'.indexOf(a.c)-'rygbw'.indexOf(b.c))||(a.v<b.v?-1:1));
+  $('#hand').innerHTML=hand.map(c=>cardHTML(c,my?(canPlay(c)&&(G.drew==null||G.drew===c.id)?'ok':'no'):'')).join('');
+  $('#hand').querySelectorAll('.kc').forEach(el=>el.onclick=()=>{const c=me.hand.find(x=>x.id==el.dataset.id);if(c)humanPlay(c);});
+  const showBl=(me.hand.length===2&&my&&!blitzPressed)||(me.hand.length===1&&!me.blitz&&!G.roundOver);
+  $('#bar').innerHTML=`<span>${me.e} ${esc(me.name)} · ${me.hand.length} Karten${G.rules.len?` · ${me.pts} P.`:''}</span>${my?(G.drew!=null?'<button class="small" id="bPass">⏭ Weiter</button>':`<button class="small" id="bDraw">${G.pend?`🃏 ${G.pend} ziehen`:'🃏 Ziehen'}</button>`):`<span style="opacity:.8">⏳ ${esc(G.P[G.cur].name)} ist dran …</span>`}${showBl?'<button class="blitz" id="bBlitz">⚡ Blitz!</button>':''}`;
+  const d=$('#bDraw');if(d)d.onclick=humanDraw;const ps=$('#bPass');if(ps)ps.onclick=humanDraw;const bb=$('#bBlitz');if(bb)bb.onclick=pressBlitz;$('#drawPile').onclick=humanDraw;
+  if(my&&!busy&&!G.roundOver&&!$('#msg').dataset.k){}}
+
+/* ======================= ONLINE ======================= */
+function onlineGo(){online=true;const ps=NET.players();myIdx=ps.findIndex(p=>p.uid===NET.myUid());const P=ps.map(p=>({name:p.name,e:p.av||'🙂',bot:false,pts:0,uid:p.uid}));
+  const cfg=(NET.room&&NET.room.data&&NET.room.data.cfg)||{stack:1,seven:0,len:0};startMatch(P,NET.seed(),{stack:cfg.stack,seven:cfg.seven,len:cfg.len,diff:1});
+  clearInterval(window._fbPump);window._fbPump=setInterval(()=>{if(!online){clearInterval(window._fbPump);return;}NET.evPump(ev=>{if(!G)return;if(ev.k==='next'){closeModal&&closeModal();newRound();return;}act(ev);});},150);}
+function closeModal(){const m=$('#modal');if(m&&!m.classList.contains('hidden'))m.querySelectorAll('[data-v="n"]').forEach(b=>b.click());}
+if(window.NET&&NET.supported&&NET.supported()){NET.coop({title:'Farben-Blitz',label:'Online mit Freunden',note:'2 bis 6 Spieler – jeder sieht nur seine eigenen Karten. Der Gastgeber nimmt seine Regeln mit.',min:2,max:6,
+  start(){NET.evReset();if(NET.isHost())NET.put('cfg',{stack:S.stack,seven:S.seven,len:S.len});setTimeout(onlineGo,NET.isHost()?50:600);},onData(){},stop(){if(online){online=false;G=null;show('setup');}}});}
+
+window.HELP=`<div class="rules"><h2>⚡ Farben-Blitz – Regeln</h2><p>💡 Ausgesucht von <b>Tekin</b></p>
+<h3>Ziel</h3><p>Werde als Erstes alle deine Karten los!</p>
+<h3>Ablegen</h3><p>Lege eine Karte ab, die in der <b>Farbe</b> oder der <b>Zahl/dem Zeichen</b> zur obersten Karte passt. Passt keine, ziehst du eine Karte. Passt die gezogene Karte, darfst du sie sofort spielen – sonst ist der Nächste dran.</p>
+<h3>Sonderkarten</h3><p>⊘ <b>Aussetzen</b> – der Nächste ist nicht dran.<br>⇄ <b>Richtungswechsel</b> – andersherum weiter (zu zweit wie Aussetzen).<br>+2 – der Nächste zieht 2 Karten.<br>★ <b>Farbwahl</b> – passt immer, du wünschst dir eine Farbe.<br>+4 – Farbwahl und der Nächste zieht 4 Karten.</p>
+<h3>⚡ Blitz!</h3><p>Hast du nur noch 2 Karten, drücke <b>⚡ Blitz!</b>, bevor du die vorletzte ablegst (oder gleich danach). Vergisst du es, ziehst du 2 Strafkarten.</p>
+<h3>Zusatzregeln</h3><p>➕ <b>Stapeln</b>: Auf eine +2 darfst du eine +2 legen, auf +2/+4 eine +4 – der Nächste muss dann alles ziehen.<br>🔄 <b>7 = Tauschen</b>: Wer eine 7 legt, tauscht alle Karten mit einem Mitspieler.</p>
+<h3>Punkte</h3><p>Der Rundensieger bekommt die Punkte aller übrigen Karten: Zahlen = ihr Wert, Aktionskarten 20, Farbwahl/+4 je 50.</p></div>`;
+show('setup');
+<!--/js-->
