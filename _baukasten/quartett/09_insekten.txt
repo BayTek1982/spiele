@@ -1,0 +1,54 @@
+{"id":"insekten","n":"Insekten & Krabbeltiere","e":"🐞","g":["#5c3d1e","#c1913a"],"info":"Gruppe","st":[["Größe","📏","mm",0],["Beine","🦵","",0],["Flügel","🪽","",0],["Lebensdauer","⏳","Tage",0],["Geschwindigkeit","💨","km/h",3]]}
+Honigbiene|🐝|13|6|4|40|24|Hautflügler|Für ein Glas Honig fliegen Bienen zusammen etwa dreimal um die Erde.
+Bienenkönigin|👑|20|6|4|1500|24|Hautflügler|Legt im Sommer bis zu 2.000 Eier am Tag.
+Hummel|🐝|20|6|4|30|18|Hautflügler|Fliegt schon bei kühlem Wetter, weil sie sich vorher warm zittert.
+Hornisse|🐝|35|6|4|50|25|Hautflügler|Die größte Wespe Europas – sie ist friedlicher als ihr Ruf.
+Wespe|🐝|15|6|4|20|24|Hautflügler|Baut ihr Nest aus zerkautem Holz – fast wie Papier.
+Rote Waldameise|🐜|9|6|0|365|0.1|Hautflügler|Ein Ameisenhaufen kann über eine Million Tiere haben.
+Blattschneiderameise|🐜|10|6|0|180|0.1|Hautflügler|Züchtet in ihrem Bau Pilze als Nahrung.
+Marienkäfer|🐞|7|6|4|300|60|Käfer|Frisst bis zu 50 Blattläuse am Tag.
+Hirschkäfer|🪲|75|6|4|50|5|Käfer|Der größte Käfer Europas – seine Larve lebt bis zu 8 Jahre im Holz.
+Goliathkäfer|🪲|110|6|4|180|10|Käfer|Gehört zu den schwersten Insekten der Welt.
+Herkuleskäfer|🪲|170|6|4|180|10|Käfer|Kann ein Vielfaches seines eigenen Gewichts tragen.
+Maikäfer|🪲|28|6|4|45|8|Käfer|Seine Larven, die Engerlinge, leben 3 bis 4 Jahre im Boden.
+Pillendreher|🪲|25|6|4|365|1|Käfer|Rollt Mistkugeln, die viel schwerer sind als er selbst.
+Glühwürmchen|✨|12|6|4|14|5|Käfer|Leuchtet in der Nacht, um einen Partner zu finden.
+Kartoffelkäfer|🪲|10|6|4|365|5|Käfer|Kann ganze Kartoffelfelder kahl fressen.
+Sandlaufkäfer|🪲|15|6|4|365|9|Käfer|Gehört zu den schnellsten Läufern unter den Insekten.
+Schwalbenschwanz|🦋|80|6|4|21|20|Schmetterlinge|Einer der größten Tagfalter Deutschlands.
+Monarchfalter|🦋|100|6|4|240|30|Schmetterlinge|Wandert bis zu 4.000 km von Kanada nach Mexiko.
+Zitronenfalter|🦋|55|6|4|330|15|Schmetterlinge|Lebt fast ein Jahr – länger als jeder andere Schmetterling bei uns.
+Atlasspinner|🦋|250|6|4|7|5|Nachtfalter|Einer der größten Schmetterlinge der Welt – er hat nicht einmal einen Mund.
+Totenkopfschwärmer|🦋|120|6|4|30|50|Nachtfalter|Kann piepsen und stiehlt Honig aus Bienenstöcken.
+Tagpfauenauge|🦋|55|6|4|300|15|Schmetterlinge|Erschreckt Feinde mit großen Augenflecken auf den Flügeln.
+Große Königslibelle|🪰|110|6|4|60|36|Libellen|Kann sogar rückwärts fliegen.
+Stubenfliege|🪰|7|6|2|28|7|Zweiflügler|Schmeckt mit den Füßen.
+Stechmücke|🦟|6|6|2|40|2|Zweiflügler|Nur die Weibchen stechen – sie brauchen Blut für ihre Eier.
+Fruchtfliege|🪰|3|6|2|50|5|Zweiflügler|Forscher lernen an ihr viel über Vererbung.
+Bremse|🪰|25|6|2|30|40|Zweiflügler|Ihre großen Augen schillern in Regenbogenfarben.
+Grünes Heupferd|🦗|35|6|4|90|5|Heuschrecken|Kann viele Male so weit springen, wie es lang ist.
+Wüstenheuschrecke|🦗|70|6|4|90|19|Heuschrecken|Bildet Schwärme mit Milliarden Tieren.
+Feldgrille|🦗|25|6|4|90|2|Heuschrecken|Zirpt, indem sie ihre Flügel aneinanderreibt.
+Gottesanbeterin|🦗|70|6|4|180|1|Fangschrecken|Kann ihren Kopf fast ganz herumdrehen.
+Wandelndes Blatt|🍃|80|6|4|180|0.1|Gespenstschrecken|Sieht aus wie ein Blatt – sogar mit Blattadern.
+Riesenstabschrecke|🪵|560|6|0|365|0.1|Gespenstschrecken|Das längste Insekt der Welt – über einen halben Meter lang.
+Amerikanische Großschabe|🪳|40|6|4|400|5.4|Schaben|Gehört zu den schnellsten Läufern unter den Insekten.
+Termite|🐜|5|6|0|500|0.1|Termiten|Termiten bauen Hügel, die über 8 m hoch werden können.
+Termitenkönigin|👑|100|6|0|7300|0|Termiten|Kann jeden Tag Tausende Eier legen und Jahrzehnte alt werden.
+Floh|🦗|3|6|0|100|0.1|Flöhe|Springt rund 100 Mal so hoch, wie er groß ist.
+Kopflaus|🪳|3|6|0|30|0.01|Läuse|Hält sich mit kleinen Krallen fest an den Haaren.
+Wasserläufer|🦟|15|6|4|270|5|Wanzen|Läuft über das Wasser, ohne unterzugehen.
+Periodische Zikade|🦗|30|6|4|6205|5|Zikaden|Lebt 17 Jahre unter der Erde, bevor sie herauskommt.
+Ohrwurm|🪲|15|6|4|365|1|Ohrwürmer|Krabbelt nicht wirklich in Ohren – das ist nur ein altes Märchen.
+Kreuzspinne|🕷️|15|8|0|365|1|Spinnen|Baut fast jeden Tag ein neues Radnetz.
+Goliath-Vogelspinne|🕷️|280|8|0|7300|1.5|Spinnen|Die größte Spinne der Welt – so groß wie ein Teller.
+Springspinne|🕷️|8|8|0|365|1|Spinnen|Springt bis zu 50 Mal so weit, wie sie lang ist.
+Winkelspinne|🕷️|75|8|0|730|1.9|Spinnen|Eine der schnellsten Spinnen – über einen halben Meter pro Sekunde.
+Weberknecht|🕷️|70|8|0|365|1|Weberknechte|Ist keine Spinne, sondern nur ein entfernter Verwandter.
+Kaiserskorpion|🦂|200|8|0|2900|1|Skorpione|Leuchtet unter UV-Licht blaugrün.
+Zecke|🕷️|4|8|0|1000|0.01|Milben|Kann monatelang ohne Nahrung auskommen.
+Riesentausendfüßer|🐛|300|300|0|2500|0.2|Tausendfüßer|Hat trotz seines Namens selten mehr als 400 Beine.
+Steinläufer|🐛|30|30|0|2000|1.5|Hundertfüßer|Jagt nachts kleine Insekten.
+Regenwurm|🪱|250|0|0|2000|0.02|Würmer|Hat keine Augen und keine Lunge – er atmet durch die Haut.
+Weinbergschnecke|🐌|100|0|0|2900|0.004|Schnecken|Trägt ihr Haus immer mit sich herum.
+Kellerassel|🪲|15|14|0|730|0.1|Krebstiere|Ist kein Insekt, sondern ein Krebs, der an Land lebt.

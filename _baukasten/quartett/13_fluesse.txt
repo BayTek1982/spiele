@@ -1,0 +1,51 @@
+{"id":"fluesse","n":"Flüsse der Welt","e":"🌊","g":["#0077b6","#48cae4"],"info":"Mündet in","st":[["Länge","📏","km",0],["Einzugsgebiet","🗺️","km²",0],["Wassermenge","💧","m³/s",0],["Länder","🌍","",0]]}
+Nil|🐊|6650|3254555|2830|11|Mittelmeer|Einer der zwei längsten Flüsse der Welt – Forscher streiten mit dem Amazonas um Platz 1.
+Amazonas|🐍|6400|7050000|209000|3|Atlantik|Führt mehr Wasser als die nächsten sieben größten Flüsse zusammen.
+Jangtsekiang|🐉|6300|1800000|30166|1|Ostchinesisches Meer|Der längste Fluss Asiens.
+Mississippi-Missouri|🛶|6275|3220000|16800|1|Golf von Mexiko|Das längste Flusssystem Nordamerikas.
+Jenissei|❄️|5539|2580000|19600|2|Karasee|Fließt durch Sibirien bis ins Nordpolarmeer.
+Gelber Fluss|🟡|5464|752000|2571|1|Bohai-Meer|Seine Farbe kommt vom vielen gelben Lössschlamm.
+Ob-Irtysch|❄️|5410|2990000|12475|3|Karasee|Eines der längsten Flusssysteme Asiens.
+Paraná|🌿|4880|2582672|17290|3|Atlantik|An ihm liegt ein riesiges Wasserkraftwerk zwischen Brasilien und Paraguay.
+Kongo|🦍|4700|4014500|41200|3|Atlantik|Der tiefste Fluss der Welt – stellenweise über 220 m tief.
+Amur|🐅|4444|1855000|11400|2|Ochotskisches Meer|Bildet lange die Grenze zwischen Russland und China.
+Lena|❄️|4400|2490000|17000|1|Laptewsee|Im Winter ist sie monatelang zugefroren.
+Mekong|🛶|4350|795000|16000|6|Südchinesisches Meer|Fließt durch sechs Länder Asiens.
+Mackenzie|🦫|4241|1805200|9910|1|Beaufortsee|Der längste Fluss Kanadas.
+Niger|🌍|4180|2117700|5589|5|Golf von Guinea|Fließt in einem großen Bogen durch Westafrika.
+Wolga|🚢|3530|1360000|8060|1|Kaspisches Meer|Der längste Fluss Europas.
+Indus|🏔️|3180|1165000|6600|3|Arabisches Meer|An ihm entstand eine der ältesten Hochkulturen der Welt.
+Yukon|🐻|3185|832700|6430|2|Beringmeer|Hier suchten früher Tausende Menschen nach Gold.
+Rio Grande|🌵|3051|557722|160|2|Golf von Mexiko|Bildet einen Teil der Grenze zwischen den USA und Mexiko.
+Brahmaputra|🏔️|2900|580000|19800|3|Golf von Bengalen|Entspringt im Himalaya in Tibet.
+Donau|🏰|2857|801463|6500|10|Schwarzes Meer|Fließt durch zehn Länder – mehr als jeder andere Fluss der Welt.
+Euphrat|🏺|2800|500000|800|3|Persischer Golf|An seinem Ufer lag das alte Babylon.
+Sambesi|💦|2574|1390000|3400|6|Indischer Ozean|Stürzt an den Victoriafällen über 100 m in die Tiefe.
+Ganges|🛕|2525|1080000|12000|2|Golf von Bengalen|Für die Hindus ein heiliger Fluss.
+Murray|🦘|2508|1061469|767|1|Indischer Ozean|Der längste Fluss Australiens.
+Ural|⛰️|2428|231000|400|2|Kaspisches Meer|Gilt als Grenze zwischen Europa und Asien.
+Colorado|🏜️|2330|637000|600|2|Golf von Kalifornien|Hat über Millionen Jahre den Grand Canyon ausgegraben.
+Dnepr|🌻|2201|504000|1670|3|Schwarzes Meer|Fließt durch Kiew, die Hauptstadt der Ukraine.
+Oranje|💎|2160|973000|365|3|Atlantik|Der längste Fluss Südafrikas.
+Orinoco|🐊|2140|880000|33000|2|Atlantik|Einer der wasserreichsten Flüsse der Welt.
+Tigris|🏺|1850|375000|1014|3|Persischer Golf|Floss durch das alte Mesopotamien.
+Rhein|🚢|1233|185000|2300|6|Nordsee|Einer der wichtigsten Schifffahrtswege Europas.
+St.-Lorenz-Strom|🍁|1197|1344200|10100|2|Atlantik|Verbindet die Großen Seen mit dem Atlantik.
+Elbe|⛴️|1094|148268|870|2|Nordsee|Fließt durch Dresden, Magdeburg und Hamburg.
+Weichsel|🏰|1047|194424|1080|1|Ostsee|Der längste Fluss Polens.
+Loire|🏰|1012|117000|840|1|Atlantik|Der längste Fluss Frankreichs – an ihm stehen viele Schlösser.
+Tajo|🌞|1007|80600|500|2|Atlantik|Der längste Fluss der Iberischen Halbinsel.
+Oder|🌊|866|118861|567|3|Ostsee|Bildet einen Teil der Grenze zwischen Deutschland und Polen.
+Rhône|🍇|812|98000|1700|2|Mittelmeer|Entspringt in einem Gletscher in der Schweiz.
+Seine|🗼|777|79000|560|1|Ärmelkanal|Fließt mitten durch Paris.
+Po|🍝|652|71000|1540|1|Adria|Der längste Fluss Italiens.
+Mosel|🍇|544|28286|328|3|Rhein|An ihren steilen Ufern wachsen viele Weinreben.
+Main|🌉|527|27292|225|1|Rhein|Der längste rechte Nebenfluss des Rheins.
+Inn|🏔️|517|26100|735|3|Donau|In Passau führt er oft mehr Wasser als die Donau.
+Weser|🐀|452|46306|327|1|Nordsee|Entsteht aus Werra und Fulda – an ihr liegt Hameln.
+Tiber|🏛️|405|17375|240|1|Mittelmeer|Fließt mitten durch Rom.
+Neckar|🏰|362|14000|145|1|Rhein|Fließt durch Stuttgart und Heidelberg.
+Themse|💂|346|12935|66|1|Nordsee|Fließt mitten durch London.
+Isar|🏞️|292|8370|174|2|Donau|Fließt durch München und an Landshut vorbei.
+Lech|🏞️|256|4125|120|2|Donau|Fließt durch Augsburg.
+Jordan|🏜️|251|18000|1|3|Totes Meer|Mündet ins Tote Meer – den tiefsten Punkt an Land.

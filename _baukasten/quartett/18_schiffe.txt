@@ -1,0 +1,51 @@
+{"id":"schiffe","n":"Schiffe & Boote","e":"🚢","g":["#003049","#669bbc"],"info":"Einsatz","st":[["Länge","📏","m",1],["Breite","↔️","m",1],["Geschwindigkeit","💨","km/h",0],["Personen an Bord","👥","",0],["Leistung","⚡","PS",0]]}
+Icon of the Seas|🛳️|365|65|41|9900|90000|Kreuzfahrt|Das größte Kreuzfahrtschiff der Welt (2024).
+Titanic|🚢|269|28|43|2224|46000|Passagierschiff|Sank 1912 auf ihrer ersten Fahrt nach einem Zusammenstoß mit einem Eisberg.
+Queen Mary 2|🛳️|345|41|55|3900|157000|Ozeanliner|Fährt regelmäßig über den Atlantik von Europa nach New York.
+Großes Containerschiff|🚢|400|61|42|25|80000|Fracht|Trägt bis zu 24.000 Container auf einmal.
+Supertanker|🛢️|330|60|28|30|40000|Fracht|Transportiert über 2 Millionen Fässer Öl.
+Seawise Giant|🛢️|458|69|30|40|50000|Fracht|Das längste Schiff, das je gebaut wurde.
+Autotransporter|🚢|200|32|37|25|20000|Fracht|Transportiert bis zu 8.000 Autos.
+Flugzeugträger|🛩️|337|78|56|4500|260000|Marine|Hat über 75 Flugzeuge an Bord.
+Atom-U-Boot|🚢|170|23|46|150|60000|Marine|Kann monatelang unter Wasser bleiben.
+Tiefsee-Tauchboot|🔬|7|2|5|3|30|Forschung|Taucht bis zu 6.000 m tief.
+Atom-Eisbrecher|🧊|173|34|41|100|81000|Arktis|Bricht bis zu 3 m dickes Eis.
+Polarstern|🧊|118|25|29|100|20000|Forschung|Deutschlands bekanntestes Forschungsschiff im Eis.
+Ostsee-Fähre|⛴️|210|30|45|2800|40000|Personen und Autos|Bringt Menschen und Autos über die Ostsee nach Skandinavien.
+Schnellfähre|⛴️|100|26|70|1000|30000|Personen und Autos|Ein schneller Katamaran mit zwei Rümpfen.
+Raddampfer|🛳️|60|12|18|500|600|Flussfahrt|Wird von großen Schaufelrädern angetrieben.
+Flusskreuzfahrtschiff|🛳️|135|11.4|20|190|2000|Urlaub|Passt genau in die Schleusen von Rhein und Donau.
+Binnenschiff|🚢|110|11.4|18|4|2000|Fracht auf Flüssen|Transportiert so viel wie über 100 Lkw.
+Schubverband|🚢|190|23|15|6|3000|Fracht auf Flüssen|Ein Schubboot schiebt mehrere Lastkähne vor sich her.
+Schlepper|🚤|32|12|24|6|6000|Hafen|Zieht riesige Schiffe in den Hafen.
+Lotsenboot|🚤|20|5|45|4|2000|Hafen|Bringt Lotsen zu großen Schiffen, die sie sicher in den Hafen führen.
+Seenotrettungskreuzer|🚤|28|6.6|45|5|7000|Seenotrettung|Fährt bei jedem Wetter raus, um Menschen zu retten.
+Feuerlöschboot|🚒|40|10|30|8|7000|Hafen|Spritzt pro Minute Tausende Liter Wasser.
+Polizeiboot|🚓|20|5|60|6|2000|Wasserschutzpolizei|Passt auf Flüssen und Seen auf.
+Fischkutter|🎣|25|7|18|6|600|Fischerei|Fährt mit Netzen aufs Meer hinaus.
+Fabrik-Trawler|🎣|120|20|30|100|10000|Fischerei|Verarbeitet und friert den Fisch direkt an Bord ein.
+Gorch Fock|⛵|89|12|30|220|1660|Ausbildung|Das berühmte Segelschulschiff der deutschen Marine.
+Viermastbark Passat|⛵|115|14|30|80|0|Museum|Fuhr früher bis um Kap Hoorn und liegt heute in Travemünde.
+Wikingerschiff|⛵|23|5|19|60|0|Geschichte|Damit fuhren die Wikinger bis nach Amerika.
+Santa María|⛵|23|6|15|40|0|Geschichte|Mit ihr segelte Kolumbus 1492 nach Amerika.
+Mayflower|⛵|30|7.8|5|130|0|Geschichte|Brachte 1620 Siedler aus England nach Amerika.
+Galeone|⛵|50|12|15|300|0|Geschichte|Ein großes Segelschiff aus der Zeit der Piraten.
+Segelyacht|⛵|12|4|15|8|50|Freizeit|Fährt mit Wind – und mit einem kleinen Motor im Hafen.
+Rennyacht|⛵|23|5|95|11|0|Sport|Fliegt auf Tragflächen über das Wasser.
+Segelkatamaran|⛵|15|8|25|10|80|Freizeit|Hat zwei Rümpfe und liegt sehr ruhig im Wasser.
+Optimist-Jolle|⛵|2.3|1.1|10|1|0|Segelkurse|Das kleinste Segelboot – für Kinder ab etwa 7 Jahren.
+Kanu|🛶|5|0.9|8|2|0|Freizeit|Wird mit einem Stechpaddel gefahren.
+Kajak|🛶|4.5|0.6|10|1|0|Freizeit|Wird mit einem Doppelpaddel gefahren.
+Ruder-Achter|🚣|18|0.6|22|9|4|Sport|Der schnellste Ruderboot-Typ – acht Ruderer und ein Steuermann.
+Drachenboot|🛶|12.5|1.1|15|22|10|Sport|Vorne ist ein Drachenkopf, ein Trommler gibt den Takt an.
+Tretboot|🦢|3|1.8|5|4|1|Freizeit|Wird mit den Füßen wie ein Fahrrad angetrieben.
+Schlauchboot|🚤|4|1.8|50|6|60|Rettung und Freizeit|Kann nicht untergehen, weil es mit Luft gefüllt ist.
+Jetski|🚤|3.3|1.2|110|3|300|Freizeit|Ein Wassermotorrad.
+Offshore-Rennboot|🚤|15|3|200|4|3000|Rennen|Springt bei hoher Geschwindigkeit über die Wellen.
+Spirit of Australia|🚤|8.2|2|511|1|6000|Rekord|Hält seit 1978 den Geschwindigkeitsweltrekord auf dem Wasser.
+Luftkissenboot|🚤|56|23|120|418|15000|Fähre|Schwebt auf einem Luftkissen über Wasser und Land.
+Tragflügelboot|🚤|30|6|65|130|3000|Personenverkehr|Hebt sich bei Fahrt auf Flügeln aus dem Wasser.
+Amphibienfahrzeug|🚙|6|2|12|4|150|Ausflug|Fährt auf der Straße und schwimmt im Wasser.
+Hausboot|🏠|15|4|8|6|60|Urlaub|Ein schwimmendes Ferienhaus.
+Gondel|🛶|11|1.4|5|6|0|Venedig|Wird von einem Gondoliere mit einem Ruder gesteuert.
+Floß|🪵|6|3|3|6|0|Abenteuer|Das einfachste Boot – aus Baumstämmen zusammengebunden.

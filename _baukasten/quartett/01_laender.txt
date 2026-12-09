@@ -1,0 +1,52 @@
+{"id":"laender","n":"Länder der Welt","e":"🌍","g":["#0b6e4f","#1fa77a"],"info":"Hauptstadt","st":[["Einwohner","👥","Mio.",1],["Fläche","🗺️","km²",0],["Höchster Berg","⛰️","m",0],["Nachbarländer","🤝","",0],["Lebenserwartung","❤️","Jahre",1]]}
+Deutschland|🇩🇪|84.5|357588|2962|9|81|Berlin|Hat die meisten Einwohner in der Europäischen Union. Höchster Berg: Zugspitze.
+Österreich|🇦🇹|9.1|83879|3798|8|81.5|Wien|Mehr als 60 % des Landes sind Alpen. Höchster Berg: Großglockner.
+Schweiz|🇨🇭|8.8|41285|4634|5|83.5|Bern|Hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.
+Frankreich|🇫🇷|68.2|551695|4806|8|82.3|Paris|Das meistbesuchte Reiseland der Welt. Höchster Berg: Mont Blanc.
+Italien|🇮🇹|58.9|302073|4806|6|83|Rom|Mitten in Rom liegt ein eigenes kleines Land: der Vatikan.
+Spanien|🇪🇸|48.1|505990|3715|4|83.2|Madrid|Der höchste Berg Spaniens ist der Vulkan Teide auf Teneriffa.
+Slowenien|🇸🇮|2.1|20271|2864|4|81.3|Ljubljana|Mehr als die Hälfte des Landes ist mit Wald bedeckt.
+Türkei|🇹🇷|85.3|783562|5137|8|76|Ankara|Liegt auf zwei Kontinenten: Europa und Asien. Höchster Berg: Ararat.
+Griechenland|🇬🇷|10.4|131957|2918|4|81|Athen|Hat rund 6.000 Inseln. Auf dem Olymp wohnten in den Sagen die Götter.
+Norwegen|🇳🇴|5.5|385207|2469|3|83|Oslo|Im Sommer geht ganz im Norden die Sonne nachts nicht unter.
+Russland|🇷🇺|144|17098246|5642|14|72.5|Moskau|Das größte Land der Erde – es reicht über 11 Zeitzonen.
+Großbritannien|🇬🇧|67.7|243610|1345|1|81|London|Hier fährt man auf der linken Straßenseite.
+USA|🇺🇸|334|9833517|6190|2|77.5|Washington, D.C.|Besteht aus 50 Bundesstaaten. Höchster Berg: Denali in Alaska.
+Kanada|🇨🇦|39.6|9984670|5959|1|82|Ottawa|Hat die längste Küstenlinie aller Länder der Welt.
+Brasilien|🇧🇷|203|8515767|2995|10|76|Brasília|Hier liegt der größte Teil des Amazonas-Regenwalds.
+China|🇨🇳|1410|9596961|8849|14|78|Peking|Die Chinesische Mauer ist mit allen Teilen über 20.000 km lang.
+Indien|🇮🇳|1430|3287263|8586|6|70|Neu-Delhi|Das Land mit den meisten Einwohnern der Welt.
+Japan|🇯🇵|124.5|377975|3776|0|84.5|Tokio|Besteht aus über 14.000 Inseln. Höchster Berg: der Vulkan Fuji.
+Australien|🇦🇺|26.6|7692024|2228|0|83|Canberra|Ein Land und zugleich ein ganzer Kontinent – Heimat der Kängurus.
+Ägypten|🇪🇬|112|1001450|2629|4|70|Kairo|Hier stehen die Pyramiden von Gizeh und fließt der Nil.
+Südafrika|🇿🇦|62|1219090|3450|6|62|Pretoria|Hat gleich drei Hauptstädte: Pretoria, Kapstadt und Bloemfontein.
+Mexiko|🇲🇽|129|1964375|5636|3|75|Mexiko-Stadt|Schon vor über 3.000 Jahren trank man hier Kakao.
+Nepal|🇳🇵|30.5|147516|8849|2|70.5|Kathmandu|Acht der zehn höchsten Berge der Welt liegen in Nepal, auch der Mount Everest.
+Island|🇮🇸|0.39|103000|2110|0|83|Reykjavík|Auf der Insel gibt es über 30 aktive Vulkansysteme und viele heiße Quellen.
+Polen|🇵🇱|36.7|312696|2499|7|78|Warschau|Hier wurde die Forscherin Marie Curie geboren. Höchster Berg: Rysy in der Hohen Tatra.
+Tschechien|🇨🇿|10.9|78871|1603|4|79|Prag|Prag wird die „Stadt der hundert Türme“ genannt. Höchster Berg: Schneekoppe.
+Niederlande|🇳🇱|17.9|41850|322|2|82|Amsterdam|Etwa ein Viertel des Landes liegt unter dem Meeresspiegel.
+Belgien|🇧🇪|11.8|30689|694|4|82|Brüssel|Berühmt für Schokolade, Waffeln und Pommes frites.
+Dänemark|🇩🇰|5.9|42933|171|1|81.5|Kopenhagen|Kein Ort in Dänemark ist weiter als etwa 52 km vom Meer entfernt.
+Schweden|🇸🇪|10.5|450295|2097|2|83|Stockholm|Im Norden leben die Samen mit ihren Rentierherden.
+Finnland|🇫🇮|5.6|338455|1324|3|82|Helsinki|Hat rund 188.000 Seen – und Millionen Saunen.
+Portugal|🇵🇹|10.4|92212|2351|1|81.5|Lissabon|Der höchste Berg, der Pico, liegt auf einer Insel der Azoren mitten im Atlantik.
+Irland|🇮🇪|5.2|70273|1039|1|82.5|Dublin|Wegen der vielen grünen Wiesen nennt man es die „Grüne Insel“.
+Ungarn|🇭🇺|9.6|93030|1014|7|76.5|Budapest|Der Zauberwürfel wurde in Ungarn erfunden.
+Kroatien|🇭🇷|3.9|56594|1831|5|78.5|Zagreb|Vor seiner Küste liegen über 1.000 Inseln in der Adria.
+Ukraine|🇺🇦|37|603550|2061|7|72|Kyjiw|Das größte Land, das ganz in Europa liegt.
+Argentinien|🇦🇷|46|2780400|6961|5|77|Buenos Aires|Der Aconcagua ist der höchste Berg außerhalb Asiens.
+Chile|🇨🇱|19.6|756102|6893|3|80|Santiago de Chile|Fast 4.300 km lang, aber im Durchschnitt nur rund 180 km breit.
+Peru|🇵🇪|34|1285216|6768|5|77|Lima|Hier liegt die alte Inka-Stadt Machu Picchu hoch in den Anden.
+Kolumbien|🇨🇴|52|1141748|5730|5|77|Bogotá|Hat Küsten am Pazifik und an der Karibik.
+Kenia|🇰🇪|55|580367|5199|5|63|Nairobi|In der Masai Mara ziehen jedes Jahr über eine Million Gnus vorbei.
+Nigeria|🇳🇬|224|923768|2419|4|54|Abuja|Das Land mit den meisten Einwohnern in Afrika.
+Marokko|🇲🇦|37|446550|4167|2|75|Rabat|An der Straße von Gibraltar ist Europa nur 14 km entfernt.
+Saudi-Arabien|🇸🇦|36|2149690|3000|7|78|Riad|Im ganzen Land gibt es keinen einzigen Fluss, der das ganze Jahr Wasser führt.
+Iran|🇮🇷|89|1648195|5610|7|74|Teheran|Der Damavand ist der höchste Vulkan Asiens.
+Thailand|🇹🇭|71.8|513120|2565|4|79|Bangkok|Wurde nie von einem europäischen Land beherrscht.
+Indonesien|🇮🇩|278|1904569|4884|3|71|Jakarta|Besteht aus über 17.000 Inseln.
+Südkorea|🇰🇷|51.7|100210|1947|1|83.5|Seoul|Hat eines der schnellsten Internetnetze der Welt.
+Neuseeland|🇳🇿|5.2|268021|3724|0|82|Wellington|Hier leben deutlich mehr Schafe als Menschen.
+Mongolei|🇲🇳|3.4|1564116|4374|2|71|Ulaanbaatar|Das am dünnsten besiedelte Land der Welt.
+Vietnam|🇻🇳|100|331212|3143|3|74|Hanoi|Der zweitgrößte Kaffee-Produzent der Welt.

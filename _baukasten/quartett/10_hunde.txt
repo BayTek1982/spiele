@@ -1,0 +1,53 @@
+{"id":"hunde","n":"Hunderassen","e":"🐕","g":["#7f5539","#ddb892"],"info":"Herkunft","st":[["Schulterhöhe","📏","cm",0],["Gewicht","⚖️","kg",1],["Lebenserwartung","⏳","Jahre",0],["Welpen pro Wurf","🐶","",0],["Bewegungsdrang","🏃","von 5",0]]}
+Deutscher Schäferhund|🐕‍🦺|62|35|11|8|5|Deutschland|Arbeitet als Polizei-, Rettungs- und Blindenhund.
+Labrador Retriever|🦮|57|32|12|7|5|Kanada und Großbritannien|Liebt Wasser und bringt gern Bälle zurück.
+Golden Retriever|🐕|57|32|11|8|5|Schottland|Gilt als besonders freundlich und geduldig mit Kindern.
+Dackel|🐕|23|9|14|5|3|Deutschland|Wurde gezüchtet, um in Dachsbauten zu kriechen.
+Chihuahua|🐕|20|2|15|3|2|Mexiko|Die kleinste Hunderasse der Welt.
+Deutsche Dogge|🐕|82|65|8|9|3|Deutschland|Eine der größten Hunderassen – manche sind über 80 cm groß.
+Bernhardiner|🐕|75|75|9|8|2|Schweiz|Rettete früher Menschen aus dem Schnee in den Alpen.
+Berner Sennenhund|🐕|66|45|8|8|3|Schweiz|Zog früher Milchkarren für die Bauern.
+Siberian Husky|🐺|56|23|13|6|5|Russland (Sibirien)|Kann bei Schlittenrennen sehr viele Kilometer am Tag laufen.
+Alaskan Malamute|🐺|61|38|12|6|5|USA (Alaska)|Ein starker Schlittenhund für schwere Lasten.
+Border Collie|🐕|51|18|13|6|5|Großbritannien|Gilt als klügste Hunderasse der Welt.
+Australian Shepherd|🐕|53|25|13|7|5|USA|Hat oft zwei verschiedenfarbige Augen.
+Großpudel|🐩|50|25|13|6|4|Frankreich und Deutschland|Hat Locken statt Fell und haart fast nicht.
+Beagle|🐕|38|11|13|6|4|England|Hat eine der besten Nasen unter den Hunden.
+Boxer|🐕|60|30|11|6|4|Deutschland|Springt beim Spielen gern mit den Vorderpfoten hoch.
+Rottweiler|🐕|63|50|10|8|4|Deutschland|Begleitete früher Metzger und hütete Rinder.
+Dobermann|🐕|68|38|11|8|5|Deutschland|Benannt nach Louis Dobermann aus Thüringen.
+Französische Bulldogge|🐕|30|12|11|3|2|Frankreich|Erkennt man an ihren großen Fledermausohren.
+Englische Bulldogge|🐕|38|23|8|4|1|England|Sieht grimmig aus, ist aber meist sehr gemütlich.
+Mops|🐕|30|8|13|5|2|China|Wurde schon vor über 2.000 Jahren in China gehalten.
+Yorkshire Terrier|🐕|22|3|14|4|3|England|Jagte früher Ratten in Fabriken.
+Jack Russell Terrier|🐕|30|6|14|5|5|England|Kann über einen Meter hoch springen.
+West Highland White Terrier|🐕|27|8|13|4|4|Schottland|Sein weißes Fell machte ihn bei der Jagd gut sichtbar.
+Mittelschnauzer|🐕|47|16|14|6|4|Deutschland|Hat einen markanten Bart.
+Riesenschnauzer|🐕|65|40|12|8|5|Deutschland|Trieb früher in Bayern das Vieh zum Markt.
+Zwergschnauzer|🐕|33|7|14|4|4|Deutschland|Ein kleiner, wachsamer Familienhund.
+Dalmatiner|🐕|58|27|12|8|5|Kroatien|Welpen kommen ganz weiß zur Welt – die Punkte kommen erst später.
+Englischer Cocker Spaniel|🐕|40|14|13|6|4|England|Hat lange, seidige Schlappohren.
+Cavalier King Charles Spaniel|🐕|32|7|11|4|3|England|War der Lieblingshund englischer Könige.
+Shih Tzu|🐕|25|6|14|4|2|Tibet und China|Der Name bedeutet „Löwenhund“.
+Malteser|🐕|23|3|14|4|2|Mittelmeerraum|Hat ein langes, schneeweißes Fell.
+Zwergspitz|🐕|20|2.5|14|3|3|Deutschland|Sieht aus wie ein kleines Fellknäuel.
+Shiba Inu|🐕|38|9|14|3|4|Japan|Eine der ältesten Hunderassen Japans.
+Akita Inu|🐕|66|40|11|5|3|Japan|Gilt in Japan als Symbol für Treue.
+Chow-Chow|🐕|50|25|11|4|2|China|Hat eine blauschwarze Zunge.
+Shar-Pei|🐕|48|22|10|5|3|China|Hat sehr viele Hautfalten.
+Greyhound|🐕|73|30|12|7|4|England|Der schnellste Hund der Welt – bis zu 70 km/h.
+Whippet|🐕|48|12|13|6|4|England|Ein kleiner, sehr schneller Windhund.
+Afghanischer Windhund|🐕|70|25|13|7|4|Afghanistan|Hat ein langes, seidiges Fell, das im Wind weht.
+Irischer Wolfshund|🐕|86|55|7|5|3|Irland|Die größte Hunderasse der Welt nach Schulterhöhe.
+Neufundländer|🐕|69|60|9|7|3|Kanada|Ein super Schwimmer, der Menschen aus dem Wasser rettet.
+Leonberger|🐕|75|60|9|8|3|Deutschland|Wurde gezüchtet, um wie ein Löwe auszusehen.
+Englischer Mastiff|🐕|78|85|8|7|2|England|Eine der schwersten Hunderassen der Welt.
+Weimaraner|🐕|64|32|12|7|5|Deutschland|Hat ein silbergraues Fell und helle Augen.
+Deutsch Kurzhaar|🐕|62|29|13|8|5|Deutschland|Ein vielseitiger Jagdhund.
+Bayerischer Gebirgsschweißhund|🐕|50|25|13|5|4|Deutschland (Bayern)|Findet verletztes Wild auch über lange Strecken.
+Rhodesian Ridgeback|🐕|65|36|11|9|4|Südafrika|Auf seinem Rücken wachsen die Haare gegen den Strich.
+Basset Hound|🐕|35|25|12|7|2|Frankreich|Hat sehr lange Ohren, die fast den Boden berühren.
+Bloodhound|🐕|65|45|10|9|3|Belgien und England|Hat die beste Spürnase aller Hunde.
+Langhaar-Collie|🐕|58|25|13|6|4|Schottland|Wurde durch Filme als treuer Familienhund berühmt.
+Welsh Corgi Pembroke|🐕|27|12|13|6|4|Wales|Der Lieblingshund der britischen Königin Elisabeth II.
+Papillon|🐕|25|4|14|3|3|Frankreich und Belgien|Seine großen Ohren sehen aus wie Schmetterlingsflügel.

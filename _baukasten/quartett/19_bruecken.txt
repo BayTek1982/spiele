@@ -1,0 +1,51 @@
+{"id":"bruecken","n":"Brücken","e":"🌉","g":["#5f0f40","#e36414"],"info":"Land","st":[["Länge","📏","m",0],["Größte Spannweite","↔️","m",0],["Höhe","📐","m",0],["Alter","🕰️","Jahre",0]]}
+Danyang-Kunshan-Brücke|🚄|164800|80|30|15|China|Die längste Brücke der Welt – über 164 km lang, für Schnellzüge.
+Hongkong-Zhuhai-Macau-Brücke|🌉|55000|460|163|8|China|Die längste Meeresbrücke der Welt – mit Tunnel unter dem Meer.
+Lake Pontchartrain Causeway|🌉|38420|17|5|70|USA|Führt über 38 km über einen riesigen See.
+Rio-Niterói-Brücke|🌉|13290|300|72|52|Brasilien|Überquert die große Bucht vor Rio de Janeiro.
+Vasco-da-Gama-Brücke|🌉|12345|420|155|28|Portugal|Die längste Brücke der Europäischen Union.
+Seven Mile Bridge|🌉|10930|41|20|44|USA|Verbindet die Inseln der Florida Keys.
+Mackinac Bridge|🌉|8038|1158|168|69|USA|Eine der längsten Hängebrücken der Welt.
+Öresundbrücke|🌉|7845|490|204|26|Dänemark und Schweden|Verbindet Dänemark und Schweden – ein Teil verläuft als Tunnel.
+Storebælt-Ostbrücke|🌉|6790|1624|254|28|Dänemark|Ihre Pfeiler gehören zu den höchsten Punkten Dänemarks.
+Çanakkale-Brücke 1915|🌉|4608|2023|318|4|Türkei|Die Hängebrücke mit der größten Spannweite der Welt.
+Verrazzano-Narrows-Brücke|🌉|4176|1298|211|62|USA|Verbindet Brooklyn mit Staten Island in New York.
+Rügenbrücke|🌉|4100|198|128|19|Deutschland|Verbindet Stralsund mit der Insel Rügen.
+Akashi-Kaikyō-Brücke|🌉|3911|1991|298|28|Japan|Hatte lange die größte Spannweite aller Hängebrücken.
+Köhlbrandbrücke|🌉|3618|325|135|52|Deutschland|Das Wahrzeichen des Hamburger Hafens.
+Russki-Brücke|🌉|3100|1104|321|14|Russland|Eine Schrägseilbrücke mit riesiger Spannweite.
+Golden Gate Bridge|🌉|2737|1280|227|89|USA|Ist in einem besonderen Orange gestrichen, damit man sie im Nebel sieht.
+Forth Bridge|🌉|2467|521|110|136|Großbritannien|Eine berühmte rote Eisenbahnbrücke in Schottland.
+Viadukt von Millau|🌉|2460|342|343|22|Frankreich|Eine der höchsten Brücken der Welt – höher als der Eiffelturm.
+Ponte 25 de Abril|🌉|2278|1013|190|60|Portugal|Sieht der Golden Gate Bridge sehr ähnlich.
+Tsing-Ma-Brücke|🌉|2160|1377|206|29|China|Trägt eine Autobahn und darunter eine Bahnstrecke.
+Pont de Normandie|🌉|2143|856|215|31|Frankreich|Überquert die Seine kurz vor dem Meer.
+Brooklyn Bridge|🌉|1834|486|84|143|USA|Eine der ältesten Hängebrücken der USA.
+Hochmoselbrücke|🌉|1702|210|158|7|Deutschland|Überquert in großer Höhe das Moseltal.
+Bosporus-Brücke|🌉|1560|1074|165|53|Türkei|Verbindet Europa und Asien.
+Beipanjiang-Brücke Duge|🌉|1341|720|565|10|China|Eine der höchsten Brücken der Welt – 565 m über dem Fluss.
+Fleher Brücke|🌉|1166|368|145|47|Deutschland|Eine Schrägseilbrücke über den Rhein bei Düsseldorf.
+Sydney Harbour Bridge|🌉|1149|503|134|94|Australien|Wird wegen ihrer Form „Kleiderbügel“ genannt.
+Kochertalbrücke|🌉|1128|138|185|47|Deutschland|Die höchste Brücke Deutschlands.
+Fehmarnsundbrücke|🌉|963|248|45|63|Deutschland|Ihr Bogen ist das Wahrzeichen der Insel Fehmarn.
+New River Gorge Bridge|🌉|924|518|267|49|USA|Einmal im Jahr springen hier Fallschirmspringer herunter.
+Erasmusbrücke|🌉|802|284|139|30|Niederlande|Wird wegen ihrer Form „der Schwan“ genannt.
+Rheinbrücke Emmerich|🌉|803|500|77|61|Deutschland|Die längste Hängebrücke Deutschlands.
+Göltzschtalbrücke|🌉|574|31|78|175|Deutschland|Die größte Ziegelsteinbrücke der Welt.
+Karlsbrücke|🌉|516|23|13|624|Tschechien|Auf ihr stehen 30 Statuen.
+Müngstener Brücke|🌉|465|170|107|129|Deutschland|Die höchste Eisenbahnbrücke Deutschlands.
+Glasbrücke Zhangjiajie|🌉|430|430|300|10|China|Hat einen Boden aus Glas – rund 300 m über dem Tal.
+Hohenzollernbrücke|🌉|409|118|30|115|Deutschland|An ihrem Geländer hängen Hunderttausende Liebesschlösser.
+Highline 179|🌉|406|406|115|11|Österreich|Eine der längsten Fußgänger-Hängebrücken der Welt.
+Royal Gorge Bridge|🌉|384|268|291|97|USA|Hängt fast 300 m über einer tiefen Schlucht.
+Széchenyi-Kettenbrücke|🌉|375|202|48|177|Ungarn|Die erste feste Brücke zwischen Buda und Pest.
+Steinerne Brücke Regensburg|🌉|336|16|8|880|Deutschland|Die älteste erhaltene Brücke Deutschlands.
+Pont du Gard|🏛️|275|25|49|1976|Frankreich|Eine 2.000 Jahre alte römische Wasserleitung.
+Tower Bridge|🌉|244|61|65|132|Großbritannien|Klappt in der Mitte auf, damit große Schiffe durchfahren können.
+Pont Neuf|🌉|232|21|12|419|Frankreich|Heißt „Neue Brücke“ – ist aber die älteste Brücke von Paris.
+Pont Alexandre III|🌉|160|107|17|126|Frankreich|Mit goldenen Figuren eine der prächtigsten Brücken der Welt.
+Oberbaumbrücke|🌉|154|22|34|130|Deutschland|Verbindet Kreuzberg und Friedrichshain – oben fährt die U-Bahn.
+Gateshead Millennium Bridge|🌉|126|105|50|25|Großbritannien|Kippt wie ein Augenlid nach oben, damit Schiffe durchfahren können.
+Ponte Vecchio|🌉|95|30|15|681|Italien|Auf der Brücke stehen seit Jahrhunderten Goldschmiede-Läden.
+Rialtobrücke|🌉|48|28|8|435|Italien|Die berühmteste Brücke über den Canal Grande in Venedig.
+Stari Most|🌉|29|29|24|460|Bosnien und Herzegowina|Von ihr springen mutige Taucher 24 m tief in den Fluss.

@@ -1,0 +1,51 @@
+{"id": "weltall", "n": "Weltall", "e": "🪐", "g": ["#10002b", "#5a189a"], "info": "Art", "st": [["Durchmesser", "⭕", "km", 1], ["Entfernung zur Sonne", "☀️", "Mio. km", 0], ["Monde", "🌙", "", 0], ["Tageslänge", "🕐", "Stunden", 1], ["Temperatur", "🌡️", "°C", 0]]}
+Sonne|☀️|1392700|0|0|609|5500|Stern|In die Sonne würden über eine Million Erden passen.
+Merkur|🪨|4879|58|0|4223|167|Planet|Der kleinste Planet und der sonnennächste.
+Venus|🟠|12104|108|0|2802|464|Planet|Der heißeste Planet – noch heißer als Merkur, wegen ihrer dicken Wolkenhülle.
+Erde|🌍|12742|150|1|24|15|Planet|Der einzige bekannte Planet mit Leben. Etwa 71 % sind mit Wasser bedeckt.
+Mond|🌙|3474|150|0|708|-20|Mond der Erde|Erst zwölf Menschen sind bisher auf dem Mond gelaufen.
+Mars|🔴|6779|228|2|24.6|-63|Planet|Hier steht der höchste Vulkan im Sonnensystem: Olympus Mons, etwa 22 km hoch.
+Jupiter|🟤|139820|778|95|9.9|-110|Planet|Der größte Planet. Der Große Rote Fleck ist ein riesiger Sturm.
+Saturn|🪐|116460|1434|146|10.7|-140|Planet|So leicht, dass er in einer riesigen Badewanne schwimmen würde.
+Uranus|🔵|50724|2871|28|17.2|-195|Planet|Er rollt sozusagen seitlich liegend um die Sonne.
+Neptun|🔷|49244|4495|16|16.1|-200|Planet|Hier wehen die schnellsten Winde im ganzen Sonnensystem.
+Pluto|⚪|2377|5906|5|153|-230|Zwergplanet|Seit 2006 zählt Pluto nicht mehr zu den Planeten, sondern zu den Zwergplaneten.
+Io|🟡|3643|778|0|42.5|-130|Mond des Jupiter|Hat über 400 aktive Vulkane.
+Titan|🟠|5150|1434|0|383|-180|Mond des Saturn|Auf Titan gibt es Seen aus flüssigem Methan.
+Ganymed|🌑|5268|778|0|172|-160|Mond des Jupiter|Der größte Mond im Sonnensystem – sogar größer als Merkur.
+Ceres|🪨|939|414|0|9.1|-105|Zwergplanet|Der größte Himmelskörper im Asteroidengürtel.
+Europa|🧊|3122|778|0|85|-160|Mond des Jupiter|Unter ihrer Eiskruste liegt vermutlich ein riesiger Ozean.
+Phobos|🌑|22|228|0|7.7|-40|Mond des Mars|Kreist so nah um den Mars, dass er dort dreimal am Tag aufgeht.
+Deimos|🌑|12|228|0|30.3|-40|Mond des Mars|Einer der kleinsten Monde im Sonnensystem.
+Vesta|🪨|525|353|0|5.3|-100|Asteroid|Der hellste Asteroid – manchmal sogar ohne Fernrohr zu sehen.
+Pallas|🪨|512|415|0|7.8|-110|Asteroid|Einer der größten Körper im Asteroidengürtel.
+Hygiea|🪨|434|470|0|13.8|-110|Asteroid|Fast so rund wie eine Kugel – vielleicht ein Zwergplanet.
+Eros|🪨|17|218|0|5.3|-50|Asteroid|Auf ihm landete 2001 als erstes eine Raumsonde auf einem Asteroiden.
+Bennu|🪨|0.5|168|0|4.3|-20|Asteroid|Eine Raumsonde brachte 2023 Gestein von ihm zur Erde.
+Kallisto|🌑|4821|778|0|400.5|-140|Mond des Jupiter|Hat mehr Krater als fast jeder andere Himmelskörper.
+Amalthea|🌑|167|778|0|12|-150|Mond des Jupiter|Einer der rötesten Körper im Sonnensystem.
+Mimas|🌑|396|1434|0|22.6|-200|Mond des Saturn|Hat einen riesigen Krater – fast ein Drittel so breit wie der Mond selbst.
+Enceladus|🌑|504|1434|0|32.9|-200|Mond des Saturn|Aus seinem Südpol schießen Wasserfontänen ins All.
+Tethys|🌑|1062|1434|0|45.3|-187|Mond des Saturn|Besteht fast nur aus Wassereis.
+Dione|🌑|1123|1434|0|65.7|-186|Mond des Saturn|Hat helle Eisklippen, die mehrere hundert Meter hoch sind.
+Rhea|🌑|1527|1434|0|108.4|-174|Mond des Saturn|Der zweitgrößte Mond des Saturn.
+Iapetus|🌑|1469|1434|0|1903.7|-143|Mond des Saturn|Eine Seite ist hell wie Schnee, die andere dunkel wie Kohle.
+Phoebe|🌑|213|1434|0|9.3|-198|Mond des Saturn|Kreist rückwärts um den Saturn.
+Miranda|🌑|472|2871|0|33.9|-187|Mond des Uranus|Hat eine Steilwand, die rund 20 km hoch ist.
+Ariel|🌑|1158|2871|0|60.5|-213|Mond des Uranus|Der hellste Mond des Uranus.
+Umbriel|🌑|1169|2871|0|99.5|-198|Mond des Uranus|Der dunkelste der großen Uranusmonde.
+Titania|🌑|1577|2871|0|208.9|-203|Mond des Uranus|Der größte Mond des Uranus.
+Oberon|🌑|1523|2871|0|323.1|-198|Mond des Uranus|Der äußerste der großen Uranusmonde.
+Triton|🌑|2707|4495|0|141|-235|Mond des Neptun|Eine der kältesten Oberflächen im Sonnensystem – mit Eisgeysiren.
+Proteus|🌑|420|4495|0|26.9|-222|Mond des Neptun|Hat eine kantige, unregelmäßige Form.
+Nereide|🌑|340|4495|0|11.5|-222|Mond des Neptun|Hat eine sehr lang gezogene Umlaufbahn.
+Charon|🌑|1212|5906|0|153.3|-220|Mond des Pluto|So groß im Vergleich zu Pluto, dass beide umeinander kreisen.
+Eris|⚪|2326|10120|1|379|-243|Zwergplanet|Wegen ihrer Entdeckung zählt Pluto seit 2006 nicht mehr zu den Planeten.
+Haumea|⚪|1560|6450|2|3.9|-241|Zwergplanet|Dreht sich so schnell, dass sie wie ein Ei geformt ist.
+Makemake|⚪|1430|6850|1|22.8|-239|Zwergplanet|Wurde kurz nach Ostern 2005 entdeckt.
+Sedna|⚪|995|12400|0|10.3|-240|Zwergplanet-Kandidat|Braucht über 11.000 Jahre für eine Runde um die Sonne.
+Quaoar|⚪|1110|6530|1|17.7|-230|Zwergplanet-Kandidat|Hat einen Ring, obwohl er so weit draußen ist.
+Gonggong|⚪|1230|10100|1|22.4|-240|Zwergplanet-Kandidat|Einer der rötesten Körper ganz außen im Sonnensystem.
+Halleyscher Komet|☄️|11|2660|0|52.8|-70|Komet|Kommt etwa alle 76 Jahre vorbei – das nächste Mal 2061.
+Komet Tschurjumow-Gerassimenko|☄️|4|518|0|12.4|-70|Komet|Auf ihm landete 2014 das Landegerät „Philae“.
+Arrokoth|🥜|36|6650|0|15.9|-240|Kuipergürtel-Objekt|Sieht aus wie ein Schneemann – eine Raumsonde flog 2019 daran vorbei.

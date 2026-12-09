@@ -69,7 +69,7 @@ button,canvas{touch-action:manipulation}
 
 .idea{margin:-6px 2px 14px;font-size:14px;color:var(--mut)}.idea b{color:var(--acc)}
 .mbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px;border-radius:16px;margin-top:8px}.mbtn .e{font-size:32px}.mbtn small{display:block;color:var(--mut);font-weight:600;font-size:12.5px;margin-top:2px}.mbtn.primary small{color:inherit;opacity:.85}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}.themes button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:14px;color:#fff;border:3px solid transparent;text-shadow:0 1px 3px #0008;font-weight:900}.themes button span{font-size:30px}.themes button small{font-weight:700;opacity:.9}.themes button.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:8px 0}.themes button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 4px;font-size:12.5px;line-height:1.15;border-radius:14px;color:#fff;border:3px solid transparent;text-shadow:0 1px 3px #0008;font-weight:900}.themes button span{font-size:22px}.themes button small{font-weight:700;opacity:.9}.themes button.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
 .opt{margin:10px 0}.opt .lbl{font-weight:900;font-size:13px;margin-bottom:5px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:7px 12px;font-size:14px}.chips button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .qk{--g1:#3a0ca3;--g2:#4361ee;width:min(300px,44vw);border-radius:16px;padding:7px;background:linear-gradient(160deg,var(--g1),var(--g2));box-shadow:0 6px 18px #0007;color:#fff;flex:0 0 auto;position:relative;user-select:none}
 .qk .hd{display:flex;align-items:center;gap:6px;background:#ffffffe6;color:#1b1b2f;border-radius:10px;padding:4px 7px}.qk .code{font-family:'JetBrains Mono',monospace;font-weight:900;font-size:17px;color:#fff;background:var(--g1);border-radius:7px;padding:1px 6px}.qk .nm{font-weight:900;font-size:14px;line-height:1.15;flex:1}
@@ -212,8 +212,8 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
 /* ======================= KARTEN-DATEN ======================= */
 // Werte: höher gewinnt
 const TH=[
-{id:'laender',n:'Länder der Welt',e:'🌍',g:['#0b6e4f','#1fa77a'],info:'Hauptstadt',
- st:[['Einwohner','👥','Mio.',1],['Fläche','🗺️','km²',0],['Höchster Berg','⛰️','m',0],['Nachbarländer','🤝','',0],['Lebenserwartung','❤️','Jahre',1]],
+{id:"laender",n:"Länder der Welt",e:"🌍",g:["#0b6e4f", "#1fa77a"],info:"Hauptstadt",
+ st:[["Einwohner", "👥", "Mio.", 1], ["Fläche", "🗺️", "km²", 0], ["Höchster Berg", "⛰️", "m", 0], ["Nachbarländer", "🤝", "", 0], ["Lebenserwartung", "❤️", "Jahre", 1]],
  c:`Deutschland|🇩🇪|84.5|357588|2962|9|81|Berlin|Hat die meisten Einwohner in der Europäischen Union. Höchster Berg: Zugspitze.
 Österreich|🇦🇹|9.1|83879|3798|8|81.5|Wien|Mehr als 60 % des Landes sind Alpen. Höchster Berg: Großglockner.
 Schweiz|🇨🇭|8.8|41285|4634|5|83.5|Bern|Hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.
@@ -237,9 +237,36 @@ Australien|🇦🇺|26.6|7692024|2228|0|83|Canberra|Ein Land und zugleich ein ga
 Südafrika|🇿🇦|62|1219090|3450|6|62|Pretoria|Hat gleich drei Hauptstädte: Pretoria, Kapstadt und Bloemfontein.
 Mexiko|🇲🇽|129|1964375|5636|3|75|Mexiko-Stadt|Schon vor über 3.000 Jahren trank man hier Kakao.
 Nepal|🇳🇵|30.5|147516|8849|2|70.5|Kathmandu|Acht der zehn höchsten Berge der Welt liegen in Nepal, auch der Mount Everest.
-Island|🇮🇸|0.39|103000|2110|0|83|Reykjavík|Auf der Insel gibt es über 30 aktive Vulkansysteme und viele heiße Quellen.`},
-{id:'tiere',n:'Tiere',e:'🦁',g:['#9c4a00','#e07a1f'],info:'Lebensraum',
- st:[['Gewicht','⚖️','kg',2],['Größe','📏','cm',0],['Geschwindigkeit','💨','km/h',1],['Lebensdauer','⏳','Jahre',0],['Babys pro Wurf','🍼','',0]],
+Island|🇮🇸|0.39|103000|2110|0|83|Reykjavík|Auf der Insel gibt es über 30 aktive Vulkansysteme und viele heiße Quellen.
+Polen|🇵🇱|36.7|312696|2499|7|78|Warschau|Hier wurde die Forscherin Marie Curie geboren. Höchster Berg: Rysy in der Hohen Tatra.
+Tschechien|🇨🇿|10.9|78871|1603|4|79|Prag|Prag wird die „Stadt der hundert Türme“ genannt. Höchster Berg: Schneekoppe.
+Niederlande|🇳🇱|17.9|41850|322|2|82|Amsterdam|Etwa ein Viertel des Landes liegt unter dem Meeresspiegel.
+Belgien|🇧🇪|11.8|30689|694|4|82|Brüssel|Berühmt für Schokolade, Waffeln und Pommes frites.
+Dänemark|🇩🇰|5.9|42933|171|1|81.5|Kopenhagen|Kein Ort in Dänemark ist weiter als etwa 52 km vom Meer entfernt.
+Schweden|🇸🇪|10.5|450295|2097|2|83|Stockholm|Im Norden leben die Samen mit ihren Rentierherden.
+Finnland|🇫🇮|5.6|338455|1324|3|82|Helsinki|Hat rund 188.000 Seen – und Millionen Saunen.
+Portugal|🇵🇹|10.4|92212|2351|1|81.5|Lissabon|Der höchste Berg, der Pico, liegt auf einer Insel der Azoren mitten im Atlantik.
+Irland|🇮🇪|5.2|70273|1039|1|82.5|Dublin|Wegen der vielen grünen Wiesen nennt man es die „Grüne Insel“.
+Ungarn|🇭🇺|9.6|93030|1014|7|76.5|Budapest|Der Zauberwürfel wurde in Ungarn erfunden.
+Kroatien|🇭🇷|3.9|56594|1831|5|78.5|Zagreb|Vor seiner Küste liegen über 1.000 Inseln in der Adria.
+Ukraine|🇺🇦|37|603550|2061|7|72|Kyjiw|Das größte Land, das ganz in Europa liegt.
+Argentinien|🇦🇷|46|2780400|6961|5|77|Buenos Aires|Der Aconcagua ist der höchste Berg außerhalb Asiens.
+Chile|🇨🇱|19.6|756102|6893|3|80|Santiago de Chile|Fast 4.300 km lang, aber im Durchschnitt nur rund 180 km breit.
+Peru|🇵🇪|34|1285216|6768|5|77|Lima|Hier liegt die alte Inka-Stadt Machu Picchu hoch in den Anden.
+Kolumbien|🇨🇴|52|1141748|5730|5|77|Bogotá|Hat Küsten am Pazifik und an der Karibik.
+Kenia|🇰🇪|55|580367|5199|5|63|Nairobi|In der Masai Mara ziehen jedes Jahr über eine Million Gnus vorbei.
+Nigeria|🇳🇬|224|923768|2419|4|54|Abuja|Das Land mit den meisten Einwohnern in Afrika.
+Marokko|🇲🇦|37|446550|4167|2|75|Rabat|An der Straße von Gibraltar ist Europa nur 14 km entfernt.
+Saudi-Arabien|🇸🇦|36|2149690|3000|7|78|Riad|Im ganzen Land gibt es keinen einzigen Fluss, der das ganze Jahr Wasser führt.
+Iran|🇮🇷|89|1648195|5610|7|74|Teheran|Der Damavand ist der höchste Vulkan Asiens.
+Thailand|🇹🇭|71.8|513120|2565|4|79|Bangkok|Wurde nie von einem europäischen Land beherrscht.
+Indonesien|🇮🇩|278|1904569|4884|3|71|Jakarta|Besteht aus über 17.000 Inseln.
+Südkorea|🇰🇷|51.7|100210|1947|1|83.5|Seoul|Hat eines der schnellsten Internetnetze der Welt.
+Neuseeland|🇳🇿|5.2|268021|3724|0|82|Wellington|Hier leben deutlich mehr Schafe als Menschen.
+Mongolei|🇲🇳|3.4|1564116|4374|2|71|Ulaanbaatar|Das am dünnsten besiedelte Land der Welt.
+Vietnam|🇻🇳|100|331212|3143|3|74|Hanoi|Der zweitgrößte Kaffee-Produzent der Welt.`},
+{id:"tiere",n:"Tiere",e:"🦁",g:["#9c4a00", "#e07a1f"],info:"Lebensraum",
+ st:[["Gewicht", "⚖️", "kg", 2], ["Größe", "📏", "cm", 0], ["Geschwindigkeit", "💨", "km/h", 1], ["Lebensdauer", "⏳", "Jahre", 0], ["Babys pro Wurf", "🍼", "", 0]],
  c:`Afrikanischer Elefant|🐘|6000|650|40|65|1|Savanne|Das schwerste Landtier der Erde. Mit dem Rüssel kann er riechen, greifen und trinken.
 Blauwal|🐋|150000|3000|50|90|1|Ozean|Das größte Tier, das je gelebt hat – sein Herz ist so groß wie ein kleines Auto.
 Gepard|🐆|55|130|110|12|4|Savanne|Das schnellste Landtier – in rund 3 Sekunden von 0 auf 100 km/h.
@@ -263,9 +290,37 @@ Breitmaulnashorn|🦏|2300|380|50|45|1|Savanne|Sein Horn besteht aus dem gleiche
 Flusspferd|🦛|1500|400|30|45|1|Flüsse|Kann bis zu 5 Minuten unter Wasser bleiben.
 Wolf|🐺|45|130|60|10|5|Wald|Wölfe leben in Rudeln und heulen, um sich zu verständigen.
 Kolibri|🐦|0.004|9|50|5|2|Amerika|Schlägt bis zu 80-mal pro Sekunde mit den Flügeln und kann rückwärts fliegen.
-Hausmaus|🐁|0.02|9|13|2|6|Weltweit|Passt durch ein Loch, das kaum größer als ein Bleistift ist.`},
-{id:'dinos',n:'Dinosaurier & Urzeit',e:'🦖',g:['#3d5a1e','#7a9a2e'],info:'Nahrung',
- st:[['Länge','📏','m',1],['Gewicht','⚖️','t',2],['Lebte vor','🕰️','Mio. Jahren',0],['Geschwindigkeit','💨','km/h',0]],
+Hausmaus|🐁|0.02|9|13|2|6|Weltweit|Passt durch ein Loch, das kaum größer als ein Bleistift ist.
+Tiger|🐅|220|300|60|20|3|Wald|Die größte Raubkatze der Welt – jedes Streifenmuster ist einzigartig.
+Leopard|🐆|60|190|58|15|2|Savanne und Wald|Zieht Beute, die schwerer ist als er selbst, hoch auf Bäume.
+Jaguar|🐆|90|190|64|15|2|Regenwald|Hat im Verhältnis zu seiner Größe den stärksten Biss aller Großkatzen.
+Zebra|🦓|350|240|65|25|1|Savanne|Kein Zebra hat das gleiche Streifenmuster wie ein anderes.
+Dromedar|🐪|500|300|65|40|1|Wüste|Kann in wenigen Minuten über 100 Liter Wasser trinken.
+Elch|🫎|600|300|56|20|1|Nadelwald|Das Geweih eines Elchbullen kann über 20 kg wiegen.
+Braunbär|🐻|400|250|56|30|2|Wald und Gebirge|Hält im Winter eine lange Winterruhe in seiner Höhle.
+Rotfuchs|🦊|7|110|50|5|5|Wald und Stadt|Hört eine Maus sogar unter einer Schneedecke.
+Igel|🦔|1|28|7|5|5|Garten und Wald|Hat rund 7.000 Stacheln auf dem Rücken.
+Feldhase|🐇|5|65|70|8|3|Feld und Wiese|Schlägt auf der Flucht blitzschnelle Haken.
+Eichhörnchen|🐿️|0.35|45|20|7|4|Wald und Park|Vergräbt im Herbst Tausende Nüsse – und findet nicht alle wieder.
+Schimpanse|🐒|60|150|40|45|1|Regenwald|Benutzt Werkzeuge, zum Beispiel Stöcke zum Termitenangeln.
+Orang-Utan|🦧|90|150|5|45|1|Regenwald|Der Name bedeutet „Waldmensch“.
+Koala|🐨|12|80|20|15|1|Eukalyptuswald|Schläft bis zu 20 Stunden am Tag.
+Seehund|🦭|100|180|35|30|1|Küste und Meer|Kann bis zu 30 Minuten unter Wasser bleiben.
+Walross|🦭|1200|350|35|40|1|Arktis|Zieht sich mit seinen langen Stoßzähnen aufs Eis.
+Orca|🐋|6000|800|56|60|1|Ozean|Gehört zu den Delfinen und jagt in Familiengruppen.
+Weißkopfseeadler|🦅|6|90|160|30|2|Seen und Küsten|Das Wappentier der USA.
+Uhu|🦉|3|70|80|25|3|Wald und Felsen|Die größte Eule Europas.
+Flamingo|🦩|3.5|140|55|40|1|Salzseen|Seine rosa Farbe bekommt er von seinem Futter.
+Pfau|🦚|5|230|16|20|5|Wald|Das Männchen schlägt ein prächtiges Rad aus über 150 Federn.
+Anakonda|🐍|100|600|8|10|30|Sumpf und Fluss|Eine der schwersten Schlangen der Welt.
+Komodowaran|🦎|80|300|20|30|20|Insel|Die größte Echse der Welt.
+Riesenschildkröte|🐢|300|150|0.3|100|10|Insel|Kann über 100 Jahre alt werden.
+Chamäleon|🦎|0.15|50|3|5|30|Regenwald|Kann seine Augen unabhängig voneinander bewegen.
+Biber|🦫|25|120|8|15|3|Fluss|Baut Dämme aus Ästen und Schlamm und staut so ganze Bäche auf.
+Wildschwein|🐗|100|160|48|10|6|Wald|Riecht so gut, dass es Futter tief im Boden findet.
+Großer Abendsegler|🦇|0.03|40|60|12|1|Wald|Findet sich im Dunkeln mit Ultraschall zurecht.`},
+{id:"dinos",n:"Dinosaurier & Urzeit",e:"🦖",g:["#3d5a1e", "#7a9a2e"],info:"Nahrung",
+ st:[["Länge", "📏", "m", 1], ["Gewicht", "⚖️", "t", 3], ["Lebte vor", "🕰️", "Mio. Jahren", 2], ["Geschwindigkeit", "💨", "km/h", 0]],
  c:`Tyrannosaurus rex|🦖|12.3|8.4|67|25|Fleisch|Seine Zähne waren so groß wie Bananen.
 Triceratops|🦏|9|9|67|25|Pflanzen|Sein Kopf mit den drei Hörnern war über 2 Meter lang.
 Stegosaurus|🦕|9|5|152|7|Pflanzen|Sein Gehirn war nur ungefähr so groß wie eine Walnuss.
@@ -281,9 +336,43 @@ Iguanodon|🦕|10|3.5|126|24|Pflanzen|Hatte an jeder Hand einen spitzen Daumenst
 Pteranodon|🦅|7|0.025|86|50|Fische|Kein Dinosaurier, sondern ein Flugsaurier. Länge = Flügelspannweite.
 Mosasaurus|🐋|15|14|70|40|Fische|Ein riesiges Meeresreptil – kein Dinosaurier.
 Compsognathus|🐓|1|0.003|150|64|Kleine Tiere|Einer der kleinsten Dinosaurier – etwa so groß wie ein Huhn.
-Giganotosaurus|🦖|13|8|97|40|Fleisch|Ein Fleischfresser, der sogar etwas länger war als der T. rex.`},
-{id:'weltall',n:'Weltall',e:'🪐',g:['#10002b','#5a189a'],info:'Art',
- st:[['Durchmesser','⭕','km',0],['Entfernung zur Sonne','☀️','Mio. km',0],['Monde','🌙','',0],['Tageslänge','🕐','Stunden',1],['Temperatur','🌡️','°C',0]],
+Giganotosaurus|🦖|13|8|97|40|Fleisch|Ein Fleischfresser, der sogar etwas länger war als der T. rex.
+Carnotaurus|🦖|8|1.5|71|48|Fleisch|Hatte zwei Hörner über den Augen wie ein Stier.
+Deinonychus|🦖|3.4|0.07|115|40|Fleisch|An jedem Fuß trug er eine große Sichelkralle.
+Utahraptor|🦖|6|0.5|130|30|Fleisch|Der größte bekannte Raptor.
+Dilophosaurus|🦖|7|0.4|193|35|Fleisch|Trug zwei dünne Knochenkämme auf dem Kopf.
+Baryonyx|🦖|9|1.7|125|30|Fisch|Fing mit seinen großen Daumenkrallen Fische.
+Therizinosaurus|🦖|10|5|70|10|Pflanzen|Hatte bis zu 70 cm lange Krallen.
+Gallimimus|🦖|6|0.45|70|56|Allesfresser|Lief schnell wie ein Strauß.
+Oviraptor|🦖|1.6|0.03|75|40|Allesfresser|Brütete seine Eier in Nestern aus wie ein Vogel.
+Pachycephalosaurus|🦕|4.5|0.45|67|30|Pflanzen|Hatte einen bis zu 25 cm dicken Schädel.
+Protoceratops|🦏|2|0.08|75|20|Pflanzen|Hatte einen Hornschnabel wie ein Papagei.
+Styracosaurus|🦏|5.5|2.7|75|25|Pflanzen|Sein Nackenschild war mit langen Stacheln besetzt.
+Edmontosaurus|🦕|12|6|67|40|Pflanzen|Hatte über 1.000 Zähne zum Zermahlen von Pflanzen.
+Maiasaura|🦕|9|3|76|20|Pflanzen|Der Name bedeutet „gute Mutter-Echse“ – sie kümmerte sich um ihre Jungen.
+Corythosaurus|🦕|9|3.5|77|30|Pflanzen|Trug einen hohlen Kamm wie einen Helm.
+Apatosaurus|🦕|22|20|150|20|Pflanzen|Ein naher Verwandter des berühmten Brontosaurus.
+Camarasaurus|🦕|18|20|150|15|Pflanzen|Der häufigste große Langhals in Nordamerika.
+Patagotitan|🦕|37|60|100|8|Pflanzen|Einer der größten Dinosaurier, die je gefunden wurden.
+Mamenchisaurus|🦕|26|20|160|10|Pflanzen|Sein Hals war über 15 m lang.
+Kentrosaurus|🦕|4.5|1|152|10|Pflanzen|Ein kleiner Verwandter des Stegosaurus mit vielen Stacheln.
+Euoplocephalus|🦕|6|2.5|75|10|Pflanzen|Sogar seine Augenlider waren gepanzert.
+Microraptor|🪶|0.8|0.001|120|40|Fleisch|Hatte Federn an Armen und Beinen – wie vier Flügel.
+Archaeopteryx|🪶|0.5|0.001|150|20|Fleisch|Gilt als einer der ersten Vögel.
+Quetzalcoatlus|🦅|11|0.25|68|100|Fleisch|Kein Dinosaurier, sondern ein Flugsaurier – mit rund 11 m Flügelspannweite.
+Plesiosaurus|🐉|3.5|0.45|190|15|Fisch|Schwamm mit vier großen Flossen durchs Meer.
+Elasmosaurus|🐉|10|2|80|10|Fisch|Sein Hals allein war über 7 m lang.
+Ichthyosaurus|🐬|2|0.1|190|35|Fisch|Sah aus wie ein Delfin, war aber ein Meeresreptil.
+Liopleurodon|🐊|7|2|160|15|Fleisch|Ein großer Meeresräuber der Jurazeit.
+Dimetrodon|🦎|3.5|0.25|280|15|Fleisch|Kein Dinosaurier – er lebte lange vor ihnen und trug ein Rückensegel.
+Megalodon|🦈|16|50|10|40|Fleisch|Ein riesiger Urzeithai mit Zähnen so groß wie eine Hand.
+Wollhaarmammut|🦣|5|6|0.01|40|Pflanzen|Hatte ein dickes Fell und lebte in der Eiszeit.
+Säbelzahnkatze|🐅|2|0.4|0.01|50|Fleisch|Ihre Eckzähne waren bis zu 28 cm lang.
+Riesenfaultier|🦥|6|4|0.01|5|Pflanzen|So groß wie ein Elefant – und konnte auf zwei Beinen stehen.
+Titanoboa|🐍|13|1.1|60|5|Fleisch|Die größte Schlange, die je gelebt hat.
+Deinosuchus|🐊|11|5|80|20|Fleisch|Ein Riesenkrokodil, das sogar Dinosaurier jagte.`},
+{id:"weltall",n:"Weltall",e:"🪐",g:["#10002b", "#5a189a"],info:"Art",
+ st:[["Durchmesser", "⭕", "km", 1], ["Entfernung zur Sonne", "☀️", "Mio. km", 0], ["Monde", "🌙", "", 0], ["Tageslänge", "🕐", "Stunden", 1], ["Temperatur", "🌡️", "°C", 0]],
  c:`Sonne|☀️|1392700|0|0|609|5500|Stern|In die Sonne würden über eine Million Erden passen.
 Merkur|🪨|4879|58|0|4223|167|Planet|Der kleinste Planet und der sonnennächste.
 Venus|🟠|12104|108|0|2802|464|Planet|Der heißeste Planet – noch heißer als Merkur, wegen ihrer dicken Wolkenhülle.
@@ -299,9 +388,43 @@ Io|🟡|3643|778|0|42.5|-130|Mond des Jupiter|Hat über 400 aktive Vulkane.
 Titan|🟠|5150|1434|0|383|-180|Mond des Saturn|Auf Titan gibt es Seen aus flüssigem Methan.
 Ganymed|🌑|5268|778|0|172|-160|Mond des Jupiter|Der größte Mond im Sonnensystem – sogar größer als Merkur.
 Ceres|🪨|939|414|0|9.1|-105|Zwergplanet|Der größte Himmelskörper im Asteroidengürtel.
-Europa|🧊|3122|778|0|85|-160|Mond des Jupiter|Unter ihrer Eiskruste liegt vermutlich ein riesiger Ozean.`},
-{id:'flug',n:'Flugzeuge',e:'✈️',g:['#023e8a','#0096c7'],info:'Erstflug',
- st:[['Höchstgeschwindigkeit','💨','km/h',0],['Länge','📏','m',2],['Spannweite','↔️','m',2],['Startgewicht','⚖️','t',1],['Reichweite','🌐','km',0]],
+Europa|🧊|3122|778|0|85|-160|Mond des Jupiter|Unter ihrer Eiskruste liegt vermutlich ein riesiger Ozean.
+Phobos|🌑|22|228|0|7.7|-40|Mond des Mars|Kreist so nah um den Mars, dass er dort dreimal am Tag aufgeht.
+Deimos|🌑|12|228|0|30.3|-40|Mond des Mars|Einer der kleinsten Monde im Sonnensystem.
+Vesta|🪨|525|353|0|5.3|-100|Asteroid|Der hellste Asteroid – manchmal sogar ohne Fernrohr zu sehen.
+Pallas|🪨|512|415|0|7.8|-110|Asteroid|Einer der größten Körper im Asteroidengürtel.
+Hygiea|🪨|434|470|0|13.8|-110|Asteroid|Fast so rund wie eine Kugel – vielleicht ein Zwergplanet.
+Eros|🪨|17|218|0|5.3|-50|Asteroid|Auf ihm landete 2001 als erstes eine Raumsonde auf einem Asteroiden.
+Bennu|🪨|0.5|168|0|4.3|-20|Asteroid|Eine Raumsonde brachte 2023 Gestein von ihm zur Erde.
+Kallisto|🌑|4821|778|0|400.5|-140|Mond des Jupiter|Hat mehr Krater als fast jeder andere Himmelskörper.
+Amalthea|🌑|167|778|0|12|-150|Mond des Jupiter|Einer der rötesten Körper im Sonnensystem.
+Mimas|🌑|396|1434|0|22.6|-200|Mond des Saturn|Hat einen riesigen Krater – fast ein Drittel so breit wie der Mond selbst.
+Enceladus|🌑|504|1434|0|32.9|-200|Mond des Saturn|Aus seinem Südpol schießen Wasserfontänen ins All.
+Tethys|🌑|1062|1434|0|45.3|-187|Mond des Saturn|Besteht fast nur aus Wassereis.
+Dione|🌑|1123|1434|0|65.7|-186|Mond des Saturn|Hat helle Eisklippen, die mehrere hundert Meter hoch sind.
+Rhea|🌑|1527|1434|0|108.4|-174|Mond des Saturn|Der zweitgrößte Mond des Saturn.
+Iapetus|🌑|1469|1434|0|1903.7|-143|Mond des Saturn|Eine Seite ist hell wie Schnee, die andere dunkel wie Kohle.
+Phoebe|🌑|213|1434|0|9.3|-198|Mond des Saturn|Kreist rückwärts um den Saturn.
+Miranda|🌑|472|2871|0|33.9|-187|Mond des Uranus|Hat eine Steilwand, die rund 20 km hoch ist.
+Ariel|🌑|1158|2871|0|60.5|-213|Mond des Uranus|Der hellste Mond des Uranus.
+Umbriel|🌑|1169|2871|0|99.5|-198|Mond des Uranus|Der dunkelste der großen Uranusmonde.
+Titania|🌑|1577|2871|0|208.9|-203|Mond des Uranus|Der größte Mond des Uranus.
+Oberon|🌑|1523|2871|0|323.1|-198|Mond des Uranus|Der äußerste der großen Uranusmonde.
+Triton|🌑|2707|4495|0|141|-235|Mond des Neptun|Eine der kältesten Oberflächen im Sonnensystem – mit Eisgeysiren.
+Proteus|🌑|420|4495|0|26.9|-222|Mond des Neptun|Hat eine kantige, unregelmäßige Form.
+Nereide|🌑|340|4495|0|11.5|-222|Mond des Neptun|Hat eine sehr lang gezogene Umlaufbahn.
+Charon|🌑|1212|5906|0|153.3|-220|Mond des Pluto|So groß im Vergleich zu Pluto, dass beide umeinander kreisen.
+Eris|⚪|2326|10120|1|379|-243|Zwergplanet|Wegen ihrer Entdeckung zählt Pluto seit 2006 nicht mehr zu den Planeten.
+Haumea|⚪|1560|6450|2|3.9|-241|Zwergplanet|Dreht sich so schnell, dass sie wie ein Ei geformt ist.
+Makemake|⚪|1430|6850|1|22.8|-239|Zwergplanet|Wurde kurz nach Ostern 2005 entdeckt.
+Sedna|⚪|995|12400|0|10.3|-240|Zwergplanet-Kandidat|Braucht über 11.000 Jahre für eine Runde um die Sonne.
+Quaoar|⚪|1110|6530|1|17.7|-230|Zwergplanet-Kandidat|Hat einen Ring, obwohl er so weit draußen ist.
+Gonggong|⚪|1230|10100|1|22.4|-240|Zwergplanet-Kandidat|Einer der rötesten Körper ganz außen im Sonnensystem.
+Halleyscher Komet|☄️|11|2660|0|52.8|-70|Komet|Kommt etwa alle 76 Jahre vorbei – das nächste Mal 2061.
+Komet Tschurjumow-Gerassimenko|☄️|4|518|0|12.4|-70|Komet|Auf ihm landete 2014 das Landegerät „Philae“.
+Arrokoth|🥜|36|6650|0|15.9|-240|Kuipergürtel-Objekt|Sieht aus wie ein Schneemann – eine Raumsonde flog 2019 daran vorbei.`},
+{id:"flug",n:"Flugzeuge",e:"✈️",g:["#023e8a", "#0096c7"],info:"Erstflug",
+ st:[["Höchstgeschwindigkeit", "💨", "km/h", 0], ["Länge", "📏", "m", 2], ["Spannweite", "↔️", "m", 2], ["Startgewicht", "⚖️", "t", 1], ["Reichweite", "🌐", "km", 0]],
  c:`Airbus A380|✈️|1020|72.7|79.8|575|15000|2005|Das größte Passagierflugzeug der Welt – mit zwei durchgehenden Etagen.
 Boeing 747 Jumbo-Jet|✈️|988|70.7|64.4|397|13450|1969|Wurde wegen seiner Größe „Jumbo-Jet“ genannt.
 Concorde|🛩️|2180|61.7|25.6|185|7250|1969|Flog mit doppelter Schallgeschwindigkeit von Paris nach New York in rund 3,5 Stunden.
@@ -317,9 +440,43 @@ Wright Flyer|🪁|48|6.4|12.3|0.34|0.26|1903|Das erste Motorflugzeug der Welt. D
 Antonow An-2|🛩️|258|12.4|18.2|5.5|845|1947|Der größte einmotorige Doppeldecker der Welt.
 Lockheed C-130|🛫|592|29.8|40.4|70|3800|1954|Ein Transportflugzeug, das sogar auf Sand und Schotter landen kann.
 Luftschiff Zeppelin NT|🎈|125|75|19.5|10.7|900|1997|Wird von Helium in der Luft gehalten. Spannweite = Durchmesser.
-Solar Impulse 2|☀️|140|22.4|72|2.3|8924|2014|Flog nur mit Sonnenenergie einmal um die ganze Welt.`},
-{id:'bauwerke',n:'Berühmte Bauwerke',e:'🏛️',g:['#6a040f','#d00000'],info:'Land',
- st:[['Höhe','📐','m',0],['Alter','🕰️','Jahre',0],['Bauzeit','🏗️','Jahre',0]],
+Solar Impulse 2|☀️|140|22.4|72|2.3|8924|2014|Flog nur mit Sonnenenergie einmal um die ganze Welt.
+Boeing 777-300ER|✈️|945|73.86|64.8|351.5|13650|2003|Hat die stärksten Triebwerke, die je an ein Passagierflugzeug gebaut wurden.
+Airbus A330-300|✈️|913|63.67|60.3|242|11750|1992|Ein beliebtes Langstreckenflugzeug mit zwei Triebwerken.
+Boeing 767-300ER|✈️|913|54.9|47.6|186.9|11000|1986|Flog als erstes zweistrahliges Flugzeug regelmäßig über den Atlantik.
+Airbus A340-600|✈️|914|75.36|63.45|380|14450|2001|Hat vier Triebwerke und war lange das längste Passagierflugzeug.
+Airbus A321neo|✈️|871|44.51|35.8|97|7400|2016|Fliegt mit neuen, besonders sparsamen Triebwerken.
+Embraer E190|✈️|870|36.24|28.72|51.8|4500|2004|Ein beliebtes Regionalflugzeug aus Brasilien.
+De Havilland Dash 8-400|✈️|667|32.8|28.4|29.3|2000|1998|Ein schnelles Propellerflugzeug für kurze Strecken.
+ATR 72|✈️|510|27.17|27.05|23|1500|1988|Fliegt mit zwei Propellern besonders sparsam.
+Boeing 707|✈️|1000|46.6|44.4|151|9300|1957|Machte Reisen mit Düsenflugzeugen für viele Menschen möglich.
+Douglas DC-3|✈️|370|19.7|29|11.4|2400|1935|Eines der wichtigsten Flugzeuge der Geschichte – manche fliegen bis heute.
+Junkers Ju 52|✈️|265|18.9|29.25|10.5|1000|1932|Die „Tante Ju“ hat eine Hülle aus Wellblech.
+Airbus Beluga XL|🐳|737|63.1|60.3|227|4000|2018|Sieht aus wie ein Wal und transportiert Flugzeugteile.
+Lockheed Martin F-35|🛩️|1930|15.7|10.7|31.8|2200|2006|Ein Tarnkappen-Kampfjet, der vom Radar schwer zu sehen ist.
+General Dynamics F-16|🛩️|2120|15.06|9.96|19.2|4200|1974|Wird von über 25 Ländern geflogen.
+MiG-29|🛩️|2400|17.3|11.4|18|2100|1977|Ein sehr wendiger Kampfjet aus Russland.
+Panavia Tornado|🛩️|2400|16.72|13.91|28|3900|1974|Kann seine Flügel im Flug nach hinten schwenken.
+V-22 Osprey|🛩️|509|17.5|25.8|27.4|1600|1989|Startet wie ein Hubschrauber und fliegt wie ein Flugzeug.
+Rettungshubschrauber H135|🚁|287|10.2|10.2|2.98|635|1994|Wird in Deutschland oft als Rettungshubschrauber eingesetzt.
+Sikorsky CH-53|🚁|315|30.2|24.1|33.3|1000|1974|Einer der größten Hubschrauber der westlichen Welt.
+Mil Mi-26|🚁|295|40|32|56|800|1977|Der größte Serienhubschrauber der Welt.
+Boeing C-17|✈️|830|53|51.75|265.35|4480|1991|Ein riesiges Transportflugzeug für schwere Fracht.
+Lockheed C-5 Galaxy|✈️|919|75.31|67.89|381|4440|1968|Kann sogar Panzer und Hubschrauber transportieren.
+Airbus A400M|✈️|780|45.1|42.4|141|3300|2009|Hat vier große Propeller mit je acht Blättern.
+Pilatus PC-12|✈️|528|14.4|16.28|4.7|3400|1991|Ein Propellerflugzeug aus der Schweiz – auch für Rettungsflüge.
+Bombardier Global 7500|✈️|982|33.8|31.7|52.2|14260|2016|Ein Geschäftsreise-Jet mit riesiger Reichweite.
+North American X-15|🚀|7274|15.45|6.8|15.4|450|1959|Hält bis heute den Geschwindigkeitsrekord für bemannte Flugzeuge.
+Spirit of St. Louis|✈️|214|8.41|14.02|2.4|6600|1927|Damit flog Charles Lindbergh 1927 allein über den Atlantik.
+Fokker Dr.I|✈️|185|5.77|7.19|0.59|300|1917|Ein Dreidecker – er hatte drei Flügel übereinander.
+Supermarine Spitfire|✈️|594|9.12|11.23|3.04|760|1936|Ein berühmtes Jagdflugzeug mit elliptischen Flügeln.
+Messerschmitt Me 262|✈️|870|10.6|12.5|6.4|1050|1942|Das erste einsatzfähige Düsenflugzeug der Welt.
+Tupolew Tu-144|✈️|2300|65.5|28.8|207|6500|1968|Flog als erstes Überschall-Passagierflugzeug – kurz vor der Concorde.
+Hughes H-4 Hercules|✈️|351|66.65|97.54|136|4800|1947|Hatte eine riesige Spannweite – flog aber nur ein einziges Mal.
+Boeing B-52|✈️|1047|48.5|56.4|220|14200|1952|Fliegt schon seit über 70 Jahren.
+Northrop B-2|✈️|1010|21|52.4|170.6|11100|1989|Sieht aus wie ein riesiger Flügel ohne Rumpf.`},
+{id:"bauwerke",n:"Berühmte Bauwerke",e:"🏛️",g:["#6a040f", "#d00000"],info:"Land",
+ st:[["Höhe", "📐", "m", 0], ["Alter", "🕰️", "Jahre", 0], ["Bauzeit", "🏗️", "Jahre", 0]],
  c:`Eiffelturm|🗼|330|137|2|Frankreich|Wurde 1889 für eine Weltausstellung in Paris gebaut und sollte eigentlich wieder abgerissen werden.
 Burj Khalifa|🏙️|828|16|6|Vereinigte Arabische Emirate|Das höchste Gebäude der Welt. Es hat über 160 Stockwerke.
 Cheops-Pyramide|🔺|139|4586|20|Ägypten|Das älteste der sieben Weltwunder der Antike – und das einzige, das noch steht.
@@ -335,8 +492,787 @@ Golden Gate Bridge|🌉|227|89|4|USA|Die Brücke ist in einem besonderen Orange 
 Schloss Neuschwanstein|🏰|65|140|17|Deutschland|König Ludwig II. ließ es bauen. Es wurde nie ganz fertig.
 Chinesische Mauer|🧱|8|2246|1800|China|Mit allen Teilen über 20.000 km lang – an vielen Jahrhunderten gebaut.
 Berliner Fernsehturm|📡|368|57|4|Deutschland|Das höchste Bauwerk Deutschlands.
-Petronas Towers|🏢|452|28|6|Malaysia|Zwei Zwillingstürme, verbunden durch eine Brücke im 41. Stock.`}];
-TH.forEach(t=>{t.cards=t.c.split('\n').map((l,i)=>{const a=l.split('|'),n=t.st.length;return {th:t.id,i,code:'ABCDEFGH'[Math.floor(i/4)]+(i%4+1),n:a[0],e:a[1],v:a.slice(2,2+n).map(Number),info:a[2+n],fact:a[3+n]};});delete t.c;});
+Petronas Towers|🏢|452|28|6|Malaysia|Zwei Zwillingstürme, verbunden durch eine Brücke im 41. Stock.
+Notre-Dame de Paris|⛪|96|681|182|Frankreich|Wurde nach dem großen Brand 2019 wieder aufgebaut und 2024 neu eröffnet.
+Sagrada Família|⛪|172|144|144|Spanien|Wird seit 1882 gebaut – ihr Hauptturm soll 172 m hoch werden.
+Ulmer Münster|⛪|162|136|513|Deutschland|Hatte lange den höchsten Kirchturm der Welt.
+Petersdom|⛪|136|400|120|Vatikan|Eine der größten Kirchen der Welt.
+Hagia Sophia|🕌|55|1489|5|Türkei|Ihre riesige Kuppel ist fast 1.500 Jahre alt.
+Parthenon|🏛️|14|2463|9|Griechenland|Der Tempel auf der Akropolis wurde für die Göttin Athene gebaut.
+Stonehenge|🪨|7|4500|1500|Großbritannien|Die riesigen Steine wurden vor etwa 4.500 Jahren aufgestellt.
+Brandenburger Tor|🏛️|26|235|3|Deutschland|Das Wahrzeichen Berlins und der deutschen Einheit.
+Reichstagsgebäude|🏛️|47|132|10|Deutschland|In der Glaskuppel kann man über den Köpfen der Politiker spazieren.
+Frauenkirche Dresden|⛪|91|283|17|Deutschland|Wurde im Krieg zerstört und bis 2005 wieder aufgebaut.
+Frauenkirche München|⛪|99|538|20|Deutschland|Ihre zwei Türme mit den runden Hauben sind das Wahrzeichen Münchens.
+Olympiaturm München|📡|291|58|3|Deutschland|Von oben sieht man bei gutem Wetter bis zu den Alpen.
+Elbphilharmonie|🎼|110|9|10|Deutschland|Ihr Glasaufbau sieht aus wie Meereswellen.
+Martinskirche Landshut|⛪|130|526|111|Deutschland|Hat den höchsten Backsteinturm der Welt.
+Regensburger Dom|⛪|105|154|599|Deutschland|Ein gotischer Dom mit fast 600 Jahren Bauzeit.
+Empire State Building|🏢|381|95|1|USA|Wurde in nur 13 Monaten gebaut.
+One World Trade Center|🏢|541|12|8|USA|Genau 1.776 Fuß hoch – das Jahr der Unabhängigkeit der USA.
+Shanghai Tower|🏢|632|11|7|China|Einer der höchsten Wolkenkratzer der Welt – er windet sich wie eine Schraube.
+Taipei 101|🏢|508|22|5|Taiwan|Eine riesige Stahlkugel im Inneren schützt vor Erdbeben und Stürmen.
+Merdeka 118|🏢|679|3|7|Malaysia|Der zweithöchste Wolkenkratzer der Welt.
+CN Tower|📡|553|50|3|Kanada|Hat einen Glasboden in über 340 m Höhe.
+Atomium|⚛️|102|68|2|Belgien|Zeigt ein Eisenkristall – 165 Milliarden Mal vergrößert.
+Arc de Triomphe|🏛️|50|190|30|Frankreich|Unter dem Bogen liegt das Grab des unbekannten Soldaten.
+Tower Bridge|🌉|65|132|8|Großbritannien|Die Brücke klappt in der Mitte auf, damit große Schiffe durchfahren können.
+Basilius-Kathedrale|⛪|65|465|6|Russland|Ihre bunten Zwiebeltürme sind weltberühmt.
+Christusstatue|✝️|38|95|9|Brasilien|Steht auf dem rund 700 m hohen Berg Corcovado über Rio de Janeiro.
+Angkor Wat|🛕|65|876|37|Kambodscha|Die größte Tempelanlage der Welt.
+Hoover-Staudamm|🌊|221|90|5|USA|Staut den Colorado zum riesigen Stausee Lake Mead auf.
+Drei-Schluchten-Damm|🌊|181|20|12|China|Das größte Wasserkraftwerk der Welt.
+London Eye|🎡|135|26|2|Großbritannien|Eine Runde im Riesenrad dauert etwa 30 Minuten.
+Burj al Arab|🏨|321|27|5|VAE|Steht auf einer künstlichen Insel und sieht aus wie ein Segel.
+Lotte World Tower|🏢|555|9|6|Südkorea|Das höchste Gebäude Südkoreas.
+Hermannsdenkmal|🗿|53|151|37|Deutschland|Die Figur hält ein 7 m langes Schwert in die Höhe.
+Völkerschlachtdenkmal|🏛️|91|113|15|Deutschland|Eines der größten Denkmäler Europas.`},
+{id:"meer",n:"Meerestiere",e:"🐠",g:["#023e8a", "#00b4d8"],info:"Lebt in",
+ st:[["Länge", "📏", "m", 2], ["Gewicht", "⚖️", "kg", 2], ["Tauchtiefe", "🌊", "m", 0], ["Lebensdauer", "⏳", "Jahre", 0], ["Geschwindigkeit", "💨", "km/h", 2]],
+ c:`Blauwal|🐋|30|150000|500|90|50|Allen Ozeanen|Das größte Tier, das je gelebt hat – seine Zunge wiegt so viel wie ein Elefant.
+Pottwal|🐋|18|45000|2250|70|37|Tiefsee|Taucht über 2.000 m tief, um Riesenkalmare zu jagen.
+Buckelwal|🐋|15|35000|200|50|27|Allen Ozeanen|Singt lange Lieder, die man kilometerweit hört.
+Orca|🐋|8|6000|300|60|56|Allen Ozeanen|Gehört zu den Delfinen und jagt in Familiengruppen.
+Grönlandwal|🐋|18|90000|350|200|20|Arktis|Kann über 200 Jahre alt werden – älter als jedes andere Säugetier.
+Narwal|🦄|5|1600|1500|50|10|Arktis|Sein langer Stoßzahn kann bis zu 3 m lang werden.
+Beluga|🐋|5|1500|800|60|22|Arktis|Wegen seiner vielen Laute nennt man ihn „Kanarienvogel der Meere“.
+Großer Tümmler|🐬|3|300|300|45|35|Küstenmeeren|Erkennt sich selbst im Spiegel.
+Cuvier-Schnabelwal|🐋|6.5|2500|2990|60|20|Tiefsee|Taucht von allen Säugetieren am tiefsten – fast 3.000 m.
+Weißer Hai|🦈|6|1100|1200|70|56|Küstenmeeren|Kann Blut im Wasser über große Entfernungen riechen.
+Walhai|🦈|12|20000|1900|80|5|Warmen Meeren|Der größte Fisch der Welt – er frisst aber nur winziges Plankton.
+Hammerhai|🦈|4.5|450|300|30|40|Warmen Meeren|Mit seinem breiten Kopf spürt er im Sand versteckte Beute auf.
+Tigerhai|🦈|4.5|600|350|40|32|Warmen Meeren|Frisst fast alles – sogar Autoreifen wurden schon in Tigerhai-Mägen gefunden.
+Riesenhai|🦈|9|5000|1200|50|5|Kühlen Meeren|Der zweitgrößte Fisch der Welt.
+Kurzflossen-Mako|🦈|3.2|500|500|30|70|Offenen Ozeanen|Der schnellste Hai der Welt.
+Mantarochen|🐟|7|2000|1000|45|24|Warmen Meeren|Hat das größte Gehirn aller Fische.
+Stachelrochen|🐟|1.5|30|200|25|10|Küstenmeeren|Hat einen giftigen Stachel am Schwanz.
+Schwertfisch|🐟|4.5|650|800|9|80|Offenen Ozeanen|Kann seine Augen aufwärmen, um im kalten Wasser besser zu sehen.
+Fächerfisch|🐟|3|90|200|4|110|Warmen Meeren|Gilt als schnellster Fisch der Welt.
+Roter Thunfisch|🐟|3|400|1000|40|70|Offenen Ozeanen|Kann seinen Körper wärmer halten als das Wasser um ihn herum.
+Mondfisch|🐟|3.3|2000|600|10|3|Warmen Meeren|Der schwerste Knochenfisch der Welt.
+Clownfisch|🐠|0.11|0.01|15|10|2|Korallenriffen|Lebt geschützt zwischen den giftigen Armen einer Seeanemone.
+Seepferdchen|🐴|0.15|0.02|30|4|0.02|Seegraswiesen|Bei den Seepferdchen bekommen die Männchen die Babys.
+Kugelfisch|🐡|0.5|1|100|10|5|Warmen Meeren|Bläst sich bei Gefahr zu einer stacheligen Kugel auf.
+Rotfeuerfisch|🐠|0.38|1.2|150|15|5|Korallenriffen|Seine langen Flossenstrahlen sind giftig.
+Muräne|🐍|2.5|30|200|30|5|Korallenriffen|Öffnet und schließt ständig das Maul, um zu atmen.
+Hering|🐟|0.3|0.4|200|20|20|Nordsee und Atlantik|Lebt in riesigen Schwärmen mit Millionen Fischen.
+Kabeljau|🐟|1.5|30|600|25|10|Nordatlantik|Ein Weibchen legt mehrere Millionen Eier.
+Seeteufel|🐟|2|57|1000|25|5|Nordatlantik|Lockt Beute mit einer Art Angel auf dem Kopf an.
+Barrakuda|🐟|1.8|50|100|14|43|Warmen Meeren|Schießt blitzschnell auf seine Beute zu.
+Atlantischer Lachs|🐟|1|5|200|8|35|Atlantik und Flüssen|Schwimmt zum Laichen flussaufwärts und springt dabei über Wasserfälle.
+Europäischer Aal|🐍|1|3|700|20|5|Meer und Flüssen|Wandert Tausende Kilometer bis in die Sargassosee, um Eier zu legen.
+Riesenkalmar|🦑|13|275|1000|5|30|Tiefsee|Hat die größten Augen im Tierreich – so groß wie ein Fußball.
+Gewöhnlicher Krake|🐙|1.3|10|150|2|40|Küstenmeeren|Hat drei Herzen und blaues Blut.
+Pazifischer Riesenkrake|🐙|5|50|2000|4|40|Nordpazifik|Der größte Oktopus der Welt.
+Sepia|🦑|0.45|4|600|2|40|Küstenmeeren|Kann blitzschnell seine Farbe und Musterung ändern.
+Hummer|🦞|0.6|4|500|100|18|Felsküsten|Kann über 100 Jahre alt werden.
+Japanische Riesenkrabbe|🦀|3.7|19|600|100|1|Pazifik vor Japan|Hat die längsten Beine aller Krebse.
+Seestern|⭐|0.3|0.1|200|35|0.01|Meeresboden|Kann einen verlorenen Arm wieder nachwachsen lassen.
+Roter Seeigel|🦔|0.18|1|90|200|0.01|Pazifikküste|Kann über 200 Jahre alt werden.
+Löwenmähnenqualle|🪼|36|150|50|1|5|Kalten Meeren|Ihre Nesselfäden können über 30 m lang sein.
+Würfelqualle|🪼|3|2|20|1|7|Warmen Meeren|Eines der giftigsten Tiere der Welt.
+Lederschildkröte|🐢|2|700|1300|45|35|Allen Ozeanen|Die größte Schildkröte der Welt.
+Grüne Meeresschildkröte|🐢|1.2|160|150|80|35|Warmen Meeren|Kehrt zum Eierlegen an den Strand zurück, an dem sie geschlüpft ist.
+Meerechse|🦎|1.3|1.5|30|12|5|Galápagos-Inseln|Die einzige Echse, die im Meer nach Futter taucht.
+Leistenkrokodil|🐊|6|1000|20|70|29|Küsten und Flussmündungen|Das größte lebende Reptil der Welt.
+Manati|🦭|3.5|500|10|60|25|Warmen Küsten|Frisst jeden Tag rund 50 kg Seegras.
+Walross|🦭|3.5|1200|100|40|35|Arktis|Zieht sich mit seinen langen Stoßzähnen aufs Eis.
+See-Elefant|🦭|5|4000|2000|20|23|Antarktis|Taucht bis zu 2.000 m tief und bleibt bis zu 2 Stunden unten.
+Seehund|🦭|1.8|100|500|30|35|Küstenmeeren|Kann bis zu 30 Minuten unter Wasser bleiben.
+Seeotter|🦦|1.4|45|100|23|9|Nordpazifik|Hält beim Schlafen mit anderen Ottern „Händchen“, damit er nicht wegtreibt.
+Kaiserpinguin|🐧|1.2|40|550|20|10|Antarktis|Taucht über 500 m tief.
+Riesenmuschel|🐚|1.2|250|20|100|0|Korallenriffen|Kann über 100 Jahre alt werden und bewegt sich fast nie.`},
+{id:"voegel",n:"Vögel",e:"🦜",g:["#1b4332", "#52b788"],info:"Lebensraum",
+ st:[["Spannweite", "↔️", "cm", 0], ["Gewicht", "⚖️", "g", 0], ["Geschwindigkeit", "💨", "km/h", 0], ["Lebensdauer", "⏳", "Jahre", 0], ["Eier pro Gelege", "🥚", "", 0]],
+ c:`Wanderfalke|🦅|110|1000|390|17|4|Felsen und Städte|Im Sturzflug das schnellste Tier der Welt.
+Steinadler|🦅|220|5000|240|25|2|Gebirge|Kann im Sturzflug über 240 km/h schnell werden.
+Weißkopfseeadler|🦅|200|5000|160|28|2|Seen und Küsten|Das Wappentier der USA.
+Harpyie|🦅|200|8000|80|30|2|Regenwald|Ihre Krallen sind so groß wie die eines Grizzlybären.
+Andenkondor|🦅|310|12000|90|50|1|Anden|Einer der größten flugfähigen Vögel der Welt.
+Wanderalbatros|🕊️|350|10000|110|60|1|Südlicher Ozean|Hat die größte Spannweite aller Vögel.
+Bartgeier|🦅|280|6000|70|40|2|Hochgebirge|Frisst vor allem Knochen – er lässt sie auf Felsen fallen, damit sie zerbrechen.
+Mäusebussard|🦅|130|900|50|25|3|Felder und Wald|Der häufigste Greifvogel in Deutschland.
+Turmfalke|🦅|75|200|65|16|5|Felder und Städte|Kann in der Luft auf der Stelle „rütteln“.
+Uhu|🦉|170|3000|80|20|3|Wald und Felsen|Die größte Eule Europas.
+Schleiereule|🦉|90|350|45|18|5|Scheunen und Felder|Findet Mäuse im Dunkeln nur mit ihrem Gehör.
+Schnee-Eule|🦉|150|2000|80|10|8|Arktis|Jagt auch am Tag, weil es im arktischen Sommer nicht dunkel wird.
+Strauß|🦤|200|120000|70|45|10|Savanne|Der größte und schwerste Vogel – er kann nicht fliegen, aber sehr schnell laufen.
+Emu|🦤|20|45000|50|20|10|Australien|Der zweitgrößte Vogel der Welt.
+Kiwi|🥝|3|2500|10|35|1|Neuseeland|Legt im Verhältnis zu seiner Größe das größte Ei aller Vögel.
+Kaiserpinguin|🐧|80|30000|10|20|1|Antarktis|Die Väter brüten das Ei im eisigen Winter auf ihren Füßen aus.
+Königspinguin|🐧|70|13000|10|25|1|Subantarktis|Der zweitgrößte Pinguin der Welt.
+Rubinkehlkolibri|🐦|10|3|50|5|2|Gärten und Wälder|Schlägt über 50 Mal pro Sekunde mit den Flügeln.
+Bienenelfe|🐦|6|2|40|7|2|Kuba|Der kleinste Vogel der Welt.
+Rosaflamingo|🦩|155|3500|55|40|1|Salzseen|Seine rosa Farbe kommt von kleinen Krebsen in seinem Futter.
+Weißstorch|🪶|210|3500|45|25|4|Wiesen und Dörfer|Fliegt jeden Winter bis nach Afrika.
+Graureiher|🪶|180|1500|50|25|4|Seen und Flüsse|Steht oft lange regungslos im Wasser und wartet auf Fische.
+Rosapelikan|🪶|300|10000|50|30|2|Seen|Sein Kehlsack fasst über 10 Liter Wasser.
+Höckerschwan|🦢|230|12000|80|25|6|Seen|Einer der schwersten flugfähigen Vögel.
+Stockente|🦆|90|1100|90|10|10|Teiche und Seen|Nur die Weibchen machen das typische laute „Quak“.
+Kanadagans|🪿|170|5000|65|24|6|Seen und Wiesen|Fliegt im Herbst in V-Formation in den Süden.
+Eisvogel|🐦|25|40|40|15|7|Bäche|Taucht blitzschnell kopfüber nach kleinen Fischen.
+Rotkehlchen|🐦|21|18|30|13|5|Gärten und Wald|Singt sogar im Winter.
+Amsel|🐦|38|100|35|20|4|Gärten und Wald|Einer der häufigsten Vögel in Deutschland.
+Kohlmeise|🐦|24|18|30|15|9|Gärten und Wald|Kennt über 40 verschiedene Rufe.
+Haussperling|🐦|23|30|40|13|5|Dörfer und Städte|Lebt fast überall, wo Menschen wohnen.
+Rauchschwalbe|🐦|33|20|60|11|5|Ställe und Dörfer|Fängt Insekten im Flug.
+Mauersegler|🐦|42|40|110|21|3|Städte|Bleibt bis zu 10 Monate ununterbrochen in der Luft.
+Kuckuck|🐦|60|120|50|12|15|Wald und Felder|Legt seine Eier heimlich in die Nester anderer Vögel.
+Buntspecht|🐦|42|80|40|11|6|Wald|Hämmert bis zu 20 Mal pro Sekunde gegen das Holz.
+Kolkrabe|🐦‍⬛|130|1200|60|21|5|Gebirge und Wald|Einer der klügsten Vögel – er löst sogar Rätsel.
+Elster|🐦‍⬛|56|220|40|15|6|Felder und Städte|Erkennt sich selbst im Spiegel.
+Graupapagei|🦜|50|450|50|60|3|Regenwald|Kann viele Wörter nachsprechen.
+Hellroter Ara|🦜|100|1000|56|50|2|Regenwald|Knackt mit seinem starken Schnabel harte Nüsse.
+Wellensittich|🦜|30|35|50|10|5|Australien|Lebt in Australien in riesigen Schwärmen.
+Gelbhaubenkakadu|🦜|100|900|50|40|2|Australien|Stellt bei Aufregung seine gelbe Federhaube auf.
+Riesentukan|🐦|60|700|30|20|3|Regenwald|Sein riesiger Schnabel ist leicht – innen ist er fast hohl.
+Blauer Pfau|🦚|140|5000|16|20|5|Wald|Das Männchen schlägt ein Rad aus prächtigen Federn.
+Haushuhn|🐔|60|2500|14|8|12|Bauernhof|Es gibt mehr Hühner auf der Welt als Menschen.
+Truthahn|🦃|140|8000|40|10|11|Wald und Wiesen|Wilde Truthähne können sogar fliegen.
+Fasan|🐦|80|1300|60|5|10|Felder und Hecken|Die Männchen haben ein buntes, glänzendes Federkleid.
+Brieftaube|🕊️|65|350|90|15|2|Städte|Findet auch über Hunderte Kilometer den Weg nach Hause.
+Silbermöwe|🕊️|140|1100|60|30|3|Küsten|Klaut gern mal Pommes vom Teller.
+Papageitaucher|🐧|55|450|80|25|1|Nordatlantik|Trägt viele kleine Fische auf einmal im Schnabel.
+Kranich|🪶|220|6000|60|25|2|Moore und Felder|Zieht in großen Gruppen mit lauten Trompetenrufen.
+Pfuhlschnepfe|🪶|75|350|80|15|4|Wattenmeer|Fliegt über 11.000 km ohne Pause – Weltrekord für Vögel.
+Küstenseeschwalbe|🪶|80|110|40|30|2|Arktis und Antarktis|Fliegt jedes Jahr vom hohen Norden bis in die Antarktis und zurück.`},
+{id:"insekten",n:"Insekten & Krabbeltiere",e:"🐞",g:["#5c3d1e", "#c1913a"],info:"Gruppe",
+ st:[["Größe", "📏", "mm", 0], ["Beine", "🦵", "", 0], ["Flügel", "🪽", "", 0], ["Lebensdauer", "⏳", "Tage", 0], ["Geschwindigkeit", "💨", "km/h", 3]],
+ c:`Honigbiene|🐝|13|6|4|40|24|Hautflügler|Für ein Glas Honig fliegen Bienen zusammen etwa dreimal um die Erde.
+Bienenkönigin|👑|20|6|4|1500|24|Hautflügler|Legt im Sommer bis zu 2.000 Eier am Tag.
+Hummel|🐝|20|6|4|30|18|Hautflügler|Fliegt schon bei kühlem Wetter, weil sie sich vorher warm zittert.
+Hornisse|🐝|35|6|4|50|25|Hautflügler|Die größte Wespe Europas – sie ist friedlicher als ihr Ruf.
+Wespe|🐝|15|6|4|20|24|Hautflügler|Baut ihr Nest aus zerkautem Holz – fast wie Papier.
+Rote Waldameise|🐜|9|6|0|365|0.1|Hautflügler|Ein Ameisenhaufen kann über eine Million Tiere haben.
+Blattschneiderameise|🐜|10|6|0|180|0.1|Hautflügler|Züchtet in ihrem Bau Pilze als Nahrung.
+Marienkäfer|🐞|7|6|4|300|60|Käfer|Frisst bis zu 50 Blattläuse am Tag.
+Hirschkäfer|🪲|75|6|4|50|5|Käfer|Der größte Käfer Europas – seine Larve lebt bis zu 8 Jahre im Holz.
+Goliathkäfer|🪲|110|6|4|180|10|Käfer|Gehört zu den schwersten Insekten der Welt.
+Herkuleskäfer|🪲|170|6|4|180|10|Käfer|Kann ein Vielfaches seines eigenen Gewichts tragen.
+Maikäfer|🪲|28|6|4|45|8|Käfer|Seine Larven, die Engerlinge, leben 3 bis 4 Jahre im Boden.
+Pillendreher|🪲|25|6|4|365|1|Käfer|Rollt Mistkugeln, die viel schwerer sind als er selbst.
+Glühwürmchen|✨|12|6|4|14|5|Käfer|Leuchtet in der Nacht, um einen Partner zu finden.
+Kartoffelkäfer|🪲|10|6|4|365|5|Käfer|Kann ganze Kartoffelfelder kahl fressen.
+Sandlaufkäfer|🪲|15|6|4|365|9|Käfer|Gehört zu den schnellsten Läufern unter den Insekten.
+Schwalbenschwanz|🦋|80|6|4|21|20|Schmetterlinge|Einer der größten Tagfalter Deutschlands.
+Monarchfalter|🦋|100|6|4|240|30|Schmetterlinge|Wandert bis zu 4.000 km von Kanada nach Mexiko.
+Zitronenfalter|🦋|55|6|4|330|15|Schmetterlinge|Lebt fast ein Jahr – länger als jeder andere Schmetterling bei uns.
+Atlasspinner|🦋|250|6|4|7|5|Nachtfalter|Einer der größten Schmetterlinge der Welt – er hat nicht einmal einen Mund.
+Totenkopfschwärmer|🦋|120|6|4|30|50|Nachtfalter|Kann piepsen und stiehlt Honig aus Bienenstöcken.
+Tagpfauenauge|🦋|55|6|4|300|15|Schmetterlinge|Erschreckt Feinde mit großen Augenflecken auf den Flügeln.
+Große Königslibelle|🪰|110|6|4|60|36|Libellen|Kann sogar rückwärts fliegen.
+Stubenfliege|🪰|7|6|2|28|7|Zweiflügler|Schmeckt mit den Füßen.
+Stechmücke|🦟|6|6|2|40|2|Zweiflügler|Nur die Weibchen stechen – sie brauchen Blut für ihre Eier.
+Fruchtfliege|🪰|3|6|2|50|5|Zweiflügler|Forscher lernen an ihr viel über Vererbung.
+Bremse|🪰|25|6|2|30|40|Zweiflügler|Ihre großen Augen schillern in Regenbogenfarben.
+Grünes Heupferd|🦗|35|6|4|90|5|Heuschrecken|Kann viele Male so weit springen, wie es lang ist.
+Wüstenheuschrecke|🦗|70|6|4|90|19|Heuschrecken|Bildet Schwärme mit Milliarden Tieren.
+Feldgrille|🦗|25|6|4|90|2|Heuschrecken|Zirpt, indem sie ihre Flügel aneinanderreibt.
+Gottesanbeterin|🦗|70|6|4|180|1|Fangschrecken|Kann ihren Kopf fast ganz herumdrehen.
+Wandelndes Blatt|🍃|80|6|4|180|0.1|Gespenstschrecken|Sieht aus wie ein Blatt – sogar mit Blattadern.
+Riesenstabschrecke|🪵|560|6|0|365|0.1|Gespenstschrecken|Das längste Insekt der Welt – über einen halben Meter lang.
+Amerikanische Großschabe|🪳|40|6|4|400|5.4|Schaben|Gehört zu den schnellsten Läufern unter den Insekten.
+Termite|🐜|5|6|0|500|0.1|Termiten|Termiten bauen Hügel, die über 8 m hoch werden können.
+Termitenkönigin|👑|100|6|0|7300|0|Termiten|Kann jeden Tag Tausende Eier legen und Jahrzehnte alt werden.
+Floh|🦗|3|6|0|100|0.1|Flöhe|Springt rund 100 Mal so hoch, wie er groß ist.
+Kopflaus|🪳|3|6|0|30|0.01|Läuse|Hält sich mit kleinen Krallen fest an den Haaren.
+Wasserläufer|🦟|15|6|4|270|5|Wanzen|Läuft über das Wasser, ohne unterzugehen.
+Periodische Zikade|🦗|30|6|4|6205|5|Zikaden|Lebt 17 Jahre unter der Erde, bevor sie herauskommt.
+Ohrwurm|🪲|15|6|4|365|1|Ohrwürmer|Krabbelt nicht wirklich in Ohren – das ist nur ein altes Märchen.
+Kreuzspinne|🕷️|15|8|0|365|1|Spinnen|Baut fast jeden Tag ein neues Radnetz.
+Goliath-Vogelspinne|🕷️|280|8|0|7300|1.5|Spinnen|Die größte Spinne der Welt – so groß wie ein Teller.
+Springspinne|🕷️|8|8|0|365|1|Spinnen|Springt bis zu 50 Mal so weit, wie sie lang ist.
+Winkelspinne|🕷️|75|8|0|730|1.9|Spinnen|Eine der schnellsten Spinnen – über einen halben Meter pro Sekunde.
+Weberknecht|🕷️|70|8|0|365|1|Weberknechte|Ist keine Spinne, sondern nur ein entfernter Verwandter.
+Kaiserskorpion|🦂|200|8|0|2900|1|Skorpione|Leuchtet unter UV-Licht blaugrün.
+Zecke|🕷️|4|8|0|1000|0.01|Milben|Kann monatelang ohne Nahrung auskommen.
+Riesentausendfüßer|🐛|300|300|0|2500|0.2|Tausendfüßer|Hat trotz seines Namens selten mehr als 400 Beine.
+Steinläufer|🐛|30|30|0|2000|1.5|Hundertfüßer|Jagt nachts kleine Insekten.
+Regenwurm|🪱|250|0|0|2000|0.02|Würmer|Hat keine Augen und keine Lunge – er atmet durch die Haut.
+Weinbergschnecke|🐌|100|0|0|2900|0.004|Schnecken|Trägt ihr Haus immer mit sich herum.
+Kellerassel|🪲|15|14|0|730|0.1|Krebstiere|Ist kein Insekt, sondern ein Krebs, der an Land lebt.`},
+{id:"hunde",n:"Hunderassen",e:"🐕",g:["#7f5539", "#ddb892"],info:"Herkunft",
+ st:[["Schulterhöhe", "📏", "cm", 0], ["Gewicht", "⚖️", "kg", 1], ["Lebenserwartung", "⏳", "Jahre", 0], ["Welpen pro Wurf", "🐶", "", 0], ["Bewegungsdrang", "🏃", "von 5", 0]],
+ c:`Deutscher Schäferhund|🐕‍🦺|62|35|11|8|5|Deutschland|Arbeitet als Polizei-, Rettungs- und Blindenhund.
+Labrador Retriever|🦮|57|32|12|7|5|Kanada und Großbritannien|Liebt Wasser und bringt gern Bälle zurück.
+Golden Retriever|🐕|57|32|11|8|5|Schottland|Gilt als besonders freundlich und geduldig mit Kindern.
+Dackel|🐕|23|9|14|5|3|Deutschland|Wurde gezüchtet, um in Dachsbauten zu kriechen.
+Chihuahua|🐕|20|2|15|3|2|Mexiko|Die kleinste Hunderasse der Welt.
+Deutsche Dogge|🐕|82|65|8|9|3|Deutschland|Eine der größten Hunderassen – manche sind über 80 cm groß.
+Bernhardiner|🐕|75|75|9|8|2|Schweiz|Rettete früher Menschen aus dem Schnee in den Alpen.
+Berner Sennenhund|🐕|66|45|8|8|3|Schweiz|Zog früher Milchkarren für die Bauern.
+Siberian Husky|🐺|56|23|13|6|5|Russland (Sibirien)|Kann bei Schlittenrennen sehr viele Kilometer am Tag laufen.
+Alaskan Malamute|🐺|61|38|12|6|5|USA (Alaska)|Ein starker Schlittenhund für schwere Lasten.
+Border Collie|🐕|51|18|13|6|5|Großbritannien|Gilt als klügste Hunderasse der Welt.
+Australian Shepherd|🐕|53|25|13|7|5|USA|Hat oft zwei verschiedenfarbige Augen.
+Großpudel|🐩|50|25|13|6|4|Frankreich und Deutschland|Hat Locken statt Fell und haart fast nicht.
+Beagle|🐕|38|11|13|6|4|England|Hat eine der besten Nasen unter den Hunden.
+Boxer|🐕|60|30|11|6|4|Deutschland|Springt beim Spielen gern mit den Vorderpfoten hoch.
+Rottweiler|🐕|63|50|10|8|4|Deutschland|Begleitete früher Metzger und hütete Rinder.
+Dobermann|🐕|68|38|11|8|5|Deutschland|Benannt nach Louis Dobermann aus Thüringen.
+Französische Bulldogge|🐕|30|12|11|3|2|Frankreich|Erkennt man an ihren großen Fledermausohren.
+Englische Bulldogge|🐕|38|23|8|4|1|England|Sieht grimmig aus, ist aber meist sehr gemütlich.
+Mops|🐕|30|8|13|5|2|China|Wurde schon vor über 2.000 Jahren in China gehalten.
+Yorkshire Terrier|🐕|22|3|14|4|3|England|Jagte früher Ratten in Fabriken.
+Jack Russell Terrier|🐕|30|6|14|5|5|England|Kann über einen Meter hoch springen.
+West Highland White Terrier|🐕|27|8|13|4|4|Schottland|Sein weißes Fell machte ihn bei der Jagd gut sichtbar.
+Mittelschnauzer|🐕|47|16|14|6|4|Deutschland|Hat einen markanten Bart.
+Riesenschnauzer|🐕|65|40|12|8|5|Deutschland|Trieb früher in Bayern das Vieh zum Markt.
+Zwergschnauzer|🐕|33|7|14|4|4|Deutschland|Ein kleiner, wachsamer Familienhund.
+Dalmatiner|🐕|58|27|12|8|5|Kroatien|Welpen kommen ganz weiß zur Welt – die Punkte kommen erst später.
+Englischer Cocker Spaniel|🐕|40|14|13|6|4|England|Hat lange, seidige Schlappohren.
+Cavalier King Charles Spaniel|🐕|32|7|11|4|3|England|War der Lieblingshund englischer Könige.
+Shih Tzu|🐕|25|6|14|4|2|Tibet und China|Der Name bedeutet „Löwenhund“.
+Malteser|🐕|23|3|14|4|2|Mittelmeerraum|Hat ein langes, schneeweißes Fell.
+Zwergspitz|🐕|20|2.5|14|3|3|Deutschland|Sieht aus wie ein kleines Fellknäuel.
+Shiba Inu|🐕|38|9|14|3|4|Japan|Eine der ältesten Hunderassen Japans.
+Akita Inu|🐕|66|40|11|5|3|Japan|Gilt in Japan als Symbol für Treue.
+Chow-Chow|🐕|50|25|11|4|2|China|Hat eine blauschwarze Zunge.
+Shar-Pei|🐕|48|22|10|5|3|China|Hat sehr viele Hautfalten.
+Greyhound|🐕|73|30|12|7|4|England|Der schnellste Hund der Welt – bis zu 70 km/h.
+Whippet|🐕|48|12|13|6|4|England|Ein kleiner, sehr schneller Windhund.
+Afghanischer Windhund|🐕|70|25|13|7|4|Afghanistan|Hat ein langes, seidiges Fell, das im Wind weht.
+Irischer Wolfshund|🐕|86|55|7|5|3|Irland|Die größte Hunderasse der Welt nach Schulterhöhe.
+Neufundländer|🐕|69|60|9|7|3|Kanada|Ein super Schwimmer, der Menschen aus dem Wasser rettet.
+Leonberger|🐕|75|60|9|8|3|Deutschland|Wurde gezüchtet, um wie ein Löwe auszusehen.
+Englischer Mastiff|🐕|78|85|8|7|2|England|Eine der schwersten Hunderassen der Welt.
+Weimaraner|🐕|64|32|12|7|5|Deutschland|Hat ein silbergraues Fell und helle Augen.
+Deutsch Kurzhaar|🐕|62|29|13|8|5|Deutschland|Ein vielseitiger Jagdhund.
+Bayerischer Gebirgsschweißhund|🐕|50|25|13|5|4|Deutschland (Bayern)|Findet verletztes Wild auch über lange Strecken.
+Rhodesian Ridgeback|🐕|65|36|11|9|4|Südafrika|Auf seinem Rücken wachsen die Haare gegen den Strich.
+Basset Hound|🐕|35|25|12|7|2|Frankreich|Hat sehr lange Ohren, die fast den Boden berühren.
+Bloodhound|🐕|65|45|10|9|3|Belgien und England|Hat die beste Spürnase aller Hunde.
+Langhaar-Collie|🐕|58|25|13|6|4|Schottland|Wurde durch Filme als treuer Familienhund berühmt.
+Welsh Corgi Pembroke|🐕|27|12|13|6|4|Wales|Der Lieblingshund der britischen Königin Elisabeth II.
+Papillon|🐕|25|4|14|3|3|Frankreich und Belgien|Seine großen Ohren sehen aus wie Schmetterlingsflügel.`},
+{id:"staedte",n:"Städte der Welt",e:"🏙️",g:["#3a0ca3", "#7209b7"],info:"Land",
+ st:[["Einwohner", "👥", "Mio.", 2], ["Fläche", "🗺️", "km²", 0], ["Höhe", "⛰️", "m", 0], ["Alter", "🕰️", "Jahre", 0], ["Entfernung von Berlin", "✈️", "km", 0]],
+ c:`Tokio|🗼|14|2194|40|569|8920|Japan|Die größte Metropolregion der Welt mit fast 37 Millionen Menschen.
+Delhi|🕌|17|1484|216|1290|5780|Indien|Hier steht der Qutb Minar, ein über 70 m hohes Minarett aus Stein.
+Shanghai|🏙️|24.9|6341|4|735|8400|China|Hat einen der größten Containerhäfen der Welt.
+Peking|🏯|21.9|16411|44|3000|7360|China|Hier liegt die Verbotene Stadt mit fast 1.000 Gebäuden.
+São Paulo|🏙️|11.5|1521|760|472|10000|Brasilien|Die größte Stadt der Südhalbkugel.
+Mexiko-Stadt|🌮|9.2|1485|2240|701|9730|Mexiko|Wurde auf einem See gebaut und sinkt jedes Jahr ein paar Zentimeter.
+Kairo|🐪|10|3085|23|1057|2890|Ägypten|Die größte Stadt Afrikas und der arabischen Welt.
+Mumbai|🎬|12.5|603|14|500|6300|Indien|Heimat von Bollywood, der riesigen Filmindustrie Indiens.
+Istanbul|🕌|15.7|5461|39|2686|1740|Türkei|Liegt auf zwei Kontinenten – Europa und Asien.
+Moskau|🏰|13|2511|156|879|1610|Russland|Ihre U-Bahn-Stationen sehen aus wie Paläste.
+London|💂|8.9|1572|11|1979|930|Großbritannien|Hat die älteste U-Bahn der Welt (seit 1863).
+Paris|🗼|2.1|105|35|2100|880|Frankreich|Die „Stadt der Liebe“ mit dem Eiffelturm.
+Berlin|🐻|3.8|891|34|789|0|Deutschland|Hat mehr Brücken als Venedig.
+Rom|🏛️|2.8|1285|21|2779|1180|Italien|Wird auch die „Ewige Stadt“ genannt.
+Madrid|🏟️|3.4|604|667|1166|1870|Spanien|Die höchstgelegene Hauptstadt der EU.
+Wien|🎻|2|415|190|2040|520|Österreich|Die Stadt der Musik – hier lebten Mozart und Beethoven.
+Athen|🏛️|0.64|39|70|3400|1800|Griechenland|Eine der ältesten Städte der Welt.
+Amsterdam|🚲|0.93|219|-2|751|580|Niederlande|Hier gibt es mehr Fahrräder als Einwohner.
+Prag|🏰|1.36|496|235|1146|280|Tschechien|Die „Stadt der hundert Türme“.
+Budapest|🌉|1.7|525|96|153|690|Ungarn|Entstand 1873 aus den Städten Buda, Óbuda und Pest.
+Warschau|🏰|1.86|517|100|726|520|Polen|Die Altstadt wurde nach dem Krieg Stein für Stein wieder aufgebaut.
+Stockholm|⛵|0.98|188|28|774|810|Schweden|Liegt auf 14 Inseln.
+Oslo|⛷️|0.71|454|23|978|840|Norwegen|Hier wird jedes Jahr der Friedensnobelpreis verliehen.
+Kopenhagen|🧜|0.66|86|14|859|360|Dänemark|Am Hafen sitzt die berühmte Statue der kleinen Meerjungfrau.
+Lissabon|🚋|0.55|100|50|2800|2310|Portugal|Eine der ältesten Städte Westeuropas – mit gelben Straßenbahnen.
+Dublin|🍀|0.59|118|20|1185|1320|Irland|Wurde vor über 1.000 Jahren von Wikingern gegründet.
+New York|🗽|8.3|783|10|402|6390|USA|Die größte Stadt der USA – hier steht die Freiheitsstatue.
+Los Angeles|🎬|3.8|1302|93|245|9310|USA|Hier liegt Hollywood, die berühmte Filmstadt.
+Chicago|🏙️|2.7|606|181|193|7090|USA|Hier wurde 1885 einer der ersten Wolkenkratzer gebaut.
+Washington, D.C.|🏛️|0.68|177|38|236|6700|USA|Die Hauptstadt der USA – hier steht das Weiße Haus.
+Toronto|🍁|2.8|630|76|233|6480|Kanada|Die größte Stadt Kanadas mit dem CN Tower.
+Rio de Janeiro|🏖️|6.2|1200|5|461|10030|Brasilien|Berühmt für den Karneval und den Zuckerhut.
+Buenos Aires|💃|3.1|203|25|446|11900|Argentinien|Hier wurde der Tango erfunden.
+Lima|🦙|10|2672|154|491|10600|Peru|In Lima regnet es fast nie.
+Bogotá|☕|7.9|1587|2640|488|9100|Kolumbien|Liegt auf über 2.600 m Höhe.
+La Paz|🏔️|0.76|472|3640|478|10700|Bolivien|Der höchstgelegene Regierungssitz der Welt.
+Sydney|🦘|5.3|12368|3|238|16090|Australien|Berühmt für ihr Opernhaus mit dem Dach wie Segel.
+Singapur|🦁|5.9|735|15|207|9900|Singapur|Eine Stadt, die zugleich ein ganzes Land ist.
+Hongkong|🌃|7.5|1104|10|185|8800|China|Hat die meisten Wolkenkratzer der Welt.
+Bangkok|🛕|10.5|1569|2|244|8600|Thailand|Ihr voller Name ist der längste Städtename der Welt.
+Seoul|🏯|9.4|605|38|632|8130|Südkorea|Fast die Hälfte aller Südkoreaner lebt in und um Seoul.
+Dubai|🏜️|3.7|4114|5|193|4600|VAE|Hier steht das höchste Gebäude der Welt, der Burj Khalifa.
+Jerusalem|🕍|0.98|125|754|3000|2900|Israel|Eine heilige Stadt für Juden, Christen und Muslime.
+Nairobi|🦒|4.4|696|1795|127|6380|Kenia|Hat einen Nationalpark mit Löwen und Giraffen direkt am Stadtrand.
+Kapstadt|⛰️|4.8|2461|25|374|9550|Südafrika|Liegt am Fuß des flachen Tafelbergs.
+Lagos|🌴|15|1171|41|550|5050|Nigeria|Eine der am schnellsten wachsenden Städte der Welt.
+Reykjavík|🌋|0.14|273|15|1152|2400|Island|Die nördlichste Hauptstadt der Welt.
+Venedig|🛶|0.25|415|1|1605|830|Italien|Statt Straßen gibt es hier Kanäle – man fährt mit Booten.
+Barcelona|⛪|1.6|101|12|2040|1500|Spanien|Hier wird seit über 140 Jahren an der Sagrada Família gebaut.
+Zürich|🏔️|0.44|88|408|2040|670|Schweiz|Die größte Stadt der Schweiz.`},
+{id:"dstaedte",n:"Städte in Deutschland",e:"🏘️",g:["#1d3557", "#457b9d"],info:"Bundesland",
+ st:[["Einwohner", "👥", "Tsd.", 0], ["Fläche", "🗺️", "km²", 0], ["Höhe", "⛰️", "m", 0], ["Erstmals erwähnt vor", "🕰️", "Jahren", 0], ["Entfernung von Berlin", "🚗", "km", 0]],
+ c:`Berlin|🐻|3755|891|34|789|0|Berlin|Die Hauptstadt und größte Stadt Deutschlands.
+Hamburg|⚓|1892|755|6|1200|255|Hamburg|Hat rund 2.500 Brücken – mehr als jede andere Stadt Europas.
+München|🥨|1510|311|519|868|505|Bayern|Hier findet jedes Jahr das größte Volksfest der Welt statt: die Wiesn.
+Köln|⛪|1084|405|53|1976|475|Nordrhein-Westfalen|Der Kölner Dom ist eine der größten Kirchen der Welt.
+Frankfurt am Main|🏦|773|248|112|1232|425|Hessen|Die Stadt mit den meisten Hochhäusern Deutschlands.
+Stuttgart|🐎|633|207|245|866|510|Baden-Württemberg|Entstand aus einem Pferdegestüt – daher das Pferd im Wappen.
+Düsseldorf|🎨|629|217|38|891|475|Nordrhein-Westfalen|Die Hauptstadt von Nordrhein-Westfalen am Rhein.
+Leipzig|🎶|616|298|113|1015|150|Sachsen|Hier wirkte der Komponist Johann Sebastian Bach.
+Dortmund|⚽|595|281|86|1144|420|Nordrhein-Westfalen|Hat eines der größten Fußballstadien Deutschlands.
+Essen|⛏️|584|210|116|1174|430|Nordrhein-Westfalen|Die Zeche Zollverein ist heute Weltkulturerbe.
+Bremen|🐓|577|318|12|1244|315|Bremen|Kennt jeder aus dem Märchen von den Bremer Stadtmusikanten.
+Dresden|🏰|566|328|113|820|165|Sachsen|Wird wegen ihrer schönen Bauten „Elbflorenz“ genannt.
+Hannover|🎡|548|204|55|876|250|Niedersachsen|Hier findet eine der größten Messen der Welt statt.
+Nürnberg|🎄|526|186|302|976|375|Bayern|Berühmt für Lebkuchen und den Christkindlesmarkt.
+Duisburg|🚢|503|233|31|1143|440|Nordrhein-Westfalen|Hat den größten Binnenhafen Europas.
+Bochum|⛏️|365|145|100|1136|430|Nordrhein-Westfalen|Hier steht das Deutsche Bergbau-Museum.
+Wuppertal|🚝|358|168|160|97|440|Nordrhein-Westfalen|Hier fährt eine Schwebebahn über dem Fluss.
+Bielefeld|🧵|334|259|118|812|335|Nordrhein-Westfalen|Bekannt für die Sparrenburg auf dem Berg.
+Bonn|🎹|336|141|60|2037|480|Nordrhein-Westfalen|Hier wurde Ludwig van Beethoven geboren.
+Münster|🚲|320|303|60|1233|395|Nordrhein-Westfalen|Gilt als Fahrradhauptstadt Deutschlands.
+Karlsruhe|⚖️|309|173|115|311|530|Baden-Württemberg|Die Straßen sind wie ein Fächer angelegt.
+Mannheim|♟️|315|145|97|1260|500|Baden-Württemberg|Die Innenstadt ist wie ein Schachbrett aufgebaut.
+Augsburg|🏛️|302|147|494|2041|465|Bayern|Eine der ältesten Städte Deutschlands, gegründet von den Römern.
+Wiesbaden|♨️|283|204|115|1197|460|Hessen|Hat viele heiße Quellen – schon die Römer badeten hier.
+Kiel|⛵|248|119|5|784|290|Schleswig-Holstein|Hier findet jedes Jahr die Kieler Woche statt, ein riesiges Segelfest.
+Aachen|♨️|252|161|173|1261|540|Nordrhein-Westfalen|Kaiser Karl der Große liebte die heißen Quellen hier.
+Freiburg im Breisgau|☀️|237|153|278|906|640|Baden-Württemberg|Eine der sonnigsten Städte Deutschlands.
+Lübeck|🍬|219|214|13|883|230|Schleswig-Holstein|Berühmt für Marzipan und das Holstentor.
+Erfurt|⛪|216|269|195|1284|240|Thüringen|Hat eine der ältesten erhaltenen Synagogen Europas.
+Rostock|⚓|210|181|13|808|195|Mecklenburg-Vorpommern|Eine alte Hansestadt an der Ostsee.
+Mainz|📖|219|98|89|2039|445|Rheinland-Pfalz|Hier erfand Johannes Gutenberg den Buchdruck mit beweglichen Buchstaben.
+Kassel|🏛️|204|107|167|1113|320|Hessen|Hier sammelten die Brüder Grimm viele ihrer Märchen.
+Magdeburg|🏰|240|201|43|1221|130|Sachsen-Anhalt|Hat eine Wasserstraßenbrücke, über die Schiffe fahren.
+Potsdam|🏰|185|188|32|1033|25|Brandenburg|Hier steht das Schloss Sanssouci.
+Saarbrücken|🌉|180|167|230|1027|595|Saarland|Die Hauptstadt des Saarlands, nahe an Frankreich.
+Schwerin|🏰|98|130|38|866|190|Mecklenburg-Vorpommern|Die Landeshauptstadt mit den wenigsten Einwohnern.
+Regensburg|🌉|157|81|343|1847|390|Bayern|Hat die älteste erhaltene Brücke Deutschlands, die Steinerne Brücke.
+Ingolstadt|🚗|142|133|374|1220|420|Bayern|Eine wichtige Stadt der Autoindustrie an der Donau.
+Würzburg|🏰|128|88|177|1322|370|Bayern|Die Residenz von Würzburg ist Weltkulturerbe.
+Erlangen|🔬|116|77|280|1024|400|Bayern|Eine bekannte Universitäts- und Forschungsstadt.
+Landshut|🏰|75|66|393|822|430|Bayern|Alle vier Jahre feiert die Stadt die „Landshuter Hochzeit“ von 1475.
+Passau|🌊|53|70|312|1287|510|Bayern|Die Dreiflüssestadt – hier treffen Donau, Inn und Ilz zusammen.
+Straubing|🎡|48|68|330|1129|420|Bayern|Hier ist das Gäubodenvolksfest, das zweitgrößte Volksfest Bayerns.
+Bamberg|🏛️|78|55|262|1053|330|Bayern|Die ganze Altstadt ist Weltkulturerbe.
+Rosenheim|🌹|65|37|446|792|560|Bayern|Liegt am Inn, nicht weit von den Alpen.
+Heidelberg|🏰|160|109|114|830|520|Baden-Württemberg|Hat die älteste Universität Deutschlands (1386).
+Trier|🏛️|111|117|137|2042|570|Rheinland-Pfalz|Gilt als älteste Stadt Deutschlands – mit dem römischen Tor Porta Nigra.
+Göttingen|🎓|118|117|150|1073|285|Niedersachsen|Eine berühmte Universitätsstadt mit vielen Nobelpreisträgern.
+Ulm|⛪|128|119|478|1172|540|Baden-Württemberg|Hier wurde Albert Einstein geboren.
+Flensburg|⛵|92|57|20|742|395|Schleswig-Holstein|Die nördlichste Stadt Deutschlands.`},
+{id:"fluesse",n:"Flüsse der Welt",e:"🌊",g:["#0077b6", "#48cae4"],info:"Mündet in",
+ st:[["Länge", "📏", "km", 0], ["Einzugsgebiet", "🗺️", "km²", 0], ["Wassermenge", "💧", "m³/s", 0], ["Länder", "🌍", "", 0]],
+ c:`Nil|🐊|6650|3254555|2830|11|Mittelmeer|Einer der zwei längsten Flüsse der Welt – Forscher streiten mit dem Amazonas um Platz 1.
+Amazonas|🐍|6400|7050000|209000|3|Atlantik|Führt mehr Wasser als die nächsten sieben größten Flüsse zusammen.
+Jangtsekiang|🐉|6300|1800000|30166|1|Ostchinesisches Meer|Der längste Fluss Asiens.
+Mississippi-Missouri|🛶|6275|3220000|16800|1|Golf von Mexiko|Das längste Flusssystem Nordamerikas.
+Jenissei|❄️|5539|2580000|19600|2|Karasee|Fließt durch Sibirien bis ins Nordpolarmeer.
+Gelber Fluss|🟡|5464|752000|2571|1|Bohai-Meer|Seine Farbe kommt vom vielen gelben Lössschlamm.
+Ob-Irtysch|❄️|5410|2990000|12475|3|Karasee|Eines der längsten Flusssysteme Asiens.
+Paraná|🌿|4880|2582672|17290|3|Atlantik|An ihm liegt ein riesiges Wasserkraftwerk zwischen Brasilien und Paraguay.
+Kongo|🦍|4700|4014500|41200|3|Atlantik|Der tiefste Fluss der Welt – stellenweise über 220 m tief.
+Amur|🐅|4444|1855000|11400|2|Ochotskisches Meer|Bildet lange die Grenze zwischen Russland und China.
+Lena|❄️|4400|2490000|17000|1|Laptewsee|Im Winter ist sie monatelang zugefroren.
+Mekong|🛶|4350|795000|16000|6|Südchinesisches Meer|Fließt durch sechs Länder Asiens.
+Mackenzie|🦫|4241|1805200|9910|1|Beaufortsee|Der längste Fluss Kanadas.
+Niger|🌍|4180|2117700|5589|5|Golf von Guinea|Fließt in einem großen Bogen durch Westafrika.
+Wolga|🚢|3530|1360000|8060|1|Kaspisches Meer|Der längste Fluss Europas.
+Indus|🏔️|3180|1165000|6600|3|Arabisches Meer|An ihm entstand eine der ältesten Hochkulturen der Welt.
+Yukon|🐻|3185|832700|6430|2|Beringmeer|Hier suchten früher Tausende Menschen nach Gold.
+Rio Grande|🌵|3051|557722|160|2|Golf von Mexiko|Bildet einen Teil der Grenze zwischen den USA und Mexiko.
+Brahmaputra|🏔️|2900|580000|19800|3|Golf von Bengalen|Entspringt im Himalaya in Tibet.
+Donau|🏰|2857|801463|6500|10|Schwarzes Meer|Fließt durch zehn Länder – mehr als jeder andere Fluss der Welt.
+Euphrat|🏺|2800|500000|800|3|Persischer Golf|An seinem Ufer lag das alte Babylon.
+Sambesi|💦|2574|1390000|3400|6|Indischer Ozean|Stürzt an den Victoriafällen über 100 m in die Tiefe.
+Ganges|🛕|2525|1080000|12000|2|Golf von Bengalen|Für die Hindus ein heiliger Fluss.
+Murray|🦘|2508|1061469|767|1|Indischer Ozean|Der längste Fluss Australiens.
+Ural|⛰️|2428|231000|400|2|Kaspisches Meer|Gilt als Grenze zwischen Europa und Asien.
+Colorado|🏜️|2330|637000|600|2|Golf von Kalifornien|Hat über Millionen Jahre den Grand Canyon ausgegraben.
+Dnepr|🌻|2201|504000|1670|3|Schwarzes Meer|Fließt durch Kiew, die Hauptstadt der Ukraine.
+Oranje|💎|2160|973000|365|3|Atlantik|Der längste Fluss Südafrikas.
+Orinoco|🐊|2140|880000|33000|2|Atlantik|Einer der wasserreichsten Flüsse der Welt.
+Tigris|🏺|1850|375000|1014|3|Persischer Golf|Floss durch das alte Mesopotamien.
+Rhein|🚢|1233|185000|2300|6|Nordsee|Einer der wichtigsten Schifffahrtswege Europas.
+St.-Lorenz-Strom|🍁|1197|1344200|10100|2|Atlantik|Verbindet die Großen Seen mit dem Atlantik.
+Elbe|⛴️|1094|148268|870|2|Nordsee|Fließt durch Dresden, Magdeburg und Hamburg.
+Weichsel|🏰|1047|194424|1080|1|Ostsee|Der längste Fluss Polens.
+Loire|🏰|1012|117000|840|1|Atlantik|Der längste Fluss Frankreichs – an ihm stehen viele Schlösser.
+Tajo|🌞|1007|80600|500|2|Atlantik|Der längste Fluss der Iberischen Halbinsel.
+Oder|🌊|866|118861|567|3|Ostsee|Bildet einen Teil der Grenze zwischen Deutschland und Polen.
+Rhône|🍇|812|98000|1700|2|Mittelmeer|Entspringt in einem Gletscher in der Schweiz.
+Seine|🗼|777|79000|560|1|Ärmelkanal|Fließt mitten durch Paris.
+Po|🍝|652|71000|1540|1|Adria|Der längste Fluss Italiens.
+Mosel|🍇|544|28286|328|3|Rhein|An ihren steilen Ufern wachsen viele Weinreben.
+Main|🌉|527|27292|225|1|Rhein|Der längste rechte Nebenfluss des Rheins.
+Inn|🏔️|517|26100|735|3|Donau|In Passau führt er oft mehr Wasser als die Donau.
+Weser|🐀|452|46306|327|1|Nordsee|Entsteht aus Werra und Fulda – an ihr liegt Hameln.
+Tiber|🏛️|405|17375|240|1|Mittelmeer|Fließt mitten durch Rom.
+Neckar|🏰|362|14000|145|1|Rhein|Fließt durch Stuttgart und Heidelberg.
+Themse|💂|346|12935|66|1|Nordsee|Fließt mitten durch London.
+Isar|🏞️|292|8370|174|2|Donau|Fließt durch München und an Landshut vorbei.
+Lech|🏞️|256|4125|120|2|Donau|Fließt durch Augsburg.
+Jordan|🏜️|251|18000|1|3|Totes Meer|Mündet ins Tote Meer – den tiefsten Punkt an Land.`},
+{id:"inseln",n:"Inseln",e:"🏝️",g:["#0a9396", "#94d2bd"],info:"Gehört zu",
+ st:[["Fläche", "🗺️", "km²", 1], ["Einwohner", "👥", "Tsd.", 1], ["Höchster Punkt", "⛰️", "m", 0]],
+ c:`Grönland|🧊|2166086|57|3694|Dänemark|Die größte Insel der Welt – fast ganz von Eis bedeckt.
+Neuguinea|🦜|785753|15000|4884|Indonesien und Papua-Neuguinea|Hier leben die prächtigen Paradiesvögel.
+Borneo|🦧|743330|23000|4095|Indonesien, Malaysia, Brunei|Hier leben die Orang-Utans im Regenwald.
+Madagaskar|🐒|587041|30000|2876|Madagaskar|Fast alle Tiere hier gibt es nirgendwo sonst – zum Beispiel die Lemuren.
+Baffininsel|🐻‍❄️|507451|13|2147|Kanada|Die größte Insel Kanadas.
+Sumatra|🐯|473481|60000|3805|Indonesien|Hier lebt der seltene Sumatra-Tiger.
+Honshū|🗻|227960|104000|3776|Japan|Die Hauptinsel Japans mit dem Berg Fuji.
+Victoria-Insel|❄️|217291|2|655|Kanada|Eine riesige, fast leere Insel in der Arktis.
+Großbritannien|💂|209331|65000|1345|Vereinigtes Königreich|Die größte Insel Europas.
+Ellesmere-Insel|🧊|196236|0.2|2616|Kanada|Hier liegt der nördlichste bewohnte Ort der Welt.
+Sulawesi|🌴|180681|20000|3478|Indonesien|Hat eine seltsame Form wie eine Orchidee.
+Südinsel Neuseelands|🏔️|150437|1200|3724|Neuseeland|Hier stehen hohe Berge und riesige Gletscher.
+Java|🌋|128297|152000|3676|Indonesien|Die Insel mit den meisten Einwohnern der Welt.
+Nordinsel Neuseelands|🌋|113729|4000|2797|Neuseeland|Hier gibt es viele heiße Quellen und Geysire.
+Luzon|🌴|109965|57000|2922|Philippinen|Hier liegt die Hauptstadt Manila.
+Neufundland|🐋|108860|480|814|Kanada|Vor der Küste kann man Wale und Eisberge sehen.
+Kuba|🌴|104556|11000|1974|Kuba|Die größte Insel der Karibik.
+Island|🌋|101826|390|2110|Island|Insel aus Feuer und Eis – mit Vulkanen und Gletschern.
+Mindanao|🌴|97530|27000|2954|Philippinen|Die zweitgrößte Insel der Philippinen.
+Irland|🍀|84421|7200|1039|Irland und Vereinigtes Königreich|Wird wegen der grünen Wiesen „Grüne Insel“ genannt.
+Hokkaidō|🐻|77981|5100|2291|Japan|Im Winter fällt hier sehr viel Schnee.
+Hispaniola|🌴|76192|23000|3098|Haiti und Dominikanische Republik|Eine Insel, die zwei Ländern gehört.
+Sachalin|🐟|72492|470|1609|Russland|Eine lange, schmale Insel im Pazifik.
+Sri Lanka|🍵|65610|22000|2524|Sri Lanka|Berühmt für ihren Tee.
+Tasmanien|😈|64519|570|1617|Australien|Hier lebt der Tasmanische Teufel.
+Spitzbergen|🐻‍❄️|37673|2.5|1717|Norwegen|Hier leben mehr Eisbären als Menschen.
+Taiwan|🏙️|35808|23500|3952|Taiwan|Hier steht der Wolkenkratzer Taipei 101.
+Sizilien|🌋|25711|4800|3403|Italien|Hier steht der Ätna, der höchste aktive Vulkan Europas.
+Sardinien|🏖️|24090|1600|1834|Italien|Hat viele Strände mit türkisblauem Wasser.
+Jamaika|🎵|10991|2800|2256|Jamaika|Die Heimat der Reggae-Musik.
+Hawaii (Big Island)|🌋|10432|200|4207|USA|Der Mauna Kea ist vom Meeresboden aus gemessen über 10.000 m hoch.
+Zypern|☀️|9251|1300|1952|Zypern|Hier soll die Göttin Aphrodite aus dem Meer gestiegen sein.
+Puerto Rico|🌴|8900|3200|1338|USA|Hier gibt es eine Bucht, deren Wasser nachts leuchtet.
+Korsika|🏔️|8680|350|2706|Frankreich|Hier wurde Napoleon geboren.
+Kreta|🏛️|8336|620|2456|Griechenland|Die größte Insel Griechenlands.
+Bali|🛕|5780|4300|3031|Indonesien|Berühmt für Reisterrassen und Tempel.
+Isabela|🐢|4588|2.3|1707|Ecuador|Die größte der Galápagos-Inseln – Heimat der Riesenschildkröten.
+Mallorca|🏖️|3640|930|1445|Spanien|Eine der beliebtesten Urlaubsinseln der Deutschen.
+Gotland|🏰|2994|61|82|Schweden|Hat eine mittelalterliche Stadtmauer, die fast ganz erhalten ist.
+Teneriffa|🌋|2034|930|3715|Spanien|Hier steht der Teide, der höchste Berg Spaniens.
+Rügen|🏖️|926|77|161|Deutschland|Die größte Insel Deutschlands – berühmt für ihre Kreidefelsen.
+Singapur|🦁|720|5900|164|Singapur|Eine Insel, die zugleich Stadt und Land ist.
+Usedom|☀️|445|76|69|Deutschland und Polen|Hat die meisten Sonnenstunden in Deutschland.
+Malta|🏰|246|520|253|Malta|Eines der kleinsten Länder der Welt.
+Fehmarn|🌾|185|13|27|Deutschland|Mit einer Brücke mit dem Festland verbunden.
+Osterinsel|🗿|164|7.7|507|Chile|Hier stehen fast 900 große Steinfiguren, die Moai.
+Sylt|🏖️|99|18|52|Deutschland|Die nördlichste Insel Deutschlands.
+Santorini|🏛️|76|16|567|Griechenland|Ist der Rest eines riesigen Vulkans.
+Manhattan|🗽|59|1600|81|USA|Auf dieser kleinen Insel stehen Tausende Wolkenkratzer.
+Bora Bora|🏝️|30|10|727|Frankreich|Liegt in einer türkisblauen Lagune im Pazifik.
+Helgoland|🦭|1.7|1.3|61|Deutschland|Deutschlands einzige Hochseeinsel.`},
+{id:"elemente",n:"Chemische Elemente",e:"⚗️",g:["#3c096c", "#9d4edd"],info:"Zeichen",
+ st:[["Ordnungszahl", "🔢", "", 0], ["Atommasse", "⚖️", "u", 1], ["Schmelzpunkt", "🔥", "°C", 0], ["Siedepunkt", "♨️", "°C", 0], ["Dichte", "🧱", "kg/m³", 2]],
+ c:`Wasserstoff|💧|1|1|-259|-253|0.09|H|Das häufigste Element im ganzen Universum.
+Helium|🎈|2|4|-272|-269|0.18|He|Macht Luftballons leicht und die Stimme piepsig.
+Lithium|🔋|3|6.9|181|1342|534|Li|Steckt in fast jedem Handy-Akku.
+Beryllium|🛰️|4|9|1287|2470|1850|Be|Wird für die Spiegel von Weltraumteleskopen verwendet.
+Bor|🧪|5|10.8|2076|3927|2340|B|Macht Glas hitzebeständig, zum Beispiel für Backformen.
+Kohlenstoff|✏️|6|12|3550|4027|2267|C|Diamant und Bleistiftmine bestehen aus demselben Element.
+Stickstoff|🌬️|7|14|-210|-196|1.25|N|Macht fast vier Fünftel der Luft aus.
+Sauerstoff|🫁|8|16|-218|-183|1.43|O|Ohne ihn könnten wir nicht atmen.
+Fluor|🦷|9|19|-220|-188|1.7|F|Steckt in Zahnpasta und schützt die Zähne.
+Neon|💡|10|20.2|-249|-246|0.9|Ne|Leuchtet in Reklameröhren rot-orange.
+Natrium|🧂|11|23|98|883|971|Na|Ist zusammen mit Chlor unser Kochsalz.
+Magnesium|🎆|12|24.3|650|1091|1738|Mg|Brennt mit grellweißem Licht – zum Beispiel in Wunderkerzen.
+Aluminium|🥫|13|27|660|2519|2700|Al|Das häufigste Metall in der Erdkruste.
+Silicium|💻|14|28.1|1414|3265|2329|Si|Daraus werden Computerchips gemacht.
+Phosphor|🔥|15|31|44|281|1820|P|Steckt in den Reibflächen von Streichholzschachteln.
+Schwefel|🌋|16|32.1|115|445|2070|S|Gelbe Kristalle findet man oft an Vulkanen.
+Chlor|🏊|17|35.5|-102|-34|3.21|Cl|Hält das Wasser in Schwimmbädern sauber.
+Argon|💡|18|39.9|-189|-186|1.78|Ar|Ein Edelgas, das in vielen Glühbirnen steckt.
+Kalium|🍌|19|39.1|64|759|862|K|Steckt in Bananen und ist wichtig für unsere Muskeln.
+Calcium|🦴|20|40.1|842|1484|1550|Ca|Macht unsere Knochen und Zähne hart.
+Scandium|🚲|21|45|1541|2836|2985|Sc|Macht Aluminium für Fahrradrahmen und Schläger fester.
+Titan|🦾|22|47.9|1668|3287|4507|Ti|Leicht und sehr stabil – für Flugzeuge und künstliche Gelenke.
+Vanadium|🔧|23|50.9|1910|3407|6110|V|Macht Stahl für Werkzeuge besonders hart.
+Chrom|✨|24|52|1907|2671|7190|Cr|Lässt Wasserhähne und Autoteile glänzen.
+Mangan|🔩|25|54.9|1246|2061|7210|Mn|Fast jeder Stahl enthält ein bisschen Mangan.
+Eisen|🧲|26|55.8|1538|2862|7874|Fe|Das wichtigste Metall für Stahl – auch der Erdkern besteht größtenteils daraus.
+Cobalt|🔵|27|58.9|1495|2927|8900|Co|Färbt Glas tiefblau.
+Nickel|🪙|28|58.7|1455|2913|8908|Ni|Steckt in vielen Münzen, auch im Euro.
+Kupfer|🔌|29|63.5|1085|2562|8960|Cu|Leitet Strom sehr gut – darum steckt es in fast jedem Kabel.
+Zink|🛡️|30|65.4|420|907|7140|Zn|Schützt Eisen vor Rost – das nennt man verzinken.
+Gallium|🖐️|31|69.7|30|2400|5910|Ga|Schmilzt schon in der warmen Hand.
+Germanium|📡|32|72.6|938|2833|5323|Ge|Wurde für die ersten Transistoren verwendet.
+Selen|📷|34|79|221|685|4810|Se|Wurde früher in Kopiergeräten benutzt.
+Brom|🟤|35|79.9|-7|59|3120|Br|Eines von nur zwei Elementen, die bei Raumtemperatur flüssig sind.
+Krypton|🔦|36|83.8|-157|-153|3.75|Kr|Ein Edelgas für besonders helle Lampen.
+Molybdän|✈️|42|96|2623|4639|10280|Mo|Hält in Triebwerken extreme Hitze aus.
+Silber|🥈|47|107.9|962|2162|10490|Ag|Leitet Strom und Wärme besser als jedes andere Metall.
+Zinn|🥫|50|118.7|232|2602|7310|Sn|Wird zum Löten von Elektronik verwendet.
+Iod|🩹|53|126.9|114|184|4930|I|Wird zum Desinfizieren von Wunden genutzt.
+Xenon|🚗|54|131.3|-112|-108|5.89|Xe|Sorgt in manchen Autoscheinwerfern für helles Licht.
+Caesium|⏱️|55|132.9|28|671|1930|Cs|Damit funktionieren die genauesten Uhren der Welt – die Atomuhren.
+Barium|🎇|56|137.3|727|1845|3510|Ba|Färbt Feuerwerk grün.
+Wolfram|💡|74|183.8|3422|5555|19250|W|Hat den höchsten Schmelzpunkt aller Metalle.
+Osmium|🖋️|76|190.2|3033|5012|22590|Os|Das dichteste Element – ein Liter davon wiegt über 22 kg.
+Platin|💍|78|195.1|1768|3825|21450|Pt|Noch seltener als Gold – für Schmuck und Katalysatoren.
+Gold|🥇|79|197|1064|2856|19300|Au|Rostet nie – darum glänzen auch uralte Goldschätze noch.
+Quecksilber|🌡️|80|200.6|-39|357|13530|Hg|Das einzige Metall, das bei Raumtemperatur flüssig ist.
+Blei|⚓|82|207.2|327|1749|11340|Pb|Sehr schwer und weich – früher machte man Wasserrohre daraus.
+Radon|☢️|86|222|-71|-62|9.73|Rn|Ein radioaktives Gas, das aus dem Boden kommen kann.
+Radium|☢️|88|226|700|1737|5500|Ra|Wurde von Marie und Pierre Curie entdeckt.
+Uran|⚛️|92|238|1132|4131|19100|U|Wird als Brennstoff in Kernkraftwerken verwendet.
+Plutonium|⚛️|94|244|640|3228|19816|Pu|Benannt nach dem Zwergplaneten Pluto.`},
+{id:"obst",n:"Obst & Gemüse",e:"🍎",g:["#9b2226", "#ee9b00"],info:"Art",
+ st:[["Energie (100 g)", "⚡", "kcal", 0], ["Vitamin C (100 g)", "🍊", "mg", 0], ["Zucker (100 g)", "🍬", "g", 1], ["Wasser", "💧", "%", 0], ["Ballaststoffe (100 g)", "🌾", "g", 1]],
+ c:`Apfel|🍎|52|5|10.4|86|2.4|Obst|In Deutschland das beliebteste Obst.
+Banane|🍌|89|9|12.2|75|2.6|Obst|Wächst an großen Stauden, nicht an Bäumen.
+Birne|🍐|57|4|9.8|84|3.1|Obst|Reift auch noch nach der Ernte nach.
+Orange|🍊|47|53|9.4|87|2.4|Obst|Eine Orange deckt fast den ganzen Vitamin-C-Bedarf eines Tages.
+Mandarine|🍊|53|27|10.6|85|1.8|Obst|Lässt sich besonders leicht schälen.
+Zitrone|🍋|29|53|2.5|89|2.8|Obst|So sauer, dass man sie kaum pur essen kann.
+Grapefruit|🍊|42|31|6.9|88|1.6|Obst|Entstand aus einer Kreuzung von Orange und Pampelmuse.
+Erdbeere|🍓|32|59|4.9|91|2|Obst|Ist eigentlich eine Sammelnussfrucht – die Kerne außen sind die echten Früchte.
+Himbeere|🫐|52|26|4.4|86|6.5|Obst|Hat besonders viele Ballaststoffe.
+Heidelbeere|🫐|57|10|10|84|2.4|Obst|Färbt Zunge und Zähne blau.
+Brombeere|🫐|43|21|4.9|88|5.3|Obst|Wächst wild an stacheligen Ranken.
+Schwarze Johannisbeere|🍇|63|181|7|82|6.8|Obst|Hat noch mehr Vitamin C als eine Zitrone.
+Kirsche|🍒|63|7|12.8|82|2.1|Obst|Kirschbäume blühen im Frühling weiß.
+Weintraube|🍇|69|3|15.5|81|0.9|Obst|Getrocknet werden daraus Rosinen.
+Pfirsich|🍑|39|7|8.4|89|1.5|Obst|Hat eine samtige, flauschige Haut.
+Aprikose|🍑|48|10|9.2|86|2|Obst|Wird in Österreich Marille genannt.
+Pflaume|🟣|46|10|9.9|87|1.4|Obst|Getrocknet hilft sie der Verdauung.
+Mango|🥭|60|36|13.7|84|1.6|Obst|In Indien die „Königin der Früchte“.
+Ananas|🍍|50|48|9.9|86|1.4|Obst|Braucht bis zu zwei Jahre, bis sie reif ist.
+Kiwi|🥝|61|93|9|83|3|Obst|Hat mehr Vitamin C als eine Orange.
+Wassermelone|🍉|30|8|6.2|92|0.4|Obst|Besteht zu über 90 % aus Wasser.
+Honigmelone|🍈|36|18|8.1|90|0.8|Obst|Schmeckt süß wie Honig.
+Papaya|🥭|43|61|7.8|88|1.7|Obst|Ihre schwarzen Kerne schmecken scharf wie Pfeffer.
+Granatapfel|🔴|83|10|13.7|78|4|Obst|Steckt voller kleiner roter Kerne.
+Avocado|🥑|160|10|0.7|73|6.7|Obst|Hat viel gesundes Fett – und kaum Zucker.
+Kokosnuss|🥥|354|3|6.2|47|9|Obst|Kann übers Meer treiben und an fernen Stränden keimen.
+Feige|🟣|74|2|16.3|79|2.9|Obst|Eine der ältesten Kulturpflanzen der Welt.
+Dattel (getrocknet)|🌴|282|0|63|21|8|Obst|Wächst an Palmen in der Wüste.
+Guave|🍈|68|228|8.9|81|5.4|Obst|Eine der Früchte mit dem meisten Vitamin C.
+Litschi|🔴|66|72|15.2|82|1.3|Obst|Unter der rauen Schale steckt weißes, süßes Fruchtfleisch.
+Maracuja|🟣|97|30|11.2|73|10.4|Obst|Ihre Schale wird runzlig, wenn sie reif ist.
+Hagebutte|🌹|162|426|2.6|59|24.1|Obst|Die Frucht der Rose – mit sehr viel Vitamin C.
+Karotte|🥕|41|6|4.7|88|2.8|Gemüse|Ihr Farbstoff ist gut für die Augen.
+Tomate|🍅|18|14|2.6|95|1.2|Gemüse|Ist eigentlich eine Beere.
+Gurke|🥒|15|3|1.7|95|0.5|Gemüse|Besteht fast nur aus Wasser.
+Rote Paprika|🫑|31|128|4.2|92|2.1|Gemüse|Hat mehr Vitamin C als eine Orange.
+Brokkoli|🥦|34|89|1.7|89|2.6|Gemüse|Sieht aus wie kleine Bäume.
+Blumenkohl|🥦|25|48|1.9|92|2|Gemüse|Was wir essen, sind die noch nicht aufgeblühten Blüten.
+Grünkohl|🥬|49|120|2.3|84|4.1|Gemüse|Schmeckt nach dem ersten Frost besonders gut.
+Rosenkohl|🥬|43|85|2.2|86|3.8|Gemüse|Die kleinen Röschen wachsen an einem langen Stiel.
+Spinat|🥬|23|28|0.4|91|2.2|Gemüse|Enthält viel Eisen – aber weniger, als man früher dachte.
+Kartoffel|🥔|77|20|0.8|79|2.2|Gemüse|Kam vor rund 500 Jahren aus Südamerika nach Europa.
+Süßkartoffel|🍠|86|2|4.2|77|3|Gemüse|Ist nicht mit der Kartoffel verwandt.
+Zwiebel|🧅|40|7|4.2|89|1.7|Gemüse|Beim Schneiden kommen einem die Tränen.
+Knoblauch|🧄|149|31|1|59|2.1|Gemüse|Riecht stark – soll aber sehr gesund sein.
+Erbsen|🫛|81|40|5.7|79|5.1|Gemüse|Wachsen in Schoten an rankenden Pflanzen.
+Zuckermais|🌽|86|7|6.3|76|2|Gemüse|Aus manchen Maissorten wird Popcorn gemacht.
+Kürbis|🎃|26|9|2.8|92|0.5|Gemüse|Der größte Kürbis wog über 1.200 kg.
+Zucchini|🥒|17|18|2.5|95|1|Gemüse|Gehört zur Familie der Kürbisse.
+Aubergine|🍆|25|2|3.5|92|3|Gemüse|Wird roh nicht gegessen, sondern gebraten oder gegrillt.
+Kopfsalat|🥬|15|9|0.8|95|1.3|Gemüse|Besteht zu 95 % aus Wasser.
+Radieschen|🔴|16|15|1.9|95|1.6|Gemüse|Schmeckt leicht scharf.
+Staudensellerie|🥬|16|3|1.3|95|1.6|Gemüse|Hat lange, knackige Stangen.
+Rote Bete|🟣|43|5|6.8|88|2.8|Gemüse|Färbt alles, was sie berührt, kräftig rot.`},
+{id:"fahrzeuge",n:"Fahrzeuge & Maschinen",e:"🚜",g:["#d00000", "#faa307"],info:"Einsatz",
+ st:[["Höchstgeschwindigkeit", "💨", "km/h", 1], ["Gewicht", "⚖️", "t", 3], ["Länge", "📏", "m", 1], ["Leistung", "⚡", "PS", 1], ["Sitzplätze", "💺", "", 0]],
+ c:`Fahrrad|🚲|35|0.015|1.8|0.3|1|Alltag|Das umweltfreundlichste Fahrzeug – es fährt nur mit Muskelkraft.
+E-Bike|🚲|25|0.025|1.8|0.3|1|Alltag|Der Motor hilft beim Treten – bis 25 km/h.
+E-Scooter|🛴|20|0.015|1.1|0.5|1|Stadt|Darf man erst ab 14 Jahren fahren.
+Motorroller|🛵|45|0.1|1.8|4|2|Stadt|Darf man schon mit 15 oder 16 Jahren fahren.
+Supersport-Motorrad|🏍️|299|0.2|2.1|200|2|Straße|Beschleunigt in unter 3 Sekunden auf 100 km/h.
+Kleinwagen|🚗|170|1.1|3.8|90|5|Alltag|Passt in fast jede Parklücke.
+Familien-Van|🚐|190|1.8|4.8|150|7|Alltag|Hat Platz für die ganze Familie und viel Gepäck.
+Elektroauto|🚙|200|2|4.7|280|5|Alltag|Fährt leise und ohne Abgase aus dem Auspuff.
+Sportwagen|🏎️|330|1.5|4.5|700|2|Rennstrecke|Liegt ganz flach auf der Straße.
+Hypercar|🏎️|420|1.9|4.6|1500|2|Rennstrecke|Die schnellsten Straßenautos schaffen über 400 km/h.
+Formel-1-Rennwagen|🏎️|370|0.8|5.6|1000|1|Rennstrecke|Könnte wegen des Anpressdrucks theoretisch an der Decke fahren.
+Gokart|🏎️|60|0.15|1.8|9|1|Kartbahn|Hier haben viele Rennfahrer angefangen.
+Polizeiauto|🚓|250|1.8|4.9|250|5|Polizei|Hat Blaulicht und Martinshorn.
+Rettungswagen|🚑|130|5|7|180|4|Rettungsdienst|Ist wie ein kleines Krankenhaus auf Rädern.
+Löschfahrzeug|🚒|100|16|8.5|300|9|Feuerwehr|Hat einen großen Wassertank und viele Schläuche an Bord.
+Drehleiter|🚒|100|16|10|320|3|Feuerwehr|Die Leiter reicht bis zu 30 m hoch.
+Flughafen-Löschfahrzeug|🚒|135|52|17|1400|3|Flughafen|Ist in weniger als 3 Minuten an jeder Stelle des Flughafens.
+Müllauto|🚛|80|26|10|320|3|Stadtreinigung|Presst den Müll zusammen, damit mehr hineinpasst.
+Kehrmaschine|🧹|40|15|8|250|2|Stadtreinigung|Saugt mit großen Bürsten den Schmutz von der Straße.
+Abschleppwagen|🚛|100|8|8|250|3|Pannenhilfe|Hilft, wenn ein Auto liegen bleibt.
+Lieferwagen|🚐|160|3.5|6|150|3|Paketdienst|Bringt jeden Tag Hunderte Pakete.
+Linienbus|🚌|80|13|12|300|40|Stadt|Kann sich an der Haltestelle zur Seite neigen, damit man leichter einsteigt.
+Gelenkbus|🚌|80|17|18|330|50|Stadt|In der Mitte biegt er sich wie eine Ziehharmonika.
+Doppeldecker-Reisebus|🚌|100|18|14|500|80|Reisen|Hat zwei Stockwerke voller Sitze.
+Schulbus|🚌|80|12|12|280|50|Schule|In vielen Ländern ist er leuchtend gelb.
+Wohnmobil|🚐|140|3.5|7|160|4|Urlaub|Ein Haus auf Rädern mit Bett, Küche und Bad.
+Sattelzug|🚛|90|40|16.5|500|2|Transport|Darf in Deutschland höchstens 40 Tonnen wiegen.
+Schwertransporter|🚛|40|100|30|700|2|Transport|Fährt oft nachts mit Polizeibegleitung.
+Muldenkipper|🚛|64|600|15.7|4000|1|Bergbau|Kann über 360 Tonnen auf einmal transportieren.
+Betonmischer|🚛|85|32|9|400|2|Baustelle|Die Trommel dreht sich ständig, damit der Beton nicht hart wird.
+Kettenbagger|🏗️|5|25|10|180|1|Baustelle|Gräbt mit seiner Schaufel tiefe Löcher.
+Minibagger|🏗️|4|1.8|3.5|20|1|Baustelle|Passt sogar durch ein Gartentor.
+Schaufelradbagger|🏗️|0.6|13500|225|22500|5|Tagebau|Eine der größten Landmaschinen der Welt.
+Radlader|🚜|40|18|8|240|1|Baustelle|Schiebt und lädt Sand, Kies und Erde.
+Planierraupe|🚜|11|45|9|450|1|Baustelle|Macht mit ihrem breiten Schild den Boden eben.
+Mobilkran|🏗️|80|96|17|700|2|Baustelle|Kann Lasten von über 200 Tonnen heben.
+Gabelstapler|🚜|20|3.5|3|60|1|Lagerhalle|Hebt schwere Paletten in hohe Regale.
+Traktor|🚜|50|8|5|250|1|Bauernhof|Zieht Pflüge, Anhänger und viele andere Geräte.
+Mähdrescher|🌾|40|18|9|600|1|Bauernhof|Schneidet, drischt und reinigt das Getreide in einem Arbeitsgang.
+Rasentraktor|🚜|10|0.2|1.8|20|1|Garten|Mäht große Rasenflächen im Sitzen.
+Pistenraupe|❄️|20|10|8|500|2|Skigebiet|Macht nachts die Skipisten glatt.
+Quad|🛻|90|0.35|2.1|40|2|Gelände|Fährt mit vier dicken Reifen durch Matsch und Sand.
+Geländewagen|🚙|180|2.5|4.8|300|5|Gelände|Hat Allradantrieb für steile und rutschige Wege.
+Monstertruck|🛻|110|5|5.2|1500|1|Show|Springt mit riesigen Reifen über Autos.
+Straßenbahn|🚋|70|40|30|680|60|Stadt|Fährt auf Schienen mitten durch die Stadt.
+U-Bahn-Zug|🚇|80|120|115|2280|220|Stadt|Fährt unter der Erde durch Tunnel.
+S-Bahn-Zug|🚆|140|120|67|3200|190|Stadt und Umland|Verbindet die Stadt mit den Orten drumherum.
+ICE 3|🚄|330|440|200|10870|440|Fernverkehr|Einer der schnellsten Züge Deutschlands.
+Elektrolok|🚂|140|87|19|8700|1|Güterverkehr|Zieht Güterzüge mit über 1.000 Tonnen.
+Dampflok|🚂|130|109|24|2240|2|Museum|Fährt mit Kohle und Wasserdampf – heute meist nur noch zum Spaß.`},
+{id:"schiffe",n:"Schiffe & Boote",e:"🚢",g:["#003049", "#669bbc"],info:"Einsatz",
+ st:[["Länge", "📏", "m", 1], ["Breite", "↔️", "m", 1], ["Geschwindigkeit", "💨", "km/h", 0], ["Personen an Bord", "👥", "", 0], ["Leistung", "⚡", "PS", 0]],
+ c:`Icon of the Seas|🛳️|365|65|41|9900|90000|Kreuzfahrt|Das größte Kreuzfahrtschiff der Welt (2024).
+Titanic|🚢|269|28|43|2224|46000|Passagierschiff|Sank 1912 auf ihrer ersten Fahrt nach einem Zusammenstoß mit einem Eisberg.
+Queen Mary 2|🛳️|345|41|55|3900|157000|Ozeanliner|Fährt regelmäßig über den Atlantik von Europa nach New York.
+Großes Containerschiff|🚢|400|61|42|25|80000|Fracht|Trägt bis zu 24.000 Container auf einmal.
+Supertanker|🛢️|330|60|28|30|40000|Fracht|Transportiert über 2 Millionen Fässer Öl.
+Seawise Giant|🛢️|458|69|30|40|50000|Fracht|Das längste Schiff, das je gebaut wurde.
+Autotransporter|🚢|200|32|37|25|20000|Fracht|Transportiert bis zu 8.000 Autos.
+Flugzeugträger|🛩️|337|78|56|4500|260000|Marine|Hat über 75 Flugzeuge an Bord.
+Atom-U-Boot|🚢|170|23|46|150|60000|Marine|Kann monatelang unter Wasser bleiben.
+Tiefsee-Tauchboot|🔬|7|2|5|3|30|Forschung|Taucht bis zu 6.000 m tief.
+Atom-Eisbrecher|🧊|173|34|41|100|81000|Arktis|Bricht bis zu 3 m dickes Eis.
+Polarstern|🧊|118|25|29|100|20000|Forschung|Deutschlands bekanntestes Forschungsschiff im Eis.
+Ostsee-Fähre|⛴️|210|30|45|2800|40000|Personen und Autos|Bringt Menschen und Autos über die Ostsee nach Skandinavien.
+Schnellfähre|⛴️|100|26|70|1000|30000|Personen und Autos|Ein schneller Katamaran mit zwei Rümpfen.
+Raddampfer|🛳️|60|12|18|500|600|Flussfahrt|Wird von großen Schaufelrädern angetrieben.
+Flusskreuzfahrtschiff|🛳️|135|11.4|20|190|2000|Urlaub|Passt genau in die Schleusen von Rhein und Donau.
+Binnenschiff|🚢|110|11.4|18|4|2000|Fracht auf Flüssen|Transportiert so viel wie über 100 Lkw.
+Schubverband|🚢|190|23|15|6|3000|Fracht auf Flüssen|Ein Schubboot schiebt mehrere Lastkähne vor sich her.
+Schlepper|🚤|32|12|24|6|6000|Hafen|Zieht riesige Schiffe in den Hafen.
+Lotsenboot|🚤|20|5|45|4|2000|Hafen|Bringt Lotsen zu großen Schiffen, die sie sicher in den Hafen führen.
+Seenotrettungskreuzer|🚤|28|6.6|45|5|7000|Seenotrettung|Fährt bei jedem Wetter raus, um Menschen zu retten.
+Feuerlöschboot|🚒|40|10|30|8|7000|Hafen|Spritzt pro Minute Tausende Liter Wasser.
+Polizeiboot|🚓|20|5|60|6|2000|Wasserschutzpolizei|Passt auf Flüssen und Seen auf.
+Fischkutter|🎣|25|7|18|6|600|Fischerei|Fährt mit Netzen aufs Meer hinaus.
+Fabrik-Trawler|🎣|120|20|30|100|10000|Fischerei|Verarbeitet und friert den Fisch direkt an Bord ein.
+Gorch Fock|⛵|89|12|30|220|1660|Ausbildung|Das berühmte Segelschulschiff der deutschen Marine.
+Viermastbark Passat|⛵|115|14|30|80|0|Museum|Fuhr früher bis um Kap Hoorn und liegt heute in Travemünde.
+Wikingerschiff|⛵|23|5|19|60|0|Geschichte|Damit fuhren die Wikinger bis nach Amerika.
+Santa María|⛵|23|6|15|40|0|Geschichte|Mit ihr segelte Kolumbus 1492 nach Amerika.
+Mayflower|⛵|30|7.8|5|130|0|Geschichte|Brachte 1620 Siedler aus England nach Amerika.
+Galeone|⛵|50|12|15|300|0|Geschichte|Ein großes Segelschiff aus der Zeit der Piraten.
+Segelyacht|⛵|12|4|15|8|50|Freizeit|Fährt mit Wind – und mit einem kleinen Motor im Hafen.
+Rennyacht|⛵|23|5|95|11|0|Sport|Fliegt auf Tragflächen über das Wasser.
+Segelkatamaran|⛵|15|8|25|10|80|Freizeit|Hat zwei Rümpfe und liegt sehr ruhig im Wasser.
+Optimist-Jolle|⛵|2.3|1.1|10|1|0|Segelkurse|Das kleinste Segelboot – für Kinder ab etwa 7 Jahren.
+Kanu|🛶|5|0.9|8|2|0|Freizeit|Wird mit einem Stechpaddel gefahren.
+Kajak|🛶|4.5|0.6|10|1|0|Freizeit|Wird mit einem Doppelpaddel gefahren.
+Ruder-Achter|🚣|18|0.6|22|9|4|Sport|Der schnellste Ruderboot-Typ – acht Ruderer und ein Steuermann.
+Drachenboot|🛶|12.5|1.1|15|22|10|Sport|Vorne ist ein Drachenkopf, ein Trommler gibt den Takt an.
+Tretboot|🦢|3|1.8|5|4|1|Freizeit|Wird mit den Füßen wie ein Fahrrad angetrieben.
+Schlauchboot|🚤|4|1.8|50|6|60|Rettung und Freizeit|Kann nicht untergehen, weil es mit Luft gefüllt ist.
+Jetski|🚤|3.3|1.2|110|3|300|Freizeit|Ein Wassermotorrad.
+Offshore-Rennboot|🚤|15|3|200|4|3000|Rennen|Springt bei hoher Geschwindigkeit über die Wellen.
+Spirit of Australia|🚤|8.2|2|511|1|6000|Rekord|Hält seit 1978 den Geschwindigkeitsweltrekord auf dem Wasser.
+Luftkissenboot|🚤|56|23|120|418|15000|Fähre|Schwebt auf einem Luftkissen über Wasser und Land.
+Tragflügelboot|🚤|30|6|65|130|3000|Personenverkehr|Hebt sich bei Fahrt auf Flügeln aus dem Wasser.
+Amphibienfahrzeug|🚙|6|2|12|4|150|Ausflug|Fährt auf der Straße und schwimmt im Wasser.
+Hausboot|🏠|15|4|8|6|60|Urlaub|Ein schwimmendes Ferienhaus.
+Gondel|🛶|11|1.4|5|6|0|Venedig|Wird von einem Gondoliere mit einem Ruder gesteuert.
+Floß|🪵|6|3|3|6|0|Abenteuer|Das einfachste Boot – aus Baumstämmen zusammengebunden.`},
+{id:"bruecken",n:"Brücken",e:"🌉",g:["#5f0f40", "#e36414"],info:"Land",
+ st:[["Länge", "📏", "m", 0], ["Größte Spannweite", "↔️", "m", 0], ["Höhe", "📐", "m", 0], ["Alter", "🕰️", "Jahre", 0]],
+ c:`Danyang-Kunshan-Brücke|🚄|164800|80|30|15|China|Die längste Brücke der Welt – über 164 km lang, für Schnellzüge.
+Hongkong-Zhuhai-Macau-Brücke|🌉|55000|460|163|8|China|Die längste Meeresbrücke der Welt – mit Tunnel unter dem Meer.
+Lake Pontchartrain Causeway|🌉|38420|17|5|70|USA|Führt über 38 km über einen riesigen See.
+Rio-Niterói-Brücke|🌉|13290|300|72|52|Brasilien|Überquert die große Bucht vor Rio de Janeiro.
+Vasco-da-Gama-Brücke|🌉|12345|420|155|28|Portugal|Die längste Brücke der Europäischen Union.
+Seven Mile Bridge|🌉|10930|41|20|44|USA|Verbindet die Inseln der Florida Keys.
+Mackinac Bridge|🌉|8038|1158|168|69|USA|Eine der längsten Hängebrücken der Welt.
+Öresundbrücke|🌉|7845|490|204|26|Dänemark und Schweden|Verbindet Dänemark und Schweden – ein Teil verläuft als Tunnel.
+Storebælt-Ostbrücke|🌉|6790|1624|254|28|Dänemark|Ihre Pfeiler gehören zu den höchsten Punkten Dänemarks.
+Çanakkale-Brücke 1915|🌉|4608|2023|318|4|Türkei|Die Hängebrücke mit der größten Spannweite der Welt.
+Verrazzano-Narrows-Brücke|🌉|4176|1298|211|62|USA|Verbindet Brooklyn mit Staten Island in New York.
+Rügenbrücke|🌉|4100|198|128|19|Deutschland|Verbindet Stralsund mit der Insel Rügen.
+Akashi-Kaikyō-Brücke|🌉|3911|1991|298|28|Japan|Hatte lange die größte Spannweite aller Hängebrücken.
+Köhlbrandbrücke|🌉|3618|325|135|52|Deutschland|Das Wahrzeichen des Hamburger Hafens.
+Russki-Brücke|🌉|3100|1104|321|14|Russland|Eine Schrägseilbrücke mit riesiger Spannweite.
+Golden Gate Bridge|🌉|2737|1280|227|89|USA|Ist in einem besonderen Orange gestrichen, damit man sie im Nebel sieht.
+Forth Bridge|🌉|2467|521|110|136|Großbritannien|Eine berühmte rote Eisenbahnbrücke in Schottland.
+Viadukt von Millau|🌉|2460|342|343|22|Frankreich|Eine der höchsten Brücken der Welt – höher als der Eiffelturm.
+Ponte 25 de Abril|🌉|2278|1013|190|60|Portugal|Sieht der Golden Gate Bridge sehr ähnlich.
+Tsing-Ma-Brücke|🌉|2160|1377|206|29|China|Trägt eine Autobahn und darunter eine Bahnstrecke.
+Pont de Normandie|🌉|2143|856|215|31|Frankreich|Überquert die Seine kurz vor dem Meer.
+Brooklyn Bridge|🌉|1834|486|84|143|USA|Eine der ältesten Hängebrücken der USA.
+Hochmoselbrücke|🌉|1702|210|158|7|Deutschland|Überquert in großer Höhe das Moseltal.
+Bosporus-Brücke|🌉|1560|1074|165|53|Türkei|Verbindet Europa und Asien.
+Beipanjiang-Brücke Duge|🌉|1341|720|565|10|China|Eine der höchsten Brücken der Welt – 565 m über dem Fluss.
+Fleher Brücke|🌉|1166|368|145|47|Deutschland|Eine Schrägseilbrücke über den Rhein bei Düsseldorf.
+Sydney Harbour Bridge|🌉|1149|503|134|94|Australien|Wird wegen ihrer Form „Kleiderbügel“ genannt.
+Kochertalbrücke|🌉|1128|138|185|47|Deutschland|Die höchste Brücke Deutschlands.
+Fehmarnsundbrücke|🌉|963|248|45|63|Deutschland|Ihr Bogen ist das Wahrzeichen der Insel Fehmarn.
+New River Gorge Bridge|🌉|924|518|267|49|USA|Einmal im Jahr springen hier Fallschirmspringer herunter.
+Erasmusbrücke|🌉|802|284|139|30|Niederlande|Wird wegen ihrer Form „der Schwan“ genannt.
+Rheinbrücke Emmerich|🌉|803|500|77|61|Deutschland|Die längste Hängebrücke Deutschlands.
+Göltzschtalbrücke|🌉|574|31|78|175|Deutschland|Die größte Ziegelsteinbrücke der Welt.
+Karlsbrücke|🌉|516|23|13|624|Tschechien|Auf ihr stehen 30 Statuen.
+Müngstener Brücke|🌉|465|170|107|129|Deutschland|Die höchste Eisenbahnbrücke Deutschlands.
+Glasbrücke Zhangjiajie|🌉|430|430|300|10|China|Hat einen Boden aus Glas – rund 300 m über dem Tal.
+Hohenzollernbrücke|🌉|409|118|30|115|Deutschland|An ihrem Geländer hängen Hunderttausende Liebesschlösser.
+Highline 179|🌉|406|406|115|11|Österreich|Eine der längsten Fußgänger-Hängebrücken der Welt.
+Royal Gorge Bridge|🌉|384|268|291|97|USA|Hängt fast 300 m über einer tiefen Schlucht.
+Széchenyi-Kettenbrücke|🌉|375|202|48|177|Ungarn|Die erste feste Brücke zwischen Buda und Pest.
+Steinerne Brücke Regensburg|🌉|336|16|8|880|Deutschland|Die älteste erhaltene Brücke Deutschlands.
+Pont du Gard|🏛️|275|25|49|1976|Frankreich|Eine 2.000 Jahre alte römische Wasserleitung.
+Tower Bridge|🌉|244|61|65|132|Großbritannien|Klappt in der Mitte auf, damit große Schiffe durchfahren können.
+Pont Neuf|🌉|232|21|12|419|Frankreich|Heißt „Neue Brücke“ – ist aber die älteste Brücke von Paris.
+Pont Alexandre III|🌉|160|107|17|126|Frankreich|Mit goldenen Figuren eine der prächtigsten Brücken der Welt.
+Oberbaumbrücke|🌉|154|22|34|130|Deutschland|Verbindet Kreuzberg und Friedrichshain – oben fährt die U-Bahn.
+Gateshead Millennium Bridge|🌉|126|105|50|25|Großbritannien|Kippt wie ein Augenlid nach oben, damit Schiffe durchfahren können.
+Ponte Vecchio|🌉|95|30|15|681|Italien|Auf der Brücke stehen seit Jahrhunderten Goldschmiede-Läden.
+Rialtobrücke|🌉|48|28|8|435|Italien|Die berühmteste Brücke über den Canal Grande in Venedig.
+Stari Most|🌉|29|29|24|460|Bosnien und Herzegowina|Von ihr springen mutige Taucher 24 m tief in den Fluss.`},
+{id:"bauernhof",n:"Bauernhof & Haustiere",e:"🐄",g:["#606c38", "#bc6c25"],info:"Lebt",
+ st:[["Gewicht", "⚖️", "kg", 3], ["Größe", "📏", "cm", 0], ["Lebensdauer", "⏳", "Jahre", 0], ["Babys/Eier pro Wurf", "🍼", "", 0], ["Tragzeit/Brutzeit", "🗓️", "Tage", 0]],
+ c:`Kuh|🐄|750|145|20|1|285|Auf dem Bauernhof|Gibt am Tag bis zu 30 Liter Milch.
+Stier|🐂|1100|155|20|1|285|Auf dem Bauernhof|Sieht kein Rot – das Tuch beim Stierkampf reizt ihn nur durch die Bewegung.
+Hochlandrind|🐂|600|120|20|1|285|Auf der Weide|Hat langes, zotteliges Fell und lange Hörner.
+Wasserbüffel|🐃|800|160|25|1|315|Auf der Weide|Liebt es, sich im Schlamm zu suhlen.
+Yak|🐂|500|170|20|1|258|Im Hochgebirge|Lebt im Himalaya und hat sehr dichtes Fell.
+Hausschwein|🐖|250|90|15|11|115|Auf dem Bauernhof|Schweine sind sehr schlau und sauberer als ihr Ruf.
+Hängebauchschwein|🐷|60|45|15|7|114|Auf dem Bauernhof|Wird manchmal sogar als Haustier gehalten.
+Schaf|🐑|70|70|12|1|150|Auf der Weide|Seine Wolle wächst immer weiter und muss geschoren werden.
+Ziege|🐐|60|70|15|2|150|Auf dem Bauernhof|Klettert geschickt sogar auf steile Felsen.
+Warmblutpferd|🐎|600|168|30|1|335|Im Stall und auf der Koppel|Kann im Stehen schlafen.
+Kaltblutpferd|🐴|900|165|28|1|335|Im Stall und auf der Koppel|Zog früher schwere Wagen und Pflüge.
+Shetlandpony|🐴|200|100|30|1|335|Auf der Koppel|Ein kleines, aber sehr starkes Pony.
+Esel|🫏|250|130|35|1|365|Auf der Weide|Ist vorsichtig und bleibt stehen, wenn ihm etwas nicht geheuer ist.
+Lama|🦙|150|180|20|1|345|Auf der Weide|Spuckt, wenn es sich ärgert.
+Alpaka|🦙|65|90|20|1|345|Auf der Weide|Seine Wolle ist besonders weich und warm.
+Trampeltier|🐫|600|200|40|1|395|In Steppen und Wüsten|Hat zwei Höcker voller Fett als Vorrat.
+Rentier|🦌|120|110|15|1|225|Im hohen Norden|Bei Rentieren tragen auch die Weibchen ein Geweih.
+Damhirsch|🦌|70|90|20|1|230|Im Wildgehege|Hat ein schaufelförmiges Geweih.
+Haushuhn|🐔|2.5|40|8|12|21|Auf dem Bauernhof|Ein Huhn legt fast jeden Tag ein Ei.
+Pute|🦃|15|100|10|12|28|Auf dem Bauernhof|Kann über 20 verschiedene Laute machen.
+Hausgans|🪿|6|85|20|8|30|Auf dem Bauernhof|Ist ein guter Wächter und schnattert laut bei Fremden.
+Hausente|🦆|3.5|60|10|10|28|Am Teich|Ihr Gefieder ist mit Fett wasserdicht gemacht.
+Perlhuhn|🐔|1.3|50|10|15|27|Auf dem Bauernhof|Hat ein graues Gefieder mit weißen Punkten.
+Wachtel|🐦|0.15|18|3|12|17|Im Stall|Ihre Eier sind klein und gesprenkelt.
+Haustaube|🕊️|0.4|32|15|2|18|Im Taubenschlag|Findet immer wieder nach Hause zurück.
+Pfau|🦚|5|230|20|5|28|Im Park|Das Männchen schlägt ein prächtiges Rad.
+Strauß|🦤|120|250|45|10|42|Auf der Straußenfarm|Ein Straußenei wiegt so viel wie etwa 24 Hühnereier.
+Kaninchen|🐇|2.5|40|10|6|31|Im Gehege|Lebt am liebsten mit anderen Kaninchen zusammen.
+Zwergkaninchen|🐇|1.2|25|10|4|31|Im Gehege|Braucht viel Platz zum Hoppeln.
+Meerschweinchen|🐹|1|25|7|3|68|Im Gehege|Quiekt laut, wenn es sich freut.
+Goldhamster|🐹|0.15|15|2|8|16|Im Käfig|Transportiert Futter in seinen dehnbaren Backentaschen.
+Zwerghamster|🐹|0.04|9|2|6|19|Im Käfig|Wird nachts so richtig munter.
+Farbmaus|🐁|0.03|9|2|8|20|Im Käfig|Kann sehr gut klettern und springen.
+Farbratte|🐀|0.4|25|3|10|22|Im Käfig|Sehr schlau – sie kann sogar Tricks lernen.
+Chinchilla|🐭|0.6|30|15|2|111|Im Käfig|Hat eines der weichsten Felle der Welt.
+Degu|🐭|0.25|18|7|5|90|Im Käfig|Lebt in Chile in großen Familiengruppen.
+Frettchen|🦦|1.5|40|8|8|42|Im Gehege|Verspielt und neugierig wie ein kleiner Kobold.
+Hauskatze|🐈|4.5|25|15|4|65|Im Haus|Schnurrt, wenn sie sich wohlfühlt.
+Maine-Coon|🐈|8|40|13|4|65|Im Haus|Eine der größten Katzenrassen der Welt.
+Labrador|🦮|32|57|12|7|63|Im Haus|Einer der beliebtesten Familienhunde.
+Chihuahua|🐕|2|20|15|3|63|Im Haus|Die kleinste Hunderasse der Welt.
+Wellensittich|🦜|0.035|18|10|5|18|Im Vogelkäfig|Kann manchmal sogar ein paar Wörter lernen.
+Kanarienvogel|🐤|0.02|13|10|4|14|Im Vogelkäfig|Singt besonders schön.
+Nymphensittich|🦜|0.09|32|20|5|20|Im Vogelkäfig|Hat eine lustige Federhaube auf dem Kopf.
+Goldfisch|🐟|0.1|20|20|1000|3|Im Aquarium und Teich|Kann über 20 Jahre alt werden.
+Koi|🐟|10|70|40|100000|4|Im Gartenteich|Manche Koi werden über 50 Jahre alt.
+Guppy|🐠|0.001|4|2|30|28|Im Aquarium|Bringt lebende Junge zur Welt statt Eier zu legen.
+Griechische Landschildkröte|🐢|1.5|20|80|6|60|Im Garten|Hält im Winter eine lange Winterstarre.
+Bartagame|🦎|0.45|50|10|20|60|Im Terrarium|Stellt bei Aufregung ihren stacheligen Bart auf.
+Kornnatter|🐍|0.9|130|15|15|60|Im Terrarium|Eine ungiftige und ruhige Schlange.`}];
+TH.forEach(t=>{t.cards=t.c.split('\n').map((l,i)=>{const a=l.split('|'),n=t.st.length;return {th:t.id,i,code:'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(i/4)]+(i%4+1),n:a[0],e:a[1],v:a.slice(2,2+n).map(Number),info:a[2+n],fact:a[3+n]};});delete t.c;});
 const TB=Object.fromEntries(TH.map(t=>[t.id,t]));
 const fmtV=(t,k,v)=>{const d=t.st[k][3];return v.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});};
 
@@ -433,7 +1369,7 @@ window.HELP=`<h2>🃏 Wissens-Quartett – Anleitung</h2><p>💡 Ausgesucht von 
 <h3>Gewinnen</h3><p>Wer am Ende alle Karten hat – oder nach 10/20 Runden die meisten –, gewinnt.</p>
 <h3>Tipp</h3><p>Merke dir, welche Werte groß sind! Ein Blauwal ist schwerer als alles andere, aber ein Wanderfalke ist schneller.</p>
 <h3>Lernen</h3><p>Im 📖 <b>Kartenbuch</b> kannst du alle Karten mit ihren Fakten anschauen. Im ❓ <b>Quiz</b> prüfst du dein Wissen.</p>
-<h3>Themen</h3><p>🌍 Länder · 🦁 Tiere · 🦖 Dinosaurier · 🪐 Weltall · ✈️ Flugzeuge · 🏛️ Bauwerke. Alle Zahlen sind gerundete Richtwerte.</p>`;
+<h3>20 Themen mit über 1.000 Karten</h3><p>🌍 Länder · 🦁 Tiere · 🦖 Dinosaurier · 🪐 Weltall · ✈️ Flugzeuge · 🏛️ Bauwerke · 🐠 Meerestiere · 🦜 Vögel · 🐞 Insekten · 🐕 Hunderassen · 🏙️ Städte der Welt · 🏘️ Städte in Deutschland · 🌊 Flüsse · 🏝️ Inseln · ⚗️ Chemische Elemente · 🍎 Obst & Gemüse · 🚜 Fahrzeuge · 🚢 Schiffe · 🌉 Brücken · 🐄 Bauernhof & Haustiere. Jedes Thema hat mindestens 50 Karten. Alle Zahlen sind gerundete Richtwerte.</p>`;
 show('menu');
 
 initHelp('wissens-quartett');

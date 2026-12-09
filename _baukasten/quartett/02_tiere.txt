@@ -1,0 +1,53 @@
+{"id":"tiere","n":"Tiere","e":"🦁","g":["#9c4a00","#e07a1f"],"info":"Lebensraum","st":[["Gewicht","⚖️","kg",2],["Größe","📏","cm",0],["Geschwindigkeit","💨","km/h",1],["Lebensdauer","⏳","Jahre",0],["Babys pro Wurf","🍼","",0]]}
+Afrikanischer Elefant|🐘|6000|650|40|65|1|Savanne|Das schwerste Landtier der Erde. Mit dem Rüssel kann er riechen, greifen und trinken.
+Blauwal|🐋|150000|3000|50|90|1|Ozean|Das größte Tier, das je gelebt hat – sein Herz ist so groß wie ein kleines Auto.
+Gepard|🐆|55|130|110|12|4|Savanne|Das schnellste Landtier – in rund 3 Sekunden von 0 auf 100 km/h.
+Löwe|🦁|190|200|80|14|3|Savanne|Sein Brüllen ist bis zu 8 Kilometer weit zu hören.
+Giraffe|🦒|1200|550|60|25|1|Savanne|Das größte Tier an Land. Ihre Zunge ist bis zu 50 cm lang.
+Eisbär|🐻‍❄️|450|250|40|25|2|Arktis|Unter seinem weißen Fell ist die Haut schwarz – so speichert er Wärme.
+Gorilla|🦍|160|170|40|40|1|Regenwald|Der größte Menschenaffe. Gorillas bauen sich jeden Abend ein neues Schlafnest.
+Rotes Känguru|🦘|85|160|70|22|1|Australien|Kann mit einem Sprung etwa 8 Meter weit springen.
+Kaiserpinguin|🐧|35|115|9|20|1|Antarktis|Der Vater brütet das Ei zwei Monate lang auf seinen Füßen aus.
+Wanderfalke|🦅|1|45|390|15|3|Weltweit|Im Sturzflug das schnellste Tier der Welt.
+Leistenkrokodil|🐊|1000|600|30|70|50|Flüsse und Küsten|Das größte lebende Reptil der Erde.
+Weißer Hai|🦈|1100|500|56|70|7|Ozean|Kann Blut im Wasser über große Entfernungen riechen.
+Großer Tümmler|🐬|300|300|35|40|1|Ozean|Delfine schlafen immer nur mit einer Gehirnhälfte.
+Pferd|🐎|500|240|70|28|1|Bauernhof|Pferde können im Stehen dösen, ohne umzufallen.
+Schäferhund|🐕|35|100|48|12|7|Bei Menschen|Hunde riechen viele tausend Mal besser als wir Menschen.
+Hauskatze|🐈|4.5|46|48|15|4|Bei Menschen|Katzen schlafen bis zu 16 Stunden am Tag.
+Faultier|🦥|5|60|0.3|30|1|Regenwald|So langsam, dass in seinem Fell sogar Algen wachsen.
+Strauß|🪶|120|250|70|40|15|Savanne|Der größte Vogel der Welt – er legt die größten Eier, kann aber nicht fliegen.
+Großer Panda|🐼|100|150|32|20|1|Bambuswald|Frisst bis zu 14 Stunden am Tag Bambus.
+Breitmaulnashorn|🦏|2300|380|50|45|1|Savanne|Sein Horn besteht aus dem gleichen Stoff wie unsere Fingernägel.
+Flusspferd|🦛|1500|400|30|45|1|Flüsse|Kann bis zu 5 Minuten unter Wasser bleiben.
+Wolf|🐺|45|130|60|10|5|Wald|Wölfe leben in Rudeln und heulen, um sich zu verständigen.
+Kolibri|🐦|0.004|9|50|5|2|Amerika|Schlägt bis zu 80-mal pro Sekunde mit den Flügeln und kann rückwärts fliegen.
+Hausmaus|🐁|0.02|9|13|2|6|Weltweit|Passt durch ein Loch, das kaum größer als ein Bleistift ist.
+Tiger|🐅|220|300|60|20|3|Wald|Die größte Raubkatze der Welt – jedes Streifenmuster ist einzigartig.
+Leopard|🐆|60|190|58|15|2|Savanne und Wald|Zieht Beute, die schwerer ist als er selbst, hoch auf Bäume.
+Jaguar|🐆|90|190|64|15|2|Regenwald|Hat im Verhältnis zu seiner Größe den stärksten Biss aller Großkatzen.
+Zebra|🦓|350|240|65|25|1|Savanne|Kein Zebra hat das gleiche Streifenmuster wie ein anderes.
+Dromedar|🐪|500|300|65|40|1|Wüste|Kann in wenigen Minuten über 100 Liter Wasser trinken.
+Elch|🫎|600|300|56|20|1|Nadelwald|Das Geweih eines Elchbullen kann über 20 kg wiegen.
+Braunbär|🐻|400|250|56|30|2|Wald und Gebirge|Hält im Winter eine lange Winterruhe in seiner Höhle.
+Rotfuchs|🦊|7|110|50|5|5|Wald und Stadt|Hört eine Maus sogar unter einer Schneedecke.
+Igel|🦔|1|28|7|5|5|Garten und Wald|Hat rund 7.000 Stacheln auf dem Rücken.
+Feldhase|🐇|5|65|70|8|3|Feld und Wiese|Schlägt auf der Flucht blitzschnelle Haken.
+Eichhörnchen|🐿️|0.35|45|20|7|4|Wald und Park|Vergräbt im Herbst Tausende Nüsse – und findet nicht alle wieder.
+Schimpanse|🐒|60|150|40|45|1|Regenwald|Benutzt Werkzeuge, zum Beispiel Stöcke zum Termitenangeln.
+Orang-Utan|🦧|90|150|5|45|1|Regenwald|Der Name bedeutet „Waldmensch“.
+Koala|🐨|12|80|20|15|1|Eukalyptuswald|Schläft bis zu 20 Stunden am Tag.
+Seehund|🦭|100|180|35|30|1|Küste und Meer|Kann bis zu 30 Minuten unter Wasser bleiben.
+Walross|🦭|1200|350|35|40|1|Arktis|Zieht sich mit seinen langen Stoßzähnen aufs Eis.
+Orca|🐋|6000|800|56|60|1|Ozean|Gehört zu den Delfinen und jagt in Familiengruppen.
+Weißkopfseeadler|🦅|6|90|160|30|2|Seen und Küsten|Das Wappentier der USA.
+Uhu|🦉|3|70|80|25|3|Wald und Felsen|Die größte Eule Europas.
+Flamingo|🦩|3.5|140|55|40|1|Salzseen|Seine rosa Farbe bekommt er von seinem Futter.
+Pfau|🦚|5|230|16|20|5|Wald|Das Männchen schlägt ein prächtiges Rad aus über 150 Federn.
+Anakonda|🐍|100|600|8|10|30|Sumpf und Fluss|Eine der schwersten Schlangen der Welt.
+Komodowaran|🦎|80|300|20|30|20|Insel|Die größte Echse der Welt.
+Riesenschildkröte|🐢|300|150|0.3|100|10|Insel|Kann über 100 Jahre alt werden.
+Chamäleon|🦎|0.15|50|3|5|30|Regenwald|Kann seine Augen unabhängig voneinander bewegen.
+Biber|🦫|25|120|8|15|3|Fluss|Baut Dämme aus Ästen und Schlamm und staut so ganze Bäche auf.
+Wildschwein|🐗|100|160|48|10|6|Wald|Riecht so gut, dass es Futter tief im Boden findet.
+Großer Abendsegler|🦇|0.03|40|60|12|1|Wald|Findet sich im Dunkeln mit Ultraschall zurecht.

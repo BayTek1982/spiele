@@ -1,0 +1,51 @@
+{"id":"bauwerke","n":"Berühmte Bauwerke","e":"🏛️","g":["#6a040f","#d00000"],"info":"Land","st":[["Höhe","📐","m",0],["Alter","🕰️","Jahre",0],["Bauzeit","🏗️","Jahre",0]]}
+Eiffelturm|🗼|330|137|2|Frankreich|Wurde 1889 für eine Weltausstellung in Paris gebaut und sollte eigentlich wieder abgerissen werden.
+Burj Khalifa|🏙️|828|16|6|Vereinigte Arabische Emirate|Das höchste Gebäude der Welt. Es hat über 160 Stockwerke.
+Cheops-Pyramide|🔺|139|4586|20|Ägypten|Das älteste der sieben Weltwunder der Antike – und das einzige, das noch steht.
+Freiheitsstatue|🗽|93|140|9|USA|Ein Geschenk von Frankreich an die USA. Ihr Zeigefinger ist über 2 Meter lang.
+Kölner Dom|⛪|157|146|632|Deutschland|An ihm wurde über 600 Jahre lang gebaut – mit einer langen Pause.
+Big Ben|🕰️|96|167|16|Großbritannien|Big Ben ist eigentlich der Name der großen Glocke im Turm.
+Schiefer Turm von Pisa|🗼|56|654|199|Italien|Er neigt sich, weil der Boden darunter zu weich ist.
+Kolosseum|🏟️|48|1946|8|Italien|Hier passten etwa 50.000 Zuschauer hinein.
+Taj Mahal|🕌|73|373|22|Indien|Ein Grabmal aus weißem Marmor, das ein Kaiser für seine Frau bauen ließ.
+Tokyo Skytree|🗼|634|14|4|Japan|Der höchste Fernsehturm der Welt.
+Opernhaus Sydney|🎭|65|53|14|Australien|Das Dach sieht aus wie Segel eines Schiffes.
+Golden Gate Bridge|🌉|227|89|4|USA|Die Brücke ist in einem besonderen Orange gestrichen, damit man sie im Nebel sieht.
+Schloss Neuschwanstein|🏰|65|140|17|Deutschland|König Ludwig II. ließ es bauen. Es wurde nie ganz fertig.
+Chinesische Mauer|🧱|8|2246|1800|China|Mit allen Teilen über 20.000 km lang – an vielen Jahrhunderten gebaut.
+Berliner Fernsehturm|📡|368|57|4|Deutschland|Das höchste Bauwerk Deutschlands.
+Petronas Towers|🏢|452|28|6|Malaysia|Zwei Zwillingstürme, verbunden durch eine Brücke im 41. Stock.
+Notre-Dame de Paris|⛪|96|681|182|Frankreich|Wurde nach dem großen Brand 2019 wieder aufgebaut und 2024 neu eröffnet.
+Sagrada Família|⛪|172|144|144|Spanien|Wird seit 1882 gebaut – ihr Hauptturm soll 172 m hoch werden.
+Ulmer Münster|⛪|162|136|513|Deutschland|Hatte lange den höchsten Kirchturm der Welt.
+Petersdom|⛪|136|400|120|Vatikan|Eine der größten Kirchen der Welt.
+Hagia Sophia|🕌|55|1489|5|Türkei|Ihre riesige Kuppel ist fast 1.500 Jahre alt.
+Parthenon|🏛️|14|2463|9|Griechenland|Der Tempel auf der Akropolis wurde für die Göttin Athene gebaut.
+Stonehenge|🪨|7|4500|1500|Großbritannien|Die riesigen Steine wurden vor etwa 4.500 Jahren aufgestellt.
+Brandenburger Tor|🏛️|26|235|3|Deutschland|Das Wahrzeichen Berlins und der deutschen Einheit.
+Reichstagsgebäude|🏛️|47|132|10|Deutschland|In der Glaskuppel kann man über den Köpfen der Politiker spazieren.
+Frauenkirche Dresden|⛪|91|283|17|Deutschland|Wurde im Krieg zerstört und bis 2005 wieder aufgebaut.
+Frauenkirche München|⛪|99|538|20|Deutschland|Ihre zwei Türme mit den runden Hauben sind das Wahrzeichen Münchens.
+Olympiaturm München|📡|291|58|3|Deutschland|Von oben sieht man bei gutem Wetter bis zu den Alpen.
+Elbphilharmonie|🎼|110|9|10|Deutschland|Ihr Glasaufbau sieht aus wie Meereswellen.
+Martinskirche Landshut|⛪|130|526|111|Deutschland|Hat den höchsten Backsteinturm der Welt.
+Regensburger Dom|⛪|105|154|599|Deutschland|Ein gotischer Dom mit fast 600 Jahren Bauzeit.
+Empire State Building|🏢|381|95|1|USA|Wurde in nur 13 Monaten gebaut.
+One World Trade Center|🏢|541|12|8|USA|Genau 1.776 Fuß hoch – das Jahr der Unabhängigkeit der USA.
+Shanghai Tower|🏢|632|11|7|China|Einer der höchsten Wolkenkratzer der Welt – er windet sich wie eine Schraube.
+Taipei 101|🏢|508|22|5|Taiwan|Eine riesige Stahlkugel im Inneren schützt vor Erdbeben und Stürmen.
+Merdeka 118|🏢|679|3|7|Malaysia|Der zweithöchste Wolkenkratzer der Welt.
+CN Tower|📡|553|50|3|Kanada|Hat einen Glasboden in über 340 m Höhe.
+Atomium|⚛️|102|68|2|Belgien|Zeigt ein Eisenkristall – 165 Milliarden Mal vergrößert.
+Arc de Triomphe|🏛️|50|190|30|Frankreich|Unter dem Bogen liegt das Grab des unbekannten Soldaten.
+Tower Bridge|🌉|65|132|8|Großbritannien|Die Brücke klappt in der Mitte auf, damit große Schiffe durchfahren können.
+Basilius-Kathedrale|⛪|65|465|6|Russland|Ihre bunten Zwiebeltürme sind weltberühmt.
+Christusstatue|✝️|38|95|9|Brasilien|Steht auf dem rund 700 m hohen Berg Corcovado über Rio de Janeiro.
+Angkor Wat|🛕|65|876|37|Kambodscha|Die größte Tempelanlage der Welt.
+Hoover-Staudamm|🌊|221|90|5|USA|Staut den Colorado zum riesigen Stausee Lake Mead auf.
+Drei-Schluchten-Damm|🌊|181|20|12|China|Das größte Wasserkraftwerk der Welt.
+London Eye|🎡|135|26|2|Großbritannien|Eine Runde im Riesenrad dauert etwa 30 Minuten.
+Burj al Arab|🏨|321|27|5|VAE|Steht auf einer künstlichen Insel und sieht aus wie ein Segel.
+Lotte World Tower|🏢|555|9|6|Südkorea|Das höchste Gebäude Südkoreas.
+Hermannsdenkmal|🗿|53|151|37|Deutschland|Die Figur hält ein 7 m langes Schwert in die Höhe.
+Völkerschlachtdenkmal|🏛️|91|113|15|Deutschland|Eines der größten Denkmäler Europas.

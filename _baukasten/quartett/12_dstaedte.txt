@@ -1,0 +1,51 @@
+{"id":"dstaedte","n":"Städte in Deutschland","e":"🏘️","g":["#1d3557","#457b9d"],"info":"Bundesland","st":[["Einwohner","👥","Tsd.",0],["Fläche","🗺️","km²",0],["Höhe","⛰️","m",0],["Erstmals erwähnt vor","🕰️","Jahren",0],["Entfernung von Berlin","🚗","km",0]]}
+Berlin|🐻|3755|891|34|789|0|Berlin|Die Hauptstadt und größte Stadt Deutschlands.
+Hamburg|⚓|1892|755|6|1200|255|Hamburg|Hat rund 2.500 Brücken – mehr als jede andere Stadt Europas.
+München|🥨|1510|311|519|868|505|Bayern|Hier findet jedes Jahr das größte Volksfest der Welt statt: die Wiesn.
+Köln|⛪|1084|405|53|1976|475|Nordrhein-Westfalen|Der Kölner Dom ist eine der größten Kirchen der Welt.
+Frankfurt am Main|🏦|773|248|112|1232|425|Hessen|Die Stadt mit den meisten Hochhäusern Deutschlands.
+Stuttgart|🐎|633|207|245|866|510|Baden-Württemberg|Entstand aus einem Pferdegestüt – daher das Pferd im Wappen.
+Düsseldorf|🎨|629|217|38|891|475|Nordrhein-Westfalen|Die Hauptstadt von Nordrhein-Westfalen am Rhein.
+Leipzig|🎶|616|298|113|1015|150|Sachsen|Hier wirkte der Komponist Johann Sebastian Bach.
+Dortmund|⚽|595|281|86|1144|420|Nordrhein-Westfalen|Hat eines der größten Fußballstadien Deutschlands.
+Essen|⛏️|584|210|116|1174|430|Nordrhein-Westfalen|Die Zeche Zollverein ist heute Weltkulturerbe.
+Bremen|🐓|577|318|12|1244|315|Bremen|Kennt jeder aus dem Märchen von den Bremer Stadtmusikanten.
+Dresden|🏰|566|328|113|820|165|Sachsen|Wird wegen ihrer schönen Bauten „Elbflorenz“ genannt.
+Hannover|🎡|548|204|55|876|250|Niedersachsen|Hier findet eine der größten Messen der Welt statt.
+Nürnberg|🎄|526|186|302|976|375|Bayern|Berühmt für Lebkuchen und den Christkindlesmarkt.
+Duisburg|🚢|503|233|31|1143|440|Nordrhein-Westfalen|Hat den größten Binnenhafen Europas.
+Bochum|⛏️|365|145|100|1136|430|Nordrhein-Westfalen|Hier steht das Deutsche Bergbau-Museum.
+Wuppertal|🚝|358|168|160|97|440|Nordrhein-Westfalen|Hier fährt eine Schwebebahn über dem Fluss.
+Bielefeld|🧵|334|259|118|812|335|Nordrhein-Westfalen|Bekannt für die Sparrenburg auf dem Berg.
+Bonn|🎹|336|141|60|2037|480|Nordrhein-Westfalen|Hier wurde Ludwig van Beethoven geboren.
+Münster|🚲|320|303|60|1233|395|Nordrhein-Westfalen|Gilt als Fahrradhauptstadt Deutschlands.
+Karlsruhe|⚖️|309|173|115|311|530|Baden-Württemberg|Die Straßen sind wie ein Fächer angelegt.
+Mannheim|♟️|315|145|97|1260|500|Baden-Württemberg|Die Innenstadt ist wie ein Schachbrett aufgebaut.
+Augsburg|🏛️|302|147|494|2041|465|Bayern|Eine der ältesten Städte Deutschlands, gegründet von den Römern.
+Wiesbaden|♨️|283|204|115|1197|460|Hessen|Hat viele heiße Quellen – schon die Römer badeten hier.
+Kiel|⛵|248|119|5|784|290|Schleswig-Holstein|Hier findet jedes Jahr die Kieler Woche statt, ein riesiges Segelfest.
+Aachen|♨️|252|161|173|1261|540|Nordrhein-Westfalen|Kaiser Karl der Große liebte die heißen Quellen hier.
+Freiburg im Breisgau|☀️|237|153|278|906|640|Baden-Württemberg|Eine der sonnigsten Städte Deutschlands.
+Lübeck|🍬|219|214|13|883|230|Schleswig-Holstein|Berühmt für Marzipan und das Holstentor.
+Erfurt|⛪|216|269|195|1284|240|Thüringen|Hat eine der ältesten erhaltenen Synagogen Europas.
+Rostock|⚓|210|181|13|808|195|Mecklenburg-Vorpommern|Eine alte Hansestadt an der Ostsee.
+Mainz|📖|219|98|89|2039|445|Rheinland-Pfalz|Hier erfand Johannes Gutenberg den Buchdruck mit beweglichen Buchstaben.
+Kassel|🏛️|204|107|167|1113|320|Hessen|Hier sammelten die Brüder Grimm viele ihrer Märchen.
+Magdeburg|🏰|240|201|43|1221|130|Sachsen-Anhalt|Hat eine Wasserstraßenbrücke, über die Schiffe fahren.
+Potsdam|🏰|185|188|32|1033|25|Brandenburg|Hier steht das Schloss Sanssouci.
+Saarbrücken|🌉|180|167|230|1027|595|Saarland|Die Hauptstadt des Saarlands, nahe an Frankreich.
+Schwerin|🏰|98|130|38|866|190|Mecklenburg-Vorpommern|Die Landeshauptstadt mit den wenigsten Einwohnern.
+Regensburg|🌉|157|81|343|1847|390|Bayern|Hat die älteste erhaltene Brücke Deutschlands, die Steinerne Brücke.
+Ingolstadt|🚗|142|133|374|1220|420|Bayern|Eine wichtige Stadt der Autoindustrie an der Donau.
+Würzburg|🏰|128|88|177|1322|370|Bayern|Die Residenz von Würzburg ist Weltkulturerbe.
+Erlangen|🔬|116|77|280|1024|400|Bayern|Eine bekannte Universitäts- und Forschungsstadt.
+Landshut|🏰|75|66|393|822|430|Bayern|Alle vier Jahre feiert die Stadt die „Landshuter Hochzeit“ von 1475.
+Passau|🌊|53|70|312|1287|510|Bayern|Die Dreiflüssestadt – hier treffen Donau, Inn und Ilz zusammen.
+Straubing|🎡|48|68|330|1129|420|Bayern|Hier ist das Gäubodenvolksfest, das zweitgrößte Volksfest Bayerns.
+Bamberg|🏛️|78|55|262|1053|330|Bayern|Die ganze Altstadt ist Weltkulturerbe.
+Rosenheim|🌹|65|37|446|792|560|Bayern|Liegt am Inn, nicht weit von den Alpen.
+Heidelberg|🏰|160|109|114|830|520|Baden-Württemberg|Hat die älteste Universität Deutschlands (1386).
+Trier|🏛️|111|117|137|2042|570|Rheinland-Pfalz|Gilt als älteste Stadt Deutschlands – mit dem römischen Tor Porta Nigra.
+Göttingen|🎓|118|117|150|1073|285|Niedersachsen|Eine berühmte Universitätsstadt mit vielen Nobelpreisträgern.
+Ulm|⛪|128|119|478|1172|540|Baden-Württemberg|Hier wurde Albert Einstein geboren.
+Flensburg|⛵|92|57|20|742|395|Schleswig-Holstein|Die nördlichste Stadt Deutschlands.

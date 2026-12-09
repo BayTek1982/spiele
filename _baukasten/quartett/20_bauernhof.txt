@@ -1,0 +1,51 @@
+{"id":"bauernhof","n":"Bauernhof & Haustiere","e":"🐄","g":["#606c38","#bc6c25"],"info":"Lebt","st":[["Gewicht","⚖️","kg",3],["Größe","📏","cm",0],["Lebensdauer","⏳","Jahre",0],["Babys/Eier pro Wurf","🍼","",0],["Tragzeit/Brutzeit","🗓️","Tage",0]]}
+Kuh|🐄|750|145|20|1|285|Auf dem Bauernhof|Gibt am Tag bis zu 30 Liter Milch.
+Stier|🐂|1100|155|20|1|285|Auf dem Bauernhof|Sieht kein Rot – das Tuch beim Stierkampf reizt ihn nur durch die Bewegung.
+Hochlandrind|🐂|600|120|20|1|285|Auf der Weide|Hat langes, zotteliges Fell und lange Hörner.
+Wasserbüffel|🐃|800|160|25|1|315|Auf der Weide|Liebt es, sich im Schlamm zu suhlen.
+Yak|🐂|500|170|20|1|258|Im Hochgebirge|Lebt im Himalaya und hat sehr dichtes Fell.
+Hausschwein|🐖|250|90|15|11|115|Auf dem Bauernhof|Schweine sind sehr schlau und sauberer als ihr Ruf.
+Hängebauchschwein|🐷|60|45|15|7|114|Auf dem Bauernhof|Wird manchmal sogar als Haustier gehalten.
+Schaf|🐑|70|70|12|1|150|Auf der Weide|Seine Wolle wächst immer weiter und muss geschoren werden.
+Ziege|🐐|60|70|15|2|150|Auf dem Bauernhof|Klettert geschickt sogar auf steile Felsen.
+Warmblutpferd|🐎|600|168|30|1|335|Im Stall und auf der Koppel|Kann im Stehen schlafen.
+Kaltblutpferd|🐴|900|165|28|1|335|Im Stall und auf der Koppel|Zog früher schwere Wagen und Pflüge.
+Shetlandpony|🐴|200|100|30|1|335|Auf der Koppel|Ein kleines, aber sehr starkes Pony.
+Esel|🫏|250|130|35|1|365|Auf der Weide|Ist vorsichtig und bleibt stehen, wenn ihm etwas nicht geheuer ist.
+Lama|🦙|150|180|20|1|345|Auf der Weide|Spuckt, wenn es sich ärgert.
+Alpaka|🦙|65|90|20|1|345|Auf der Weide|Seine Wolle ist besonders weich und warm.
+Trampeltier|🐫|600|200|40|1|395|In Steppen und Wüsten|Hat zwei Höcker voller Fett als Vorrat.
+Rentier|🦌|120|110|15|1|225|Im hohen Norden|Bei Rentieren tragen auch die Weibchen ein Geweih.
+Damhirsch|🦌|70|90|20|1|230|Im Wildgehege|Hat ein schaufelförmiges Geweih.
+Haushuhn|🐔|2.5|40|8|12|21|Auf dem Bauernhof|Ein Huhn legt fast jeden Tag ein Ei.
+Pute|🦃|15|100|10|12|28|Auf dem Bauernhof|Kann über 20 verschiedene Laute machen.
+Hausgans|🪿|6|85|20|8|30|Auf dem Bauernhof|Ist ein guter Wächter und schnattert laut bei Fremden.
+Hausente|🦆|3.5|60|10|10|28|Am Teich|Ihr Gefieder ist mit Fett wasserdicht gemacht.
+Perlhuhn|🐔|1.3|50|10|15|27|Auf dem Bauernhof|Hat ein graues Gefieder mit weißen Punkten.
+Wachtel|🐦|0.15|18|3|12|17|Im Stall|Ihre Eier sind klein und gesprenkelt.
+Haustaube|🕊️|0.4|32|15|2|18|Im Taubenschlag|Findet immer wieder nach Hause zurück.
+Pfau|🦚|5|230|20|5|28|Im Park|Das Männchen schlägt ein prächtiges Rad.
+Strauß|🦤|120|250|45|10|42|Auf der Straußenfarm|Ein Straußenei wiegt so viel wie etwa 24 Hühnereier.
+Kaninchen|🐇|2.5|40|10|6|31|Im Gehege|Lebt am liebsten mit anderen Kaninchen zusammen.
+Zwergkaninchen|🐇|1.2|25|10|4|31|Im Gehege|Braucht viel Platz zum Hoppeln.
+Meerschweinchen|🐹|1|25|7|3|68|Im Gehege|Quiekt laut, wenn es sich freut.
+Goldhamster|🐹|0.15|15|2|8|16|Im Käfig|Transportiert Futter in seinen dehnbaren Backentaschen.
+Zwerghamster|🐹|0.04|9|2|6|19|Im Käfig|Wird nachts so richtig munter.
+Farbmaus|🐁|0.03|9|2|8|20|Im Käfig|Kann sehr gut klettern und springen.
+Farbratte|🐀|0.4|25|3|10|22|Im Käfig|Sehr schlau – sie kann sogar Tricks lernen.
+Chinchilla|🐭|0.6|30|15|2|111|Im Käfig|Hat eines der weichsten Felle der Welt.
+Degu|🐭|0.25|18|7|5|90|Im Käfig|Lebt in Chile in großen Familiengruppen.
+Frettchen|🦦|1.5|40|8|8|42|Im Gehege|Verspielt und neugierig wie ein kleiner Kobold.
+Hauskatze|🐈|4.5|25|15|4|65|Im Haus|Schnurrt, wenn sie sich wohlfühlt.
+Maine-Coon|🐈|8|40|13|4|65|Im Haus|Eine der größten Katzenrassen der Welt.
+Labrador|🦮|32|57|12|7|63|Im Haus|Einer der beliebtesten Familienhunde.
+Chihuahua|🐕|2|20|15|3|63|Im Haus|Die kleinste Hunderasse der Welt.
+Wellensittich|🦜|0.035|18|10|5|18|Im Vogelkäfig|Kann manchmal sogar ein paar Wörter lernen.
+Kanarienvogel|🐤|0.02|13|10|4|14|Im Vogelkäfig|Singt besonders schön.
+Nymphensittich|🦜|0.09|32|20|5|20|Im Vogelkäfig|Hat eine lustige Federhaube auf dem Kopf.
+Goldfisch|🐟|0.1|20|20|1000|3|Im Aquarium und Teich|Kann über 20 Jahre alt werden.
+Koi|🐟|10|70|40|100000|4|Im Gartenteich|Manche Koi werden über 50 Jahre alt.
+Guppy|🐠|0.001|4|2|30|28|Im Aquarium|Bringt lebende Junge zur Welt statt Eier zu legen.
+Griechische Landschildkröte|🐢|1.5|20|80|6|60|Im Garten|Hält im Winter eine lange Winterstarre.
+Bartagame|🦎|0.45|50|10|20|60|Im Terrarium|Stellt bei Aufregung ihren stacheligen Bart auf.
+Kornnatter|🐍|0.9|130|15|15|60|Im Terrarium|Eine ungiftige und ruhige Schlange.

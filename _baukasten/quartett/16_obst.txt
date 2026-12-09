@@ -1,0 +1,55 @@
+{"id":"obst","n":"Obst & Gemüse","e":"🍎","g":["#9b2226","#ee9b00"],"info":"Art","st":[["Energie (100 g)","⚡","kcal",0],["Vitamin C (100 g)","🍊","mg",0],["Zucker (100 g)","🍬","g",1],["Wasser","💧","%",0],["Ballaststoffe (100 g)","🌾","g",1]]}
+Apfel|🍎|52|5|10.4|86|2.4|Obst|In Deutschland das beliebteste Obst.
+Banane|🍌|89|9|12.2|75|2.6|Obst|Wächst an großen Stauden, nicht an Bäumen.
+Birne|🍐|57|4|9.8|84|3.1|Obst|Reift auch noch nach der Ernte nach.
+Orange|🍊|47|53|9.4|87|2.4|Obst|Eine Orange deckt fast den ganzen Vitamin-C-Bedarf eines Tages.
+Mandarine|🍊|53|27|10.6|85|1.8|Obst|Lässt sich besonders leicht schälen.
+Zitrone|🍋|29|53|2.5|89|2.8|Obst|So sauer, dass man sie kaum pur essen kann.
+Grapefruit|🍊|42|31|6.9|88|1.6|Obst|Entstand aus einer Kreuzung von Orange und Pampelmuse.
+Erdbeere|🍓|32|59|4.9|91|2|Obst|Ist eigentlich eine Sammelnussfrucht – die Kerne außen sind die echten Früchte.
+Himbeere|🫐|52|26|4.4|86|6.5|Obst|Hat besonders viele Ballaststoffe.
+Heidelbeere|🫐|57|10|10|84|2.4|Obst|Färbt Zunge und Zähne blau.
+Brombeere|🫐|43|21|4.9|88|5.3|Obst|Wächst wild an stacheligen Ranken.
+Schwarze Johannisbeere|🍇|63|181|7|82|6.8|Obst|Hat noch mehr Vitamin C als eine Zitrone.
+Kirsche|🍒|63|7|12.8|82|2.1|Obst|Kirschbäume blühen im Frühling weiß.
+Weintraube|🍇|69|3|15.5|81|0.9|Obst|Getrocknet werden daraus Rosinen.
+Pfirsich|🍑|39|7|8.4|89|1.5|Obst|Hat eine samtige, flauschige Haut.
+Aprikose|🍑|48|10|9.2|86|2|Obst|Wird in Österreich Marille genannt.
+Pflaume|🟣|46|10|9.9|87|1.4|Obst|Getrocknet hilft sie der Verdauung.
+Mango|🥭|60|36|13.7|84|1.6|Obst|In Indien die „Königin der Früchte“.
+Ananas|🍍|50|48|9.9|86|1.4|Obst|Braucht bis zu zwei Jahre, bis sie reif ist.
+Kiwi|🥝|61|93|9|83|3|Obst|Hat mehr Vitamin C als eine Orange.
+Wassermelone|🍉|30|8|6.2|92|0.4|Obst|Besteht zu über 90 % aus Wasser.
+Honigmelone|🍈|36|18|8.1|90|0.8|Obst|Schmeckt süß wie Honig.
+Papaya|🥭|43|61|7.8|88|1.7|Obst|Ihre schwarzen Kerne schmecken scharf wie Pfeffer.
+Granatapfel|🔴|83|10|13.7|78|4|Obst|Steckt voller kleiner roter Kerne.
+Avocado|🥑|160|10|0.7|73|6.7|Obst|Hat viel gesundes Fett – und kaum Zucker.
+Kokosnuss|🥥|354|3|6.2|47|9|Obst|Kann übers Meer treiben und an fernen Stränden keimen.
+Feige|🟣|74|2|16.3|79|2.9|Obst|Eine der ältesten Kulturpflanzen der Welt.
+Dattel (getrocknet)|🌴|282|0|63|21|8|Obst|Wächst an Palmen in der Wüste.
+Guave|🍈|68|228|8.9|81|5.4|Obst|Eine der Früchte mit dem meisten Vitamin C.
+Litschi|🔴|66|72|15.2|82|1.3|Obst|Unter der rauen Schale steckt weißes, süßes Fruchtfleisch.
+Maracuja|🟣|97|30|11.2|73|10.4|Obst|Ihre Schale wird runzlig, wenn sie reif ist.
+Hagebutte|🌹|162|426|2.6|59|24.1|Obst|Die Frucht der Rose – mit sehr viel Vitamin C.
+Karotte|🥕|41|6|4.7|88|2.8|Gemüse|Ihr Farbstoff ist gut für die Augen.
+Tomate|🍅|18|14|2.6|95|1.2|Gemüse|Ist eigentlich eine Beere.
+Gurke|🥒|15|3|1.7|95|0.5|Gemüse|Besteht fast nur aus Wasser.
+Rote Paprika|🫑|31|128|4.2|92|2.1|Gemüse|Hat mehr Vitamin C als eine Orange.
+Brokkoli|🥦|34|89|1.7|89|2.6|Gemüse|Sieht aus wie kleine Bäume.
+Blumenkohl|🥦|25|48|1.9|92|2|Gemüse|Was wir essen, sind die noch nicht aufgeblühten Blüten.
+Grünkohl|🥬|49|120|2.3|84|4.1|Gemüse|Schmeckt nach dem ersten Frost besonders gut.
+Rosenkohl|🥬|43|85|2.2|86|3.8|Gemüse|Die kleinen Röschen wachsen an einem langen Stiel.
+Spinat|🥬|23|28|0.4|91|2.2|Gemüse|Enthält viel Eisen – aber weniger, als man früher dachte.
+Kartoffel|🥔|77|20|0.8|79|2.2|Gemüse|Kam vor rund 500 Jahren aus Südamerika nach Europa.
+Süßkartoffel|🍠|86|2|4.2|77|3|Gemüse|Ist nicht mit der Kartoffel verwandt.
+Zwiebel|🧅|40|7|4.2|89|1.7|Gemüse|Beim Schneiden kommen einem die Tränen.
+Knoblauch|🧄|149|31|1|59|2.1|Gemüse|Riecht stark – soll aber sehr gesund sein.
+Erbsen|🫛|81|40|5.7|79|5.1|Gemüse|Wachsen in Schoten an rankenden Pflanzen.
+Zuckermais|🌽|86|7|6.3|76|2|Gemüse|Aus manchen Maissorten wird Popcorn gemacht.
+Kürbis|🎃|26|9|2.8|92|0.5|Gemüse|Der größte Kürbis wog über 1.200 kg.
+Zucchini|🥒|17|18|2.5|95|1|Gemüse|Gehört zur Familie der Kürbisse.
+Aubergine|🍆|25|2|3.5|92|3|Gemüse|Wird roh nicht gegessen, sondern gebraten oder gegrillt.
+Kopfsalat|🥬|15|9|0.8|95|1.3|Gemüse|Besteht zu 95 % aus Wasser.
+Radieschen|🔴|16|15|1.9|95|1.6|Gemüse|Schmeckt leicht scharf.
+Staudensellerie|🥬|16|3|1.3|95|1.6|Gemüse|Hat lange, knackige Stangen.
+Rote Bete|🟣|43|5|6.8|88|2.8|Gemüse|Färbt alles, was sie berührt, kräftig rot.

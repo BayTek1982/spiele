@@ -1,0 +1,53 @@
+{"id":"elemente","n":"Chemische Elemente","e":"⚗️","g":["#3c096c","#9d4edd"],"info":"Zeichen","st":[["Ordnungszahl","🔢","",0],["Atommasse","⚖️","u",1],["Schmelzpunkt","🔥","°C",0],["Siedepunkt","♨️","°C",0],["Dichte","🧱","kg/m³",2]]}
+Wasserstoff|💧|1|1|-259|-253|0.09|H|Das häufigste Element im ganzen Universum.
+Helium|🎈|2|4|-272|-269|0.18|He|Macht Luftballons leicht und die Stimme piepsig.
+Lithium|🔋|3|6.9|181|1342|534|Li|Steckt in fast jedem Handy-Akku.
+Beryllium|🛰️|4|9|1287|2470|1850|Be|Wird für die Spiegel von Weltraumteleskopen verwendet.
+Bor|🧪|5|10.8|2076|3927|2340|B|Macht Glas hitzebeständig, zum Beispiel für Backformen.
+Kohlenstoff|✏️|6|12|3550|4027|2267|C|Diamant und Bleistiftmine bestehen aus demselben Element.
+Stickstoff|🌬️|7|14|-210|-196|1.25|N|Macht fast vier Fünftel der Luft aus.
+Sauerstoff|🫁|8|16|-218|-183|1.43|O|Ohne ihn könnten wir nicht atmen.
+Fluor|🦷|9|19|-220|-188|1.7|F|Steckt in Zahnpasta und schützt die Zähne.
+Neon|💡|10|20.2|-249|-246|0.9|Ne|Leuchtet in Reklameröhren rot-orange.
+Natrium|🧂|11|23|98|883|971|Na|Ist zusammen mit Chlor unser Kochsalz.
+Magnesium|🎆|12|24.3|650|1091|1738|Mg|Brennt mit grellweißem Licht – zum Beispiel in Wunderkerzen.
+Aluminium|🥫|13|27|660|2519|2700|Al|Das häufigste Metall in der Erdkruste.
+Silicium|💻|14|28.1|1414|3265|2329|Si|Daraus werden Computerchips gemacht.
+Phosphor|🔥|15|31|44|281|1820|P|Steckt in den Reibflächen von Streichholzschachteln.
+Schwefel|🌋|16|32.1|115|445|2070|S|Gelbe Kristalle findet man oft an Vulkanen.
+Chlor|🏊|17|35.5|-102|-34|3.21|Cl|Hält das Wasser in Schwimmbädern sauber.
+Argon|💡|18|39.9|-189|-186|1.78|Ar|Ein Edelgas, das in vielen Glühbirnen steckt.
+Kalium|🍌|19|39.1|64|759|862|K|Steckt in Bananen und ist wichtig für unsere Muskeln.
+Calcium|🦴|20|40.1|842|1484|1550|Ca|Macht unsere Knochen und Zähne hart.
+Scandium|🚲|21|45|1541|2836|2985|Sc|Macht Aluminium für Fahrradrahmen und Schläger fester.
+Titan|🦾|22|47.9|1668|3287|4507|Ti|Leicht und sehr stabil – für Flugzeuge und künstliche Gelenke.
+Vanadium|🔧|23|50.9|1910|3407|6110|V|Macht Stahl für Werkzeuge besonders hart.
+Chrom|✨|24|52|1907|2671|7190|Cr|Lässt Wasserhähne und Autoteile glänzen.
+Mangan|🔩|25|54.9|1246|2061|7210|Mn|Fast jeder Stahl enthält ein bisschen Mangan.
+Eisen|🧲|26|55.8|1538|2862|7874|Fe|Das wichtigste Metall für Stahl – auch der Erdkern besteht größtenteils daraus.
+Cobalt|🔵|27|58.9|1495|2927|8900|Co|Färbt Glas tiefblau.
+Nickel|🪙|28|58.7|1455|2913|8908|Ni|Steckt in vielen Münzen, auch im Euro.
+Kupfer|🔌|29|63.5|1085|2562|8960|Cu|Leitet Strom sehr gut – darum steckt es in fast jedem Kabel.
+Zink|🛡️|30|65.4|420|907|7140|Zn|Schützt Eisen vor Rost – das nennt man verzinken.
+Gallium|🖐️|31|69.7|30|2400|5910|Ga|Schmilzt schon in der warmen Hand.
+Germanium|📡|32|72.6|938|2833|5323|Ge|Wurde für die ersten Transistoren verwendet.
+Selen|📷|34|79|221|685|4810|Se|Wurde früher in Kopiergeräten benutzt.
+Brom|🟤|35|79.9|-7|59|3120|Br|Eines von nur zwei Elementen, die bei Raumtemperatur flüssig sind.
+Krypton|🔦|36|83.8|-157|-153|3.75|Kr|Ein Edelgas für besonders helle Lampen.
+Molybdän|✈️|42|96|2623|4639|10280|Mo|Hält in Triebwerken extreme Hitze aus.
+Silber|🥈|47|107.9|962|2162|10490|Ag|Leitet Strom und Wärme besser als jedes andere Metall.
+Zinn|🥫|50|118.7|232|2602|7310|Sn|Wird zum Löten von Elektronik verwendet.
+Iod|🩹|53|126.9|114|184|4930|I|Wird zum Desinfizieren von Wunden genutzt.
+Xenon|🚗|54|131.3|-112|-108|5.89|Xe|Sorgt in manchen Autoscheinwerfern für helles Licht.
+Caesium|⏱️|55|132.9|28|671|1930|Cs|Damit funktionieren die genauesten Uhren der Welt – die Atomuhren.
+Barium|🎇|56|137.3|727|1845|3510|Ba|Färbt Feuerwerk grün.
+Wolfram|💡|74|183.8|3422|5555|19250|W|Hat den höchsten Schmelzpunkt aller Metalle.
+Osmium|🖋️|76|190.2|3033|5012|22590|Os|Das dichteste Element – ein Liter davon wiegt über 22 kg.
+Platin|💍|78|195.1|1768|3825|21450|Pt|Noch seltener als Gold – für Schmuck und Katalysatoren.
+Gold|🥇|79|197|1064|2856|19300|Au|Rostet nie – darum glänzen auch uralte Goldschätze noch.
+Quecksilber|🌡️|80|200.6|-39|357|13530|Hg|Das einzige Metall, das bei Raumtemperatur flüssig ist.
+Blei|⚓|82|207.2|327|1749|11340|Pb|Sehr schwer und weich – früher machte man Wasserrohre daraus.
+Radon|☢️|86|222|-71|-62|9.73|Rn|Ein radioaktives Gas, das aus dem Boden kommen kann.
+Radium|☢️|88|226|700|1737|5500|Ra|Wurde von Marie und Pierre Curie entdeckt.
+Uran|⚛️|92|238|1132|4131|19100|U|Wird als Brennstoff in Kernkraftwerken verwendet.
+Plutonium|⚛️|94|244|640|3228|19816|Pu|Benannt nach dem Zwergplaneten Pluto.

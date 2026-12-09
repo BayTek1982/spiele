@@ -1,0 +1,51 @@
+{"id": "dinos", "n": "Dinosaurier & Urzeit", "e": "🦖", "g": ["#3d5a1e", "#7a9a2e"], "info": "Nahrung", "st": [["Länge", "📏", "m", 1], ["Gewicht", "⚖️", "t", 3], ["Lebte vor", "🕰️", "Mio. Jahren", 2], ["Geschwindigkeit", "💨", "km/h", 0]]}
+Tyrannosaurus rex|🦖|12.3|8.4|67|25|Fleisch|Seine Zähne waren so groß wie Bananen.
+Triceratops|🦏|9|9|67|25|Pflanzen|Sein Kopf mit den drei Hörnern war über 2 Meter lang.
+Stegosaurus|🦕|9|5|152|7|Pflanzen|Sein Gehirn war nur ungefähr so groß wie eine Walnuss.
+Brachiosaurus|🦕|22|40|152|18|Pflanzen|Konnte seinen Kopf so hoch heben wie ein vierstöckiges Haus.
+Velociraptor|🦖|2|0.015|73|40|Fleisch|Hatte Federn und war nur etwa so groß wie ein Truthahn.
+Spinosaurus|🐊|15|7.4|98|20|Fische|Lebte teilweise im Wasser und fing dort Fische.
+Argentinosaurus|🦕|35|70|94|8|Pflanzen|Eines der schwersten Tiere, die je an Land gelebt haben.
+Diplodocus|🦕|26|15|152|12|Pflanzen|Sein langer Schwanz konnte vielleicht wie eine Peitsche knallen.
+Ankylosaurus|🐢|7|6|67|10|Pflanzen|Hatte einen Panzer und am Schwanz eine Keule aus Knochen.
+Allosaurus|🦖|9.5|2.3|152|33|Fleisch|Einer der größten Jäger der Jurazeit.
+Parasaurolophus|🦕|9.5|2.5|76|40|Pflanzen|Mit seinem hohlen Kopfkamm konnte er laute Töne erzeugen.
+Iguanodon|🦕|10|3.5|126|24|Pflanzen|Hatte an jeder Hand einen spitzen Daumenstachel.
+Pteranodon|🦅|7|0.025|86|50|Fische|Kein Dinosaurier, sondern ein Flugsaurier. Länge = Flügelspannweite.
+Mosasaurus|🐋|15|14|70|40|Fische|Ein riesiges Meeresreptil – kein Dinosaurier.
+Compsognathus|🐓|1|0.003|150|64|Kleine Tiere|Einer der kleinsten Dinosaurier – etwa so groß wie ein Huhn.
+Giganotosaurus|🦖|13|8|97|40|Fleisch|Ein Fleischfresser, der sogar etwas länger war als der T. rex.
+Carnotaurus|🦖|8|1.5|71|48|Fleisch|Hatte zwei Hörner über den Augen wie ein Stier.
+Deinonychus|🦖|3.4|0.07|115|40|Fleisch|An jedem Fuß trug er eine große Sichelkralle.
+Utahraptor|🦖|6|0.5|130|30|Fleisch|Der größte bekannte Raptor.
+Dilophosaurus|🦖|7|0.4|193|35|Fleisch|Trug zwei dünne Knochenkämme auf dem Kopf.
+Baryonyx|🦖|9|1.7|125|30|Fisch|Fing mit seinen großen Daumenkrallen Fische.
+Therizinosaurus|🦖|10|5|70|10|Pflanzen|Hatte bis zu 70 cm lange Krallen.
+Gallimimus|🦖|6|0.45|70|56|Allesfresser|Lief schnell wie ein Strauß.
+Oviraptor|🦖|1.6|0.03|75|40|Allesfresser|Brütete seine Eier in Nestern aus wie ein Vogel.
+Pachycephalosaurus|🦕|4.5|0.45|67|30|Pflanzen|Hatte einen bis zu 25 cm dicken Schädel.
+Protoceratops|🦏|2|0.08|75|20|Pflanzen|Hatte einen Hornschnabel wie ein Papagei.
+Styracosaurus|🦏|5.5|2.7|75|25|Pflanzen|Sein Nackenschild war mit langen Stacheln besetzt.
+Edmontosaurus|🦕|12|6|67|40|Pflanzen|Hatte über 1.000 Zähne zum Zermahlen von Pflanzen.
+Maiasaura|🦕|9|3|76|20|Pflanzen|Der Name bedeutet „gute Mutter-Echse“ – sie kümmerte sich um ihre Jungen.
+Corythosaurus|🦕|9|3.5|77|30|Pflanzen|Trug einen hohlen Kamm wie einen Helm.
+Apatosaurus|🦕|22|20|150|20|Pflanzen|Ein naher Verwandter des berühmten Brontosaurus.
+Camarasaurus|🦕|18|20|150|15|Pflanzen|Der häufigste große Langhals in Nordamerika.
+Patagotitan|🦕|37|60|100|8|Pflanzen|Einer der größten Dinosaurier, die je gefunden wurden.
+Mamenchisaurus|🦕|26|20|160|10|Pflanzen|Sein Hals war über 15 m lang.
+Kentrosaurus|🦕|4.5|1|152|10|Pflanzen|Ein kleiner Verwandter des Stegosaurus mit vielen Stacheln.
+Euoplocephalus|🦕|6|2.5|75|10|Pflanzen|Sogar seine Augenlider waren gepanzert.
+Microraptor|🪶|0.8|0.001|120|40|Fleisch|Hatte Federn an Armen und Beinen – wie vier Flügel.
+Archaeopteryx|🪶|0.5|0.001|150|20|Fleisch|Gilt als einer der ersten Vögel.
+Quetzalcoatlus|🦅|11|0.25|68|100|Fleisch|Kein Dinosaurier, sondern ein Flugsaurier – mit rund 11 m Flügelspannweite.
+Plesiosaurus|🐉|3.5|0.45|190|15|Fisch|Schwamm mit vier großen Flossen durchs Meer.
+Elasmosaurus|🐉|10|2|80|10|Fisch|Sein Hals allein war über 7 m lang.
+Ichthyosaurus|🐬|2|0.1|190|35|Fisch|Sah aus wie ein Delfin, war aber ein Meeresreptil.
+Liopleurodon|🐊|7|2|160|15|Fleisch|Ein großer Meeresräuber der Jurazeit.
+Dimetrodon|🦎|3.5|0.25|280|15|Fleisch|Kein Dinosaurier – er lebte lange vor ihnen und trug ein Rückensegel.
+Megalodon|🦈|16|50|10|40|Fleisch|Ein riesiger Urzeithai mit Zähnen so groß wie eine Hand.
+Wollhaarmammut|🦣|5|6|0.01|40|Pflanzen|Hatte ein dickes Fell und lebte in der Eiszeit.
+Säbelzahnkatze|🐅|2|0.4|0.01|50|Fleisch|Ihre Eckzähne waren bis zu 28 cm lang.
+Riesenfaultier|🦥|6|4|0.01|5|Pflanzen|So groß wie ein Elefant – und konnte auf zwei Beinen stehen.
+Titanoboa|🐍|13|1.1|60|5|Fleisch|Die größte Schlange, die je gelebt hat.
+Deinosuchus|🐊|11|5|80|20|Fleisch|Ein Riesenkrokodil, das sogar Dinosaurier jagte.

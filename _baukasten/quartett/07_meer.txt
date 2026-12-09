@@ -1,0 +1,54 @@
+{"id":"meer","n":"Meerestiere","e":"🐠","g":["#023e8a","#00b4d8"],"info":"Lebt in","st":[["Länge","📏","m",2],["Gewicht","⚖️","kg",2],["Tauchtiefe","🌊","m",0],["Lebensdauer","⏳","Jahre",0],["Geschwindigkeit","💨","km/h",2]]}
+Blauwal|🐋|30|150000|500|90|50|Allen Ozeanen|Das größte Tier, das je gelebt hat – seine Zunge wiegt so viel wie ein Elefant.
+Pottwal|🐋|18|45000|2250|70|37|Tiefsee|Taucht über 2.000 m tief, um Riesenkalmare zu jagen.
+Buckelwal|🐋|15|35000|200|50|27|Allen Ozeanen|Singt lange Lieder, die man kilometerweit hört.
+Orca|🐋|8|6000|300|60|56|Allen Ozeanen|Gehört zu den Delfinen und jagt in Familiengruppen.
+Grönlandwal|🐋|18|90000|350|200|20|Arktis|Kann über 200 Jahre alt werden – älter als jedes andere Säugetier.
+Narwal|🦄|5|1600|1500|50|10|Arktis|Sein langer Stoßzahn kann bis zu 3 m lang werden.
+Beluga|🐋|5|1500|800|60|22|Arktis|Wegen seiner vielen Laute nennt man ihn „Kanarienvogel der Meere“.
+Großer Tümmler|🐬|3|300|300|45|35|Küstenmeeren|Erkennt sich selbst im Spiegel.
+Cuvier-Schnabelwal|🐋|6.5|2500|2990|60|20|Tiefsee|Taucht von allen Säugetieren am tiefsten – fast 3.000 m.
+Weißer Hai|🦈|6|1100|1200|70|56|Küstenmeeren|Kann Blut im Wasser über große Entfernungen riechen.
+Walhai|🦈|12|20000|1900|80|5|Warmen Meeren|Der größte Fisch der Welt – er frisst aber nur winziges Plankton.
+Hammerhai|🦈|4.5|450|300|30|40|Warmen Meeren|Mit seinem breiten Kopf spürt er im Sand versteckte Beute auf.
+Tigerhai|🦈|4.5|600|350|40|32|Warmen Meeren|Frisst fast alles – sogar Autoreifen wurden schon in Tigerhai-Mägen gefunden.
+Riesenhai|🦈|9|5000|1200|50|5|Kühlen Meeren|Der zweitgrößte Fisch der Welt.
+Kurzflossen-Mako|🦈|3.2|500|500|30|70|Offenen Ozeanen|Der schnellste Hai der Welt.
+Mantarochen|🐟|7|2000|1000|45|24|Warmen Meeren|Hat das größte Gehirn aller Fische.
+Stachelrochen|🐟|1.5|30|200|25|10|Küstenmeeren|Hat einen giftigen Stachel am Schwanz.
+Schwertfisch|🐟|4.5|650|800|9|80|Offenen Ozeanen|Kann seine Augen aufwärmen, um im kalten Wasser besser zu sehen.
+Fächerfisch|🐟|3|90|200|4|110|Warmen Meeren|Gilt als schnellster Fisch der Welt.
+Roter Thunfisch|🐟|3|400|1000|40|70|Offenen Ozeanen|Kann seinen Körper wärmer halten als das Wasser um ihn herum.
+Mondfisch|🐟|3.3|2000|600|10|3|Warmen Meeren|Der schwerste Knochenfisch der Welt.
+Clownfisch|🐠|0.11|0.01|15|10|2|Korallenriffen|Lebt geschützt zwischen den giftigen Armen einer Seeanemone.
+Seepferdchen|🐴|0.15|0.02|30|4|0.02|Seegraswiesen|Bei den Seepferdchen bekommen die Männchen die Babys.
+Kugelfisch|🐡|0.5|1|100|10|5|Warmen Meeren|Bläst sich bei Gefahr zu einer stacheligen Kugel auf.
+Rotfeuerfisch|🐠|0.38|1.2|150|15|5|Korallenriffen|Seine langen Flossenstrahlen sind giftig.
+Muräne|🐍|2.5|30|200|30|5|Korallenriffen|Öffnet und schließt ständig das Maul, um zu atmen.
+Hering|🐟|0.3|0.4|200|20|20|Nordsee und Atlantik|Lebt in riesigen Schwärmen mit Millionen Fischen.
+Kabeljau|🐟|1.5|30|600|25|10|Nordatlantik|Ein Weibchen legt mehrere Millionen Eier.
+Seeteufel|🐟|2|57|1000|25|5|Nordatlantik|Lockt Beute mit einer Art Angel auf dem Kopf an.
+Barrakuda|🐟|1.8|50|100|14|43|Warmen Meeren|Schießt blitzschnell auf seine Beute zu.
+Atlantischer Lachs|🐟|1|5|200|8|35|Atlantik und Flüssen|Schwimmt zum Laichen flussaufwärts und springt dabei über Wasserfälle.
+Europäischer Aal|🐍|1|3|700|20|5|Meer und Flüssen|Wandert Tausende Kilometer bis in die Sargassosee, um Eier zu legen.
+Riesenkalmar|🦑|13|275|1000|5|30|Tiefsee|Hat die größten Augen im Tierreich – so groß wie ein Fußball.
+Gewöhnlicher Krake|🐙|1.3|10|150|2|40|Küstenmeeren|Hat drei Herzen und blaues Blut.
+Pazifischer Riesenkrake|🐙|5|50|2000|4|40|Nordpazifik|Der größte Oktopus der Welt.
+Sepia|🦑|0.45|4|600|2|40|Küstenmeeren|Kann blitzschnell seine Farbe und Musterung ändern.
+Hummer|🦞|0.6|4|500|100|18|Felsküsten|Kann über 100 Jahre alt werden.
+Japanische Riesenkrabbe|🦀|3.7|19|600|100|1|Pazifik vor Japan|Hat die längsten Beine aller Krebse.
+Seestern|⭐|0.3|0.1|200|35|0.01|Meeresboden|Kann einen verlorenen Arm wieder nachwachsen lassen.
+Roter Seeigel|🦔|0.18|1|90|200|0.01|Pazifikküste|Kann über 200 Jahre alt werden.
+Löwenmähnenqualle|🪼|36|150|50|1|5|Kalten Meeren|Ihre Nesselfäden können über 30 m lang sein.
+Würfelqualle|🪼|3|2|20|1|7|Warmen Meeren|Eines der giftigsten Tiere der Welt.
+Lederschildkröte|🐢|2|700|1300|45|35|Allen Ozeanen|Die größte Schildkröte der Welt.
+Grüne Meeresschildkröte|🐢|1.2|160|150|80|35|Warmen Meeren|Kehrt zum Eierlegen an den Strand zurück, an dem sie geschlüpft ist.
+Meerechse|🦎|1.3|1.5|30|12|5|Galápagos-Inseln|Die einzige Echse, die im Meer nach Futter taucht.
+Leistenkrokodil|🐊|6|1000|20|70|29|Küsten und Flussmündungen|Das größte lebende Reptil der Welt.
+Manati|🦭|3.5|500|10|60|25|Warmen Küsten|Frisst jeden Tag rund 50 kg Seegras.
+Walross|🦭|3.5|1200|100|40|35|Arktis|Zieht sich mit seinen langen Stoßzähnen aufs Eis.
+See-Elefant|🦭|5|4000|2000|20|23|Antarktis|Taucht bis zu 2.000 m tief und bleibt bis zu 2 Stunden unten.
+Seehund|🦭|1.8|100|500|30|35|Küstenmeeren|Kann bis zu 30 Minuten unter Wasser bleiben.
+Seeotter|🦦|1.4|45|100|23|9|Nordpazifik|Hält beim Schlafen mit anderen Ottern „Händchen“, damit er nicht wegtreibt.
+Kaiserpinguin|🐧|1.2|40|550|20|10|Antarktis|Taucht über 500 m tief.
+Riesenmuschel|🐚|1.2|250|20|100|0|Korallenriffen|Kann über 100 Jahre alt werden und bewegt sich fast nie.

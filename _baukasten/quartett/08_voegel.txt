@@ -1,0 +1,53 @@
+{"id":"voegel","n":"Vögel","e":"🦜","g":["#1b4332","#52b788"],"info":"Lebensraum","st":[["Spannweite","↔️","cm",0],["Gewicht","⚖️","g",0],["Geschwindigkeit","💨","km/h",0],["Lebensdauer","⏳","Jahre",0],["Eier pro Gelege","🥚","",0]]}
+Wanderfalke|🦅|110|1000|390|17|4|Felsen und Städte|Im Sturzflug das schnellste Tier der Welt.
+Steinadler|🦅|220|5000|240|25|2|Gebirge|Kann im Sturzflug über 240 km/h schnell werden.
+Weißkopfseeadler|🦅|200|5000|160|28|2|Seen und Küsten|Das Wappentier der USA.
+Harpyie|🦅|200|8000|80|30|2|Regenwald|Ihre Krallen sind so groß wie die eines Grizzlybären.
+Andenkondor|🦅|310|12000|90|50|1|Anden|Einer der größten flugfähigen Vögel der Welt.
+Wanderalbatros|🕊️|350|10000|110|60|1|Südlicher Ozean|Hat die größte Spannweite aller Vögel.
+Bartgeier|🦅|280|6000|70|40|2|Hochgebirge|Frisst vor allem Knochen – er lässt sie auf Felsen fallen, damit sie zerbrechen.
+Mäusebussard|🦅|130|900|50|25|3|Felder und Wald|Der häufigste Greifvogel in Deutschland.
+Turmfalke|🦅|75|200|65|16|5|Felder und Städte|Kann in der Luft auf der Stelle „rütteln“.
+Uhu|🦉|170|3000|80|20|3|Wald und Felsen|Die größte Eule Europas.
+Schleiereule|🦉|90|350|45|18|5|Scheunen und Felder|Findet Mäuse im Dunkeln nur mit ihrem Gehör.
+Schnee-Eule|🦉|150|2000|80|10|8|Arktis|Jagt auch am Tag, weil es im arktischen Sommer nicht dunkel wird.
+Strauß|🦤|200|120000|70|45|10|Savanne|Der größte und schwerste Vogel – er kann nicht fliegen, aber sehr schnell laufen.
+Emu|🦤|20|45000|50|20|10|Australien|Der zweitgrößte Vogel der Welt.
+Kiwi|🥝|3|2500|10|35|1|Neuseeland|Legt im Verhältnis zu seiner Größe das größte Ei aller Vögel.
+Kaiserpinguin|🐧|80|30000|10|20|1|Antarktis|Die Väter brüten das Ei im eisigen Winter auf ihren Füßen aus.
+Königspinguin|🐧|70|13000|10|25|1|Subantarktis|Der zweitgrößte Pinguin der Welt.
+Rubinkehlkolibri|🐦|10|3|50|5|2|Gärten und Wälder|Schlägt über 50 Mal pro Sekunde mit den Flügeln.
+Bienenelfe|🐦|6|2|40|7|2|Kuba|Der kleinste Vogel der Welt.
+Rosaflamingo|🦩|155|3500|55|40|1|Salzseen|Seine rosa Farbe kommt von kleinen Krebsen in seinem Futter.
+Weißstorch|🪶|210|3500|45|25|4|Wiesen und Dörfer|Fliegt jeden Winter bis nach Afrika.
+Graureiher|🪶|180|1500|50|25|4|Seen und Flüsse|Steht oft lange regungslos im Wasser und wartet auf Fische.
+Rosapelikan|🪶|300|10000|50|30|2|Seen|Sein Kehlsack fasst über 10 Liter Wasser.
+Höckerschwan|🦢|230|12000|80|25|6|Seen|Einer der schwersten flugfähigen Vögel.
+Stockente|🦆|90|1100|90|10|10|Teiche und Seen|Nur die Weibchen machen das typische laute „Quak“.
+Kanadagans|🪿|170|5000|65|24|6|Seen und Wiesen|Fliegt im Herbst in V-Formation in den Süden.
+Eisvogel|🐦|25|40|40|15|7|Bäche|Taucht blitzschnell kopfüber nach kleinen Fischen.
+Rotkehlchen|🐦|21|18|30|13|5|Gärten und Wald|Singt sogar im Winter.
+Amsel|🐦|38|100|35|20|4|Gärten und Wald|Einer der häufigsten Vögel in Deutschland.
+Kohlmeise|🐦|24|18|30|15|9|Gärten und Wald|Kennt über 40 verschiedene Rufe.
+Haussperling|🐦|23|30|40|13|5|Dörfer und Städte|Lebt fast überall, wo Menschen wohnen.
+Rauchschwalbe|🐦|33|20|60|11|5|Ställe und Dörfer|Fängt Insekten im Flug.
+Mauersegler|🐦|42|40|110|21|3|Städte|Bleibt bis zu 10 Monate ununterbrochen in der Luft.
+Kuckuck|🐦|60|120|50|12|15|Wald und Felder|Legt seine Eier heimlich in die Nester anderer Vögel.
+Buntspecht|🐦|42|80|40|11|6|Wald|Hämmert bis zu 20 Mal pro Sekunde gegen das Holz.
+Kolkrabe|🐦‍⬛|130|1200|60|21|5|Gebirge und Wald|Einer der klügsten Vögel – er löst sogar Rätsel.
+Elster|🐦‍⬛|56|220|40|15|6|Felder und Städte|Erkennt sich selbst im Spiegel.
+Graupapagei|🦜|50|450|50|60|3|Regenwald|Kann viele Wörter nachsprechen.
+Hellroter Ara|🦜|100|1000|56|50|2|Regenwald|Knackt mit seinem starken Schnabel harte Nüsse.
+Wellensittich|🦜|30|35|50|10|5|Australien|Lebt in Australien in riesigen Schwärmen.
+Gelbhaubenkakadu|🦜|100|900|50|40|2|Australien|Stellt bei Aufregung seine gelbe Federhaube auf.
+Riesentukan|🐦|60|700|30|20|3|Regenwald|Sein riesiger Schnabel ist leicht – innen ist er fast hohl.
+Blauer Pfau|🦚|140|5000|16|20|5|Wald|Das Männchen schlägt ein Rad aus prächtigen Federn.
+Haushuhn|🐔|60|2500|14|8|12|Bauernhof|Es gibt mehr Hühner auf der Welt als Menschen.
+Truthahn|🦃|140|8000|40|10|11|Wald und Wiesen|Wilde Truthähne können sogar fliegen.
+Fasan|🐦|80|1300|60|5|10|Felder und Hecken|Die Männchen haben ein buntes, glänzendes Federkleid.
+Brieftaube|🕊️|65|350|90|15|2|Städte|Findet auch über Hunderte Kilometer den Weg nach Hause.
+Silbermöwe|🕊️|140|1100|60|30|3|Küsten|Klaut gern mal Pommes vom Teller.
+Papageitaucher|🐧|55|450|80|25|1|Nordatlantik|Trägt viele kleine Fische auf einmal im Schnabel.
+Kranich|🪶|220|6000|60|25|2|Moore und Felder|Zieht in großen Gruppen mit lauten Trompetenrufen.
+Pfuhlschnepfe|🪶|75|350|80|15|4|Wattenmeer|Fliegt über 11.000 km ohne Pause – Weltrekord für Vögel.
+Küstenseeschwalbe|🪶|80|110|40|30|2|Arktis und Antarktis|Fliegt jedes Jahr vom hohen Norden bis in die Antarktis und zurück.

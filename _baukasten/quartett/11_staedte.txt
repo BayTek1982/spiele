@@ -1,0 +1,51 @@
+{"id":"staedte","n":"Städte der Welt","e":"🏙️","g":["#3a0ca3","#7209b7"],"info":"Land","st":[["Einwohner","👥","Mio.",2],["Fläche","🗺️","km²",0],["Höhe","⛰️","m",0],["Alter","🕰️","Jahre",0],["Entfernung von Berlin","✈️","km",0]]}
+Tokio|🗼|14|2194|40|569|8920|Japan|Die größte Metropolregion der Welt mit fast 37 Millionen Menschen.
+Delhi|🕌|17|1484|216|1290|5780|Indien|Hier steht der Qutb Minar, ein über 70 m hohes Minarett aus Stein.
+Shanghai|🏙️|24.9|6341|4|735|8400|China|Hat einen der größten Containerhäfen der Welt.
+Peking|🏯|21.9|16411|44|3000|7360|China|Hier liegt die Verbotene Stadt mit fast 1.000 Gebäuden.
+São Paulo|🏙️|11.5|1521|760|472|10000|Brasilien|Die größte Stadt der Südhalbkugel.
+Mexiko-Stadt|🌮|9.2|1485|2240|701|9730|Mexiko|Wurde auf einem See gebaut und sinkt jedes Jahr ein paar Zentimeter.
+Kairo|🐪|10|3085|23|1057|2890|Ägypten|Die größte Stadt Afrikas und der arabischen Welt.
+Mumbai|🎬|12.5|603|14|500|6300|Indien|Heimat von Bollywood, der riesigen Filmindustrie Indiens.
+Istanbul|🕌|15.7|5461|39|2686|1740|Türkei|Liegt auf zwei Kontinenten – Europa und Asien.
+Moskau|🏰|13|2511|156|879|1610|Russland|Ihre U-Bahn-Stationen sehen aus wie Paläste.
+London|💂|8.9|1572|11|1979|930|Großbritannien|Hat die älteste U-Bahn der Welt (seit 1863).
+Paris|🗼|2.1|105|35|2100|880|Frankreich|Die „Stadt der Liebe“ mit dem Eiffelturm.
+Berlin|🐻|3.8|891|34|789|0|Deutschland|Hat mehr Brücken als Venedig.
+Rom|🏛️|2.8|1285|21|2779|1180|Italien|Wird auch die „Ewige Stadt“ genannt.
+Madrid|🏟️|3.4|604|667|1166|1870|Spanien|Die höchstgelegene Hauptstadt der EU.
+Wien|🎻|2|415|190|2040|520|Österreich|Die Stadt der Musik – hier lebten Mozart und Beethoven.
+Athen|🏛️|0.64|39|70|3400|1800|Griechenland|Eine der ältesten Städte der Welt.
+Amsterdam|🚲|0.93|219|-2|751|580|Niederlande|Hier gibt es mehr Fahrräder als Einwohner.
+Prag|🏰|1.36|496|235|1146|280|Tschechien|Die „Stadt der hundert Türme“.
+Budapest|🌉|1.7|525|96|153|690|Ungarn|Entstand 1873 aus den Städten Buda, Óbuda und Pest.
+Warschau|🏰|1.86|517|100|726|520|Polen|Die Altstadt wurde nach dem Krieg Stein für Stein wieder aufgebaut.
+Stockholm|⛵|0.98|188|28|774|810|Schweden|Liegt auf 14 Inseln.
+Oslo|⛷️|0.71|454|23|978|840|Norwegen|Hier wird jedes Jahr der Friedensnobelpreis verliehen.
+Kopenhagen|🧜|0.66|86|14|859|360|Dänemark|Am Hafen sitzt die berühmte Statue der kleinen Meerjungfrau.
+Lissabon|🚋|0.55|100|50|2800|2310|Portugal|Eine der ältesten Städte Westeuropas – mit gelben Straßenbahnen.
+Dublin|🍀|0.59|118|20|1185|1320|Irland|Wurde vor über 1.000 Jahren von Wikingern gegründet.
+New York|🗽|8.3|783|10|402|6390|USA|Die größte Stadt der USA – hier steht die Freiheitsstatue.
+Los Angeles|🎬|3.8|1302|93|245|9310|USA|Hier liegt Hollywood, die berühmte Filmstadt.
+Chicago|🏙️|2.7|606|181|193|7090|USA|Hier wurde 1885 einer der ersten Wolkenkratzer gebaut.
+Washington, D.C.|🏛️|0.68|177|38|236|6700|USA|Die Hauptstadt der USA – hier steht das Weiße Haus.
+Toronto|🍁|2.8|630|76|233|6480|Kanada|Die größte Stadt Kanadas mit dem CN Tower.
+Rio de Janeiro|🏖️|6.2|1200|5|461|10030|Brasilien|Berühmt für den Karneval und den Zuckerhut.
+Buenos Aires|💃|3.1|203|25|446|11900|Argentinien|Hier wurde der Tango erfunden.
+Lima|🦙|10|2672|154|491|10600|Peru|In Lima regnet es fast nie.
+Bogotá|☕|7.9|1587|2640|488|9100|Kolumbien|Liegt auf über 2.600 m Höhe.
+La Paz|🏔️|0.76|472|3640|478|10700|Bolivien|Der höchstgelegene Regierungssitz der Welt.
+Sydney|🦘|5.3|12368|3|238|16090|Australien|Berühmt für ihr Opernhaus mit dem Dach wie Segel.
+Singapur|🦁|5.9|735|15|207|9900|Singapur|Eine Stadt, die zugleich ein ganzes Land ist.
+Hongkong|🌃|7.5|1104|10|185|8800|China|Hat die meisten Wolkenkratzer der Welt.
+Bangkok|🛕|10.5|1569|2|244|8600|Thailand|Ihr voller Name ist der längste Städtename der Welt.
+Seoul|🏯|9.4|605|38|632|8130|Südkorea|Fast die Hälfte aller Südkoreaner lebt in und um Seoul.
+Dubai|🏜️|3.7|4114|5|193|4600|VAE|Hier steht das höchste Gebäude der Welt, der Burj Khalifa.
+Jerusalem|🕍|0.98|125|754|3000|2900|Israel|Eine heilige Stadt für Juden, Christen und Muslime.
+Nairobi|🦒|4.4|696|1795|127|6380|Kenia|Hat einen Nationalpark mit Löwen und Giraffen direkt am Stadtrand.
+Kapstadt|⛰️|4.8|2461|25|374|9550|Südafrika|Liegt am Fuß des flachen Tafelbergs.
+Lagos|🌴|15|1171|41|550|5050|Nigeria|Eine der am schnellsten wachsenden Städte der Welt.
+Reykjavík|🌋|0.14|273|15|1152|2400|Island|Die nördlichste Hauptstadt der Welt.
+Venedig|🛶|0.25|415|1|1605|830|Italien|Statt Straßen gibt es hier Kanäle – man fährt mit Booten.
+Barcelona|⛪|1.6|101|12|2040|1500|Spanien|Hier wird seit über 140 Jahren an der Sagrada Família gebaut.
+Zürich|🏔️|0.44|88|408|2040|670|Schweiz|Die größte Stadt der Schweiz.
