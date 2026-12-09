@@ -54,3 +54,7 @@ button.small{padding:7px 12px;font-size:14px;border-radius:10px}
 /* iPhone: kein „Kopieren“-Menü / keine Textauswahl beim langen Drücken */
 button,.seg,canvas,svg,.tile,.ctrl,.ctlpad,.pads,.dpd,.keys,.nums,.wrap,.board,.hud,[data-i],[data-k]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 button,canvas{touch-action:manipulation}
+
+/* PC: größer anzeigen */
+#app{zoom:var(--pcz,1);--vz:var(--pcz,1)}
+body.ingame #app{zoom:1;--vz:1}

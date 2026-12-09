@@ -67,6 +67,7 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 
 ## Bildschirmgröße
 - Tekins Gerät: Samsung mit ca. 827×863 CSS-Pixeln (fast quadratisch). `KIT.fit()` (kit.js) verkleinert Spielfeld-Canvases, die höher als der Bildschirm sind (Seitenverhältnis bleibt), und scrollt das Spielfeld beim Erscheinen automatisch ins Bild. Elemente mit `data-fit` werden nur ins Bild gescrollt. `KIT.noFit=true` schaltet das ab.
+- PC-Vergrößerung: `kit.js` setzt `--pcz` = min(1.6, Breite/1000, Höhe/780) (unter 1,1 → 1, also am Handy nichts), `kit.css`: `#app{zoom:var(--pcz)}`, im Vollbild (`body.ingame`) kein Zoom. Weil `vh/vw` unter `zoom` mitwachsen, ersetzt `build.py` (`vfix`) alle `Nvh/Nvw` in CSS/Body/JS durch `calc(Nvh / var(--vz,1))`. JS, das Größen aus `innerHeight` in Pixel umrechnet (nur außerhalb `ingame`), muss durch `KIT.z` teilen (`KIT.fit` macht das). `KIT.noZoom=true` schaltet ab. Schach, Ärgere dich nicht, Tic-Tac-Toe haben das gleiche Stück direkt in ihrer `index.html`.
 
 ## Offene Punkte
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.

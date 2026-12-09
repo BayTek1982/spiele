@@ -32,12 +32,16 @@ TPL='''<!DOCTYPE html>
 </body>
 </html>
 '''
+VRE=re.compile(r'(?<![\w$.#-])(\d+(?:\.\d+)?)(dvh|svh|lvh|vh|vw|vmin|vmax)\b')
+def vfix(t):
+    # PC-Zoom: vh/vw innerhalb von #app ausgleichen (sonst wird alles zu groß)
+    return VRE.sub(lambda m:f'calc({m.group(1)}{m.group(2)} / var(--vz,1))',t)
 def build(name):
     src=open(_os.path.join(HERE,'src',f'{name}.html')).read()
     meta=dict(re.findall(r'^@(\w+)=(.*)$',src,re.M))
     part=lambda tag: re.search(rf'<!--{tag}-->(.*?)<!--/{tag}-->',src,re.S).group(1)
-    out=TPL.format(title=meta['title'],acc=meta['acc'],ink=meta.get('ink','#14181e'),kcss=KCSS,css=part('css'),emoji=meta['emoji'],h1=meta['h1'],
-        extra=meta.get('extra',''),body=part('body'),kjs=KJS,js=part('js').replace('/*@arcade*/',open(_os.path.join(HERE,'arcade.js')).read())+"\ninitHelp('"+meta['folder']+"');")
+    out=TPL.format(title=meta['title'],acc=meta['acc'],ink=meta.get('ink','#14181e'),kcss=vfix(KCSS),css=vfix(part('css')),emoji=meta['emoji'],h1=meta['h1'],
+        extra=meta.get('extra',''),body=vfix(part('body')),kjs=vfix(KJS),js=vfix(part('js').replace('/*@arcade*/',open(_os.path.join(HERE,'arcade.js')).read()))+"\ninitHelp('"+meta['folder']+"');")
     d=_os.path.join(ROOT,meta['folder']);os.makedirs(d,exist_ok=True)
     open(d+'/index.html','w').write(out);print('built',d)
 for n in sys.argv[1:]: build(n)

@@ -18,7 +18,8 @@ canvas{display:block;width:100%;height:auto}
 @media(min-width:900px) and (pointer:fine){.ctlpad{display:none}}
 body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingame #raceBtn{display:none!important}
 body.ingame{overflow:hidden;overscroll-behavior:none}body.ingame #app{padding-top:6px;padding-bottom:0}
-body.ingame .bar{margin-bottom:6px}body.ingame .ctlpad{margin-top:8px;grid-template-columns:auto 1fr auto;gap:8px}
+body.ingame .bar{margin-bottom:6px}
+@media(min-width:1000px){body.ingame #app{max-width:1400px}body.ingame .wrap{max-width:1400px}}body.ingame .ctlpad{margin-top:8px;grid-template-columns:auto 1fr auto;gap:8px}
 .ctlpad .mid{display:flex;justify-content:center}.ctlpad .mid button{white-space:nowrap}
 <!--/css-->
 <!--body-->
@@ -125,7 +126,7 @@ $$('.dpd button').forEach(b=>{const d=b.dataset.d;const on=e=>{e.preventDefault(
 $('#bBomb').addEventListener('pointerdown',e=>{e.preventDefault();if(G)placeBomb(G.pl[BON?bSeat:0]);$('#bBomb').classList.add('on');setTimeout(()=>$('#bBomb').classList.remove('on'),120);});
 function fitArena(){if(!document.body.classList.contains('ingame'))return;const w=$('.wrap');const ctl=$('.ctlpad');const touch=getComputedStyle(ctl).display!=='none';
   const sz=Math.max(48,Math.min(64,Math.floor((innerHeight-120)/9),Math.floor((($('#game').clientWidth||innerWidth)-100)/4.6)));document.querySelector('.dpd').style.gridTemplateColumns=`repeat(3,${sz}px)`;document.querySelector('.dpd').style.gridTemplateRows=`repeat(3,${sz}px)`;$('#bBomb').style.width=$('#bBomb').style.height=Math.round(sz*1.6)+'px';
-  const used=$('#bar').offsetHeight+6+(touch?ctl.offsetHeight+8:40)+16;const availH=innerHeight-used;const maxW=Math.min($('#game').clientWidth||innerWidth,640);w.style.width=Math.max(200,Math.min(maxW,availH*624/528))+'px';}
+  const used=$('#bar').offsetHeight+6+(touch?ctl.offsetHeight+8:40)+16;const availH=innerHeight-used;const maxW=Math.min($('#game').clientWidth||innerWidth,innerWidth>=1000?1400:640);w.style.width=Math.max(200,Math.min(maxW,availH*624/528))+'px';}
 addEventListener('resize',fitArena);
 function menu(){cancelAnimationFrame(raf);G=null;document.body.classList.remove('ingame');$('.wrap').style.width='';$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');}
 $('#btnMenu').onclick=menu;$('#btnStart').onclick=newMatch;applyTheme();

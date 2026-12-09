@@ -10,7 +10,7 @@
 :root{--bg1:#1f2630;--bg2:#141920;--card:#27303b;--card2:#2f3946;--line:#3a4552;--txt:#eef1f5;--mut:#a7b1bd;--acc:#e8b04b;--ok:#5cc489}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);background:radial-gradient(900px 500px at 15% -10%,rgba(224,69,58,.12),transparent 60%),radial-gradient(800px 500px at 110% 10%,rgba(47,125,225,.12),transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--txt);background:radial-gradient(900px 500px at 15% -10%,rgba(224,69,58,.12),transparent 60%),radial-gradient(800px 500px at 110% 10%,rgba(47,125,225,.12),transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;min-height:calc(100vh / var(--vz,1))}
 #app{max-width:1060px;margin:0 auto;padding:14px 12px 40px}
 header{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
 header h1{font-size:23px;margin:0;font-weight:900}
@@ -42,10 +42,10 @@ button:disabled{opacity:.45;cursor:default}
 .game-grid{display:grid;gap:14px;grid-template-columns:1fr;justify-items:center}
 @media(min-width:900px){.game-grid{grid-template-columns:auto 1fr;align-items:start;justify-items:stretch}}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
-#board{position:relative;width:min(94vw,560px,calc(100dvh - 290px));aspect-ratio:1/1;background:radial-gradient(circle at 50% 45%,#fbefd2,#ecd5a3);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px #6b4a28,0 0 0 9px #432c15;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#board{position:relative;width:min(calc(94vw / var(--vz,1)),560px,calc(calc(100dvh / var(--vz,1)) - 290px));aspect-ratio:1/1;background:radial-gradient(circle at 50% 45%,#fbefd2,#ecd5a3);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px #6b4a28,0 0 0 9px #432c15;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .cell{position:absolute;width:7.4%;height:7.4%;border-radius:50%;transform:translate(-50%,-50%);background:#fffaf0;border:2.5px solid #7a5a33;box-shadow:inset 0 2px 3px rgba(0,0,0,.15)}
 .cell.house{border-style:solid}
-.cell .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(2.6vw,15px);color:rgba(0,0,0,.45)}
+.cell .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(calc(2.6vw / var(--vz,1)),15px);color:rgba(0,0,0,.45)}
 .mark{position:absolute;width:8.6%;height:8.6%;border-radius:50%;transform:translate(-50%,-50%);border:4px dashed currentColor;pointer-events:none;animation:spin 3s linear infinite;opacity:.9}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .piece{position:absolute;width:6.2%;height:6.2%;transform:translate(-50%,-58%);border-radius:50%;transition:left .13s ease,top .13s ease;z-index:5;pointer-events:none}
@@ -66,7 +66,7 @@ button:disabled{opacity:.45;cursor:default}
 .turnbox{transition:border-color .25s,box-shadow .25s}
 button{transition:filter .15s,transform .1s}
 button:hover:not(:disabled){filter:brightness(1.08)}
-.panel{width:min(94vw,560px,calc(100dvh - 290px))}
+.panel{width:min(calc(94vw / var(--vz,1)),560px,calc(calc(100dvh / var(--vz,1)) - 290px))}
 @media(min-width:900px){.panel{width:auto}}
 .turnbox{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--card);border:2px solid var(--line);margin-bottom:10px}
 .turnbox .who{flex:1;min-width:0}
@@ -88,14 +88,17 @@ button:hover:not(:disabled){filter:brightness(1.08)}
 .pl.off{opacity:.35}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
-.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:440px;width:100%;max-height:88vh;overflow:auto}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:440px;width:100%;max-height:calc(88vh / var(--vz,1));overflow:auto}
 .modal .box h2{margin:0 0 10px}
 .modal .box p,.modal .box li{line-height:1.5}
 .modal .row{justify-content:flex-end;margin-top:14px}
 .big{font-size:44px;text-align:center;margin:4px 0 8px}
 .rank{margin:8px 0 0;padding-left:22px;font-weight:700;line-height:1.7}
+
+#app{zoom:var(--pcz,1);--vz:var(--pcz,1)}
 </style>
-<style>button,canvas,svg,.board,.cell,.sq,.square{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}button,canvas{touch-action:manipulation}</style></head>
+<style>button,canvas,svg,.board,.cell,.sq,.square{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}button,canvas{touch-action:manipulation}</style><script>/* PC: größer anzeigen */(function(){function pz(){let z=Math.min(1.6,innerWidth/1000,innerHeight/780);z=z<1.1?1:Math.round(z*20)/20;document.documentElement.style.setProperty('--pcz',z);}pz();addEventListener('resize',pz);})();</script>
+</head>
 <body>
 <div id="app">
   <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
