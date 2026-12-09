@@ -77,6 +77,9 @@ button,canvas{touch-action:manipulation}
 .ans button.ok{background:#2fa35a;color:#fff;border-color:#2fa35a}
 .ans button.no{background:#e0453a;color:#fff;border-color:#e0453a}
 .prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:10px}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.ans.six{grid-template-columns:1fr 1fr 1fr}.ans.six button{font-size:15px;min-height:58px}.ans.flags.six button{font-size:44px}
+.seg button small{font-size:11px;font-weight:700;opacity:.8}
+.tbar{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 4px}.tbar i{display:block;height:100%;width:100%;background:#e0453a;transform-origin:left}.tbar.hidden{visibility:hidden}
 .streak{text-align:center;font-weight:900;color:var(--acc);min-height:24px}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;font-size:34px;text-align:center}
 .album span{opacity:.18;filter:grayscale(1)}.album span.got{opacity:1;filter:none}
@@ -90,9 +93,11 @@ button,canvas{touch-action:manipulation}
 
   <section id="setup">
     <div class="card opts">
-      <div><div class="lbl">Spielart</div><div class="seg" id="modeSeg" style="flex-wrap:wrap"><button data-v="f2l">🏳️ Flagge → Land</button><button data-v="l2f">🔤 Land → Flagge</button><button data-v="cap">🏛️ Hauptstädte</button></div></div>
-      <div><div class="lbl">Welche Länder?</div><div class="seg" id="regSeg" style="flex-wrap:wrap"><button data-v="1">⭐ Bekannte</button><button data-v="eu">🇪🇺 Europa</button><button data-v="all">🌍 Ganze Welt</button><button data-v="3">🧠 Profi</button></div></div>
-      <div class="row"><button class="primary" id="btnStart">Quiz starten (10 Fragen)</button><button id="btnAlbum">📒 Mein Flaggen-Album</button></div>
+      <div><div class="lbl">Spielart</div><div class="seg" id="modeSeg" style="flex-wrap:wrap"><button data-v="f2l">🏳️ Flagge → Land</button><button data-v="l2f">🔤 Land → Flagge</button><button data-v="cap">🏛️ Land → Hauptstadt</button><button data-v="c2l">🗺️ Hauptstadt → Land</button></div></div>
+      <div><div class="lbl">Welche Länder?</div><div class="seg" id="regSeg" style="flex-wrap:wrap"><button data-v="1">⭐ Bekannte</button><button data-v="eu">🇪🇺 Europa</button><button data-v="as">🌏 Asien</button><button data-v="af">🌍 Afrika</button><button data-v="am">🌎 Amerika</button><button data-v="oc">🏝️ Ozeanien</button><button data-v="all">🌐 Alle Länder</button><button data-v="3">🧠 Profi (seltene)</button></div></div>
+      <div><div class="lbl">Schwierigkeit</div><div class="seg" id="difSeg" style="flex-wrap:wrap"><button data-v="1">🙂 Leicht<br><small>4 Antworten</small></button><button data-v="2">😬 Mittel<br><small>ähnliche Flaggen</small></button><button data-v="3">🔥 Schwer<br><small>6 Antworten · 10 Sekunden</small></button></div></div>
+      <div><div class="lbl">Wie viele Fragen?</div><div class="seg" id="numSeg" style="flex-wrap:wrap"><button data-v="10">10</button><button data-v="20">20</button><button data-v="50">50</button><button data-v="0">Alle</button></div></div>
+      <div class="row"><button class="primary" id="btnStart">Quiz starten</button><button id="btnAlbum">📒 Mein Flaggen-Album</button></div>
     </div>
     <div class="note" id="best" style="text-align:center"></div>
   </section>
@@ -101,7 +106,7 @@ button,canvas{touch-action:manipulation}
     <div class="stats"><div class="stat"><div class="k">Frage</div><div class="v" id="qn"></div></div><div class="stat"><div class="k">Punkte</div><div class="v" id="pts">0</div></div></div>
     <div class="q" id="q"></div>
     <div class="ans" id="ans"></div>
-    <div class="streak" id="streak"></div>
+    <div class="tbar" id="tbar"><i></i></div><div class="streak" id="streak"></div>
     <div class="row" style="justify-content:center;margin-top:8px"><button class="small" id="btnMenu">‹ Menü</button></div>
   </section>
 
@@ -207,116 +212,253 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
 
 
 window.HELP=`<h2>🌍 So spielst du das Flaggen-Quiz</h2>
-<h3>Spielarten</h3><ul><li><b>🏳️ Flagge → Land:</b> Du siehst eine Flagge – zu welchem Land gehört sie?</li><li><b>🔤 Land → Flagge:</b> Du liest ein Land – welche Flagge ist richtig?</li><li><b>🏛️ Hauptstädte:</b> Wie heißt die Hauptstadt?</li></ul>
+<p>Alle <b>203 Flaggen</b> der Welt: alle 193 Länder der Vereinten Nationen, dazu Vatikanstadt, Kosovo, Palästina, Taiwan, England, Schottland, Wales, Grönland, die Färöer und Puerto Rico.</p><h3>Spielarten</h3><ul><li><b>🏳️ Flagge → Land:</b> Zu welchem Land gehört die Flagge?</li><li><b>🔤 Land → Flagge:</b> Welche Flagge ist richtig?</li><li><b>🏛️ Land → Hauptstadt</b> und <b>🗺️ Hauptstadt → Land</b></li></ul><h3>Schwierigkeit</h3><ul><li><b>🙂 Leicht:</b> 4 Antworten</li><li><b>😬 Mittel:</b> Die falschen Antworten sehen sehr ähnlich aus (z. B. Rumänien und Tschad) – ×1,5 Punkte</li><li><b>🔥 Schwer:</b> 6 Antworten, ähnliche Flaggen und nur 10 Sekunden Zeit – doppelte Punkte</li></ul>
 <h3>Punkte</h3><p>Jede richtige Antwort gibt <b>10 Punkte</b>. Schnelle Antworten bringen Bonuspunkte, und mehrere richtige hintereinander geben eine 🔥 <b>Serie</b>!</p>
 <h3>📒 Flaggen-Album</h3><p>Jede Flagge, die du richtig erkennst, kommt in dein Album. Schaffst du alle?</p>`;
-// Name|Flagge|Hauptstadt|Kontinent|Stufe
-const RAW=`Deutschland|🇩🇪|Berlin|eu|1
-Österreich|🇦🇹|Wien|eu|1
-Schweiz|🇨🇭|Bern|eu|1
-Frankreich|🇫🇷|Paris|eu|1
-Italien|🇮🇹|Rom|eu|1
-Spanien|🇪🇸|Madrid|eu|1
-Türkei|🇹🇷|Ankara|eu|1
-England|🏴󠁧󠁢󠁥󠁮󠁧󠁿|London|eu|1
-Niederlande|🇳🇱|Amsterdam|eu|1
-Belgien|🇧🇪|Brüssel|eu|2
-Polen|🇵🇱|Warschau|eu|1
-Griechenland|🇬🇷|Athen|eu|1
-Portugal|🇵🇹|Lissabon|eu|1
-Schweden|🇸🇪|Stockholm|eu|1
-Norwegen|🇳🇴|Oslo|eu|2
-Dänemark|🇩🇰|Kopenhagen|eu|2
-Finnland|🇫🇮|Helsinki|eu|2
-Irland|🇮🇪|Dublin|eu|2
-Tschechien|🇨🇿|Prag|eu|2
-Ungarn|🇭🇺|Budapest|eu|2
-Kroatien|🇭🇷|Zagreb|eu|2
-Rumänien|🇷🇴|Bukarest|eu|3
-Bulgarien|🇧🇬|Sofia|eu|3
-Ukraine|🇺🇦|Kiew|eu|1
-Russland|🇷🇺|Moskau|eu|2
-Serbien|🇷🇸|Belgrad|eu|3
-Slowakei|🇸🇰|Bratislava|eu|3
-Slowenien|🇸🇮|Ljubljana|eu|3
-Island|🇮🇸|Reykjavík|eu|3
-Luxemburg|🇱🇺|Luxemburg|eu|3
-Albanien|🇦🇱|Tirana|eu|3
-Litauen|🇱🇹|Vilnius|eu|3
-Lettland|🇱🇻|Riga|eu|3
-Estland|🇪🇪|Tallinn|eu|3
-Bosnien und Herzegowina|🇧🇦|Sarajevo|eu|3
-Nordmazedonien|🇲🇰|Skopje|eu|3
-Monaco|🇲🇨|Monaco|eu|3
-Malta|🇲🇹|Valletta|eu|3
-Zypern|🇨🇾|Nikosia|eu|3
-Schottland|🏴󠁧󠁢󠁳󠁣󠁴󠁿|Edinburgh|eu|3
-USA|🇺🇸|Washington|am|1
-Kanada|🇨🇦|Ottawa|am|1
-Mexiko|🇲🇽|Mexiko-Stadt|am|2
-Brasilien|🇧🇷|Brasília|am|1
-Argentinien|🇦🇷|Buenos Aires|am|2
-Chile|🇨🇱|Santiago|am|3
-Kolumbien|🇨🇴|Bogotá|am|3
-Peru|🇵🇪|Lima|am|3
-Kuba|🇨🇺|Havanna|am|3
-Jamaika|🇯🇲|Kingston|am|2
-Uruguay|🇺🇾|Montevideo|am|3
-Venezuela|🇻🇪|Caracas|am|3
-Japan|🇯🇵|Tokio|as|1
-China|🇨🇳|Peking|as|1
-Indien|🇮🇳|Neu-Delhi|as|2
-Südkorea|🇰🇷|Seoul|as|2
-Thailand|🇹🇭|Bangkok|as|2
-Vietnam|🇻🇳|Hanoi|as|3
-Indonesien|🇮🇩|Jakarta|as|3
-Philippinen|🇵🇭|Manila|as|3
-Saudi-Arabien|🇸🇦|Riad|as|3
-Vereinigte Arabische Emirate|🇦🇪|Abu Dhabi|as|3
-Israel|🇮🇱|Jerusalem|as|2
-Iran|🇮🇷|Teheran|as|3
-Irak|🇮🇶|Bagdad|as|3
-Pakistan|🇵🇰|Islamabad|as|3
-Mongolei|🇲🇳|Ulaanbaatar|as|3
-Nepal|🇳🇵|Kathmandu|as|3
-Katar|🇶🇦|Doha|as|3
-Ägypten|🇪🇬|Kairo|af|2
-Marokko|🇲🇦|Rabat|af|2
-Südafrika|🇿🇦|Pretoria|af|2
-Nigeria|🇳🇬|Abuja|af|3
-Kenia|🇰🇪|Nairobi|af|3
-Ghana|🇬🇭|Accra|af|3
-Tunesien|🇹🇳|Tunis|af|3
-Algerien|🇩🇿|Algier|af|3
-Senegal|🇸🇳|Dakar|af|3
-Äthiopien|🇪🇹|Addis Abeba|af|3
-Kamerun|🇨🇲|Jaunde|af|3
-Australien|🇦🇺|Canberra|oc|1
-Neuseeland|🇳🇿|Wellington|oc|2`;
-const C=RAW.split('\n').map(l=>{const [n,f,c,k,s]=l.split('|');return {n,f,c,k,s:+s};});
-let cfg={mode:KIT.get('fq-mode','f2l'),reg:KIT.get('fq-reg','1')};let G=null;let album=new Set(KIT.get('fq-album',[]));
+// Name|Ländercode|Hauptstadt|Kontinent (eu, as, af, na, sa, oc)|Stufe (1 bekannt, 2 mittel, 3 selten)
+const RAW=`Deutschland|DE|Berlin|eu|1
+Österreich|AT|Wien|eu|1
+Schweiz|CH|Bern|eu|1
+Frankreich|FR|Paris|eu|1
+Italien|IT|Rom|eu|1
+Spanien|ES|Madrid|eu|1
+Portugal|PT|Lissabon|eu|1
+Vereinigtes Königreich|GB|London|eu|1
+England|ENG|London|eu|1
+Schottland|SCT|Edinburgh|eu|2
+Wales|WLS|Cardiff|eu|3
+Irland|IE|Dublin|eu|2
+Niederlande|NL|Amsterdam|eu|1
+Belgien|BE|Brüssel|eu|1
+Luxemburg|LU|Luxemburg|eu|2
+Dänemark|DK|Kopenhagen|eu|1
+Norwegen|NO|Oslo|eu|1
+Schweden|SE|Stockholm|eu|1
+Finnland|FI|Helsinki|eu|2
+Island|IS|Reykjavík|eu|2
+Färöer|FO|Tórshavn|eu|3
+Polen|PL|Warschau|eu|1
+Tschechien|CZ|Prag|eu|2
+Slowakei|SK|Bratislava|eu|2
+Ungarn|HU|Budapest|eu|2
+Slowenien|SI|Ljubljana|eu|3
+Kroatien|HR|Zagreb|eu|2
+Bosnien und Herzegowina|BA|Sarajevo|eu|3
+Serbien|RS|Belgrad|eu|2
+Montenegro|ME|Podgorica|eu|3
+Kosovo|XK|Pristina|eu|3
+Nordmazedonien|MK|Skopje|eu|3
+Albanien|AL|Tirana|eu|3
+Griechenland|GR|Athen|eu|1
+Bulgarien|BG|Sofia|eu|2
+Rumänien|RO|Bukarest|eu|2
+Moldau|MD|Chișinău|eu|3
+Ukraine|UA|Kyjiw|eu|1
+Belarus|BY|Minsk|eu|3
+Russland|RU|Moskau|eu|1
+Litauen|LT|Vilnius|eu|3
+Lettland|LV|Riga|eu|3
+Estland|EE|Tallinn|eu|3
+Malta|MT|Valletta|eu|3
+Zypern|CY|Nikosia|eu|3
+Monaco|MC|Monaco|eu|2
+Liechtenstein|LI|Vaduz|eu|3
+San Marino|SM|San Marino|eu|3
+Vatikanstadt|VA|Vatikanstadt|eu|2
+Andorra|AD|Andorra la Vella|eu|3
+Türkei|TR|Ankara|eu|1
+China|CN|Peking|as|1
+Japan|JP|Tokio|as|1
+Südkorea|KR|Seoul|as|1
+Nordkorea|KP|Pjöngjang|as|2
+Mongolei|MN|Ulaanbaatar|as|2
+Indien|IN|Neu-Delhi|as|1
+Pakistan|PK|Islamabad|as|2
+Bangladesch|BD|Dhaka|as|2
+Sri Lanka|LK|Sri Jayewardenepura Kotte|as|3
+Nepal|NP|Kathmandu|as|2
+Bhutan|BT|Thimphu|as|3
+Malediven|MV|Malé|as|3
+Afghanistan|AF|Kabul|as|2
+Iran|IR|Teheran|as|2
+Irak|IQ|Bagdad|as|2
+Syrien|SY|Damaskus|as|2
+Libanon|LB|Beirut|as|3
+Jordanien|JO|Amman|as|3
+Israel|IL|Jerusalem|as|2
+Palästina|PS|Ramallah|as|3
+Saudi-Arabien|SA|Riad|as|1
+Jemen|YE|Sanaa|as|3
+Oman|OM|Maskat|as|3
+Vereinigte Arabische Emirate|AE|Abu Dhabi|as|2
+Katar|QA|Doha|as|2
+Bahrain|BH|Manama|as|3
+Kuwait|KW|Kuwait-Stadt|as|3
+Georgien|GE|Tiflis|as|3
+Armenien|AM|Jerewan|as|3
+Aserbaidschan|AZ|Baku|as|3
+Kasachstan|KZ|Astana|as|2
+Usbekistan|UZ|Taschkent|as|3
+Turkmenistan|TM|Aşgabat|as|3
+Kirgisistan|KG|Bischkek|as|3
+Tadschikistan|TJ|Duschanbe|as|3
+Thailand|TH|Bangkok|as|1
+Vietnam|VN|Hanoi|as|2
+Laos|LA|Vientiane|as|3
+Kambodscha|KH|Phnom Penh|as|3
+Myanmar|MM|Naypyidaw|as|3
+Malaysia|MY|Kuala Lumpur|as|2
+Singapur|SG|Singapur|as|2
+Indonesien|ID|Jakarta|as|2
+Philippinen|PH|Manila|as|2
+Brunei|BN|Bandar Seri Begawan|as|3
+Osttimor|TL|Dili|as|3
+Taiwan|TW|Taipeh|as|2
+Ägypten|EG|Kairo|af|1
+Marokko|MA|Rabat|af|2
+Algerien|DZ|Algier|af|2
+Tunesien|TN|Tunis|af|2
+Libyen|LY|Tripolis|af|3
+Sudan|SD|Khartum|af|3
+Südsudan|SS|Juba|af|3
+Äthiopien|ET|Addis Abeba|af|2
+Eritrea|ER|Asmara|af|3
+Dschibuti|DJ|Dschibuti|af|3
+Somalia|SO|Mogadischu|af|3
+Kenia|KE|Nairobi|af|2
+Uganda|UG|Kampala|af|3
+Ruanda|RW|Kigali|af|3
+Burundi|BI|Gitega|af|3
+Tansania|TZ|Dodoma|af|3
+Mosambik|MZ|Maputo|af|3
+Malawi|MW|Lilongwe|af|3
+Sambia|ZM|Lusaka|af|3
+Simbabwe|ZW|Harare|af|3
+Botswana|BW|Gaborone|af|3
+Namibia|NA|Windhoek|af|3
+Südafrika|ZA|Pretoria|af|1
+Lesotho|LS|Maseru|af|3
+Eswatini|SZ|Mbabane|af|3
+Madagaskar|MG|Antananarivo|af|3
+Mauritius|MU|Port Louis|af|3
+Seychellen|SC|Victoria|af|3
+Komoren|KM|Moroni|af|3
+Angola|AO|Luanda|af|3
+Demokratische Republik Kongo|CD|Kinshasa|af|3
+Republik Kongo|CG|Brazzaville|af|3
+Gabun|GA|Libreville|af|3
+Äquatorialguinea|GQ|Malabo|af|3
+Kamerun|CM|Yaoundé|af|2
+Zentralafrikanische Republik|CF|Bangui|af|3
+Tschad|TD|N'Djamena|af|3
+Niger|NE|Niamey|af|3
+Nigeria|NG|Abuja|af|2
+Benin|BJ|Porto-Novo|af|3
+Togo|TG|Lomé|af|3
+Ghana|GH|Accra|af|2
+Elfenbeinküste|CI|Yamoussoukro|af|3
+Burkina Faso|BF|Ouagadougou|af|3
+Mali|ML|Bamako|af|3
+Senegal|SN|Dakar|af|2
+Gambia|GM|Banjul|af|3
+Guinea-Bissau|GW|Bissau|af|3
+Guinea|GN|Conakry|af|3
+Sierra Leone|SL|Freetown|af|3
+Liberia|LR|Monrovia|af|3
+Mauretanien|MR|Nouakchott|af|3
+Kap Verde|CV|Praia|af|3
+São Tomé und Príncipe|ST|São Tomé|af|3
+USA|US|Washington, D.C.|na|1
+Kanada|CA|Ottawa|na|1
+Mexiko|MX|Mexiko-Stadt|na|1
+Grönland|GL|Nuuk|na|3
+Guatemala|GT|Guatemala-Stadt|na|3
+Belize|BZ|Belmopan|na|3
+Honduras|HN|Tegucigalpa|na|3
+El Salvador|SV|San Salvador|na|3
+Nicaragua|NI|Managua|na|3
+Costa Rica|CR|San José|na|2
+Panama|PA|Panama-Stadt|na|2
+Kuba|CU|Havanna|na|2
+Jamaika|JM|Kingston|na|2
+Haiti|HT|Port-au-Prince|na|3
+Dominikanische Republik|DO|Santo Domingo|na|3
+Bahamas|BS|Nassau|na|3
+Barbados|BB|Bridgetown|na|3
+Trinidad und Tobago|TT|Port of Spain|na|3
+St. Lucia|LC|Castries|na|3
+St. Vincent und die Grenadinen|VC|Kingstown|na|3
+Grenada|GD|St. George's|na|3
+Antigua und Barbuda|AG|Saint John's|na|3
+Dominica|DM|Roseau|na|3
+St. Kitts und Nevis|KN|Basseterre|na|3
+Puerto Rico|PR|San Juan|na|3
+Brasilien|BR|Brasília|sa|1
+Argentinien|AR|Buenos Aires|sa|1
+Chile|CL|Santiago de Chile|sa|2
+Peru|PE|Lima|sa|2
+Kolumbien|CO|Bogotá|sa|2
+Venezuela|VE|Caracas|sa|2
+Ecuador|EC|Quito|sa|2
+Bolivien|BO|Sucre|sa|3
+Paraguay|PY|Asunción|sa|3
+Uruguay|UY|Montevideo|sa|2
+Guyana|GY|Georgetown|sa|3
+Suriname|SR|Paramaribo|sa|3
+Australien|AU|Canberra|oc|1
+Neuseeland|NZ|Wellington|oc|2
+Papua-Neuguinea|PG|Port Moresby|oc|3
+Fidschi|FJ|Suva|oc|3
+Salomonen|SB|Honiara|oc|3
+Vanuatu|VU|Port Vila|oc|3
+Samoa|WS|Apia|oc|3
+Tonga|TO|Nukuʻalofa|oc|3
+Kiribati|KI|Tarawa|oc|3
+Tuvalu|TV|Funafuti|oc|3
+Nauru|NR|Yaren|oc|3
+Marshallinseln|MH|Majuro|oc|3
+Mikronesien|FM|Palikir|oc|3
+Palau|PW|Ngerulmud|oc|3`;
+const SPECIAL={ENG:'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}',SCT:'🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}',WLS:'🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}'};
+const flagOf=code=>SPECIAL[code]||String.fromCodePoint(...[...code].map(ch=>0x1F1E6+ch.charCodeAt(0)-65));
+const C=RAW.split('\n').map(l=>{const [n,code,c,k,s]=l.split('|');return {n,code,f:flagOf(code),c,k,s:+s};});
+// Ähnlich aussehende Flaggen – für „Mittel“ und „Schwer“
+const SIM=[['RO','TD','AD','MD'],['ID','MC','PL','SG','AT','LV','BH','QA'],['NL','LU','RU','PY','HR','SI','SK','RS','FR','CZ'],['IE','CI','IT','NG','IN','NE','MX','HU','BG'],['AU','NZ','FJ','TV','GB','CK'],
+ ['NO','IS','DK','SE','FI','FO','CH','TO'],['VE','EC','CO','AM','LT','BO','GH','GW'],['SN','ML','GN','CM','BJ','ET','TG','ZW','BF'],['US','LR','MY','PR','CU','TL','UY','GR'],['JO','PS','SD','EH','KW','AE','SY','IQ','EG','YE'],
+ ['HN','NI','SV','GT','AR','UY','SM'],['DE','BE','UG','AO','PG'],['TR','TN','DZ','PK','MV','AZ','LY','MR','KM','TM','UZ'],['KR','JP','BD','PW','LA','GL'],['CN','VN','KP','MA','MM'],['HT','LI','PH','CZ','BS','DJ','KN'],
+ ['MK','KG','BT','LK','NP'],['SO','ME','AL','KE','TZ','ZA','MZ'],['CA','PE','LB','MT','GE','DK','CY','XK'],['ES','AD','MD','KH','SV','CR','TH','CF']];
+const simOf=q=>{const out=new Set();for(const g of SIM)if(g.includes(q.code))g.forEach(c=>{if(c!==q.code)out.add(c);});return C.filter(c=>out.has(c.code));};
+let cfg={mode:KIT.get('fq-mode','f2l'),reg:KIT.get('fq-reg','1'),dif:KIT.get('fq-dif','1'),num:KIT.get('fq-num','10')};let G=null;let album=new Set(KIT.get('fq-album',[]));
 function bindSeg(id,val,cb){const el=$(id);const set=v=>{el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));};set(val);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);cb(b.dataset.v);};}
-bindSeg('#modeSeg',cfg.mode,v=>{cfg.mode=v;KIT.set('fq-mode',v);});bindSeg('#regSeg',cfg.reg,v=>{cfg.reg=v;KIT.set('fq-reg',v);});
-const pool=()=>cfg.reg==='1'?C.filter(c=>c.s===1):cfg.reg==='eu'?C.filter(c=>c.k==='eu'):cfg.reg==='3'?C.filter(c=>c.s>=2):C;
+bindSeg('#modeSeg',cfg.mode,v=>{cfg.mode=v;KIT.set('fq-mode',v);});bindSeg('#regSeg',cfg.reg,v=>{cfg.reg=v;KIT.set('fq-reg',v);menu();});bindSeg('#difSeg',cfg.dif,v=>{cfg.dif=v;KIT.set('fq-dif',v);});bindSeg('#numSeg',cfg.num,v=>{cfg.num=v;KIT.set('fq-num',v);menu();});
+const pool=()=>cfg.reg==='1'?C.filter(c=>c.s===1):cfg.reg==='am'?C.filter(c=>c.k==='na'||c.k==='sa'):['eu','as','af','oc'].includes(cfg.reg)?C.filter(c=>c.k===cfg.reg):cfg.reg==='3'?C.filter(c=>c.s>=3):C;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-function start(){const p=shuffle(pool().slice());G={qs:p.slice(0,10),i:0,pts:0,streak:0,ok:0};$('#setup').classList.add('hidden');$('#game').classList.remove('hidden');ask();}
-function ask(){const q=G.qs[G.i];G.t0=Date.now();G.lock=false;const p=pool();
-  // Falsche Antworten möglichst aus der gleichen Region
-  let wrong=shuffle(p.filter(c=>c!==q&&c.k===q.k));if(wrong.length<3)wrong=wrong.concat(shuffle(C.filter(c=>c!==q&&!wrong.includes(c))));const opts=shuffle([q,...wrong.slice(0,3)]);G.opts=opts;
-  $('#qn').textContent=`${G.i+1}/10`;$('#prog').style.width=(G.i/10*100)+'%';$('#pts').textContent=G.pts;
-  if(cfg.mode==='f2l'){$('#q').innerHTML=`<div class="flag">${q.f}</div><div class="sub">Welches Land ist das?</div>`;$('#ans').className='ans';$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${esc(o.n)}</button>`).join('');}
-  else if(cfg.mode==='l2f'){$('#q').innerHTML=`<div class="txt">${esc(q.n)}</div><div class="sub">Welche Flagge gehört dazu?</div>`;$('#ans').className='ans flags';$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${o.f}</button>`).join('');}
-  else{$('#q').innerHTML=`<div class="flag" style="font-size:90px">${q.f}</div><div class="txt" style="margin:6px 0">${esc(q.n)}</div><div class="sub">Wie heißt die Hauptstadt?</div>`;$('#ans').className='ans';$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${esc(o.c)}</button>`).join('');}}
-$('#ans').onclick=async e=>{const b=e.target.closest('button');if(!b||G.lock)return;G.lock=true;const q=G.qs[G.i],o=G.opts[+b.dataset.k],right=G.opts.indexOf(q);
+const regName=()=>({1:'Bekannte',eu:'Europa',as:'Asien',af:'Afrika',am:'Amerika',oc:'Ozeanien',all:'Alle Länder',3:'Profi'})[cfg.reg];
+function start(){const race=window.NET&&NET.raceOn&&NET.raceOn();const p=shuffle(pool().slice());const n=race?10:(+cfg.num||p.length);G={qs:p.slice(0,Math.min(n,p.length)),i:0,pts:0,streak:0,ok:0,dif:race?'1':cfg.dif};G.n=G.qs.length;$('#setup').classList.add('hidden');$('#game').classList.remove('hidden');ask();}
+let timer=null;
+function ask(){const q=G.qs[G.i];G.t0=Date.now();G.lock=false;const p=pool();const nOpt=G.dif==='3'?6:4;
+  let wrong=[];if(G.dif!=='1')wrong=shuffle(simOf(q));
+  // dazu Länder aus der gleichen Region, dann irgendwelche
+  wrong=wrong.concat(shuffle(p.filter(c=>c!==q&&c.k===q.k&&!wrong.includes(c))));if(wrong.length<nOpt-1)wrong=wrong.concat(shuffle(C.filter(c=>c!==q&&!wrong.includes(c))));
+  if(G.dif!=='1'){const sim=simOf(q);const take=sim.length?Math.min(sim.length,G.dif==='3'?3:2):0;wrong=shuffle(wrong.slice(0,take)).concat(shuffle(wrong.slice(take))).slice(0,nOpt-1);}
+  const opts=shuffle([q,...wrong.slice(0,nOpt-1)]);G.opts=opts;const six=nOpt===6?' six':'';
+  $('#qn').textContent=`${G.i+1}/${G.n}`;$('#prog').style.width=(G.i/G.n*100)+'%';$('#pts').textContent=G.pts;
+  if(cfg.mode==='f2l'){$('#q').innerHTML=`<div class="flag">${q.f}</div><div class="sub">Welches Land ist das?</div>`;$('#ans').className='ans'+six;$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${esc(o.n)}</button>`).join('');}
+  else if(cfg.mode==='l2f'){$('#q').innerHTML=`<div class="txt">${esc(q.n)}</div><div class="sub">Welche Flagge gehört dazu?</div>`;$('#ans').className='ans flags'+six;$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${o.f}</button>`).join('');}
+  else if(cfg.mode==='c2l'){$('#q').innerHTML=`<div class="txt">🏛️ ${esc(q.c)}</div><div class="sub">Von welchem Land ist das die Hauptstadt?</div>`;$('#ans').className='ans'+six;$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${o.f} ${esc(o.n)}</button>`).join('');}
+  else{$('#q').innerHTML=`<div class="flag" style="font-size:90px">${q.f}</div><div class="txt" style="margin:6px 0">${esc(q.n)}</div><div class="sub">Wie heißt die Hauptstadt?</div>`;$('#ans').className='ans'+six;$('#ans').innerHTML=opts.map((o,k)=>`<button data-k="${k}">${esc(o.c)}</button>`).join('');}
+  clearInterval(timer);const tb=$('#tbar');if(G.dif==='3'){tb.classList.remove('hidden');const bar=tb.firstElementChild;timer=setInterval(()=>{const left=1-(Date.now()-G.t0)/10000;bar.style.transform=`scaleX(${Math.max(0,left)})`;if(left<=0){clearInterval(timer);answer(-1);}},80);}else tb.classList.add('hidden');}
+async function answer(k){if(G.lock)return;G.lock=true;clearInterval(timer);const q=G.qs[G.i],o=k>=0?G.opts[k]:null,right=G.opts.indexOf(q);const btn=k>=0?$$('#ans button')[k]:null;
   $$('#ans button')[right].classList.add('ok');
-  if(o===q){G.streak++;G.ok++;const sec=(Date.now()-G.t0)/1000;const bonus=sec<3?5:sec<6?2:0;G.pts+=10+bonus+(G.streak>=3?5:0);album.add(q.n);KIT.set('fq-album',[...album]);
+  if(o===q){G.streak++;G.ok++;const sec=(Date.now()-G.t0)/1000;const bonus=sec<3?5:sec<6?2:0;const dm=G.dif==='3'?2:G.dif==='2'?1.5:1;G.pts+=Math.round((10+bonus+(G.streak>=3?5:0))*dm);album.add(q.n);KIT.set('fq-album',[...album]);
     tone(660,.08);tone(990,.12,.08);$('#streak').textContent=G.streak>=3?`🔥 ${G.streak}er-Serie! +5`:bonus?`⚡ Schnell! +${bonus}`:'✅ Richtig!';}
-  else{b.classList.add('no');G.streak=0;tone(200,.25,0,'sine');$('#streak').textContent=cfg.mode==='cap'?`Richtig wäre: ${q.c}`:`Das war: ${q.n} ${q.f}`;}
-  $('#pts').textContent=G.pts;await sleep(o===q?900:1800);if(window.NET&&NET.raceOn())await NET.step(G.i,o===q);$('#streak').textContent='';G.i++;if(G.i<10)ask();else end();};
-function end(){$('#prog').style.width='100%';const key=`fq-best-${cfg.mode}-${cfg.reg}`;const b=KIT.get(key,0);const rec=G.pts>b;if(rec)KIT.set(key,G.pts);if(G.ok>=7){sWin();confetti();}else sLose();
-  modal(`<div class="big">${G.ok===10?'🏆':G.ok>=7?'🌟':G.ok>=4?'👍':'📚'}</div><h2 style="text-align:center">${G.ok} von 10 richtig</h2><p style="text-align:center"><b>${G.pts} Punkte</b>${rec?'<br>⭐ Neuer Rekord!':''}<br>Album: ${album.size} von ${C.length} Flaggen</p><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Nochmal</button></div>`,null,false).then(v=>{if(v==='a')start();else menu();});}
-function menu(){$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');$('#best').textContent=`📒 Album: ${album.size} von ${C.length} Flaggen gesammelt`;}
-$('#btnAlbum').onclick=()=>infoBox(`<h2>📒 Flaggen-Album (${album.size}/${C.length})</h2><div class="album">${C.map(c=>`<span class="${album.has(c.n)?'got':''}" title="${album.has(c.n)?esc(c.n):'?'}">${c.f}</span>`).join('')}</div>`,'Schließen');
+  else{if(btn)btn.classList.add('no');G.streak=0;tone(200,.25,0,'sine');const pre=k<0?'⏰ Zeit um! ':'';$('#streak').textContent=pre+(cfg.mode==='cap'?`Richtig wäre: ${q.c}`:cfg.mode==='c2l'?`${q.c} ist die Hauptstadt von ${q.n} ${q.f}`:`Das war: ${q.n} ${q.f}`);}
+  $('#pts').textContent=G.pts;await sleep(o===q?900:2000);if(window.NET&&NET.raceOn())await NET.step(G.i,o===q);$('#streak').textContent='';G.i++;if(G.i<G.n)ask();else end();}
+$('#ans').onclick=e=>{const b=e.target.closest('button');if(!b||!G||G.lock)return;answer(+b.dataset.k);};
+function end(){clearInterval(timer);$('#prog').style.width='100%';const key=`fq-best-${cfg.mode}-${cfg.reg}-${G.dif}-${G.n}`;const b=KIT.get(key,0);const rec=G.pts>b;if(rec)KIT.set(key,G.pts);KIT.hs(G.pts,{unit:'Punkte'});const pr=G.ok/G.n;if(pr>=.7){sWin();confetti();}else sLose();
+  modal(`<div class="big">${pr===1?'🏆':pr>=.7?'🌟':pr>=.4?'👍':'📚'}</div><h2 style="text-align:center">${G.ok} von ${G.n} richtig</h2><p style="text-align:center"><b>${G.pts} Punkte</b>${rec?'<br>⭐ Neuer Rekord!':''}<br>${regName()} · ${['','Leicht','Mittel','Schwer'][+G.dif]}<br>Album: ${album.size} von ${C.length} Flaggen</p><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Nochmal</button></div>`,null,false).then(v=>{if(v==='a')start();else menu();});}
+function menu(){clearInterval(timer);$('#game').classList.add('hidden');$('#setup').classList.remove('hidden');const n=pool().length;$('#best').textContent=`🌍 ${n} Länder in dieser Auswahl · 📒 Album: ${album.size} von ${C.length} Flaggen gesammelt`;$('#btnStart').textContent=`Quiz starten (${+cfg.num?Math.min(+cfg.num,n):n} Fragen)`;}
+$('#btnAlbum').onclick=()=>infoBox(`<h2>📒 Flaggen-Album (${album.size}/${C.length})</h2>${[['eu','Europa'],['as','Asien'],['af','Afrika'],['na','Nord- und Mittelamerika'],['sa','Südamerika'],['oc','Ozeanien']].map(([k,t])=>`<div class="lbl" style="margin-top:8px">${t} (${C.filter(c=>c.k===k&&album.has(c.n)).length}/${C.filter(c=>c.k===k).length})</div><div class="album">${C.filter(c=>c.k===k).map(c=>`<span class="${album.has(c.n)?'got':''}" title="${album.has(c.n)?esc(c.n):'?'}">${c.f}</span>`).join('')}</div>`).join('')}`,'Schließen');
 $('#btnMenu').onclick=menu;$('#btnStart').onclick=start;applyTheme();menu();
 if(window.NET&&NET.supported()){NET.race({title:'Flaggen-Quiz',unit:'Punkte',start:()=>start(),score:()=>G?G.pts:0,ends:{end:()=>G.pts}});}
 

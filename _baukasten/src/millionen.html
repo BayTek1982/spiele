@@ -37,12 +37,26 @@
 .split{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:900px){.split{grid-template-columns:1fr 220px}}
 #ladderBox{display:none}
+.difsel{display:grid;gap:8px;margin:14px auto 12px;max-width:440px}
+.difsel button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px;border:2px solid var(--line);background:var(--card2);color:var(--txt);border-radius:14px}
+.difsel button b{font-size:16px}.difsel button small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.difsel button.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.difsel button span{font-size:26px}
+.tbar{position:relative;height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin:0 6px 12px;overflow:hidden}
+.tbar i{position:absolute;inset:0;right:auto;width:100%;background:linear-gradient(90deg,#2fbf6a,#ffd23f,#e5564b);transition:width .1s linear}
+.tnum{position:relative;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#b8b4ff;margin:-6px 0 8px}
+.difbadge{font-size:11px;padding:2px 8px;border-radius:8px;background:#241d63;color:#ffd23f;margin-left:6px}
 @media(min-width:900px){#ladderBox{display:block}}
 <!--/css-->
 <!--body-->
   <div class="idea">💡 Eine Spielidee von <b>Isajah</b></div>
   <section id="start">
     <div class="card" style="text-align:center"><div class="big">💰</div><h2>Schaffst du die Million?</h2><p>15 Fragen – von 1 € bis 1.000.000 €. Jede Frage wird schwerer. Du hast 3 Joker!</p>
+      <div class="difsel" id="difSel">
+        <button data-v="1"><span>🙂</span><div><b>Leicht</b><small>Fragen fangen ganz einfach an</small></div></button>
+        <button data-v="2"><span>😐</span><div><b>Normal</b><small>Schon ab Frage 1 kniffliger</small></div></button>
+        <button data-v="3"><span>🔥</span><div><b>Schwer</b><small>Sehr schwere Fragen · 45 Sekunden pro Frage · Joker unsicherer</small></div></button>
+      </div>
       <button class="primary" id="btnStart">Spiel starten</button><div class="note" id="best"></div></div>
   </section>
   <section id="game" class="hidden">
@@ -51,7 +65,7 @@
         <div class="stage">
           <div class="prize"><span class="lvl" id="lvl"></span><span class="amt" id="amt"></span></div>
           <div class="jokers"><button class="jk" id="j50" title="50:50">50:50</button><button class="jk" id="jPub" title="Publikum">👥</button><button class="jk" id="jTel" title="Telefon">📞</button></div>
-          <div class="qbox" id="q"></div>
+          <div class="tbar hidden" id="tbar"><i id="tfill"></i></div><div class="tnum hidden" id="tnum"></div><div class="qbox" id="q"></div>
           <div class="answers" id="ans"></div>
           <div class="ctl"><button class="small" id="btnQuit">💰 Aussteigen</button><button class="small" id="btnLadder">📶 Gewinnstufen</button></div>
         </div>
@@ -64,7 +78,9 @@
 window.HELP=`<h2>💰 So spielst du Millionen-Jagd</h2>
 <h3>Ziel</h3><p>Beantworte 15 Fragen hintereinander richtig – dann gewinnst du <b>1.000.000 €</b> (natürlich nur zum Spaß 😉). Jede Frage ist mehr wert und wird schwerer.</p>
 <h3>So geht's</h3><ol><li>Tippe eine Antwort an. Das Spiel fragt: <b>„Ist das deine endgültige Antwort?“</b></li><li>Richtig? Weiter zur nächsten Stufe! Falsch? Dann fällst du auf die letzte <b>Sicherheitsstufe</b> zurück.</li><li>Sicherheitsstufen sind <b>500 €</b> und <b>16.000 €</b> – die behältst du auf jeden Fall.</li><li>Bist du dir unsicher, kannst du <b>💰 Aussteigen</b> und das bisher erspielte Geld mitnehmen.</li></ol>
-<h3>Die 3 Joker (je einmal pro Spiel)</h3><ul><li><b>50:50</b> – zwei falsche Antworten verschwinden.</li><li><b>👥 Publikum</b> – das Publikum stimmt ab. Bei leichten Fragen weiß es fast immer die Lösung, bei schweren nicht unbedingt!</li><li><b>📞 Telefon</b> – du rufst einen Freund an. Er sagt dir, was er denkt – aber auch er kann sich irren.</li></ul>`;
+<h3>Die 3 Joker (je einmal pro Spiel)</h3><ul><li><b>50:50</b> – zwei falsche Antworten verschwinden.</li><li><b>👥 Publikum</b> – das Publikum stimmt ab. Bei leichten Fragen weiß es fast immer die Lösung, bei schweren nicht unbedingt!</li><li><b>📞 Telefon</b> – du rufst einen Freund an. Er sagt dir, was er denkt – aber auch er kann sich irren.</li></ul>
+<h3>Schwierigkeit</h3><ul><li><b>🙂 Leicht</b> – die ersten Fragen sind ganz einfach.</li><li><b>😐 Normal</b> – schon die erste Frage ist kniffliger.</li><li><b>🔥 Schwer</b> – sehr schwere Fragen, nur <b>45 Sekunden</b> pro Frage und die Joker liegen öfter daneben. Läuft die Zeit ab, ist es wie eine falsche Antwort.</li></ul>
+<p>Es gibt über <b>450 Fragen</b>. Das Spiel merkt sich, welche du schon hattest, und stellt dir zuerst neue.</p>`;
 const RAW=`#1
 Welche Farbe hat eine reife Banane normalerweise?|Gelb|Blau|Lila|Schwarz
 Wie viele Beine hat ein Hund?|4|2|6|8
@@ -82,6 +98,16 @@ Welcher Monat kommt nach Januar?|Februar|März|Dezember|April
 Wie heißt das Gegenteil von „heiß“?|Kalt|Warm|Laut|Schnell
 Wer legt im Märchen goldene Eier?|Die Gans|Der Hund|Die Katze|Das Pferd
 Welches Obst ist rund und rot oder grün und wächst am Baum?|Apfel|Banane|Ananas|Kokosnuss
+Welche Farbe hat der Himmel an einem sonnigen Tag?|Blau|Grün|Rot|Braun
+Wie viele Räder hat ein Auto normalerweise?|4|2|3|6
+Welches Tier bellt?|Hund|Katze|Kuh|Pferd
+Womit schneidet man Papier?|Schere|Löffel|Gabel|Kamm
+Was zieht man an die Füße?|Schuhe|Handschuhe|Mütze|Schal
+Welche Jahreszeit ist am wärmsten?|Sommer|Winter|Herbst|Frühling
+Wie viele Finger hat eine Hand?|5|4|6|10
+Welches Tier gibt Milch?|Kuh|Huhn|Ente|Schwein
+Was leuchtet nachts am Himmel und ist manchmal rund?|Der Mond|Die Sonne|Ein Regenbogen|Eine Wolke
+Womit schreibt man an eine Tafel in der Schule?|Kreide|Gabel|Schere|Kamm
 #2
 Wie viele Minuten hat eine Stunde?|60|100|30|24
 Welches Tier ist das größte Landtier?|Elefant|Giraffe|Nashorn|Nilpferd
@@ -97,6 +123,16 @@ Was zeigt eine rote Ampel?|Stehen bleiben|Gehen|Schneller fahren|Hupen
 Welches Gerät benutzt man zum Telefonieren?|Handy|Toaster|Föhn|Mixer
 Was macht eine Biene?|Honig|Milch|Butter|Käse
 Welcher Tag kommt nach Samstag?|Sonntag|Montag|Freitag|Dienstag
+Wie viele Monate hat ein Jahr?|12|10|11|13
+Welches Tier hat schwarze und weiße Streifen?|Zebra|Löwe|Elefant|Giraffe
+Was ist 10 − 4?|6|5|7|4
+Wie nennt man ein junges Pferd?|Fohlen|Kalb|Lamm|Ferkel
+Welche Farbe entsteht, wenn man Blau und Gelb mischt?|Grün|Lila|Orange|Braun
+Wie viele Ecken hat ein Quadrat?|4|3|5|6
+Welches Fahrzeug fährt auf Schienen?|Zug|Bus|Fahrrad|Lkw
+Welches Tier lebt im Bienenstock?|Biene|Ameise|Wespe|Spinne
+Was ist das Gegenteil von „groß“?|Klein|Lang|Dick|Schwer
+In welcher Jahreszeit feiern wir Weihnachten?|Winter|Sommer|Frühling|Herbst
 #3
 Wie heißt die Hauptstadt von Deutschland?|Berlin|München|Hamburg|Köln
 Wie viele Spieler hat eine Fußballmannschaft auf dem Platz?|11|9|10|12
@@ -110,6 +146,16 @@ Welcher Vogel kann nicht fliegen?|Pinguin|Spatz|Adler|Taube
 Wie viele Stunden hat ein Tag?|24|12|36|48
 Was ist gefrorenes Wasser?|Eis|Dampf|Nebel|Tau
 Wer schrieb die Märchen „Rotkäppchen“ auf?|Die Brüder Grimm|Goethe|Mozart|Einstein
+Wie viele Beine hat eine Spinne?|8|6|10|4
+Was ist 9 × 9?|81|72|99|90
+Welcher Vogel ist das Symbol für Frieden?|Taube|Adler|Rabe|Papagei
+Wie heißt die Hauptstadt von Frankreich?|Paris|London|Rom|Madrid
+Was fressen Pandas hauptsächlich?|Bambus|Fisch|Gras|Bananen
+Wie viele Minuten hat eine halbe Stunde?|30|15|45|60
+Welcher Planet wird „Roter Planet“ genannt?|Mars|Venus|Jupiter|Saturn
+Wie viele Tage hat der Februar in einem normalen Jahr?|28|30|29|31
+Welches Tier ist ein Insekt?|Marienkäfer|Spinne|Schnecke|Regenwurm
+Wie heißt die Zahl mit drei Nullen nach der Eins?|Tausend|Hundert|Million|Zehntausend
 #4
 Wie heißt die Hauptstadt von Italien?|Rom|Mailand|Venedig|Neapel
 Welches Gas atmen wir zum Leben ein?|Sauerstoff|Stickstoff|Helium|Kohlendioxid
@@ -123,6 +169,16 @@ Welches Instrument hat 88 Tasten?|Klavier|Gitarre|Geige|Trompete
 Wo hat BMW seinen Hauptsitz?|München|Stuttgart|Wolfsburg|Berlin
 Welches Tier ist das schnellste an Land?|Gepard|Löwe|Pferd|Strauß
 Bei wie viel Grad Celsius gefriert Wasser?|0 °C|10 °C|−10 °C|4 °C
+Wie heißt die Hauptstadt von Österreich?|Wien|Salzburg|Graz|Innsbruck
+Wie viele Gramm hat ein Kilogramm?|1.000|100|10.000|500
+Welcher Ozean liegt zwischen Europa und Amerika?|Atlantik|Pazifik|Indischer Ozean|Nordpolarmeer
+Was ist das Gegenteil von „Sonnenaufgang“?|Sonnenuntergang|Mittag|Mondaufgang|Morgengrauen
+Wie viele Spieler hat eine Basketballmannschaft auf dem Feld?|5|6|7|11
+Welches Organ brauchen wir zum Atmen?|Lunge|Leber|Magen|Niere
+Welches Tier baut Dämme in Flüssen?|Biber|Otter|Fuchs|Dachs
+Wie nennt man die Lehre von den Pflanzen?|Botanik|Zoologie|Geologie|Astronomie
+Wie viele Sekunden hat eine Minute?|60|100|30|120
+In welchem Kontinent liegt Ägypten?|Afrika|Asien|Europa|Südamerika
 #5
 Welcher ist der höchste Berg Deutschlands?|Zugspitze|Watzmann|Brocken|Feldberg
 In welchem Jahr fiel die Berliner Mauer?|1989|1979|1991|1999
@@ -135,6 +191,16 @@ Wie heißt die Hauptstadt von Spanien?|Madrid|Barcelona|Sevilla|Lissabon
 Welcher Planet hat große, auffällige Ringe?|Saturn|Mars|Merkur|Venus
 Wie viele Tage hat ein Schaltjahr?|366|365|364|360
 Welches Organ pumpt das Blut?|Herz|Lunge|Leber|Magen
+Wie heißt die Hauptstadt der Schweiz?|Bern|Zürich|Genf|Basel
+Welches Land hat die Flagge mit einem roten Ahornblatt?|Kanada|Schweiz|Japan|Österreich
+Wie viele Zähne hat ein Kind mit Milchgebiss?|20|32|24|16
+Was ist die Hälfte von 150?|75|50|70|80
+Welcher Ozean ist der größte der Erde?|Pazifik|Atlantik|Indischer Ozean|Nordpolarmeer
+Welches Gas brauchen Pflanzen für die Photosynthese aus der Luft?|Kohlendioxid|Sauerstoff|Stickstoff|Helium
+Aus wie vielen Ringen besteht das olympische Symbol?|5|4|6|7
+Welches Land ist berühmt für Pyramiden und den Nil?|Ägypten|Mexiko|Indien|Griechenland
+Wie heißt das größte Tier der Erde?|Blauwal|Elefant|Giraffe|Walhai
+Wie viele Grad hat ein rechter Winkel?|90|45|180|60
 #6
 Wie heißt die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth
 Welches Metall ist bei Raumtemperatur flüssig?|Quecksilber|Eisen|Kupfer|Gold
@@ -146,6 +212,26 @@ Welcher Fluss fließt durch Wien?|Donau|Rhein|Elbe|Moldau
 Wer komponierte die „Kleine Nachtmusik“?|Mozart|Beethoven|Bach|Wagner
 Welches Tier legt Eier, obwohl es ein Säugetier ist?|Schnabeltier|Fledermaus|Känguru|Delfin
 In welchem Jahr wurde Deutschland wiedervereinigt?|1990|1989|1991|1985
+Wie heißt die Hauptstadt von Polen?|Warschau|Krakau|Danzig|Breslau
+Welcher Fluss fließt durch Paris?|Seine|Loire|Rhône|Rhein
+Wie heißt der Kontinent, auf dem der Südpol liegt?|Antarktika|Arktis|Australien|Grönland
+Wie viele Planeten hat unser Sonnensystem?|8|9|7|10
+In welchem Land liegt die Stadt Venedig?|Italien|Spanien|Frankreich|Griechenland
+Wer malte die Sixtinische Kapelle aus?|Michelangelo|Leonardo da Vinci|Raffael|Rembrandt
+Welches Instrument hat sechs Saiten und wird gezupft?|Gitarre|Geige|Harfe|Cello
+Welches Tier ist der größte Vogel der Welt?|Strauß|Albatros|Kondor|Emu
+Wie heißt die Hauptstadt von Bayern?|München|Nürnberg|Augsburg|Regensburg
+Was ist 15 % von 200?|30|15|20|40
+Welches Land der Europäischen Union hat die meisten Einwohner?|Deutschland|Frankreich|Italien|Spanien
+Welcher Kontinent ist der größte der Erde?|Asien|Afrika|Nordamerika|Europa
+Wie heißt der Vorgang, bei dem eine Raupe zum Schmetterling wird?|Metamorphose|Fotosynthese|Verdunstung|Häutung
+Wer schrieb das Märchen „Die kleine Meerjungfrau“?|Hans Christian Andersen|Brüder Grimm|Wilhelm Hauff|Charles Perrault
+Welche Farbe hat ein Smaragd?|Grün|Rot|Blau|Gelb
+Welches Land gewann die Fußball-WM 2014?|Deutschland|Argentinien|Brasilien|Spanien
+Wie heißt die Hauptstadt von Griechenland?|Athen|Thessaloniki|Sparta|Korinth
+Welcher Sinn ist bei Hunden besonders gut ausgeprägt?|Geruchssinn|Geschmackssinn|Tastsinn|Farbsehen
+Wie viele Zentimeter sind 2,5 Meter?|250|25|2.500|205
+Welches Gewässer trennt Großbritannien von Frankreich?|Ärmelkanal|Nordsee|Ostsee|Irische See
 #7
 Wie heißt die Hauptstadt von Kanada?|Ottawa|Toronto|Vancouver|Montreal
 Welches Gas macht den größten Teil der Erdatmosphäre aus?|Stickstoff|Sauerstoff|Kohlendioxid|Argon
@@ -157,6 +243,26 @@ Welche Stadt ist Regierungssitz von Niederbayern?|Landshut|Passau|Straubing|Rege
 In welcher Einheit misst man elektrische Spannung?|Volt|Watt|Ampere|Ohm
 Wie heißt das berühmte Schloss von König Ludwig II. bei Füssen?|Neuschwanstein|Sanssouci|Linderhof|Herrenchiemsee
 Wie viele Spieler stehen beim Volleyball pro Team auf dem Feld?|6|5|7|8
+Wie heißt die Hauptstadt von Japan?|Tokio|Kyoto|Osaka|Seoul
+Wie heißt der höchste Berg der Erde?|Mount Everest|K2|Mont Blanc|Kilimandscharo
+Welche Einheit misst die elektrische Stromstärke?|Ampere|Volt|Watt|Ohm
+In welchem Jahr begann der Erste Weltkrieg?|1914|1918|1939|1905
+Wer schrieb „Die Räuber“ und „Wilhelm Tell“?|Friedrich Schiller|Johann Wolfgang von Goethe|Heinrich Heine|Gotthold Ephraim Lessing
+Welches ist das größte Organ im Bauchraum?|Leber|Magen|Milz|Niere
+Wie nennt man das Erdzeitalter, in dem die Dinosaurier lebten?|Erdmittelalter (Mesozoikum)|Erdneuzeit|Erdaltertum|Eiszeit
+Welches Land hat die Hauptstadt Lissabon?|Portugal|Spanien|Brasilien|Italien
+Wie viele Bundesländer hat Österreich?|9|16|7|10
+Welcher Fluss ist der längste in Deutschland (innerhalb der Grenzen)?|Rhein|Donau|Elbe|Main
+Wie heißen die Bausteine aller Lebewesen?|Zellen|Atome|Moleküle|Kristalle
+Wer war der erste Präsident der USA?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+Welches Metall leitet Strom besonders gut und steckt in Kabeln?|Kupfer|Eisen|Blei|Zink
+Wie heißt das größte Wüstengebiet Afrikas?|Sahara|Kalahari|Namib|Gobi
+Wie nennt man ein Wort, das vorwärts und rückwärts gleich gelesen wird?|Palindrom|Synonym|Anagramm|Akronym
+Welcher Kontinent hat die wenigsten Einwohner?|Antarktika|Australien|Südamerika|Europa
+Welcher Fluss fließt durch Budapest?|Donau|Theiß|Save|Drau
+Welche Insel ist die größte der Welt?|Grönland|Australien|Borneo|Madagaskar
+Wie viele Ecken hat ein Sechseck?|6|5|7|8
+Welcher Vogel ist im Bundeswappen von Deutschland abgebildet?|Adler|Falke|Rabe|Taube
 #8
 Wie heißt die kleinste Einheit eines chemischen Elements?|Atom|Molekül|Zelle|Ion
 Welcher Physiker formulierte die drei Bewegungsgesetze?|Isaac Newton|Albert Einstein|Max Planck|Niels Bohr
@@ -168,6 +274,26 @@ Welcher Vogel kann rückwärts fliegen?|Kolibri|Specht|Falke|Schwalbe
 Welche Währung hat die Schweiz?|Franken|Euro|Krone|Pfund
 Wie nennt man ein Vieleck mit zwölf Seiten?|Dodekagon|Dekagon|Oktagon|Hexagon
 Welches Organ ist das größte des Menschen?|Haut|Leber|Lunge|Darm
+Wie heißt die Hauptstadt von Norwegen?|Oslo|Bergen|Stockholm|Kopenhagen
+Welches Element hat das chemische Symbol O?|Sauerstoff|Gold|Osmium|Ozon
+In welchem Jahr endete der Zweite Weltkrieg in Europa?|1945|1944|1939|1949
+Wie heißt die größte Stadt der USA?|New York|Los Angeles|Chicago|Washington
+Wer komponierte die „Mondscheinsonate“?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Frédéric Chopin|Franz Schubert
+Welches Tier ist das Wappentier von Berlin?|Bär|Löwe|Adler|Wolf
+Wie heißt das Gebirge zwischen Spanien und Frankreich?|Pyrenäen|Alpen|Apenninen|Karpaten
+Wie heißt der Prozess, bei dem Wasser zu Dampf wird?|Verdampfen|Kondensieren|Gefrieren|Schmelzen
+Wie viele Seiten hat ein Fünfeck?|5|6|4|8
+Welcher Planet ist der heißeste in unserem Sonnensystem?|Venus|Merkur|Mars|Jupiter
+Wie heißt die Hauptstadt von Irland?|Dublin|Belfast|Cork|Galway
+Welcher Kontinent wird auch „Schwarzer Kontinent“ genannt?|Afrika|Asien|Südamerika|Australien
+Wie heißt der Erfinder der Glühbirne, die sich durchsetzte?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Werner von Siemens
+Wie viele Liter hat ein Kubikmeter?|1.000|100|10.000|10
+Wie heißt die Wissenschaft von den Sternen und Planeten?|Astronomie|Astrologie|Geologie|Meteorologie
+Welches Land hat die meisten Pyramiden der Welt?|Sudan|Ägypten|Mexiko|Peru
+Wie heißt der größte See in Deutschland, der ganz in Deutschland liegt?|Müritz|Bodensee|Chiemsee|Starnberger See
+Wer erfand das Telefon und meldete es 1876 zum Patent an?|Alexander Graham Bell|Thomas Edison|Philipp Reis|Guglielmo Marconi
+Wie viele Herzschläge hat ein Mensch in Ruhe ungefähr pro Minute?|60 bis 80|20 bis 30|150 bis 180|5 bis 10
+Welcher Wind ist ein warmer Fallwind in den Alpen?|Föhn|Mistral|Bora|Monsun
 #9
 Wer gilt als Erfinder des ersten Automobils mit Benzinmotor (1886)?|Carl Benz|Henry Ford|Rudolf Diesel|Ferdinand Porsche
 In welchem Jahr landeten Menschen zum ersten Mal auf dem Mond?|1969|1965|1972|1959
@@ -179,6 +305,26 @@ Wie heißt die Hauptstadt der Türkei?|Ankara|Istanbul|Izmir|Antalya
 Auf welcher Insel liegt der Vulkan Ätna?|Sizilien|Sardinien|Kreta|Korsika
 Wie heißt die längste Mauer der Welt?|Chinesische Mauer|Hadrianswall|Berliner Mauer|Limes
 Was misst ein Seismograf?|Erdbeben|Luftdruck|Temperatur|Windstärke
+Wie heißt die Hauptstadt von Schweden?|Stockholm|Göteborg|Oslo|Malmö
+Welche Stadt ist die Hauptstadt von Brasilien?|Brasília|Rio de Janeiro|São Paulo|Salvador
+Wie heißt die chemische Formel von Kochsalz?|NaCl|KCl|H2O|CO2
+Wer entdeckte Amerika im Jahr 1492 für Europa?|Christoph Kolumbus|Vasco da Gama|Ferdinand Magellan|Amerigo Vespucci
+Wie viele Knochen hat ein Neugeborenes ungefähr?|Etwa 300|Etwa 100|Etwa 206|Etwa 500
+Wie heißt das Fest der Hindus, das „Lichterfest“ genannt wird?|Diwali|Holi|Ramadan|Chanukka
+In welchem Land liegt der Kilimandscharo?|Tansania|Kenia|Uganda|Äthiopien
+Wer schrieb „Der kleine Prinz“?|Antoine de Saint-Exupéry|Victor Hugo|Jules Verne|Albert Camus
+Welche Farbe hat Blut, das gerade viel Sauerstoff trägt?|Hellrot|Dunkelblau|Grün|Schwarz
+Wie heißt der Mittelpunkt eines Atoms?|Atomkern|Elektron|Molekül|Neutrino
+Welches Land war Gastgeber der Fußball-WM 2006?|Deutschland|Frankreich|Südafrika|Japan
+Welcher Planet hat die kürzeste Umlaufzeit um die Sonne?|Merkur|Venus|Mars|Erde
+Wie heißt die Hauptstadt von Ägypten?|Kairo|Alexandria|Luxor|Gizeh
+Wer malte „Die Sternennacht“?|Vincent van Gogh|Claude Monet|Pablo Picasso|Paul Cézanne
+Welcher Teil des Auges reguliert, wie viel Licht hineinkommt?|Iris|Netzhaut|Linse|Hornhaut
+Wie heißt das Gebirge, das Europa und Asien trennt?|Ural|Kaukasus|Himalaya|Karpaten
+Welche Sprache hat die meisten Muttersprachler weltweit?|Chinesisch (Mandarin)|Englisch|Spanisch|Hindi
+Wie viele Weltmeistertitel im Fußball hat Deutschland bei den Männern?|4|3|5|2
+Welche Zahl hat römisch geschrieben das Zeichen „L“?|50|100|500|1.000
+Wie heißt die Hauptstadt von Thüringen?|Erfurt|Weimar|Jena|Gera
 #10
 Wer war der erste Bundeskanzler der Bundesrepublik Deutschland?|Konrad Adenauer|Willy Brandt|Ludwig Erhard|Helmut Kohl
 Wie heißt das leichteste chemische Element?|Wasserstoff|Helium|Lithium|Sauerstoff
@@ -190,6 +336,26 @@ Wie heißt die US-Raumfahrtbehörde?|NASA|ESA|ISS|NOAA
 Welcher Fluss fließt durch Landshut?|Isar|Donau|Inn|Vils
 Wie viele Tasten hat ein normales Klavier?|88|76|92|64
 Aus welchem Land stammte Vincent van Gogh?|Niederlande|Belgien|Frankreich|Deutschland
+Wie heißt die Hauptstadt von Finnland?|Helsinki|Turku|Tampere|Tallinn
+In welchem Jahr wurde der Euro als Bargeld eingeführt?|2002|1999|2001|2004
+Wer schrieb „Die Verwandlung“?|Franz Kafka|Thomas Mann|Hermann Hesse|Bertolt Brecht
+Wie heißt der längste Knochen im menschlichen Körper?|Oberschenkelknochen|Schienbein|Oberarmknochen|Wirbelsäule
+Welche Stadt war die Hauptstadt der Bundesrepublik vor Berlin?|Bonn|Frankfurt am Main|Köln|Düsseldorf
+Welches Gas entsteht bei der Photosynthese?|Sauerstoff|Kohlendioxid|Methan|Wasserstoff
+Wie heißt der Schutzheilige der Kinder, der am 6. Dezember gefeiert wird?|Nikolaus|Martin|Christophorus|Georg
+Welches Tier ist der nächste lebende Verwandte des Menschen?|Schimpanse|Gorilla|Orang-Utan|Pavian
+Wie heißt der Strom, der das Klima in Westeuropa mild macht?|Golfstrom|Humboldtstrom|Kanarenstrom|Labradorstrom
+Welche Einheit misst die Frequenz?|Hertz|Joule|Pascal|Newton
+Wie heißt die Hauptstadt von Kenia?|Nairobi|Mombasa|Kampala|Daressalam
+Welcher Maler schnitt sich der Legende nach ein Ohr ab?|Vincent van Gogh|Paul Gauguin|Edvard Munch|Salvador Dalí
+In welchem Land wurde die Pizza erfunden?|Italien|Griechenland|Frankreich|USA
+Wie heißen die Bewohner von Monaco?|Monegassen|Monacoer|Monakaner|Monier
+Wie viele Spieler hat eine Handballmannschaft auf dem Feld (mit Torwart)?|7|6|11|5
+Welches Vitamin bildet der Körper mit Hilfe von Sonnenlicht?|Vitamin D|Vitamin C|Vitamin A|Vitamin B12
+Wie heißt der größte Wüstenstaat auf der Arabischen Halbinsel?|Saudi-Arabien|Jemen|Oman|Katar
+Welcher deutsche Fluss mündet bei Cuxhaven in die Nordsee?|Elbe|Weser|Ems|Rhein
+Welches Musikinstrument spielte Jimi Hendrix berühmt?|E-Gitarre|Schlagzeug|Saxofon|Klavier
+Was bedeutet die Abkürzung „km/h“?|Kilometer pro Stunde|Kilometer pro Hundert|Kilogramm pro Stunde|Kilowatt pro Stunde
 #11
 Welche Stadt wurde 79 n. Chr. vom Vesuv verschüttet?|Pompeji|Rom|Athen|Karthago
 Wer war der erste Mensch im Weltall?|Juri Gagarin|Neil Armstrong|Alan Shepard|John Glenn
@@ -199,6 +365,36 @@ Welcher Zwergplanet galt bis 2006 als neunter Planet?|Pluto|Ceres|Eris|Makemake
 Welche Blutgruppe gilt als Universalspender?|0 negativ|AB positiv|A positiv|B negativ
 Wie heißt der römische Gott des Krieges?|Mars|Jupiter|Merkur|Neptun
 Wer schrieb die „Vier Jahreszeiten“?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Antonio Salieri
+Wie heißt die Hauptstadt von Südkorea?|Seoul|Busan|Pjöngjang|Incheon
+Welches chemische Element hat das Symbol K?|Kalium|Kohlenstoff|Krypton|Kupfer
+In welchem Jahr wurde Amerika unabhängig erklärt?|1776|1789|1492|1812
+Wer entwickelte den ersten funktionierenden programmierbaren Computer Z3?|Konrad Zuse|Alan Turing|Charles Babbage|John von Neumann
+Wie heißt die äußerste Schicht der Sonne, die man bei Sonnenfinsternis sieht?|Korona|Kern|Photosphäre|Chromosphäre
+Wie heißt der größte Binnensee der Erde?|Kaspisches Meer|Oberer See|Victoriasee|Baikalsee
+Wer schrieb „Krieg und Frieden“?|Leo Tolstoi|Fjodor Dostojewski|Anton Tschechow|Alexander Puschkin
+Welches Land hat die Hauptstadt Canberra?|Australien|Neuseeland|Kanada|Südafrika
+Wie heißt das Verfahren, mit dem Louis Pasteur Milch haltbar machte?|Pasteurisieren|Homogenisieren|Sterilisieren|Fermentieren
+Welcher Planet hat den höchsten Vulkan im Sonnensystem, den Olympus Mons?|Mars|Venus|Merkur|Jupiter
+Wie heißt das Abkommen, mit dem 1957 die Vorläufer der EU gegründet wurden?|Römische Verträge|Vertrag von Maastricht|Vertrag von Lissabon|Pariser Vertrag
+Wie viele Chromosomen hat ein Mensch normalerweise?|46|23|48|44
+Welcher See ist der tiefste der Welt?|Baikalsee|Tanganjikasee|Kaspisches Meer|Lago Maggiore
+In welcher Stadt steht das Kolosseum?|Rom|Athen|Neapel|Florenz
+Wie heißt die Hauptstadt von Argentinien?|Buenos Aires|Córdoba|Santiago|Montevideo
+Wer war die erste Frau, die einen Nobelpreis erhielt?|Marie Curie|Bertha von Suttner|Lise Meitner|Ada Lovelace
+Wie nennt man die Lehre von der Vererbung?|Genetik|Ökologie|Anatomie|Physiologie
+Welches Land hat die längste Küstenlinie der Welt?|Kanada|Russland|Australien|Norwegen
+Wie heißt der höchste Berg Afrikas?|Kilimandscharo|Mount Kenya|Mont Blanc|Atlas
+Wer komponierte „Das Wohltemperierte Klavier“?|Johann Sebastian Bach|Antonio Vivaldi|Joseph Haydn|Georg Philipp Telemann
+Wie viele Länder sind Mitglied der Vereinten Nationen?|193|150|205|175
+Wie heißt die Hauptstadt von Island?|Reykjavík|Akureyri|Nuuk|Tórshavn
+Welches Teilchen hat eine negative elektrische Ladung?|Elektron|Proton|Neutron|Photon
+In welchem Jahr wurde die Berliner Mauer gebaut?|1961|1949|1953|1971
+Wer schrieb „Robinson Crusoe“?|Daniel Defoe|Jonathan Swift|Mark Twain|Robert Louis Stevenson
+Wie heißt die Hauptstadt der Ukraine?|Kyjiw|Charkiw|Odessa|Lwiw
+Welches Tier kann seine Farbe wechseln, um sich zu tarnen, und hat einen Greifschwanz?|Chamäleon|Gecko|Leguan|Waran
+Wie heißt der Fluss, an dem Bagdad liegt?|Tigris|Euphrat|Jordan|Nil
+Welche Stadt nennt man „Big Apple“?|New York|Los Angeles|Chicago|San Francisco
+Wie heißt die chemische Verbindung CO2?|Kohlendioxid|Kohlenmonoxid|Methan|Ozon
 #12
 Wie schnell ist das Licht im Vakuum ungefähr?|300.000 km pro Sekunde|30.000 km pro Sekunde|3 Millionen km pro Sekunde|3.000 km pro Sekunde
 Wer erfand den Dieselmotor?|Rudolf Diesel|Nikolaus Otto|Wilhelm Maybach|Gottlieb Daimler
@@ -208,6 +404,36 @@ In welcher Stadt wurde John F. Kennedy 1963 erschossen?|Dallas|Washington|New Yo
 Welches Tier hat blaues Blut?|Krake|Hai|Delfin|Schildkröte
 Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?|32|28|30|36
 Wer schlug 1517 seine Thesen in Wittenberg an?|Martin Luther|Johannes Calvin|Ulrich Zwingli|Philipp Melanchthon
+Wie heißt die größte Stadt Kanadas?|Toronto|Ottawa|Montreal|Vancouver
+In welchem Jahr fand die Französische Revolution statt?|1789|1689|1815|1848
+Wer entdeckte das Penicillin?|Alexander Fleming|Robert Koch|Louis Pasteur|Paul Ehrlich
+Wie heißt die Hauptstadt von Portugal?|Lissabon|Porto|Faro|Coimbra
+Welche Stadt war Hauptstadt des Römischen Reiches im Osten nach 330?|Konstantinopel|Alexandria|Antiochia|Athen
+Wie viele Knochen hat ein erwachsener Mensch genau?|206|212|198|186
+Welcher Schriftsteller erfand die Figuren Winnetou und Old Shatterhand?|Karl May|Erich Kästner|Michael Ende|Otfried Preußler
+Wie heißt die Galaxie, in der unser Sonnensystem liegt?|Milchstraße|Andromeda|Sombrero|Triangulum
+Welches Land hat die Hauptstadt Hanoi?|Vietnam|Thailand|Laos|Kambodscha
+Wer formulierte die Evolutionstheorie mit der „natürlichen Auslese“?|Charles Darwin|Gregor Mendel|Alexander von Humboldt|Carl von Linné
+Wie heißt der zweithöchste Berg der Erde?|K2|Kangchendzönga|Lhotse|Makalu
+Welches Edelgas wird zum Füllen von Luftballons verwendet?|Helium|Neon|Argon|Radon
+In welcher Stadt wurde Mozart geboren?|Salzburg|Wien|Linz|Innsbruck
+Wie heißt das Gebäude in Berlin, in dem der Bundestag tagt?|Reichstagsgebäude|Bundeskanzleramt|Schloss Bellevue|Rotes Rathaus
+Welche Insel gehört zu Ecuador und ist berühmt für Riesenschildkröten?|Galápagos-Inseln|Osterinsel|Kanarische Inseln|Azoren
+Wie heißt die Maßeinheit für die Stärke von Erdbeben, die oft genannt wird?|Richterskala|Beaufortskala|Mohsskala|Kelvinskala
+Welches Land hat die meisten Einwohner in Afrika?|Nigeria|Äthiopien|Ägypten|Südafrika
+Wer malte „Der Schrei“?|Edvard Munch|Gustav Klimt|Egon Schiele|Wassily Kandinsky
+Wie heißt der König der Götter in der griechischen Sage?|Zeus|Poseidon|Hades|Apollon
+Wie heißt das größte Korallenriff der Welt?|Great Barrier Reef|Belize-Riff|Rotes-Meer-Riff|Florida-Riff
+Wer war deutscher Bundeskanzler bei der Wiedervereinigung 1990?|Helmut Kohl|Helmut Schmidt|Willy Brandt|Gerhard Schröder
+Welches Organ produziert Insulin?|Bauchspeicheldrüse|Leber|Niere|Schilddrüse
+Wie viel ist 13 × 13?|169|156|144|196
+Wie heißt der Gott des Meeres bei den Römern?|Neptun|Mars|Merkur|Vulkan
+In welchem Land steht Angkor Wat?|Kambodscha|Thailand|Vietnam|Myanmar
+Welcher Fluss bildet die längste Grenze zwischen den USA und Mexiko?|Rio Grande|Colorado|Mississippi|Missouri
+Wie heißt der Erfinder des Morsealphabets?|Samuel Morse|Thomas Edison|Guglielmo Marconi|Heinrich Hertz
+Welche Pflanze liefert den Grundstoff für Schokolade?|Kakaobaum|Kaffeestrauch|Vanille|Zuckerrohr
+Wie heißt die Hauptstadt von Peru?|Lima|Cusco|La Paz|Quito
+Welches Element macht den größten Teil der Erdkruste aus?|Sauerstoff|Silizium|Eisen|Aluminium
 #13
 Wie heißt die Hauptstadt von Neuseeland?|Wellington|Auckland|Christchurch|Queenstown
 Welches Element hat die Ordnungszahl 1 im Periodensystem?|Wasserstoff|Helium|Kohlenstoff|Sauerstoff
@@ -217,6 +443,36 @@ Welches Land hat die meisten Zeitzonen (mit Überseegebieten)?|Frankreich|Russla
 Wie heißt der kleinste Knochen im menschlichen Körper?|Steigbügel|Amboss|Hammer|Elle
 Welche Programmiersprache ist nach einer britischen Comedy-Gruppe benannt?|Python|Java|Ruby|Swift
 Wer komponierte die Oper „Die Zauberflöte“?|Wolfgang Amadeus Mozart|Richard Wagner|Giuseppe Verdi|Ludwig van Beethoven
+Wie heißt die Hauptstadt der Mongolei?|Ulaanbaatar|Astana|Bischkek|Taschkent
+In welchem Jahr wurde die Magna Carta in England unterzeichnet?|1215|1066|1415|1517
+Wer schrieb „Die Göttliche Komödie“?|Dante Alighieri|Francesco Petrarca|Giovanni Boccaccio|Niccolò Machiavelli
+Welches Element wird in Kernkraftwerken hauptsächlich als Brennstoff verwendet?|Uran|Plutonium|Thorium|Radium
+Wie heißt der längste Fluss Europas?|Wolga|Donau|Dnepr|Rhein
+Welcher Physiker stellte das Unschärfeprinzip auf?|Werner Heisenberg|Max Planck|Niels Bohr|Erwin Schrödinger
+Wie heißt die Hauptstadt von Kasachstan?|Astana|Almaty|Taschkent|Bischkek
+Welches Land wurde 1960 unabhängig und hat die Hauptstadt Dakar?|Senegal|Mali|Ghana|Guinea
+Wie heißt der Fachbegriff für ein Wort mit gleicher Bedeutung wie ein anderes?|Synonym|Antonym|Homonym|Akronym
+Wie viel ist die Quadratwurzel aus 225?|15|25|12|17
+Welcher Kaiser wurde im Jahr 800 in Rom gekrönt?|Karl der Große|Otto der Große|Friedrich Barbarossa|Ludwig der Fromme
+Wie heißt der größte Mond des Neptun?|Triton|Titan|Nereide|Charon
+Welches Organ filtert das Blut und bildet Urin?|Niere|Leber|Milz|Blase
+Wer komponierte die Oper „Carmen“?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Richard Wagner
+In welchem Land liegt die antike Stadt Petra?|Jordanien|Ägypten|Syrien|Libanon
+Wie heißt die Hauptstadt von Marokko?|Rabat|Casablanca|Marrakesch|Fès
+Welcher Planet hat die meisten bekannten Monde?|Saturn|Jupiter|Uranus|Neptun
+Wie heißt die Meerenge zwischen Europa und Afrika?|Straße von Gibraltar|Bosporus|Dardanellen|Straße von Messina
+Wer schrieb die Oper „Der Ring des Nibelungen“?|Richard Wagner|Richard Strauss|Carl Maria von Weber|Engelbert Humperdinck
+Welches Molekül trägt die Erbinformation?|DNS (DNA)|ATP|Hämoglobin|Glukose
+Wie viele Jahre stand die Berliner Mauer ungefähr?|28 Jahre|18 Jahre|40 Jahre|35 Jahre
+Wie heißt der Vorgang, bei dem Atomkerne gespalten werden?|Kernspaltung|Kernfusion|Oxidation|Elektrolyse
+Welche Stadt war 1936 Gastgeber der Olympischen Sommerspiele?|Berlin|München|Paris|Los Angeles
+Wie heißt das Meer zwischen Italien und Kroatien?|Adria|Ägäis|Tyrrhenisches Meer|Ionisches Meer
+Welcher Wissenschaftler gilt als Vater der modernen Genetik?|Gregor Mendel|Charles Darwin|Louis Pasteur|James Watson
+Wie heißt der Künstler, der die Kapelle mit „Die Erschaffung Adams“ ausmalte?|Michelangelo|Raffael|Botticelli|Tizian
+Welche Amtssprachen hat Kanada?|Englisch und Französisch|Englisch und Spanisch|Nur Englisch|Englisch und Deutsch
+Wie heißt der größte Planet nach Jupiter?|Saturn|Uranus|Neptun|Erde
+Wie heißt die Hauptstadt von Vietnam?|Hanoi|Ho-Chi-Minh-Stadt|Hue|Da Nang
+Welcher Stoff macht Pflanzenblätter grün?|Chlorophyll|Carotin|Melanin|Hämoglobin
 #14
 In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?|1949|1945|1955|1961
 Wie heißt die Wissenschaft von den Pilzen?|Mykologie|Ornithologie|Entomologie|Herpetologie
@@ -225,6 +481,36 @@ Wie heißt der tiefste Punkt der Weltmeere?|Challengertief im Marianengraben|Pue
 Wie viele Herzkammern hat das menschliche Herz?|4|2|3|6
 Welcher Wissenschaftler stellte das Periodensystem 1869 vor?|Dmitri Mendelejew|Antoine Lavoisier|Niels Bohr|John Dalton
 Welches ist das häufigste chemische Element im Universum?|Wasserstoff|Helium|Sauerstoff|Kohlenstoff
+Wie heißt die Hauptstadt von Bhutan?|Thimphu|Kathmandu|Dhaka|Paro
+In welchem Jahr wurde Konstantinopel von den Osmanen erobert?|1453|1492|1389|1517
+Wer stellte 1543 das heliozentrische Weltbild vor?|Nikolaus Kopernikus|Galileo Galilei|Johannes Kepler|Tycho Brahe
+Wie heißt der chemische Name von Kalk?|Calciumcarbonat|Natriumchlorid|Calciumsulfat|Kaliumnitrat
+Welcher See ist der größte in Afrika?|Victoriasee|Tanganjikasee|Malawisee|Tschadsee
+Wie heißt der längste Fluss Asiens?|Jangtsekiang|Mekong|Ganges|Gelber Fluss
+Welcher Philosoph war Lehrer von Alexander dem Großen?|Aristoteles|Platon|Sokrates|Diogenes
+Wie viele Sekunden hat eine Stunde?|3.600|360|6.000|1.440
+Welche Stadt ist die Hauptstadt von Nigeria?|Abuja|Lagos|Kano|Ibadan
+Wie heißt das kleinste Land der Welt?|Vatikanstadt|Monaco|San Marino|Liechtenstein
+Welches Element hat das chemische Symbol Ag?|Silber|Gold|Aluminium|Argon
+In welchem Jahr kam der erste Mensch auf den Gipfel des Mount Everest?|1953|1921|1969|1938
+Wer schrieb „Die Leiden des jungen Werthers“?|Johann Wolfgang von Goethe|Friedrich Schiller|Theodor Fontane|E. T. A. Hoffmann
+Welche Einheit misst den Luftdruck im Wetterbericht?|Hektopascal|Kilonewton|Kilojoule|Millivolt
+Wie heißt der Ort, an dem Napoleon 1815 endgültig geschlagen wurde?|Waterloo|Leipzig|Austerlitz|Jena
+Welcher Schädelknochen ist als einziger beweglich?|Unterkiefer|Stirnbein|Schläfenbein|Nasenbein
+Wie heißt die Hauptstadt von Sri Lanka laut Verfassung?|Sri Jayewardenepura Kotte|Colombo|Kandy|Galle
+Wie hieß die Lokomotive der ersten deutschen Eisenbahn von Nürnberg nach Fürth (1835)?|Adler|Rocket|Saxonia|Pfeil
+Welcher Planet hat einen Tag, der länger ist als sein Jahr?|Venus|Merkur|Mars|Jupiter
+Wie viele Felder hat ein Sudoku-Rätsel?|81|64|100|72
+Wer entdeckte die Elektronen 1897?|Joseph John Thomson|Ernest Rutherford|Niels Bohr|Max Planck
+Wie heißt der Kopf der katholischen Kirche?|Papst|Patriarch|Kardinal|Erzbischof
+Welches Land hat die Hauptstadt Windhoek?|Namibia|Botswana|Simbabwe|Sambia
+Wie nennt man ein Gedicht mit 14 Zeilen?|Sonett|Ballade|Ode|Haiku
+Wie heißt der Fluss, der durch Prag fließt?|Moldau|Elbe|Oder|Donau
+In welchem Jahr gewann Deutschland die erste Fußball-Weltmeisterschaft?|1954|1974|1990|1934
+Wie heißt das größte Land Südamerikas?|Brasilien|Argentinien|Peru|Kolumbien
+Welche Stadt heißt „Die Ewige Stadt“?|Rom|Athen|Jerusalem|Istanbul
+Wie heißt der Hormonbotenstoff, der bei Aufregung ausgeschüttet wird?|Adrenalin|Insulin|Melatonin|Serotonin
+Welcher Musiker wurde „King of Rock ’n’ Roll“ genannt?|Elvis Presley|Chuck Berry|Little Richard|Buddy Holly
 #15
 Wie viele Sekunden hat ein Tag?|86.400|36.000|72.000|100.000
 Welche Zahl ist die kleinste Primzahl?|2|1|3|0
@@ -232,27 +518,80 @@ In welchem Jahr endete der Dreißigjährige Krieg?|1648|1618|1748|1555
 Wie heißt der größte Mond des Jupiter?|Ganymed|Io|Kallisto|Titan
 Welches Edelgas wird oft in Leuchtreklamen verwendet und leuchtet rot-orange?|Neon|Argon|Xenon|Krypton
 Wer formulierte das Gesetz der Schwerkraft nach dem Apfel-Erlebnis (Legende)?|Isaac Newton|Galileo Galilei|Johannes Kepler|Nikolaus Kopernikus
-Wie viele Nullen hat eine Milliarde?|9|6|12|8`;
+Wie viele Nullen hat eine Milliarde?|9|6|12|8
+Wie heißt die Hauptstadt von Myanmar?|Naypyidaw|Rangun|Mandalay|Bangkok
+In welchem Jahr wurde Rom der Sage nach gegründet?|753 v. Chr.|1000 v. Chr.|476 n. Chr.|44 v. Chr.
+Wie heißt die Hauptstadt von Bolivien laut Verfassung?|Sucre|La Paz|Santa Cruz|Cochabamba
+Welches chemische Element hat die Ordnungszahl 79?|Gold|Silber|Platin|Quecksilber
+Wer schrieb „Also sprach Zarathustra“?|Friedrich Nietzsche|Immanuel Kant|Arthur Schopenhauer|Georg Wilhelm Friedrich Hegel
+Wie heißt die Grenze, ab der ein Stern zu einem Schwarzen Loch wird, wenn kein Licht mehr entkommt?|Ereignishorizont|Roche-Grenze|Kármán-Linie|Chandrasekhar-Linie
+Wie viele Herzschläge hat ein Mensch etwa an einem Tag?|Etwa 100.000|Etwa 10.000|Etwa 1 Million|Etwa 30.000
+Welcher Physiker erhielt 1921 den Nobelpreis für die Erklärung des photoelektrischen Effekts?|Albert Einstein|Max Planck|Niels Bohr|Wilhelm Conrad Röntgen
+Wie heißt der höchste Wasserfall der Welt?|Salto Ángel|Niagarafälle|Victoriafälle|Iguazú-Fälle
+Wie hoch ist die Lichtgeschwindigkeit genau im Vakuum?|299.792.458 m/s|300.000.000 m/s|186.000 m/s|299.000 km/h
+Wer war der letzte deutsche Kaiser?|Wilhelm II.|Wilhelm I.|Friedrich III.|Franz Joseph I.
+Wie heißt die Hauptstadt von Australiens Bundesstaat Victoria?|Melbourne|Sydney|Brisbane|Perth
+Welche Zahl ist die nächste Primzahl nach 89?|97|91|93|99
+An welcher Antarktis-Station wurde die tiefste Lufttemperatur gemessen (−89,2 °C)?|Wostok|McMurdo|Neumayer|Amundsen-Scott
+Welches Volk erfand die Keilschrift?|Sumerer|Ägypter|Phönizier|Griechen
+Wie heißt der Mathematiker, nach dem der Satz a² + b² = c² benannt ist?|Pythagoras|Euklid|Archimedes|Thales
+In welchem Jahr endete das Weströmische Reich?|476|410|800|1453
+Wie viele Kilometer ist die Erde ungefähr von der Sonne entfernt?|150 Millionen km|15 Millionen km|1,5 Milliarden km|384.000 km
+Welcher Komponist schrieb die „Neunte Sinfonie“ mit der „Ode an die Freude“?|Ludwig van Beethoven|Johannes Brahms|Anton Bruckner|Gustav Mahler
+Wie heißt der Erfinder des World Wide Web?|Tim Berners-Lee|Bill Gates|Steve Jobs|Vint Cerf
+Wie heißt das größte Organ des Lymphsystems?|Milz|Leber|Thymus|Mandeln
+Welches Land hat die meisten aktiven Vulkane?|Indonesien|Japan|Island|Italien
+Wie heißt die Währung von Japan?|Yen|Won|Yuan|Ringgit
+Welcher Fluss hat das größte Einzugsgebiet der Welt?|Amazonas|Nil|Kongo|Mississippi
+Wie heißt der Fachbegriff für die Angst vor Spinnen?|Arachnophobie|Klaustrophobie|Akrophobie|Agoraphobie
+Wer entdeckte die Radioaktivität im Jahr 1896?|Henri Becquerel|Marie Curie|Ernest Rutherford|Wilhelm Conrad Röntgen
+In welchem Jahr wurde das Grundgesetz der Bundesrepublik Deutschland verkündet?|1949|1945|1955|1961
+Wie heißt der chemische Prozess, bei dem Eisen rostet?|Oxidation|Reduktion|Destillation|Sublimation
+Welche Stadt ist die Hauptstadt der Provinz Quebec in Kanada?|Québec|Montreal|Ottawa|Toronto
+Wie heißt der längste Gebirgszug der Welt an Land?|Anden|Rocky Mountains|Himalaya|Ural`;
 const TIERS={};let curT=0;RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){curT=+l.slice(1);TIERS[curT]=[];return;}const p=l.split('|');TIERS[curT].push({q:p[0],a:p[1],w:p.slice(2)});});
 const PRIZES=[1,50,100,200,500,1000,2000,4000,8000,16000,32000,64000,125000,500000,1000000];const SAFE=[4,9];
 const fmt=n=>n.toLocaleString('de-DE')+' €';
 let G=null,busy=false;
 function ladder(){$('#ladder').innerHTML=PRIZES.map((p,i)=>({p,i})).reverse().map(({p,i})=>`<div class="${i===G?.lv?'cur':''} ${G&&i<G.lv?'done':''} ${SAFE.includes(i)?'safe':''}"><span>${i+1}</span><span>${SAFE.includes(i)?'🔒 ':''}${fmt(p)}</span></div>`).join('');}
-function best(){const b=KIT.get('mio-best',0);$('#best').textContent=b?`Dein bester Gewinn: ${fmt(b)}`:'';}
+const DIF={1:{n:'Leicht',off:0,t:0,j:1},2:{n:'Normal',off:3,t:0,j:.85},3:{n:'Schwer',off:6,t:45,j:.6}};
+let dif=+KIT.get('mio-dif',2)||2;
+function difUI(){$$('#difSel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===dif));}
+$('#difSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;dif=+b.dataset.v;KIT.set('mio-dif',dif);difUI();best();tone(520,.06);};
+function curDif(){return window.NET&&NET.raceOn()?DIF[2]:DIF[dif];}
+function best(){const b=KIT.get('mio-best',0);const parts=[1,2,3].map(d=>{const v=KIT.get('mio-top-'+d,0);return v?`${DIF[d].n}: ${fmt(v)}`:'';}).filter(Boolean);$('#best').innerHTML=b?`Dein bester Gewinn: ${fmt(b)}${parts.length?'<br>'+parts.join(' · '):''}`:'';}
+let tIv=null;
+function stopTimer(){clearInterval(tIv);tIv=null;$('#tbar').classList.add('hidden');$('#tnum').classList.add('hidden');}
+function startTimer(){stopTimer();const D=curDif();if(!D.t)return;G.tl=D.t*1000;$('#tbar').classList.remove('hidden');$('#tnum').classList.remove('hidden');
+  let last=performance.now();tIv=setInterval(()=>{const now=performance.now(),dt=now-last;last=now;
+    if(busy||!$('#modal').classList.contains('hidden'))return;G.tl-=dt;const s=Math.max(0,G.tl/1000);
+    $('#tfill').style.width=(s/D.t*100)+'%';$('#tnum').textContent=`⏱️ ${Math.ceil(s)} Sekunden`;
+    if(s<=10&&Math.ceil(s)!==G.tick){G.tick=Math.ceil(s);tone(880,.05,0,'square',.04);}
+    if(G.tl<=0){stopTimer();timeUp();}},100);}
+async function timeUp(){busy=true;music.stop();loseTune();const right=G.opts.indexOf(G.q.a);$$('#ans .an')[right].classList.add('ok');
+  await infoBox(`<div class="big">⏰</div><h2 style="text-align:center">Zeit abgelaufen!</h2><p style="text-align:center">Richtig wäre gewesen: <b>${esc(G.q.a)}</b></p>`,'Weiter');
+  const safe=G.lv>9?PRIZES[9]:G.lv>4?PRIZES[4]:0;finish(safe,false);}
 function startGame(){G={lv:0,j50:true,jPub:true,jTel:true,used:new Set()};$('#start').classList.add('hidden');$('#game').classList.remove('hidden');music.start();showQ();}
-function pickQ(lv){const pool=TIERS[lv+1].filter(q=>!G.used.has(q.q));const q=pool[Math.floor((window.NET&&NET.raceOn()?NET.rng(NET.seed()+lv*7919)():Math.random())*pool.length)];G.used.add(q.q);return q;}
+function pickQ(lv){const race=window.NET&&NET.raceOn();const want=lv+1+curDif().off;const t=Math.min(15,want);
+  let tiers=[t];if(want>15)tiers.push(14);if(want>16)tiers.push(13);
+  let pool=[];tiers.forEach(x=>pool.push(...TIERS[x]));pool=pool.filter(q=>!G.used.has(q.q));
+  for(let d=1;!pool.length&&d<15;d++){[t-d,t+d].forEach(x=>{if(TIERS[x])pool.push(...TIERS[x].filter(q=>!G.used.has(q.q)));});}
+  if(!race){const seen=new Set(KIT.get('mio-seen',[]));const fresh=pool.filter(q=>!seen.has(q.q));if(fresh.length)pool=fresh;}
+  const q=pool[Math.floor((race?NET.rng(NET.seed()+lv*7919)():Math.random())*pool.length)];G.used.add(q.q);
+  if(!race){const sn=KIT.get('mio-seen',[]).filter(x=>x!==q.q);sn.push(q.q);KIT.set('mio-seen',sn.slice(-400));}
+  return q;}
 function showQ(){
   busy=false;const q=pickQ(G.lv);G.q=q;G.opts=[q.a,...q.w].sort(()=>Math.random()-.5);
-  $('#lvl').textContent=`FRAGE ${G.lv+1} VON 15`;$('#amt').textContent=fmt(PRIZES[G.lv]);$('#q').textContent=q.q;
+  $('#lvl').innerHTML=`FRAGE ${G.lv+1} VON 15<span class="difbadge">${curDif().n}</span>`;$('#amt').textContent=fmt(PRIZES[G.lv]);$('#q').textContent=q.q;
   $('#ans').innerHTML=G.opts.map((o,k)=>`<button class="an" data-k="${k}"><b>${'ABCD'[k]}:</b>${esc(o)}</button>`).join('');
   $('#j50').classList.toggle('used',!G.j50);$('#jPub').classList.toggle('used',!G.jPub);$('#jTel').classList.toggle('used',!G.jTel);
-  ladder();music.level(G.lv);tone(392,.15);tone(523,.2,.12);
+  ladder();music.level(G.lv);tone(392,.15);tone(523,.2,.12);startTimer();
 }
 $('#ans').onclick=async e=>{const b=e.target.closest('.an');if(!b||busy)return;const k=+b.dataset.k;busy=true;
   $$('#ans .an').forEach(x=>x.classList.remove('lock'));b.classList.add('lock');tone(600,.08);
   const ok=await modal(`<h2>🤔 Endgültige Antwort?</h2><p>Ist <b>${'ABCD'[k]}: ${esc(G.opts[k])}</b> deine endgültige Antwort?</p><div class="row"><button data-v="0">Nein, nochmal</button><button class="primary" data-v="1">Ja, eingeloggt!</button></div>`,null,false);
   if(ok!=='1'){b.classList.remove('lock');busy=false;return;}
-  music.stop();music.suspense();await sleep(G.lv>=9?2600:1700);
+  stopTimer();music.stop();music.suspense();await sleep(G.lv>=9?2600:1700);
   const right=G.opts.indexOf(G.q.a);$$('#ans .an')[right].classList.add('ok');
   if(k===right){winTune(G.lv);await sleep(1600);
     if(G.lv===14){finish(PRIZES[14],true);return;}
@@ -266,20 +605,21 @@ $('#btnQuit').onclick=async()=>{if(busy)return;const have=G.lv>0?PRIZES[G.lv-1]:
 $('#btnLadder').onclick=()=>infoBox(`<h2>📶 Gewinnstufen</h2><div class="ladder">${$('#ladder').innerHTML}</div>`,'Zurück');
 $('#j50').onclick=()=>{if(!G.j50||busy)return;G.j50=false;const right=G.opts.indexOf(G.q.a);const wrong=[0,1,2,3].filter(k=>k!==right).sort(()=>Math.random()-.5).slice(0,2);wrong.forEach(k=>$$('#ans .an')[k].classList.add('gone'));G.gone=wrong;$('#j50').classList.add('used');tone(700,.08);tone(900,.1,.08);};
 $('#jPub').onclick=()=>{if(!G.jPub||busy)return;G.jPub=false;$('#jPub').classList.add('used');const right=G.opts.indexOf(G.q.a);
-  const acc=Math.max(.3,.9-G.lv*.045);const vis=[0,1,2,3].filter(k=>!$$('#ans .an')[k].classList.contains('gone'));
+  const acc=Math.max(.25,(.9-G.lv*.045)*curDif().j);const vis=[0,1,2,3].filter(k=>!$$('#ans .an')[k].classList.contains('gone'));
   let votes=vis.map(k=>({k,v:Math.random()*(1-acc)*100}));const r=votes.find(x=>x.k===right);r.v+=acc*100*(.7+Math.random()*.3);
   if(Math.random()>acc+.15){const o=votes.filter(x=>x.k!==right);if(o.length){o[0].v+=r.v*.6;}}
   const sum=votes.reduce((a,b)=>a+b.v,0);votes.forEach(x=>x.p=Math.round(x.v/sum*100));
   modal(`<h2>👥 Das Publikum stimmt ab …</h2><div class="bars">${[0,1,2,3].map(k=>{const v=votes.find(x=>x.k===k);return `<div><span>${v?v.p+'%':''}</span><i data-h="${v?v.p:0}" style="height:0%"></i><span>${'ABCD'[k]}</span></div>`;}).join('')}</div><div class="row"><button class="primary" data-v="1">Danke!</button></div>`,box=>{setTimeout(()=>box.querySelectorAll('.bars i').forEach(i=>i.style.height=i.dataset.h+'%'),60);});
   [300,350,320,380].forEach((f,k)=>tone(f,.15,k*.12,'sine',.05));};
 $('#jTel').onclick=()=>{if(!G.jTel||busy)return;G.jTel=false;$('#jTel').classList.add('used');const right=G.opts.indexOf(G.q.a);
-  const sure=Math.random()<Math.max(.35,.95-G.lv*.05);const vis=[0,1,2,3].filter(k=>!$$('#ans .an')[k].classList.contains('gone'));
+  const sure=Math.random()<Math.max(.3,(.95-G.lv*.05)*curDif().j);const vis=[0,1,2,3].filter(k=>!$$('#ans .an')[k].classList.contains('gone'));
   const guess=sure?right:vis.filter(k=>k!==right)[Math.floor(Math.random()*(vis.length-1))]??right;
   const names=['Oma','Onkel Ali','Tante Eva','Papa','Opa','Lehrerin Frau Maier'];const nm=names[Math.floor(Math.random()*names.length)];
   const conf=G.lv<5?'Das ist ganz einfach! Es ist':G.lv<10?'Ich bin mir ziemlich sicher, es ist':'Hmm … schwierig. Ich glaube, es ist';
   [440,440].forEach((f,k)=>tone(f,.3,k*.5,'sine',.08));
   setTimeout(()=>infoBox(`<h2>📞 Anruf bei ${nm}</h2><p>„${conf} <b>${'ABCD'[guess]}: ${esc(G.opts[guess])}</b>.“</p>`,'Danke, tschüss!'),1000);};
-function finish(win,mio,quit){music.stop();const b=KIT.get('mio-best',0);if(win>b)KIT.set('mio-best',win);
+function finish(win,mio,quit){stopTimer();music.stop();const b=KIT.get('mio-best',0);if(win>b)KIT.set('mio-best',win);
+  if(!(window.NET&&NET.raceOn())){const k='mio-top-'+dif;if(win>KIT.get(k,0))KIT.set(k,win);}
   if(mio){confetti();setTimeout(confetti,700);setTimeout(confetti,1400);}else if(win>=16000||quit&&win>0)confetti();
   modal(`<div class="big">${mio?'🏆':win>0?'💰':'😢'}</div><h2 style="text-align:center">${mio?'DU BIST MILLIONÄR!':quit?'Gut ausgestiegen!':win>0?'Leider falsch!':'Oh nein, falsch!'}</h2><p style="text-align:center">Dein Gewinn:<br><b style="font-size:30px;color:var(--acc);font-family:'JetBrains Mono',monospace">${fmt(win)}</b></p><div class="row"><button data-v="m">Menü</button><button class="primary" data-v="a">Nochmal</button></div>`,null,false)
   .then(v=>{if(v==='a')startGame();else{$('#game').classList.add('hidden');$('#start').classList.remove('hidden');best();}});}
@@ -296,6 +636,6 @@ const music={nodes:[],iv:null,lv:0,
   level(lv){this.lv=lv;},
   suspense(){if(!soundOn||!actx)return;try{const o=actx.createOscillator(),g=actx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(110,actx.currentTime);o.frequency.linearRampToValueAtTime(220,actx.currentTime+1.6);g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.06,actx.currentTime+1.2);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+1.8);const f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=700;o.connect(f).connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+1.9);}catch(e){}}};
 $('#btnStart').onclick=startGame;
-window.onTheme=()=>{};applyTheme();best();G=null;ladder();
+window.onTheme=()=>{};applyTheme();difUI();best();G=null;ladder();
 if(window.NET&&NET.supported()){NET.race({title:'Millionen-Jagd',unit:'€',fmt:v=>Math.round(v).toLocaleString('de-DE')+' €',start:()=>startGame(),score:()=>G&&G.lv>0?PRIZES[G.lv-1]:0,ends:{finish:(w)=>w}});}
 <!--/js-->
