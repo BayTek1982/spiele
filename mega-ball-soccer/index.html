@@ -72,7 +72,7 @@ body.ingame #app{zoom:1;--vz:1}
 
 #bg3d{position:fixed;inset:0;width:calc(100vw / var(--vz,1));height:calc(100vh / var(--vz,1));display:block;z-index:0;touch-action:none;outline:none}
 #app{position:relative;z-index:1}
-#app>*:not(#bg3d):not(#gameScr):not(#loading){position:relative;z-index:1}
+#app>*:not(#bg3d):not(#gameScr):not(#loading):not(#modal){position:relative;z-index:1}
 #raceBtn{background:rgba(14,20,40,.88)!important;color:#fff}
 body.ingame #app{max-width:none;padding:0}
 body.ingame{overflow:hidden;overscroll-behavior:none}
