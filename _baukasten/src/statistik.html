@@ -13,6 +13,7 @@
 .grid2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
 .card h3{margin:0 0 10px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
 .bars .b{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:13.5px}
+.bars.nw .b{grid-template-columns:170px 1fr 150px}.bars.nw .v{font-size:12px;color:var(--mut);text-align:right}
 .bars .b .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .bars .b .t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bars .b .t i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--acc),#8e5cf0)}
 .bars .b .v{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12.5px}
@@ -49,7 +50,7 @@ const CATN={winter:'❄️ Winter',knobel:'🧠 Knobeln',wissen:'🎓 Wissen',br
 const fmtN=n=>Math.round(n).toLocaleString('de-DE');const fmtT=m=>m>=60?(m/60).toLocaleString('de-DE',{maximumFractionDigits:1})+' Std':Math.round(m)+' Min';
 const dayKey=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 async function loadMeta(){try{const h=await (await fetch('/index.html',{cache:'no-store'})).text();const d=new DOMParser().parseFromString(h,'text/html');
-  d.querySelectorAll('a.tile').forEach(a=>{const href=a.getAttribute('href')||'';const id=href.replace(/^\.?\//,'').replace(/\/$/,'');if(!id||id.startsWith('http'))return;META[id]={n:a.querySelector('h2')?.textContent||id,e:a.querySelector('.ico')?.textContent.trim()||'🎮',cat:(a.dataset.cat||'').split(' ')[0]};});}catch(e){}
+  d.querySelectorAll('a.tile').forEach(a=>{const href=a.getAttribute('href')||'';const id=href.replace(/^\.?\//,'').replace(/\/$/,'');if(!id||id.startsWith('http'))return;META[id]={n:a.querySelector('h2')?.textContent||id,e:a.querySelector('.ico')?.textContent.trim()||'🎮',cat:(a.dataset.cat||'').split(' ')[0],num:+(a.dataset.n||0)};});}catch(e){}
   META.start={n:'Startseite',e:'🏠',cat:''};}
 const nm=id=>META[id]?META[id].e+' '+META[id].n:'🎮 '+id;
 function agg(){const g={};const add=(id,f,v)=>{if(!g[id])g[id]={v:0,m:0,o:0};g[id][f]+=v||0;};
@@ -57,12 +58,12 @@ function agg(){const g={};const add=(id,f,v)=>{if(!g[id])g[id]={v:0,m:0,o:0};g[i
   else{const n=+range;const days=[];for(let k=0;k<n;k++){const t=new Date();t.setDate(t.getDate()-k);days.push(dayKey(t));}
     for(const d of days){const o=(DATA.d||{})[d]||{};for(const [id,x] of Object.entries(o))for(const f of ['v','m','o'])add(id,f,x[f]);}}
   return g;}
-function render(){if(!DATA){return;}const g=agg();const rows=Object.entries(g).filter(([id])=>id!=='start').map(([id,o])=>({id,...o,avg:o.v?o.m/o.v:0}));
+function render(){if(!DATA){return;}const g=agg();const PAGES=['start','bestenliste','statistik'];for(const id in META)if(!PAGES.includes(id)&&!g[id])g[id]={v:0,m:0,o:0};const rows=Object.entries(g).filter(([id])=>!PAGES.includes(id)).map(([id,o])=>({id,v:0,m:0,o:0,...o,avg:o.v?o.m/o.v:0}));const bestV=(g.bestenliste||{}).v||0;
   const totV=rows.reduce((a,r)=>a+r.v,0),totM=rows.reduce((a,r)=>a+r.m,0),totO=rows.reduce((a,r)=>a+r.o,0);const startV=(g.start||{}).v||0;
-  if(!rows.length&&!startV){$('#out').innerHTML='<div class="card empty">Für diesen Zeitraum gibt es noch keine Daten. 🙂<br>Sobald jemand spielt, erscheinen hier die Zahlen.</div>';return;}
+  if(!rows.some(r=>r.v)&&!startV){$('#out').innerHTML='<div class="card empty">Für diesen Zeitraum gibt es noch keine Daten. 🙂<br>Sobald jemand spielt, erscheinen hier die Zahlen.</div>';return;}
   const top=[...rows].sort((a,b)=>b.v-a.v)[0],topT=[...rows].sort((a,b)=>b.m-a.m)[0];
   rows.sort((a,b)=>sortK==='n'?sortDir*nm(a.id).localeCompare(nm(b.id),'de'):sortDir*((a[sortK]||0)-(b[sortK]||0)));
-  const maxV=Math.max(1,...rows.map(r=>r.v));const top10=[...rows].sort((a,b)=>b.v-a.v).slice(0,12);const topM=[...rows].sort((a,b)=>b.m-a.m).slice(0,12);const maxM=Math.max(1,...topM.map(r=>r.m));
+  const maxV=Math.max(1,...rows.map(r=>r.v));const top10=rows.filter(r=>r.v).sort((a,b)=>b.v-a.v).slice(0,12);const topM=[...rows].sort((a,b)=>b.m-a.m).slice(0,12);const maxM=Math.max(1,...topM.map(r=>r.m));
   // Kategorien
   const cats={};rows.forEach(r=>{const c=(META[r.id]||{}).cat||'andere';cats[c]=cats[c]||{v:0,m:0};cats[c].v+=r.v;cats[c].m+=r.m;});const catArr=Object.entries(cats).sort((a,b)=>b[1].v-a[1].v);const maxC=Math.max(1,...catArr.map(c=>c[1].v));
   // Verlauf 30 Tage
@@ -77,12 +78,13 @@ function render(){if(!DATA){return;}const g=agg();const rows=Object.entries(g).f
   const dev=DATA.dev||{};const dh=dev.handy||0,dc=dev.computer||0,dt=Math.max(1,dh+dc);
   const head=[['r','#'],['n','Spiel'],['c','Kategorie'],['v','Aufrufe'],['m','Spielzeit'],['avg','Ø pro Besuch'],['o','Online'],['p','Anteil']];
   $('#out').innerHTML=`<div class="kpis">
-    <div class="kpi"><div class="k">Spiel-Aufrufe</div><div class="v">${fmtN(totV)}</div><div class="s">+ ${fmtN(startV)} Startseite</div></div>
+    <div class="kpi"><div class="k">Spiel-Aufrufe</div><div class="v">${fmtN(totV)}</div><div class="s">+ ${fmtN(startV)} Startseite${bestV?' · '+fmtN(bestV)+' Bestenliste':''}</div></div>
     <div class="kpi"><div class="k">Spielzeit</div><div class="v">${fmtT(totM)}</div><div class="s">aktiv gespielt</div></div>
     <div class="kpi"><div class="k">Online-Partien</div><div class="v">${fmtN(totO)}</div><div class="s">mit Freunden</div></div>
     <div class="kpi"><div class="k">Beliebtestes Spiel</div><div class="v" style="font-size:18px">${top?nm(top.id):'–'}</div><div class="s">${top?fmtN(top.v)+' Aufrufe':''}</div></div>
     <div class="kpi"><div class="k">Längste Spielzeit</div><div class="v" style="font-size:18px">${topT&&topT.m?nm(topT.id):'–'}</div><div class="s">${topT&&topT.m?fmtT(topT.m):''}</div></div>
-    <div class="kpi"><div class="k">Gespielte Spiele</div><div class="v">${rows.filter(r=>r.v).length}</div><div class="s">von ${Object.keys(META).length-1}</div></div></div>
+    <div class="kpi"><div class="k">Gespielte Spiele</div><div class="v">${rows.filter(r=>r.v).length}</div><div class="s">von ${rows.filter(r=>META[r.id]).length}</div></div></div>
+  <div class="card"><h3>🆕 Neueste Spiele</h3><div class="bars nw">${rows.filter(r=>META[r.id]&&META[r.id].num).sort((a,b)=>META[b.id].num-META[a.id].num).slice(0,12).map(r=>`<div class="b"><span class="n">${esc(nm(r.id))}</span><span class="t"><i style="width:${r.v/maxV*100}%"></i></span><span class="v">${r.v?fmtN(r.v)+' · '+fmtT(r.m):'noch nicht gespielt'}</span></div>`).join('')}</div></div>
   <div class="grid2"><div class="card"><h3>🏆 Meiste Aufrufe</h3><div class="bars">${top10.map(r=>`<div class="b"><span class="n">${esc(nm(r.id))}</span><span class="t"><i style="width:${r.v/maxV*100}%"></i></span><span class="v">${fmtN(r.v)}</span></div>`).join('')}</div></div>
     <div class="card"><h3>⏱️ Meiste Spielzeit</h3><div class="bars">${topM.filter(r=>r.m).map(r=>`<div class="b"><span class="n">${esc(nm(r.id))}</span><span class="t"><i style="width:${r.m/maxM*100}%;background:linear-gradient(90deg,#2fa35a,#21c3e6)"></i></span><span class="v">${fmtT(r.m)}</span></div>`).join('')||'<p class="note2">Noch keine Spielzeit.</p>'}</div></div></div>
   <div class="card"><h3>📈 Aufrufe der letzten 30 Tage</h3>${line}</div>

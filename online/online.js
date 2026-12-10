@@ -98,7 +98,7 @@ let pendingRoom=qs.get('room');
 const NET=window.NET={room:null,roomId:null,seat:-1,_opts:null,_unsub:null,
   supported:()=>O.available,
   setup(opts){this._opts=opts;},// opts:{game,title,min,max,onStart(room,seat),onState(state,room),onPlayers(room)}
-  async create(){await O.ready;if(!O.me){openPanel('login');return null;}const o=this._opts;const id=rid();
+  async create(fixedId){await O.ready;if(!O.me){openPanel('login');return null;}const o=this._opts;const id=(typeof fixedId==='string'&&fixedId)||rid();
     await O.B.set('rooms/'+id,{game:GAME.id,title:o.title||GAME.title,host:O.me.uid,max:o.max||2,min:o.min||2,status:'wait',created:now(),players:{[O.me.uid]:{name:O.me.name,av:O.me.av,seat:0,ts:now()}}});
     this._enter(id,0);lobby(true);return id;},
   async _autoJoin(id){await O.ready;if(!O.me){pendingRoom=id;openPanel('login','Melde dich an, um dem Spiel beizutreten.');return;}
@@ -108,6 +108,7 @@ const NET=window.NET={room:null,roomId:null,seat:-1,_opts:null,_unsub:null,
     const used=Object.values(r.players||{}).map(p=>p.seat);let seat=0;while(used.includes(seat))seat++;
     await O.B.update(`rooms/${id}/players/${O.me.uid}`,{name:O.me.name,av:O.me.av,seat,ts:now()});this._enter(id,seat);lobby(false);},
   join(id){return this._autoJoin(id);},
+  async peek(id){await O.ready;if(!O.B)return null;return O.B.get('rooms/'+id);},
   _enter(id,seat){this.roomId=id;this.seat=seat;if(this._unsub)this._unsub();let started=false,lastRev=-1;
     O.B.update('presence/'+O.me.uid,{room:id,game:GAME.id,title:this._opts.title||GAME.title});
     try{history.replaceState(null,'',location.pathname+'?room='+id);}catch(e){}
