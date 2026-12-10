@@ -55,6 +55,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .prow{display:flex;align-items:center;gap:8px}.prow input[type=range]{flex:1}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.pg div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:11.5px;font-weight:800}.pg div.off{opacity:.35;filter:grayscale(1)}.pg div span{display:block;font-size:24px}
 .evb{background:linear-gradient(90deg,#7a1d1d,#c0392b);color:#fff;border-radius:12px;padding:8px 10px;font-weight:800;font-size:13px;margin:6px 0}
+.spdb{min-width:44px;font-weight:900;font-family:'JetBrains Mono',monospace;font-size:14px}.spdb.fast{background:#c47a3d!important;color:#fff!important}
 <!--/css-->
 <!--body-->
   <div class="idea">💡 <b>Ausgesucht von Tekin</b> · Vom kleinen Laden zum Schokoladen-Imperium</div>
@@ -66,7 +67,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
   <section id="gameScr" class="hidden">
     <canvas id="cv" tabindex="0"></canvas>
     <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc money" id="hMoney">0 €</div><div class="hc" id="hRate">0<small>€/Min</small></div><div class="hc" id="hStk">📦 0</div><div class="hc" id="hCust">👥 0</div><div class="hc lvbox" id="hLv">Lv 1<i></i></div><div class="hc" id="hStar">⭐ 0</div><div class="hc" id="hSat">😊</div><div class="hc hidden" id="hEv"></div>
-      <span class="hsp"></span><button class="hb" id="gCam" title="Kamera">🎥</button></div>
+      <span class="hsp"></span><button class="hb spdb" id="gSpd" title="Geschwindigkeit">1×</button><button class="hb" id="gCam" title="Kamera">🎥</button></div>
     <div class="hint" id="hint"></div><div class="coop hidden" id="coop"></div><div class="toasts" id="toasts"></div>
     <div id="joy"><i></i></div><button class="actb hidden" id="actB"></button>
     <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
@@ -491,7 +492,7 @@ function toggleCam(){CAMS.mode=(CAMS.mode+1)%4;CAMS.cy=null;toast(['🧍 Kamera 
 /* --------- Eingabe --------- */
 const PTR={};let pinch=null;
 function setupInput(){const cv=$('#cv');
- addEventListener('keydown',e=>{if(!running||e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();KEYS[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='c')toggleCam();if(k==='e'||k===' '){act();}});
+ addEventListener('keydown',e=>{if(!running||e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();KEYS[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='c')toggleCam();if(k==='t')$('#gSpd').click();if(k==='e'||k===' '){act();}});
  addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=false;});addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=false;});
  cv.addEventListener('pointerdown',e=>{cv.focus();try{cv.setPointerCapture(e.pointerId);}catch(_){}const o={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),joy:false};
   if(e.pointerType!=='mouse'&&JOY.id===null&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.35){o.joy=true;JOY.id=e.pointerId;JOY.ox=e.clientX;JOY.oy=e.clientY;JOY.x=JOY.y=0;const j=$('#joy');j.style.display='block';j.style.left=e.clientX+'px';j.style.top=e.clientY+'px';j.firstElementChild.style.transform='';}
@@ -594,10 +595,10 @@ window.NET&&NET.coop&&NET.coop({title:'Schokoladen-Imperium online',label:'Onlin
  start:(room,seat)=>{if(!S){SAND=false;S=loadS(false)||newState(false);}bootThen(()=>{enter();startOnline(seat);});},onData:d=>{if(ONL.on)onlineData(d);},stop:()=>{stopOnline();}});
 /* =================== SCHLEIFE =================== */
 function loop(t){requestAnimationFrame(loop);if(!running)return;const dt=Math.min(.05,(t-(lastT||t))/1000)||.016;lastT=t;W.t+=dt;
- movePlayer(dt);walkPads();stepProd(dt);stepCust(dt);stepFil(dt);stepAutoVeh(dt);stepManualVeh();stepAnim(dt);stepBurst(dt);stepDay(dt);netTick(dt);
- const ps=perSec();S._acc=(S._acc||0)+ps*dt;if(S._acc>=Math.max(1,ps*3)){earn(S._acc,own('cafe')?ME.px-34:null,4,24);S._acc=0;}
- wholeT+=dt;if(wholeT>4){wholeT=0;if(whole>=1){earn(whole,ME.px,3,16);whole=0;}}
- if(S.offer>0)S.offer-=dt;if(S.chal){S.chal.t-=dt;if(S.chal.n>=S.chal.goal){const r=Math.round(baseVal()*PB[S.chal.pid].f*S.chal.goal*6+500);earn(r);addXP(80);toast(`🍡 Challenge geschafft! <b>+${fmtE(r)}</b>`,'good',4500);confetti();S.chal=null;}else if(S.chal.t<=0){toast('⏰ Die Challenge ist vorbei – nächstes Mal klappt es!','bad');S.chal=null;}}
+ const gd=dt*(S.spd||1);movePlayer(dt);walkPads();stepProd(gd);stepCust(gd);stepFil(gd);stepAutoVeh(gd);stepManualVeh();stepAnim(gd);stepBurst(dt);stepDay(gd);netTick(dt);
+ const ps=perSec();S._acc=(S._acc||0)+ps*gd;if(S._acc>=Math.max(1,ps*3)){earn(S._acc,own('cafe')?ME.px-34:null,4,24);S._acc=0;}
+ wholeT+=gd;if(wholeT>4){wholeT=0;if(whole>=1){earn(whole,ME.px,3,16);whole=0;}}
+ if(S.offer>0)S.offer-=gd;if(S.chal){S.chal.t-=gd;if(S.chal.n>=S.chal.goal){const r=Math.round(baseVal()*PB[S.chal.pid].f*S.chal.goal*6+500);earn(r);addXP(80);toast(`🍡 Challenge geschafft! <b>+${fmtE(r)}</b>`,'good',4500);confetti();S.chal=null;}else if(S.chal.t<=0){toast('⏰ Die Challenge ist vorbei – nächstes Mal klappt es!','bad');S.chal=null;}}
  for(const id in PADS){const p=PADS[id];if(p.st==='green'||p.st==='gold'){p.disc.material.emissiveIntensity=.25+.25*Math.sin(W.t*5);}}
  updCam(dt);R.render(SC,CAM);goodsT-=dt;if(goodsT<=0){goodsT=.5;updGoods();}uiT-=dt;if(uiT<=0){uiT=.25;hud();refreshPads();checkQuests();}saveT-=dt;if(saveT<=0){saveT=15;save();}}
 /* =================== START & MENÜ =================== */
@@ -612,7 +613,7 @@ function enter(){document.body.classList.add('ingame');$('#menuScr').classList.a
  if(!PL.av){PL.av=mkAvatar(S.col,{apron:1});SC.add(PL.av);}setAvatarColor(PL.av,S.col);if(PL.veh)exitVeh();PL.x=0;PL.z=64;PL.face=Math.PI;CAMS.yaw=0;CAMS.tx=0;CAMS.tz=64;
  const away=Math.min(3*3600,(Date.now()-(S.t||Date.now()))/1000);if(!SAND&&away>120&&own('d1')){const g=Math.round((perSec()+Math.min(droppers()*60/spawnI(),custRate()*2)*baseVal()/60)*away*.3);if(g>0){S.money+=g;S.earned+=g;setTimeout(()=>infoBox(`<div class="big">🌙</div><h2 style="text-align:center">Willkommen zurück!</h2><p style="text-align:center">Während du weg warst, haben deine Maschinen und Mitarbeiter weitergearbeitet:<br><b style="font-size:22px;color:#2fbf71">+${fmtE(g)}</b></p>`),500);}}
  if(W.ev.length&&!(S.ev||{})[W.ev.join()+new Date().toDateString()]){S.ev={[W.ev.join()+new Date().toDateString()]:1};setTimeout(()=>toast(W.ev.map(e=>`${EVN[e][0]} <b>${EVN[e][1]}</b> – ${EVN[e][2]}`).join('<br>'),'good',6000),1500);}
- drawTabs();if(!running){running=true;lastT=0;requestAnimationFrame(loop);}
+ spdUI();drawTabs();if(!running){running=true;lastT=0;requestAnimationFrame(loop);}
  if(!KIT.get('help-seen-schoko',false)){KIT.set('help-seen-schoko',true);setTimeout(showHelp,500);}setTimeout(()=>$('#cv').focus(),100);}
 function menu(){if(running){save();running=false;}if(ONL.on&&window.NET&&NET.roomId){NET.leave();stopOnline();}closeSheetQuiet();document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');
  const s=loadS(false);const has=s&&s.buys>0;$('#mBtns').innerHTML=(has?`<button class="mbtn2 primary" id="mCont"><span class="e">▶️</span><span><b>Weiterspielen</b><small>${fmt(s.money)} € · 🍫 ${fmt(s.sold)} verkauft · Level ${s.lv}</small></span></button>`:`<button class="mbtn2 primary" id="mCont"><span class="e">🍫</span><span><b>Spiel starten</b><small>Lauf zum grünen Knopf und kauf deinen ersten Dropper!</small></span></button>`)+
@@ -621,7 +622,9 @@ function menu(){if(running){save();running=false;}if(ONL.on&&window.NET&&NET.roo
  $('#mSand').onclick=()=>{SAND=true;S=loadS(true)||newState(true);S.sand=true;bootThen(()=>enter());};
  const n=$('#mNew');if(n)n.onclick=async()=>{if(await confirmBox('Wirklich einen neuen Laden anfangen? Dein alter Spielstand wird gelöscht.','🆕 Neu anfangen')){const k=loadS(false)||{};SAND=false;S=Object.assign(newState(false),{name:k.name||'',col:k.col||'#8e44ad',gfx:k.gfx,look:k.look||newState().look});save();bootThen(()=>enter());}};}
 function closeSheetQuiet(){$('#sheet').classList.add('hidden');curTab=null;}
-$('#gHome').onclick=()=>menu();$('#gCam').onclick=()=>toggleCam();$('#shClose').onclick=()=>closeSheet();
+$('#gHome').onclick=()=>menu();
+function spdUI(){const b=$('#gSpd');b.textContent=(S&&S.spd||1)+'×';b.classList.toggle('fast',(S&&S.spd||1)>1);}
+$('#gSpd').onclick=()=>{S.spd=((S.spd||1)%4)+1;spdUI();tone(500+S.spd*120,.06);toast(S.spd===1?'▶️ Normale Geschwindigkeit':`⏩ ${S.spd}-fache Geschwindigkeit`,'',1300);save();};$('#gCam').onclick=()=>toggleCam();$('#shClose').onclick=()=>closeSheet();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});addEventListener('pagehide',()=>save());
 KIT.noFit=true;
 window.HELP=`<h2>🍫 Schokoladen-Imperium 3D – Anleitung</h2><p>💡 <b>Ausgesucht von Tekin</b></p>
@@ -631,8 +634,9 @@ window.HELP=`<h2>🍫 Schokoladen-Imperium 3D – Anleitung</h2><p>💡 <b>Ausge
 <p>🛍️ <b>Kunden</b> kommen von der Straße in deinen Laden, nehmen Schokolade aus den Regalen und bezahlen an der Kasse. Stell dich hinter eine Kasse – dann kassierst du selbst schneller und bekommst Trinkgeld! Ist das Lager leer, gehen die Kunden enttäuscht weg 😞.</p>
 <p>💶 Unter <b>Preise</b> stellst du den Preis ein und startest Sonderangebote. 🍫 <b>Produkte</b> zeigt dein Lager und das Sortenbuch – seltene Sorten bringen mehr Geld. 🎨 <b>Gestalten</b>: Name, Wandfarbe, Boden, Licht und Schaufenster.</p>
 <p>🚚 <b>Lieferung:</b> Mit der Lieferstation und Fahrzeugen bringst du Schokolade zu deinen Filialen: Einsteigen, zur gelben Rampe fahren (laden), dann zum grünen Ring vor einer Filiale (abliefern). Mit einem Fahrer liefern die Fahrzeuge von allein.</p>
+<p>⏩ Mit dem Knopf <b>1×</b> oben rechts stellst du die Geschwindigkeit auf 2-fach, 3-fach oder 4-fach – dann laufen Maschinen, Kunden und Lieferwagen schneller.</p>
 <p>⭐ Für Aufgaben bekommst du <b>Sterne</b>, mit neuen <b>Leveln</b> werden neue Maschinen frei. 🎉 Es gibt Events nach Datum: Halloween, Weihnachten, Ostern, die Goldene Schokoladenwoche und die Pralinen-Challenge.</p>
-<p>🎮 <b>Steuerung:</b> PC – WASD/Pfeiltasten laufen, Maus ziehen dreht die Kamera, Mausrad zoomt, E = ein-/aussteigen, C = Kamera. Handy – Joystick links unten, rechts wischen dreht die Kamera, zwei Finger zoomen. Tippe auf einen Knopf, dann läuft deine Figur hin.</p>
+<p>🎮 <b>Steuerung:</b> PC – WASD/Pfeiltasten laufen, Maus ziehen dreht die Kamera, Mausrad zoomt, E = ein-/aussteigen, C = Kamera, T = Geschwindigkeit. Handy – Joystick links unten, rechts wischen dreht die Kamera, zwei Finger zoomen. Tippe auf einen Knopf, dann läuft deine Figur hin.</p>
 <p>👥 <b>Online:</b> Bis zu 4 Freunde – jeder hat seinen eigenen Laden. Besucht euch und schafft zusammen das Schoko-Event!</p>`;
 menu();
 <!--/js-->
