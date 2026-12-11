@@ -29,6 +29,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .big3 small{display:block;font-size:min(5vw,28px);color:#fff}
 .pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:translate(-50%,-50%) scale(.2)}100%{transform:translate(-50%,-50%) scale(1)}}
 #kmh{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#ff6a3d,#ffd23f);color:#1a0d00;font-weight:900;padding:6px 14px;border-radius:12px;font-size:20px;pointer-events:none}
+#say{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);background:rgba(10,14,26,.88);border:3px solid var(--c);color:#fff;font-weight:900;padding:7px 16px;border-radius:14px;font-size:clamp(18px,4.5vw,28px);pointer-events:none;white-space:nowrap;text-shadow:0 2px 0 #0008;box-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}#say small{font-size:.6em;opacity:.85}
 #rpl{position:absolute;left:12px;bottom:14px;background:rgba(200,20,40,.9);color:#fff;font-weight:900;padding:6px 12px;border-radius:10px;font-size:15px;pointer-events:none;animation:blink 1s infinite}@keyframes blink{50%{opacity:.6}}
 #rpl small{font-weight:700;opacity:.85}
 #ctrl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(92vw,700px);background:rgba(10,14,26,.88);color:#fff;border-radius:12px;padding:7px 12px;font-size:12.5px;font-weight:700;text-align:center;pointer-events:none}
@@ -76,7 +77,7 @@ body:not(.touch) .tb{display:none!important}
   <div id="hud"></div>
   <button class="hb" id="gPause">⏸</button><button class="hb" id="gCam">🎥</button>
   <div class="big3 hidden" id="big"></div>
-  <div id="kmh" class="hidden"></div>
+  <div id="kmh" class="hidden"></div><div id="say" class="hidden"></div>
   <div id="rpl" class="hidden">🔁 Wiederholung <small>· tippen = überspringen</small></div>
   <div id="ctrl" class="hidden"></div>
   <button class="tb" id="bS0">⚽</button><button class="tb" id="bL0">⤴</button><button class="tb hidden" id="bS1">⚽</button><button class="tb hidden" id="bL1">⤴</button>
@@ -250,9 +251,11 @@ function shoot(r){if(r.ph===0||r.ph===3){r.ph=1;r.shotC=0;r.nsh=(r.nsh||0)+1;if(
 /* ---- Ball-Physik ---- */
 function footColl(r,f,o,h){const fx=r.x+r.dir*Math.sin(r.th)*RF,fy=RODY-Math.cos(r.th)*RF,fz=r.s+o;const dx=B.x-fx,dy=BR-fy,dzr=B.z-fz,dz=Math.sign(dzr)*Math.max(0,Math.abs(dzr)-.09);const d2=dx*dx+dy*dy+dz*dz,R2=(BR+FR)*(BR+FR);if(d2>=R2)return;
   let nl=Math.hypot(dx,dz);let nx,nz;if(nl<1e-4){nx=r.dir;nz=0;nl=0;}else{nx=dx/nl;nz=dz/nl;}const dist=Math.sqrt(d2),pen=(BR+FR)-dist;B.x+=nx*pen*1.05;B.z+=nz*pen*1.05;
+  const vIn=-B.vx*r.dir,wasShot=(G.lastRod&&G.lastRod.t!==r.t);
   const vfx=r.dir*Math.cos(r.th)*RF*r.om,vfz=r.svr||0;const rx=B.vx-vfx,rz=B.vz-vfz;const vn=rx*nx+rz*nz;if(vn>=0)return;const tx=rx-vn*nx,tz=rz-vn*nz;const fs=Math.hypot(vfx,vfz);const e=.3+.32*Math.min(1,fs/9);
   B.vx=vfx+tx*.5-e*vn*nx;B.vz=vfz+tz*.5-e*vn*nz;const sp=Math.hypot(B.vx,B.vz);if(sp>24){B.vx*=24/sp;B.vz*=24/sp;}
-  if(!r.hit||r.hit<=0){if(sp>2)sKick(sp);r.hit=.08;}G.lastTouch=r.t;G.lastRod=r;if(r.ph===2&&sp>7&&!r.shotC){r.shotC=1;G.shots[r.t]++;const kmh=Math.round(sp*2.6);if(G.human[r.t]&&G.mode!=='demo'){G.kmh=Math.max(G.kmh,kmh);if(kmh>55&&!r.kmShown){showKmh(kmh);}}}}
+  if(!r.hit||r.hit<=0){if(sp>2)sKick(sp);r.hit=.08;}G.lastTouch=r.t;G.lastRod=r;if(r.ph===2&&sp>7&&!r.shotC){r.shotC=1;G.shots[r.t]++;const kmh=Math.round(sp*2.6);if(G.human[r.t]&&G.mode!=='demo'){G.kmh=Math.max(G.kmh,kmh);}if(sp>17)say(`🚀 Hammerschuss! <small>${kmh} km/h</small>`,r.t);else if(sp>12)say(`💪 Guter Schuss! <small>${kmh} km/h</small>`,r.t);}
+  if(vIn>6&&sp>.5&&B.vx*r.dir>-1){if(r.k==='tw')say(vIn>13?'🧤 Super-Parade!':'🧤 Parade!',r.t);else if(r.k==='ab'&&vIn>9)say('🛡️ Abgewehrt!',r.t);}}
 function ballStep(h,local){B.vx-=B.vx*.33*h;B.vz-=B.vz*.33*h;const sp=Math.hypot(B.vx,B.vz);if(sp>0){const dec=Math.min(sp,.22*h);B.vx-=B.vx/sp*dec;B.vz-=B.vz/sp*dec;}
   // Schrägen an Banden und Ecken
   if(Math.abs(B.z)>FW-.42)B.vz-=Math.sign(B.z)*1.3*h;if(Math.abs(B.x)>FL-.55&&Math.abs(B.z)>GW/2)B.vx-=Math.sign(B.x)*1.1*h;
@@ -260,8 +263,8 @@ function ballStep(h,local){B.vx-=B.vx*.33*h;B.vz-=B.vz*.33*h;const sp=Math.hypot
   B.x+=B.vx*h;B.z+=B.vz*h;
   if(Math.abs(B.z)>FW-BR){B.z=Math.sign(B.z)*(FW-BR);sWall(Math.abs(B.vz));B.vz=-B.vz*.7;}
   const inMouth=Math.abs(B.z)<GW/2-BR*.4;
-  if(Math.abs(B.x)>FL-BR&&!inMouth){B.x=Math.sign(B.x)*(FL-BR);sWall(Math.abs(B.vx));B.vx=-B.vx*.7;}
-  for(const sx of [-1,1])for(const sz of [-1,1]){const px=sx*FL,pz=sz*GW/2;const dx=B.x-px,dz=B.z-pz,d=Math.hypot(dx,dz);if(d<BR+.04&&d>1e-4){const nx=dx/d,nz=dz/d;B.x=px+nx*(BR+.04);B.z=pz+nz*(BR+.04);const vn=B.vx*nx+B.vz*nz;if(vn<0){B.vx-=1.7*vn*nx;B.vz-=1.7*vn*nz;sWall(-vn*1.5);}}}
+  if(Math.abs(B.x)>FL-BR&&!inMouth){if(Math.abs(B.vx)>9&&Math.abs(B.z)<GW/2+.6&&G.st==='play')say('😬 Knapp vorbei!',-1);B.x=Math.sign(B.x)*(FL-BR);sWall(Math.abs(B.vx));B.vx=-B.vx*.7;}
+  for(const sx of [-1,1])for(const sz of [-1,1]){const px=sx*FL,pz=sz*GW/2;const dx=B.x-px,dz=B.z-pz,d=Math.hypot(dx,dz);if(d<BR+.04&&d>1e-4){const nx=dx/d,nz=dz/d;B.x=px+nx*(BR+.04);B.z=pz+nz*(BR+.04);const vn=B.vx*nx+B.vz*nz;if(vn<0){if(-vn>5&&G.st==='play')say('😱 Pfosten!',-1);B.vx-=1.7*vn*nx;B.vz-=1.7*vn*nz;sWall(-vn*1.5);}}}
   if(Math.abs(B.x)>FL-BR&&inMouth){if(Math.abs(B.z)>GW/2-BR){B.z=Math.sign(B.z)*(GW/2-BR);B.vz*=-.5;}if(Math.abs(B.x)>FL+.95){B.x=Math.sign(B.x)*(FL+.95);B.vx*=-.2;}}
   for(const r of RODS){r.hit=(r.hit||0)-h;if(Math.abs(B.x-r.x)>BR+FR+RF+.05)continue;for(const o of r.o)footColl(r,null,o,h);}
   if(!local&&Math.abs(B.x)>FL+.2&&Math.abs(B.z)<GW/2&&G.st==='play')goal(B.x>0?0:1);}
@@ -350,6 +353,7 @@ function burst(kind,x,z){const cols={konfetti:['#ff4fd8','#ffd23f','#3ef0ff','#7
   if(kind==='feuerwerk')setTimeout(()=>{if(G)burst('konfetti',x*.6,z+1);},500);}
 let SHK=0;
 function stepFX(dt){for(let i=FX.length-1;i>=0;i--){const p=FX[i];p.t-=dt;if(p.light){p.light.intensity=p.t*120;if(p.t<=0){SC.remove(p.light);FX.splice(i,1);}continue;}p.vy-=p.g*dt;p.vx*=1-dt*.8;p.vz*=1-dt*.8;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;p.m.rotation.x+=p.spin*dt;p.m.rotation.y+=p.spin*dt;p.m.material.opacity=Math.min(1,p.t);if(p.t<=0||p.m.position.y<-2){SC.remove(p.m);p.m.material.dispose();FX.splice(i,1);}}}
+let SAYT=0;function say(html,team){if(!G||G.mode==='demo'||G.st==='replay')return;const now=performance.now();if(now-SAYT<350)return;SAYT=now;const e=$('#say');e.innerHTML=html;e.style.setProperty('--c',team>=0?G.cols[team]:'#ffd23f');e.classList.remove('hidden','pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(say.t);say.t=setTimeout(()=>e.classList.add('hidden'),1300);}
 function showKmh(k){const e=$('#kmh');e.textContent=`💥 ${k} km/h`;e.classList.remove('hidden');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(showKmh.t);showKmh.t=setTimeout(()=>e.classList.add('hidden'),1100);}
 function bigText(t,ms,c){const e=$('#big');e.innerHTML=t;e.style.color=c||'#fff';e.classList.remove('hidden');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');clearTimeout(bigText.t);bigText.t=setTimeout(()=>e.classList.add('hidden'),ms||900);}
 /* ---- Tore & Wiederholung ---- */
