@@ -77,6 +77,8 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 
 - Kein Heranzoomen beim schnellen Tippen: `build.py` schreibt `maximum-scale=1, user-scalable=no` in den Viewport, `kit.css` setzt `html,body,*{touch-action:manipulation}` (Elemente mit eigenem `touch-action:none` bleiben so). Schach, Ärgere dich nicht, Tic-Tac-Toe, Bestenliste und Startseite haben das als kleines `<style>` direkt drin.
 
+- Saisonale Designs: `/season.js` (wird von `build.py` in jedes Spiel eingebunden, außerdem in Startseite, Bestenliste, Schach, Ärgere dich nicht, Tic-Tac-Toe). Erkennt nach Datum Weihnachten (1.–26.12.), Silvester (27.12.–6.1.), Winter, Fasching (Ostern −52…−47), Ostern (±7 Tage), Frühling, Sommer, Herbst, Halloween (20.10.–2.11.). Teilchen-Canvas `#seasonFx` hinter dem Inhalt (im Spiel `body.ingame` aus), Lichterkette/Spinnennetz, Schmuck-Emoji in der Kopfzeile, auf der Startseite Gruß-Leiste mit Auswahl (Automatisch/Aus/feste Jahreszeit) → `localStorage bs-season`. Test: `?saison=halloween`.
+
 ## Offene Punkte
 - Fußball-Kick: KI-Teams schießen recht viele Tore – evtl. ruhiger machen.
 - Parkour-Lauf: Level 2–12 nur per Übersicht geprüft, nicht komplett durchgespielt. Eigene Baukasten-Level online noch nicht möglich.

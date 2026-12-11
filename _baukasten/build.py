@@ -29,6 +29,7 @@ TPL='''<!DOCTYPE html>
 {kjs}
 {js}
 </script>
+<script src="/season.js" defer></script>
 </body>
 </html>
 '''
