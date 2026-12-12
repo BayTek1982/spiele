@@ -158,7 +158,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
   </section>
   <section id="gameScr" class="hidden">
     <canvas id="cv"></canvas>
-    <div class="tb"><button class="ib2" id="gMenu" title="Zurück zu deinen Städten">🏠</button><button class="ib2" id="gHelp" title="Handbuch">📖</button><button class="ib2" id="gSound" title="Ton">🔊</button><button class="ib2" id="gTheme" title="Hell / Dunkel">🌓</button><span class="sp"></span><button class="ib2" id="gZoomOut">－</button><button class="ib2" id="gZoomIn">＋</button><button class="ib2" id="gRotL" title="Drehen">⟲</button><button class="ib2" id="gRotR" title="Drehen">⟳</button><button class="ib2" id="gHome" title="Zur Stadtmitte">🎯</button><button class="ib2" id="gTip" title="Tipp: Was mache ich als Nächstes?" style="width:auto;padding:0 10px;font-size:15px;white-space:nowrap;font-weight:900;background:#ffd23fdd;color:#3a2a00;border-color:#ffd23f">💡 Tipp</button></div>
+    <div class="tb"><button class="ib2" id="gMenu" title="Zurück zu deinen Städten">🏠</button><button class="ib2" id="gHelp" title="Handbuch">📖</button><button class="ib2" id="gSound" title="Ton">🔊</button><button class="ib2" id="gTheme" title="Hell / Dunkel">🌓</button><span class="sp"></span><button class="ib2" id="gZoomOut">－</button><button class="ib2" id="gZoomIn">＋</button><button class="ib2" id="gRotL" title="Drehen">⟲</button><button class="ib2" id="gRotR" title="Drehen">⟳</button><button class="ib2" id="gCam" title="Kamera wechseln (C)">🎥</button><button class="ib2" id="gHome" title="Zur Stadtmitte">🎯</button><button class="ib2" id="gTip" title="Tipp: Was mache ich als Nächstes?" style="width:auto;padding:0 10px;font-size:15px;white-space:nowrap;font-weight:900;background:#ffd23fdd;color:#3a2a00;border-color:#ffd23f">💡 Tipp</button></div>
     <div class="toolHint hidden" id="toolHint"></div>
     <div class="toasts" id="toasts"></div>
     <div class="panel" id="panel">
@@ -292,7 +292,7 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
 window.HELP=`<h2>🏙️ Bayazit-Stadt – das Handbuch</h2>
 <p>💡 Eine Spielidee von <b>Elijah</b> und <b>Ilyas</b> · 3D-Version (deine Städte aus der 2D-Version kannst du hier in 3D weiterbauen).</p>
 <h3>🎯 Ziel</h3><p>Baue deine Stadt immer weiter aus, damit möglichst viele Menschen bei dir wohnen. Mehr Einwohner = mehr Geld pro Sekunde = noch tollere Gebäude!</p>
-<h3>🕹️ Steuerung</h3><ul><li><b>Verschieben:</b> mit einem Finger ziehen (ohne Werkzeug) oder mit zwei Fingern.</li><li><b>Zoomen:</b> mit zwei Fingern auseinanderziehen oder ＋/－.</li><li><b>Bauen:</b> unten eine Kategorie und dann ein Werkzeug wählen, danach auf die Karte tippen oder ziehen (Straßen, Gebiete, Rohre).</li><li><b>Antippen ohne Werkzeug</b> zeigt Infos – dort kannst du Gebäude <b>umbenennen</b> oder <b>verkaufen</b> (½ Preis zurück).</li><li>Das Menü unten kannst du am Griff <b>hoch- und runterziehen</b>.</li></ul>
+<h3>🕹️ Steuerung</h3><ul><li><b>Verschieben:</b> mit einem Finger ziehen (ohne Werkzeug) oder mit zwei Fingern.</li><li><b>Zoomen:</b> mit zwei Fingern auseinanderziehen oder ＋/－.</li><li><b>Kamera:</b> 🎥 (Taste C) wechselt zwischen Übersicht, Schrägansicht, Draufsicht, Straßenansicht und Rundflug. ⟲ ⟳ (Tasten Q/E) oder zwei Finger drehen.</li><li><b>Bauen:</b> unten eine Kategorie und dann ein Werkzeug wählen, danach auf die Karte tippen oder ziehen (Straßen, Gebiete, Rohre).</li><li><b>Antippen ohne Werkzeug</b> zeigt Infos – dort kannst du Gebäude <b>umbenennen</b> oder <b>verkaufen</b> (½ Preis zurück).</li><li>Das Menü unten kannst du am Griff <b>hoch- und runterziehen</b>.</li></ul>
 <h3>🛣️ Straßen & Gebiete</h3><p>Deine Stadt ist über die <b>Autobahn</b> mit der Welt verbunden. Baue Straßen, die daran angeschlossen sind. Neben Straßen kannst du <b>Wohngebiet</b> (grün), <b>Gewerbegebiet</b> (blau) und <b>Industriegebiet</b> (orange) einzeichnen – dort bauen die Menschen von selbst Häuser, Läden und Fabriken. Ein Feld kostet 50 € (Wohnen), 100 € (Gewerbe) oder 150 € (Industrie), Löschen ist gratis. Die drei Balken unten zeigen, was gerade gebraucht wird. Über Wasser geht es nur mit einer <b>Brücke</b>.</p>
 <h3>⚡ Strom & 💧 Wasser</h3><p>Nur Häuser, Läden und Fabriken brauchen eine Straße – alle anderen Gebäude nicht. Kraftwerke versorgen die Häuser in ihrer Nähe; weiter weg bringst du den Strom mit <b>Stromleitungen</b>. <b>Wasserpumpen</b> stehen am Ufer und werden mit <b>Wasserrohren</b> verbunden. Häuser in der Nähe eines Rohrs bekommen Wasser – man braucht nicht unter jedem Haus eins! Ohne Strom oder Wasser beschweren sich die Bewohner. Das Abwasser muss über ein <b>Abwasserrohr</b> ins Wasser.</p>
 <h3>🏫 Dienste</h3><p>Schulen, Arzt, Feuerwehr, Polizei, Müll, Parks und Busse machen die Leute glücklich – aber nur in ihrer Umgebung (der gelbe Kreis beim Bauen zeigt die Reichweite). Glückliche Bewohner bauen größere Häuser!</p>
@@ -844,7 +844,12 @@ function stepCars(dt){const R=S.road,L=R3.cars;let roads=0;for(let k=0;k<W*H;k+=
   R3.carMesh.count=n;R3.carMesh.instanceMatrix.needsUpdate=true;if(R3.carMesh.instanceColor)R3.carMesh.instanceColor.needsUpdate=true;}
 /* --- Kamera --- */
 const camDist=()=>34/zoom;
-function camUpdate(){const c=R3.cam,d=camDist(),p=.92,tx=camX/TS,tz=camY/TS;c.position.set(tx+Math.sin(yaw)*Math.cos(p)*d,Math.sin(p)*d,tz+Math.cos(yaw)*Math.cos(p)*d);c.lookAt(tx,0,tz);}
+const CAMV=[{n:'🗺️ Übersicht',p:.92,d:34,ty:0},{n:'🛩️ Schrägansicht',p:.5,d:24,ty:0},{n:'📐 Draufsicht wie ein Plan',p:1.48,d:40,ty:0},{n:'🚶 Straßenansicht – mitten in der Stadt',p:.16,d:9,ty:1.1},{n:'🚁 Rundflug über die Stadt',p:.62,d:30,ty:0,spin:1}];
+let CAMM=+KIT.get('stadt3d-cam',0)||0,CCP=null,CCD=null,CCY=0,camT=0;
+function toggleCam(){CAMM=(CAMM+1)%CAMV.length;KIT.set('stadt3d-cam',CAMM);toast(CAMV[CAMM].n+'<br><small>🎥 wechselt die Kamera'+(CAMM===3?' · ziehen = durch die Straßen schieben, zwei Finger = drehen':'')+'</small>','',2200);}
+function camUpdate(){const c=R3.cam,v=CAMV[CAMM]||CAMV[0],now=performance.now(),dt=Math.min(.1,(now-(camT||now))/1000);camT=now;if(v.spin&&!ptrs.size)yaw+=dt*.12;
+  const d=v.d/zoom,k=Math.min(1,dt*5)||1;CCP=CCP==null?v.p:CCP+(v.p-CCP)*k;CCD=CCD==null?d:CCD+(d-CCD)*k;CCY=CCY+(v.ty-CCY)*k;const p=CCP,dd=CCD,tx=camX/TS,tz=camY/TS;
+  c.position.set(tx+Math.sin(yaw)*Math.cos(p)*dd,Math.max(.8,CCY+Math.sin(p)*dd),tz+Math.cos(yaw)*Math.cos(p)*dd);c.lookAt(tx,CCY,tz);}
 function s2w(sx,sy){if(!R3)return [camX,camY];const v=new THREE.Vector3((sx/VW)*2-1,-(sy/VH)*2+1,.5).unproject(R3.cam);const o=R3.cam.position,d=v.sub(o).normalize();if(d.y>-1e-4)return [camX,camY];const t=-o.y/d.y;return [(o.x+d.x*t)*TS,(o.z+d.z*t)*TS];}
 let lastT=0,frameOn=false;
 function frame(ts){requestAnimationFrame(frame);if(!S||$('#gameScr').classList.contains('hidden'))return;if(!THREE)return;if(!R3)init3D();if(R3.forS!==S)setupCity();
@@ -871,7 +876,7 @@ const endPtr=e=>{const had=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(!ha
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('wheel',e=>{if(!S)return;e.preventDefault();const f=e.deltaY<0?1.12:1/1.12;zoom=Math.max(.35,Math.min(3,zoom*f));},{passive:false});
 $('#gZoomIn').onclick=()=>{zoom=Math.min(3,zoom*1.25);};$('#gZoomOut').onclick=()=>{zoom=Math.max(.35,zoom/1.25);};$('#gHome').onclick=()=>{camX=31*TS;camY=31.5*TS;};
-$('#gRotL').onclick=()=>{yaw+=Math.PI/4;};$('#gRotR').onclick=()=>{yaw-=Math.PI/4;};
+$('#gRotL').onclick=()=>{yaw+=Math.PI/4;};$('#gCam').onclick=()=>toggleCam();addEventListener('keydown',e=>{if(!S||$('#gameScr').classList.contains('hidden')||/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return;const k=e.key.toLowerCase();if(k==='c')toggleCam();else if(k==='q')yaw+=Math.PI/4;else if(k==='e')yaw-=Math.PI/4;});$('#gRotR').onclick=()=>{yaw-=Math.PI/4;};
 let paintMsg=0;
 function paintAt(tx,ty){const pts=[];if(lastPaint){const [x0,y0]=lastPaint;const steps=Math.max(Math.abs(tx-x0),Math.abs(ty-y0));for(let i=1;i<=steps;i++)pts.push([Math.round(x0+(tx-x0)*i/steps),Math.round(y0+(ty-y0)*i/steps)]);
     // Straßen ohne Diagonalen: Zwischenschritte auffüllen
