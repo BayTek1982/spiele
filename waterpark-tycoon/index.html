@@ -142,12 +142,13 @@ body.touch #panel,body.touch #buildBar{bottom:118px}
   <div class="wallet" id="mStat"></div>
   <div class="mgrid">
     <button class="mb big" id="mPlay"><span>🏝️</span>Zum Wasserpark<small>Weiterbauen – alles wird gespeichert</small></button>
+    <button class="mb" id="mOnline"><span>🌐</span>Online<small>Zusammen bauen – bis 8 Spieler</small></button>
     <button class="mb" id="mHelp"><span>📖</span>Anleitung<small>Steuerung & Tipps</small></button>
   </div>
 </section>
 <section id="gameScr" class="hidden">
   <div id="hud"></div>
-  <div id="side"><button class="sb" id="gBuild"><span>🔨</span>Bauen</button><button class="sb" id="gStaff"><span>👥</span>Personal</button><button class="sb" id="gPark"><span>🏞️</span>Park</button><button class="sb" id="gQuest"><span>🎯</span>Aufgaben</button><button class="sb" id="gRace"><span>🏁</span>Rennen</button><button class="sb hidden" id="gShow"><span>🎆</span>Nachtshow</button><button class="sb hidden" id="gNet"><span>🌐</span>Online</button></div>
+  <div id="side"><button class="sb" id="gBuild"><span>🔨</span>Bauen</button><button class="sb" id="gStaff"><span>👥</span>Personal</button><button class="sb" id="gPark"><span>🏞️</span>Park</button><button class="sb" id="gQuest"><span>🎯</span>Aufgaben</button><button class="sb" id="gRace"><span>🏁</span>Rennen</button><button class="sb hidden" id="gShow"><span>🎆</span>Nachtshow</button><button class="sb" id="gNet"><span>🌐</span>Online</button></div>
   <button class="hb" id="gPause">⏸</button>
   <div id="floats"></div>
   <div id="hint" class="hidden"></div>
@@ -318,7 +319,7 @@ const QUESTS=[{id:'r1',n:'Baue deine erste Rutsche',f:S=>S.bs.filter(b=>IT[b.t].
 const lvXP=n=>Math.round(60*n*n+40*n);
 function newState(){return{money:3000,land:0,bs:[],nid:1,staff:{kasse:1,bade:0,putz:0,tech:0,verk:0},ticket:12,xp:0,lv:1,vis:0,vhappy:0,inc:0,earnT:0,day:.3,nights:0,racew:0,q:{},ground:'fliesen',look:{col:'#ff8a1f',hat:0},custom:[['s',3,1],['l',90,3,1.5],['s',3,1]],hist:[],happyAvg:70};}
 let S=Object.assign(newState(),KIT.get('wp-save',{}));
-function save(){S.saved=Date.now();KIT.set('wp-save',S);}
+function save(){if(window.GUEST)return;S.saved=Date.now();KIT.set('wp-save',S);}
 const fmt=n=>Math.round(n).toLocaleString('de-DE');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 /* Baukasten-Teile */
@@ -606,7 +607,7 @@ function custStep(P,v,dt){v.life+=dt;v.hunger+=dt*.35;v.thirst+=dt*.45;if(v.st!=
 function releaseRider(b,v,fun){const P=b.park;v.ring=false;v.q=null;v.y=0;v.pose='walk';v.acts++;v.seen[b.id]=1;let f=fun;if(P===ME){const need=Math.ceil(waterCount()/4);const cov=need?Math.min(1,S.staff.bade/need):1;if(cov<1)f-=8*(1-cov);S.xp+=2;}
   v.hap=clamp(v.hap+f*.6,0,100);v.energy-=6;if(f>=20)bubble(v,pick(['😄','🤩','😎','🥳']));
   const tg=[b.ap.x+rnd(-.5,.5),b.ap.z+rnd(-.5,.5)];v.path=[tg];v.pi=0;v.st='post';b.uses++;b.wear++;
-  if(P===ME&&b.wear>40&&Math.random()<.025+(b.wear-40)*.0006){b.broken=true;b.wear=0;b.R.broken.visible=true;toast(`⚠️ ${IT[b.t].n} ist kaputt!${S.staff.tech?' Ein Techniker ist unterwegs.':' Stelle einen Techniker ein oder repariere sie selbst (E).'}`,'bad',4000);tone(180,.3,0,'square',.08);}}
+  if(P===ME&&!GUEST&&b.wear>40&&Math.random()<.025+(b.wear-40)*.0006){b.broken=true;b.wear=0;b.R.broken.visible=true;toast(`⚠️ ${IT[b.t].n} ist kaputt!${S.staff.tech?' Ein Techniker ist unterwegs.':' Stelle einen Techniker ein oder repariere sie selbst (E).'}`,'bad',4000);tone(180,.3,0,'square',.08);}}
 function waterCount(){return ME?ME.bs.filter(b=>{const c=IT[b.t].cat;return c==='rutsche'||c==='attr';}).length:0;}
 function customFun(b){const cmd=b.cmd||S.custom;let f=6;for(const c of cmd)f+=c[0]==='d'?5:c[0]==='h'?5:c[0]==='w'?3:c[0]==='s'?1:3;return Math.min(60,f);}
 /* ---- Müll ---- */
@@ -766,6 +767,7 @@ function ghostAt(x,y){const h=groundHit(x,y);if(!h)return;const c=ME.wc(h.x,h.z)
 function rotGhost(){if(!BM)return;BM.r=(BM.r+1)%4;makeGhost();tone(500,.05);}
 function nudge(dx,dz){if(!BM)return;BM.x+=dx;BM.z+=dz;updGhost();}
 function placeGhost(){if(!BM||!BM.ok){sBad();return;}const mv=BM.moveB;
+  if(GUEST){if(mv)sendOp({op:'mv',id:mv.id,x:BM.x,z:BM.z,r:BM.r});else{if(S.money<priceOf(BM.t,BM.cmd)){sBad();toast('🪙 Im gemeinsamen Park fehlt noch Geld.','bad');return;}sendOp({op:'add',t:BM.t,x:BM.x,z:BM.z,r:BM.r,cmd:BM.cmd||0});}sBuild();endBuild();return;}
   if(mv){mv.obj.visible=true;ME.removeB(mv);const nb={...pickSave(mv),x:BM.x,z:BM.z,r:BM.r};ME.addB(nb);S.bs=ME.bs.map(pickSave);sBuild();endBuild();toast('✅ Verschoben!','good');syncStaff(ME);netDirty=true;return;}
   const pr=priceOf(BM.t,BM.cmd);if(!spend(pr))return;const b={id:S.nid++,t:BM.t,x:BM.x,z:BM.z,r:BM.r,l:1,d:'std',cmd:BM.cmd};ME.addB(b);S.bs=ME.bs.map(pickSave);sBuild();S.xp+=Math.round(pr/100);
   toast(`🎉 ${IT[b.t].e} ${IT[b.t].custom?'Baukasten-Rutsche':IT[b.t].n} gebaut!`,'good');syncStaff(ME);netDirty=true;
@@ -810,7 +812,9 @@ function openPanel(b){PANB=b;const it=IT[b.t],c=it.cat;const L=layoutOf(b.t,b.cm
   $('#panel').innerHTML=`<div class="ph"><span class="pe">${it.e}</span><div><b>${b.t==='eigene'?'Baukasten-Rutsche':it.n}</b><small>${c==='deko'?'Deko':'Stufe '+'⭐'.repeat(b.l||1)}${b.broken?' · ⚠️ kaputt':''}${own?'':' · Park von '+esc(b.park.name)}</small></div><button class="px" data-a="x">✕</button></div><div class="kv">${st}</div>
    <div class="pbtns">${L.kind==='slide'?'<button data-a="ride" class="primary">🛝 Selbst rutschen</button>':''}${own&&b.broken?'<button data-a="fix" class="primary">🔧 Reparieren</button>':''}${own&&c!=='deko'&&up?`<button data-a="up">⬆️ Verbessern (🪙 ${fmt(up)})</button>`:''}${own&&c!=='laden'&&nd.length>1?`<button data-a="des">🎨 Design: ${(DESIGNS.find(d=>d.id===b.d)||DESIGNS[0]).n}</button>`:''}${own?'<button data-a="mv">↔️ Verschieben</button><button data-a="del">🗑️ Abreißen</button>':''}</div>`;
   $('#panel').classList.remove('hidden');
-  $('#panel').querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a;if(a==='x')closePanel();else if(a==='ride')rideMe(b);else if(a==='fix'){repair(b);openPanel(b);}
+  $('#panel').querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a;if(a==='x')closePanel();else if(a==='ride')rideMe(b);
+    else if(GUEST&&a!=='mv'){if(a==='up'&&S.money<up){sBad();toast('🪙 Im gemeinsamen Park fehlt noch Geld.','bad');return;}if(a==='del'){confirmBox(`${it.n} abreißen?`,'Abreißen').then(ok=>{if(ok){sendOp({op:'del',id:b.id});closePanel();}});return;}
+      const ni=nd.findIndex(d=>d.id===(b.d||'std'));sendOp(a==='up'?{op:'up',id:b.id}:a==='des'?{op:'des',id:b.id,d:nd[(ni+1)%nd.length].id}:{op:'fix',id:b.id});closePanel();}else if(a==='fix'){repair(b);openPanel(b);netDirty=true;}
     else if(a==='up'){if(!spend(up))return;b.l=(b.l||1)+1;rebuildB(b);sBuild();toast(`⬆️ ${it.n} ist jetzt Stufe ${b.l}!`,'good');burst3(b.wx,3,b.wz,['#ffd21e','#ffffff'],40);S.xp+=Math.round(up/80);}
     else if(a==='des'){const i=nd.findIndex(d=>d.id===(b.d||'std'));b.d=nd[(i+1)%nd.length].id;rebuildB(b);}
     else if(a==='mv')startBuild(b.t,b);else if(a==='del'){confirmBox(`${it.n} abreißen? Du bekommst die Hälfte des Preises zurück (🪙 ${fmt(priceOf(b.t,b.cmd)/2)}).`,'Abreißen').then(ok=>{if(!ok)return;S.money+=Math.round(priceOf(b.t,b.cmd)/2);ME.removeB(b);S.bs=ME.bs.map(pickSave);closePanel();syncStaff(ME);netDirty=true;tone(150,.3,0,'sawtooth',.08);});}});}
@@ -824,7 +828,7 @@ function buildMenu(){closePanel();const items=Object.entries(IT).filter(([k,v])=
     box.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{BTAB=x.dataset.tab;close();buildMenu();});
     box.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const k=x.dataset.i,v=IT[k];if(v.lv>S.lv){toast(`🔒 Erreiche Park-Level ${v.lv}, um das freizuschalten.`,'bad');return;}close();if(v.custom){slideEditor();return;}if(S.money<v.p){sBad();toast(`🪙 Dir fehlen noch ${fmt(v.p-S.money)} Münzen.`,'bad');return;}startBuild(k);});
     const lb=box.querySelector('[data-land]');if(lb)lb.onclick=()=>{close();buyLand();};});}
-function buyLand(){if(ME.land>=LAND.length-1)return;const p=LAND[ME.land+1].p;if(!spend(p))return;ME.land++;S.land=ME.land;buildGround(ME);sBuild();toast('🗺️ Dein Grundstück ist jetzt größer!','good');netDirty=true;}
+function buyLand(){if(GUEST){if(ME.land<LAND.length-1)sendOp({op:'land'});return;}if(ME.land>=LAND.length-1)return;const p=LAND[ME.land+1].p;if(!spend(p))return;ME.land++;S.land=ME.land;buildGround(ME);sBuild();toast('🗺️ Dein Grundstück ist jetzt größer!','good');netDirty=true;}
 /* Baukasten-Editor */
 function slideEditor(){const cmd=S.custom.map(c=>c.slice());const draw=box=>{const cv=box.querySelector('#sePrev');const x=cv.getContext('2d');x.fillStyle='#0e2a40';x.fillRect(0,0,cv.width,cv.height);const L=layoutOf('eigene',cmd);const pts=L.lanes[0].pts;const sc=Math.min(cv.width/(L.fw*CS+2),cv.height/(L.fh*CS+2));
     x.strokeStyle='#ffffff22';x.strokeRect(cv.width/2-L.fw*CS*sc/2,cv.height/2-L.fh*CS*sc/2,L.fw*CS*sc,L.fh*CS*sc);x.lineWidth=Math.max(3,sc*.9);x.lineCap='round';
@@ -838,7 +842,7 @@ function slideEditor(){const cmd=S.custom.map(c=>c.slice());const draw=box=>{con
 /* ---- Personal ---- */
 function staffDialog(){const tot=STAFF.reduce((a,s)=>a+s.sal*(S.staff[s.id]||0),0);
   modal(`<h2>👥 Mitarbeiter</h2><p class="note">Lohn wird jede Minute bezahlt: 🪙 ${fmt(tot)} pro Minute.</p><div class="stl">${STAFF.map(s=>`<div class="sti"><span class="pe">${s.e}</span><div><b>${s.n}</b><small>${s.d}</small><small>🪙 ${s.sal} pro Minute</small></div><div class="stc"><button data-m="${s.id}">−</button><b>${S.staff[s.id]||0}</b><button data-p="${s.id}">+</button></div></div>`).join('')}</div><div class="row"><button data-v="x">Fertig</button></div>`,(box,close)=>{
-    const ch=(id,d)=>{const n=(S.staff[id]||0)+d;if(n<0||n>12)return;if(d>0&&S.money<50){sBad();toast('🪙 Zu wenig Geld für den ersten Lohn.','bad');return;}S.staff[id]=n;syncStaff(ME);tone(d>0?700:300,.05);close();staffDialog();};
+    const ch=(id,d)=>{if(GUEST){sendOp({op:'staff',id,d});close();return;}const n=(S.staff[id]||0)+d;if(n<0||n>12)return;if(d>0&&S.money<50){sBad();toast('🪙 Zu wenig Geld für den ersten Lohn.','bad');return;}S.staff[id]=n;syncStaff(ME);tone(d>0?700:300,.05);close();staffDialog();};
     box.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>ch(x.dataset.p,1));box.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>ch(x.dataset.m,-1));});}
 /* ---- Park ---- */
 function parkDialog(tab){tab=tab||'info';const inc=S.hist.length?S.hist.reduce((a,b)=>a+b,0)/S.hist.length:0;let body='';
@@ -849,16 +853,16 @@ function parkDialog(tab){tab=tab||'info';const inc=S.hist.length?S.hist.reduce((
   if(tab==='figur')body=`<p>So siehst du aus:</p><div class="lbl">Badehose</div><div class="seg">${['#ff8a1f','#2f7bff','#e8323a','#2fbf55','#9b5cff','#ff5fb0','#262630'].map(c=>`<button data-c="${c}" style="background:${c};height:34px" class="${S.look.col===c?'on':''}"></button>`).join('')}</div><div class="lbl">Kappe</div><div class="seg">${['Keine','Gelb','Rot','Blau','Weiß'].map((n,i)=>`<button data-h="${i}" class="${S.look.hat===i?'on':''}">${n}</button>`).join('')}</div>`;
   modal(`<h2>🏞️ Mein Wasserpark</h2><div class="tabs">${[['info','📊 Übersicht'],['ticket','🎟️ Eintritt'],['land','🗺️ Land'],['boden','🎨 Designs'],['figur','🧍 Figur']].map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div>${body}<div class="row"><button data-v="x">Schließen</button></div>`,(box,close)=>{
     box.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{close();parkDialog(x.dataset.tab);});
-    box.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{S.ticket=clamp(S.ticket+(+x.dataset.t),0,60);box.querySelector('#tkv').textContent=S.ticket+' 🪙';tone(600,.03);});
+    box.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{S.ticket=clamp(S.ticket+(+x.dataset.t),0,60);if(GUEST)sendOp({op:'ticket',v:S.ticket});box.querySelector('#tkv').textContent=S.ticket+' 🪙';tone(600,.03);});
     const lb=box.querySelector('[data-land]');if(lb)lb.onclick=()=>{close();buyLand();};
-    box.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const g=GROUNDS.find(q=>q.id===x.dataset.g);if(g.lv>S.lv){toast('🔒 Noch gesperrt');return;}S.ground=g.id;ME.ground=g.id;buildGround(ME);netDirty=true;close();parkDialog('boden');});
+    box.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const g=GROUNDS.find(q=>q.id===x.dataset.g);if(g.lv>S.lv){toast('🔒 Noch gesperrt');return;}if(GUEST){sendOp({op:'ground',g:g.id});close();return;}S.ground=g.id;ME.ground=g.id;buildGround(ME);netDirty=true;close();parkDialog('boden');});
     box.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{S.look.col=x.dataset.c;newLook();close();parkDialog('figur');});box.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{S.look.hat=+x.dataset.h;newLook();close();parkDialog('figur');});});}
 function newLook(){SC.remove(PL.m);PL.m=mkPlayer();}
 function questDialog(){modal(`<h2>🎯 Aufgaben & Belohnungen</h2><div class="stl">${QUESTS.map(q=>{const d=S.q[q.id];return`<div class="sti ${d?'done':''}"><span class="pe">${d?'✅':'🎯'}</span><div><b>${q.n}</b><small>Belohnung: 🪙 ${fmt(q.m)}</small></div></div>`;}).join('')}</div><p class="note">💖 Alle 25 sehr zufriedenen Besucher gibt es außerdem eine Extra-Belohnung!</p><div class="row"><button data-v="x">Schließen</button></div>`);}
-function toggleShow(){if(!isNight()){toast('🌙 Die Nachtshow geht nur nachts.');return;}S.show=!S.show;if(S.show){S.nights++;sWin();toast('🎆 Nachtshow gestartet! Bunte Fontänen und Lichter – nachts kommen jetzt mehr Besucher.','good',4000);for(const b of ME.bs)burst3(b.wx,4,b.wz,['#ff2fd0','#2fffe0','#ffd21e'],20);}else toast('Nachtshow aus.');}
+function toggleShow(){if(!isNight()){toast('🌙 Die Nachtshow geht nur nachts.');return;}if(GUEST){sendOp({op:'show'});return;}S.show=!S.show;if(S.show){S.nights++;sWin();toast('🎆 Nachtshow gestartet! Bunte Fontänen und Lichter – nachts kommen jetzt mehr Besucher.','good',4000);for(const b of ME.bs)burst3(b.wx,4,b.wz,['#ff2fd0','#2fffe0','#ffd21e'],20);}else toast('Nachtshow aus.');}
 function gameMenu(){closePanel();modal(`<h2>⏸ Menü</h2><div class="col"><button data-v="go" class="primary">▶️ Weiter</button><button data-v="save">💾 Speichern</button><button data-v="gfx">✨ Grafik: ${S.gfx?'Schön':'Schnell'}</button><button data-v="help">📖 So geht's</button><button data-v="new">🆕 Neuen Park anfangen</button><button data-v="menu">🏠 Hauptmenü</button></div>`).then(v=>{
   if(v==='save'){save();toast('💾 Gespeichert!','good');}else if(v==='gfx'){S.gfx=!S.gfx;R.shadowMap.enabled=SUN.castShadow=!!S.gfx;R.shadowMap.needsUpdate=true;SC.traverse(o=>{if(o.material)o.material.needsUpdate=true;});toast('✨ Grafik umgestellt');}
-  else if(v==='help')showHelp();else if(v==='new'){confirmBox('Wirklich ganz neu anfangen? Dein jetziger Park wird gelöscht.','Neu anfangen').then(ok=>{if(!ok)return;S=newState();save();location.reload();});}else if(v==='menu'){save();showMenu();}});}
+  else if(v==='help')showHelp();else if(v==='new'){if(ONL.on){toast('Erst die Online-Runde verlassen.');return;}confirmBox('Wirklich ganz neu anfangen? Dein jetziger Park wird gelöscht.','Neu anfangen').then(ok=>{if(!ok)return;S=newState();save();location.reload();});}else if(v==='menu'){save();showMenu();}});}
 /* ---- Rutschen-Wettrennen ---- */
 let RACE=null;const RCMD=[[['s',3,.6],['d',4,3],['r',90,5,1.5],['l',180,5,2.5],['d',5,4],['r',90,4,1],['w',6,1.4],['s',3,.4]],[['s',3,.5],['l',120,5,2.2],['d',5,4],['r',200,5,3],['w',6,1.6],['l',90,4,1],['s',4,.4]],[['s',2,.4],['d',4,3.5],['h',1,5,3.4],['r',90,5,1.2],['d',4,2.6],['l',90,5,1],['s',4,.4]]];
 function raceDialog(){modal(`<h2>🏁 Rutschen-Wettrennen</h2><p>Rutsche um die Wette auf der großen Renn-Doppelrutsche! Halte dich in den Kurven in der Mitte (A / D oder Joystick) und mach dich flach für mehr Tempo (Leertaste / ⤒ halten).</p><div class="lbl">Gegner</div><div class="col"><button data-v="0">😊 Leicht</button><button data-v="1">😐 Mittel</button><button data-v="2" class="primary">😈 Schwer</button></div>${NET.roomId?'<button class="wide primary" data-v="on" style="margin-top:8px">👥 Rennen mit allen Online-Spielern</button>':''}<div class="row"><button data-v="x">Zurück</button></div>`).then(v=>{if(v==null||v==='x')return;if(v==='on'){const seed=(Math.random()*1e6)|0;NET.emit({k:'race',seed,at:Date.now()+3500});startRace({seed,online:true,at:Date.now()+3500});}else startRace({diff:+v,seed:(Math.random()*1e6)|0});});}
@@ -892,25 +896,70 @@ function finishRace(){const R_=RACE;const res=R_.res.slice().sort((a,b)=>a.t-b.t
   modal(`<h2>${win?'🏆 Du hast gewonnen!':'🏁 Rennen vorbei'}</h2><div class="kv">${res.map((r,i)=>`<span>${['🥇','🥈','🥉','4.'][i]||i+1+'.'} ${esc(r.n)}</span><b>${r.t.toFixed(2)} s</b>`).join('')}</div>${win?`<p class="coin">🪙 +${fmt(300+S.lv*60)} Preisgeld</p>`:''}<div class="row"><button data-v="x" class="primary">Zurück in den Park</button></div>`);}
 function endRace(){if(!RACE)return;SC.remove(RACE.g);disposeG(RACE.g);RACE.opp.forEach(o=>SC.remove(o.m));for(const id in OREM){if(OREM[id].rm){SC.remove(OREM[id].rm);OREM[id].rm=null;}}RACE=null;PL.racing=false;$('#raceHud').classList.add('hidden');CAMS.cut=1;}
 /* ---- Online ---- */
-let ONL={on:false,seat:0},OREM={};
+let ONL={on:false,seat:0,mode:'visit',want:null},OREM={};var GUEST=false;let S0=null;
 function myName(){const me=NET.players&&NET.players().find(p=>p.uid===NET.myUid());return(me&&me.name)||'Ich';}
-function startOnline(seat){ONL.on=true;ONL.seat=seat||0;netDirty=true;toast('👥 Online! Die Parks deiner Freunde erscheinen neben deinem. Öffne 🌐 zum Besuchen.','good',4500);$('#gNet').classList.remove('hidden');}
-function stopOnline(){ONL.on=false;for(const id in PARKS){if(PARKS[id]!==ME){SC.remove(PARKS[id].grp);disposeG(PARKS[id].grp);delete PARKS[id];}}for(const id in OREM){if(OREM[id].m)SC.remove(OREM[id].m);}OREM={};if(PL.park&&PL.park!==ME){PL.park=ME;PL.x=0;PL.z=4;}$('#gNet').classList.add('hidden');}
-function netTick(dt){if(!ONL.on||!NET.roomId)return;const base=ONL.seat*220;NET.live({x:+(PL.x+base).toFixed(2),z:+PL.z.toFixed(2),y:+PL.y.toFixed(2),r:+PL.ry.toFixed(2),c:S.look.col,rc:RACE&&RACE.online?+RACE.me.s.toFixed(1):0});
+function nameOf(uid){const p=NET.players&&NET.players().find(p=>p.uid===uid);return(p&&p.name)||'Ein Mitspieler';}
+/* Online-Auswahl */
+function onlineMenu(){if(ONL.on){netDialog();return;}const can=window.NET&&NET.supported&&NET.supported();
+  modal(`<h2>🌐 Online spielen</h2><p>Spiele mit bis zu 8 Freunden!</p><div class="col"><button data-v="coop" class="primary">🤝 Zusammen einen Wasserpark bauen<br><small>Alle bauen am gleichen Park – Geld, Besucher und Bauwerke gehören allen.</small></button><button data-v="visit">🏝️ Parks besuchen<br><small>Jeder baut seinen eigenen Park – besucht euch und vergleicht.</small></button></div>${can?'':'<p class="bad">Online ist gerade nicht erreichbar.</p>'}<div class="row"><button data-v="x">Zurück</button></div>`).then(v=>{if(!can||(v!=='coop'&&v!=='visit'))return;ONL.want=v;bootThen(()=>{if(!ME)enterGame();NET.create();});});}
+function onlineStart(seat){if(NET.isHost()){const m=ONL.want||'coop';NET.put('mode',m);startOnline(seat,m);}
+  else{toast('⏳ Verbinde …');let n=0;const iv=setInterval(()=>{const m=NET.room&&NET.room.data&&NET.room.data.mode;if(m||++n>40){clearInterval(iv);startOnline(seat,m||'coop');}},250);}}
+function startOnline(seat,mode){ONL.on=true;ONL.seat=seat||0;ONL.mode=mode;netDirty=true;ONL.t=0;ONL.sp=0;
+  if(mode==='coop'){if(!NET.isHost()){GUEST=true;S0=S;S=Object.assign(newState(),{money:0});closePanel();endBuild();ME.bs.slice().forEach(b=>ME.removeB(b));ME.vis.length=0;ME.litter.length=0;ME.sig='';syncStaff(ME);PL.x=0;PL.z=-3;CAMS.cut=1;
+      toast(`🤝 Du baust jetzt mit am Wasserpark von ${esc(nameOf(NET.hostUid?NET.hostUid():''))}! Alles, was du baust, gehört allen.`,'good',5500);}
+    else toast('🤝 Gemeinsamer Park! Deine Freunde bauen jetzt in deinem Wasserpark mit (bis 8 Spieler).','good',5000);}
+  else toast('👥 Online! Die Parks deiner Freunde erscheinen neben deinem. Öffne 🌐 zum Besuchen.','good',4500);}
+function stopOnline(){const was=ONL.on;ONL.on=false;for(const id in PARKS){if(PARKS[id]!==ME){SC.remove(PARKS[id].grp);disposeG(PARKS[id].grp);delete PARKS[id];}}for(const id in OREM){if(OREM[id].m)SC.remove(OREM[id].m);if(OREM[id].rm)SC.remove(OREM[id].rm);}OREM={};if(PL&&PL.park&&PL.park!==ME){PL.park=ME;PL.x=0;PL.z=-3;}
+  if(GUEST&&S0){GUEST=false;S=S0;S0=null;ME.bs.slice().forEach(b=>ME.removeB(b));ME.vis.length=0;ME.land=S.land;ME.ground=S.ground;buildGround(ME);S.bs.forEach(b=>{try{ME.addB({...b},true);}catch(e){}});syncStaff(ME);if(was)toast('🏠 Du bist zurück in deinem eigenen Wasserpark.','good');}GUEST=false;}
+/* Gast -> Gastgeber */
+function sendOp(o){if(!ONL.on)return;NET.emit({k:'c',...o});toast('📨 Wird im gemeinsamen Park gemacht …');}
+function hostOp(ev){const who=nameOf(ev.by);const b=ev.id!=null?ME.bs.find(x=>x.id===ev.id):null;const nm=t=>IT[t].custom?'Baukasten-Rutsche':IT[t].n;
+  switch(ev.op){
+   case'add':{const cmd=ev.cmd||null;if(!IT[ev.t]||!ME.canPlace(ev.t,ev.x,ev.z,ev.r,cmd)){toast(`❌ ${esc(who)}: Dort ist kein Platz mehr.`,'bad');return;}const pr=priceOf(ev.t,cmd);if(S.money<pr){toast(`🪙 ${esc(who)} wollte bauen, aber das Geld reicht nicht.`,'bad');return;}S.money-=pr;ME.addB({id:S.nid++,t:ev.t,x:ev.x,z:ev.z,r:ev.r,l:1,d:'std',cmd},false);S.xp+=Math.round(pr/100);toast(`🔨 ${esc(who)} hat ${IT[ev.t].e} ${nm(ev.t)} gebaut!`,'good');sBuild();break;}
+   case'mv':{if(!b||!ME.canPlace(b.t,ev.x,ev.z,ev.r,b.cmd,b.id))return;const nb={...pickSave(b),x:ev.x,z:ev.z,r:ev.r};ME.removeB(b);ME.addB(nb,true);toast(`↔️ ${esc(who)} hat ${nm(b.t)} verschoben.`);break;}
+   case'up':{if(!b||(b.l||1)>=5)return;const c=Math.round(priceOf(b.t,b.cmd)*.6*b.l);if(S.money<c)return;S.money-=c;b.l=(b.l||1)+1;quietRebuild(b);toast(`⬆️ ${esc(who)} hat ${nm(b.t)} auf Stufe ${b.l} verbessert!`,'good');break;}
+   case'des':{if(!b)return;b.d=ev.d;quietRebuild(b);break;}
+   case'del':{if(!b)return;S.money+=Math.round(priceOf(b.t,b.cmd)/2);ME.removeB(b);toast(`🗑️ ${esc(who)} hat ${nm(b.t)} abgerissen.`);break;}
+   case'fix':if(b&&b.broken)repair(b);break;
+   case'land':if(ME.land<LAND.length-1&&S.money>=LAND[ME.land+1].p){S.money-=LAND[ME.land+1].p;ME.land++;S.land=ME.land;buildGround(ME);toast(`🗺️ ${esc(who)} hat das Grundstück vergrößert!`,'good');}break;
+   case'staff':{const n=(S.staff[ev.id]||0)+ev.d;if(n>=0&&n<=12){S.staff[ev.id]=n;toast(`👥 ${esc(who)}: ${STAFF.find(s=>s.id===ev.id).n} ${ev.d>0?'eingestellt':'entlassen'}.`);}break;}
+   case'ticket':S.ticket=clamp(ev.v,0,60);break;
+   case'ground':{const g=GROUNDS.find(q=>q.id===ev.g);if(g&&g.lv<=S.lv){S.ground=g.id;ME.ground=g.id;buildGround(ME);}break;}
+   case'show':if(!S.show)toggleShow();break;}
+  S.bs=ME.bs.map(pickSave);syncStaff(ME);netDirty=true;}
+function quietRebuild(b){const nb=pickSave(b);ME.removeB(b);ME.addB(nb,true);}
+function packShared(){return{b:ME.bs.map(b=>[b.id,b.t,b.x,b.z,b.r,b.l||1,b.d||'std',b.cmd||0]),land:ME.land,g:S.ground,br:ME.bs.filter(b=>b.broken).map(b=>b.id),
+  st:{money:Math.round(S.money),lv:S.lv,xp:S.xp,vis:S.vis,vhappy:S.vhappy,ticket:S.ticket,staff:S.staff,hap:Math.round(S.happyAvg),show:!!S.show,day:+S.day.toFixed(3),q:S.q,inc:Math.round(S.inc),nights:S.nights,racew:S.racew}};}
+function applyShared(d){const st=d.st||{};Object.assign(S,{money:st.money,lv:st.lv,xp:st.xp,vis:st.vis,vhappy:st.vhappy,ticket:st.ticket,staff:{...st.staff},happyAvg:st.hap,show:st.show,q:st.q||{},inc:st.inc,nights:st.nights||0});if(Math.abs(S.day-st.day)>.01&&Math.abs(S.day-st.day)<.99)S.day=st.day;
+  if(ME.land!==d.land||S.ground!==d.g){ME.land=d.land;S.land=d.land;S.ground=d.g;ME.ground=d.g;buildGround(ME);}
+  const want=new Map(d.b.map(a=>[a[0],a]));let ch=false;
+  for(const b of ME.bs.slice()){const a=want.get(b.id);if(!a||a[1]!==b.t||a[2]!==b.x||a[3]!==b.z||a[4]!==b.r||a[5]!==(b.l||1)||a[6]!==(b.d||'std')||JSON.stringify(a[7]||0)!==JSON.stringify(b.cmd||0)){if(PL.riding===b){PL.riding=null;}ME.removeB(b);ch=true;}}
+  for(const a of d.b){if(!ME.bs.some(b=>b.id===a[0])){ME.addB({id:a[0],t:a[1],x:a[2],z:a[3],r:a[4],l:a[5],d:a[6],cmd:a[7]||undefined},true);ch=true;}}
+  const br=new Set(d.br||[]);for(const b of ME.bs){const x=br.has(b.id);if(x!==!!b.broken){b.broken=x;if(b.R.broken)b.R.broken.visible=x;}}
+  if(ch){S.bs=ME.bs.map(pickSave);}syncStaff(ME);if(PANB&&!ME.bs.includes(PANB))closePanel();}
+/* Takt */
+function netTick(dt){if(!ONL.on||!NET.roomId)return;const coop=ONL.mode==='coop';const base=coop?0:ONL.seat*220;
+  NET.live({x:+(PL.x+base).toFixed(2),z:+PL.z.toFixed(2),y:+PL.y.toFixed(2),r:+PL.ry.toFixed(2),c:S0?S0.look.col:S.look.col,rc:RACE&&RACE.online?+RACE.me.s.toFixed(1):0});
   for(const p of NET.players()){if(p.uid===NET.myUid())continue;const l=NET.liveOf(p.uid);let o=OREM[p.uid];if(!o){o=OREM[p.uid]={m:mkPerson(l&&l.c||'#2f7bff',{shorts:l&&l.c||'#2f7bff',skin:SKIN[2]}),name:p.name};const t=textSprite('👤 '+p.name,{fs:44,sx:2.2});t.position.y=2;o.m.add(t);SC.add(o.m);}
-    if(l){o.m.position.set(lerp(o.m.position.x,l.x-base,.3),l.y||0,lerp(o.m.position.z,l.z,.3));o.m.rotation.y=l.r||0;animPerson(o.m,dt,Math.hypot(l.x-base-o.m.position.x,l.z-o.m.position.z)>.05?4:0);}}
+    if(l){o.m.visible=!RACE;o.m.position.set(lerp(o.m.position.x,l.x-base,.3),l.y||0,lerp(o.m.position.z,l.z,.3));o.m.rotation.y=l.r||0;animPerson(o.m,dt,Math.hypot(l.x-base-o.m.position.x,l.z-o.m.position.z)>.05?4:0);}}
   for(const id in OREM)if(!NET.players().find(p=>p.uid===id)){SC.remove(OREM[id].m);delete OREM[id];if(PARKS[id]){SC.remove(PARKS[id].grp);delete PARKS[id];}}
-  NET.evPump(ev=>{if(ev.k==='race'&&!RACE){toast('🏁 Ein Rutschen-Wettrennen startet!','good');startRace({seed:ev.seed,online:true,at:ev.at});}else if(ev.k==='rt'&&RACE){RACE.res.push({n:ev.n,t:ev.t});}});
-  ONL.t=(ONL.t||0)-dt;if(ONL.t<=0){ONL.t=3;const d=(NET.room&&NET.room.data&&NET.room.data.f)||{};for(const uid in d){if(uid===NET.myUid())continue;const f=d[uid];const sig=JSON.stringify([f.b,f.land,f.g]);let P=PARKS[uid];if(!P){P=new Park({x:(f.seat-ONL.seat)*220,z:0},true,f.n);PARKS[uid]=P;}if(P.sig!==sig){P.sig=sig;P.name=f.n;P.O.x=(f.seat-ONL.seat)*220;rebuildRemote(P,f);}P.st=f.st;}
+  NET.evPump(ev=>{if(ev.k==='race'&&!RACE){toast('🏁 Ein Rutschen-Wettrennen startet!','good');startRace({seed:ev.seed,online:true,at:ev.at});}else if(ev.k==='rt'&&RACE){RACE.res.push({n:ev.n,t:ev.t});}else if(ev.k==='c'&&coop&&NET.isHost())hostOp(ev);});
+  if(coop){ONL.t-=dt;if(NET.isHost()){if(ONL.t<=0||netDirty&&ONL.t<1.5){ONL.t=2;netDirty=false;NET.put('sp',packShared());}}
+    else if(ONL.t<=0){ONL.t=.5;const d=NET.room&&NET.room.data&&NET.room.data.sp;if(d){const sig=JSON.stringify(d);if(sig!==ONL.sp){ONL.sp=sig;applyShared(d);}}}return;}
+  ONL.t-=dt;if(ONL.t<=0){ONL.t=3;const d=(NET.room&&NET.room.data&&NET.room.data.f)||{};for(const uid in d){if(uid===NET.myUid())continue;const f=d[uid];const sig=JSON.stringify([f.b,f.land,f.g]);let P=PARKS[uid];if(!P){P=new Park({x:(f.seat-ONL.seat)*220,z:0},true,f.n);PARKS[uid]=P;}if(P.sig!==sig){P.sig=sig;P.name=f.n;P.O.x=(f.seat-ONL.seat)*220;rebuildRemote(P,f);}P.st=f.st;}
     if(netDirty){netDirty=false;NET.put('f/'+NET.myUid(),{n:myName(),seat:ONL.seat,b:ME.bs.map(b=>[b.t,b.x,b.z,b.r,b.l,b.d,b.cmd||0]),land:ME.land,g:S.ground,st:{vis:S.vis,inc:S.inc,hap:Math.round(S.happyAvg),lv:S.lv,app:Math.round(ME.app)}});}}}
 function rebuildRemote(P,f){P.bs.slice().forEach(b=>P.removeB(b));P.vis.length=0;P.land=f.land||0;P.ground=f.g||'fliesen';buildGround(P);f.b.forEach((a,i)=>P.addB({id:i+1,t:a[0],x:a[1],z:a[2],r:a[3],l:a[4],d:a[5],cmd:a[6]||undefined},true));}
-function netDialog(){const ps=NET.players();const F=(NET.room&&NET.room.data&&NET.room.data.f)||{};modal(`<h2>🌐 Wasserparks vergleichen</h2><div class="stl">${ps.map(p=>{const me=p.uid===NET.myUid();const st=me?{vis:S.vis,inc:S.inc,hap:Math.round(S.happyAvg),lv:S.lv}:(F[p.uid]&&F[p.uid].st)||{};return`<div class="sti"><span class="pe">${esc(p.av||'🙂')}</span><div><b>${esc(p.name)}${me?' (du)':''}</b><small>⭐ Level ${st.lv||1} · 👥 ${fmt(st.vis||0)} Besucher · 💰 ${fmt(st.inc||0)} 🪙 · 😄 ${st.hap||0} %</small></div><button data-u="${p.uid}" class="primary">${me?'🏠 Heim':'Besuchen'}</button></div>`;}).join('')}</div><button class="wide" data-r="1">🏁 Rutschen-Wettrennen mit allen</button><div class="row"><button data-v="x">Schließen</button></div>`,(box,close)=>{
-  box.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const uid=x.dataset.u;const P=uid===NET.myUid()?ME:PARKS[uid];if(!P){toast('Der Park lädt noch …');return;}PL.park=P;PL.x=P.O.x;PL.z=P.O.z+4;CAMS.yaw=0;CAMS.cut=1;close();toast(P===ME?'🏠 Willkommen zurück!':`🌊 Willkommen in ${P.name}s Wasserpark!`,'good');});
-  box.querySelector('[data-r]').onclick=()=>{close();const seed=(Math.random()*1e6)|0;NET.emit({k:'race',seed,at:Date.now()+3500});startRace({seed,online:true,at:Date.now()+3500});};});}
-if(window.NET&&NET.coop)NET.coop({title:'Waterpark Tycoon online',label:'Wasserparks besuchen',note:'Jeder baut seinen eigenen Wasserpark – besucht euch, vergleicht Besucher und rutscht um die Wette!',min:1,max:4,
-  start:(room,seat)=>bootThen(()=>{enterGame();startOnline(seat);}),stop:()=>stopOnline()});
+function netDialog(){const ps=NET.players();const coop=ONL.mode==='coop';const F=(NET.room&&NET.room.data&&NET.room.data.f)||{};
+  const rows=ps.map(p=>{const me=p.uid===NET.myUid();if(coop)return`<div class="sti"><span class="pe">${esc(p.av||'🙂')}</span><div><b>${esc(p.name)}${me?' (du)':''}${p.uid===(NET.hostUid&&NET.hostUid())?' 👑':''}</b><small>baut mit am gemeinsamen Park</small></div></div>`;
+    const st=me?{vis:S.vis,inc:S.inc,hap:Math.round(S.happyAvg),lv:S.lv}:(F[p.uid]&&F[p.uid].st)||{};return`<div class="sti"><span class="pe">${esc(p.av||'🙂')}</span><div><b>${esc(p.name)}${me?' (du)':''}</b><small>⭐ Level ${st.lv||1} · 👥 ${fmt(st.vis||0)} Besucher · 💰 ${fmt(st.inc||0)} 🪙 · 😄 ${st.hap||0} %</small></div><button data-u="${p.uid}" class="primary">${me?'🏠 Heim':'Besuchen'}</button></div>`;}).join('');
+  modal(`<h2>${coop?'🤝 Gemeinsamer Wasserpark':'🌐 Wasserparks vergleichen'}</h2>${coop?`<div class="kv"><span>🪙 Gemeinsames Geld</span><b>${fmt(S.money)}</b><span>👥 Besucher insgesamt</span><b>${fmt(S.vis)}</b><span>⭐ Park-Level</span><b>${S.lv}</b></div>`:''}<div class="stl">${rows}</div><button class="wide" data-r="1">🏁 Rutschen-Wettrennen mit allen</button><div class="row"><button data-v="leave">🚪 Online verlassen</button><button data-v="x">Schließen</button></div>`,(box,close)=>{
+  box.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const uid=x.dataset.u;const P=uid===NET.myUid()?ME:PARKS[uid];if(!P){toast('Der Park lädt noch …');return;}PL.park=P;PL.x=P.O.x;PL.z=P.O.z+4;CAMS.yaw=0;CAMS.cut=1;close();toast(P===ME?'🏠 Willkommen zurück!':`🌊 Willkommen in ${esc(P.name)}s Wasserpark!`,'good');});
+  box.querySelector('[data-r]').onclick=()=>{close();const seed=(Math.random()*1e6)|0;NET.emit({k:'race',seed,at:Date.now()+3500});startRace({seed,online:true,at:Date.now()+3500});};}).then(v=>{if(v==='leave'){NET.leave();stopOnline();}});}
+if(window.NET&&NET.coop)NET.coop({title:'Waterpark Tycoon online',label:'Wasserpark zusammen bauen',note:'Bis zu 8 Spieler bauen zusammen einen Wasserpark – oder jeder seinen eigenen und ihr besucht euch.',min:1,max:8,
+  start:(room,seat)=>bootThen(()=>{if(!ME||!running)enterGame();onlineStart(seat);}),stop:()=>stopOnline()});
+
 /* ---- Sekunden-Takt ---- */
-function tick(){const sal=STAFF.reduce((a,s)=>a+s.sal*(S.staff[s.id]||0),0)/60;S.money-=sal;
+function tick(){if(GUEST)return;const sal=STAFF.reduce((a,s)=>a+s.sal*(S.staff[s.id]||0),0)/60;S.money-=sal;
   S.hist.push(S.earnT-sal);S.earnT=0;if(S.hist.length>60)S.hist.shift();if(S.money<-500&&!tick.w){tick.w=1;toast('⚠️ Du bist im Minus! Entlasse Personal oder erhöhe den Eintritt.','bad',5000);}if(S.money>0)tick.w=0;
   while(S.xp>=lvXP(S.lv)){S.lv++;const nu=Object.values(IT).filter(v=>v.lv===S.lv).map(v=>v.e+' '+v.n);sWin();confetti();toast(`⭐ Park-Level ${S.lv}!${nu.length?'<br>Neu: '+nu.join(', '):''}`,'good',5500);}
   for(const q of QUESTS){if(!S.q[q.id]&&q.f(S)){S.q[q.id]=1;S.money+=q.m;toast(`🎯 Aufgabe geschafft: ${q.n}<br>🪙 +${fmt(q.m)}`,'good',4500);sCoin();}}
@@ -927,7 +976,7 @@ function frameAll(dt,norender){G.t+=dt;
   if(!norender)R.render(SC,CAM);uiT-=dt;if(uiT<=0){uiT=.25;hud();if(PANB&&!$('#panel').classList.contains('hidden')&&Math.random()<.2)openPanel(PANB);}
   tickT+=dt;if(tickT>=1){tickT-=1;tick();}saveT+=dt;if(saveT>10){saveT=0;S.bs=ME.bs.map(pickSave);save();}}
 function nearB(){const P=PL.park||ME;let best=null,bd=1e9;for(const b of P.bs){if(IT[b.t].cat==='deko'&&!IT[b.t].lounge)continue;const d=Math.hypot(b.ap.x-PL.x,b.ap.z-PL.z);const d2=Math.hypot(b.wx-PL.x,b.wz-PL.z)-Math.min(b.fw,b.fh)*CS/2;const dd=Math.min(d,Math.max(0,d2)+.5);if(dd<3&&dd<bd){bd=dd;best=b;}}return best;}
-function interact(){if(PL.riding||RACE)return;const b=nearB();if(!b)return;if(b.broken&&b.park===ME){repair(b);return;}openPanel(b);}
+function interact(){if(PL.riding||RACE)return;const b=nearB();if(!b)return;if(b.broken&&b.park===ME){if(GUEST)sendOp({op:'fix',id:b.id});else repair(b);return;}openPanel(b);}
 function bootThen(f){if(booted)f();else{bootQ.push(f);if(!bootQ.st){bootQ.st=1;boot();}}}
 async function boot(){$('#loading').classList.remove('hidden');try{T=await import('/lib/three.module.min.js');}catch(e){$('#loadTxt').innerHTML='😕 Die 3D-Grafik konnte nicht geladen werden. Bitte neu laden.';return;}
   initTemps();const cv=$('#cv3');R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.outputColorSpace=T.SRGBColorSpace;if(S.gfx==null)S.gfx=!matchMedia('(pointer:coarse)').matches;R.shadowMap.enabled=!!S.gfx;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
@@ -943,7 +992,7 @@ function enterGame(){if(!ME){ME=new Park({x:0,z:0},false);PARKS.me=ME;ME.land=S.
 function showMenu(){running=false;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');$('#mStat').innerHTML=`<div>🪙 ${fmt(S.money)}</div><div>⭐ Level ${S.lv}</div><div>👥 ${fmt(S.vis)} Besucher</div>`;}
 function initTemps(){_qa=new T.Quaternion();_qb=new T.Quaternion();_mx=new T.Matrix4();_vx=new T.Vector3();_vy=new T.Vector3();_vz=new T.Vector3();_o=new T.Object3D();_q2=new T.Quaternion();_e2=new T.Euler();_col=new T.Color();_pv=new T.Vector3();if(!_c)_c=new T.Color();}
 $('#mPlay').onclick=()=>bootThen(enterGame);$('#mHelp').onclick=()=>showHelp();
-$('#gBuild').onclick=()=>BM?endBuild():buildMenu();$('#gStaff').onclick=()=>staffDialog();$('#gPark').onclick=()=>parkDialog();$('#gQuest').onclick=()=>questDialog();$('#gShow').onclick=()=>toggleShow();$('#gRace').onclick=()=>raceDialog();$('#gPause').onclick=()=>gameMenu();$('#gNet').onclick=()=>netDialog();
+$('#gBuild').onclick=()=>BM?endBuild():buildMenu();$('#gStaff').onclick=()=>staffDialog();$('#gPark').onclick=()=>parkDialog();$('#gQuest').onclick=()=>questDialog();$('#gShow').onclick=()=>toggleShow();$('#gRace').onclick=()=>raceDialog();$('#gPause').onclick=()=>gameMenu();$('#gNet').onclick=()=>onlineMenu();$('#mOnline').onclick=()=>onlineMenu();
 $('#bbRot').onclick=()=>rotGhost();$('#bbOk').onclick=()=>placeGhost();$('#bbX').onclick=()=>endBuild();['L','R','U','D'].forEach(k=>$('#bb'+k).onclick=()=>nudge(k==='L'?-1:k==='R'?1:0,k==='U'?-1:k==='D'?1:0));
 KIT.noFit=true;
 window.HELP=`<h2>🌊 Waterpark Tycoon – Anleitung</h2><p>💡 <b>Ausgesucht von Tekin</b></p><p>Du besitzt ein eigenes Grundstück und baust darauf deinen Wasserpark. Besucher kommen durch den Eingang, kaufen eine Eintrittskarte, stellen sich an deinen Rutschen an und rutschen wirklich herunter. Je besser dein Park, desto mehr Besucher kommen!</p>
