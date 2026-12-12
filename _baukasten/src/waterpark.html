@@ -143,7 +143,7 @@ const QUESTS=[{id:'r1',n:'Baue deine erste Rutsche',f:S=>S.bs.filter(b=>IT[b.t].
 const lvXP=n=>Math.round(60*n*n+40*n);
 function newState(){return{money:3000,land:0,bs:[],nid:1,staff:{kasse:1,bade:0,putz:0,tech:0,verk:0},ticket:12,xp:0,lv:1,vis:0,vhappy:0,inc:0,earnT:0,day:.3,nights:0,racew:0,q:{},ground:'fliesen',look:{col:'#ff8a1f',hat:0},custom:[['s',3,1],['l',90,3,1.5],['s',3,1]],hist:[],happyAvg:70};}
 let S=Object.assign(newState(),KIT.get('wp-save',{}));
-function save(){if(window.GUEST)return;S.saved=Date.now();KIT.set('wp-save',S);}
+function save(){if(window.GUEST)return;if(window.HOSTCO&&window.S0){KIT.set('wp-save',S0);S.saved=Date.now();KIT.set('wp-coop',S);return;}S.saved=Date.now();KIT.set('wp-save',S);}
 const fmt=n=>Math.round(n).toLocaleString('de-DE');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 /* Baukasten-Teile */
@@ -720,21 +720,24 @@ function finishRace(){const R_=RACE;const res=R_.res.slice().sort((a,b)=>a.t-b.t
   modal(`<h2>${win?'🏆 Du hast gewonnen!':'🏁 Rennen vorbei'}</h2><div class="kv">${res.map((r,i)=>`<span>${['🥇','🥈','🥉','4.'][i]||i+1+'.'} ${esc(r.n)}</span><b>${r.t.toFixed(2)} s</b>`).join('')}</div>${win?`<p class="coin">🪙 +${fmt(300+S.lv*60)} Preisgeld</p>`:''}<div class="row"><button data-v="x" class="primary">Zurück in den Park</button></div>`);}
 function endRace(){if(!RACE)return;SC.remove(RACE.g);disposeG(RACE.g);RACE.opp.forEach(o=>SC.remove(o.m));for(const id in OREM){if(OREM[id].rm){SC.remove(OREM[id].rm);OREM[id].rm=null;}}RACE=null;PL.racing=false;$('#raceHud').classList.add('hidden');CAMS.cut=1;}
 /* ---- Online ---- */
-let ONL={on:false,seat:0,mode:'visit',want:null},OREM={};var GUEST=false;let S0=null;
+let ONL={on:false,seat:0,mode:'visit',want:null},OREM={};var GUEST=false;var S0=null;var HOSTCO=false;
+function loadPark(st){closePanel();endBuild();ME.bs.slice().forEach(b=>ME.removeB(b));ME.vis.length=0;ME.litter.length=0;ME.sig='';ME.land=st.land||0;ME.ground=st.ground;buildGround(ME);(st.bs||[]).forEach(b=>{try{ME.addB({...b},true);}catch(e){}});syncStaff(ME);PL.x=0;PL.z=-3;CAMS.cut=1;}
 function myName(){const me=NET.players&&NET.players().find(p=>p.uid===NET.myUid());return(me&&me.name)||'Ich';}
 function nameOf(uid){const p=NET.players&&NET.players().find(p=>p.uid===uid);return(p&&p.name)||'Ein Mitspieler';}
 /* Online-Auswahl */
 function onlineMenu(){if(ONL.on){netDialog();return;}const can=window.NET&&NET.supported&&NET.supported();
-  modal(`<h2>🌐 Online spielen</h2><p>Spiele mit bis zu 8 Freunden!</p><div class="col"><button data-v="coop" class="primary">🤝 Zusammen einen Wasserpark bauen<br><small>Alle bauen am gleichen Park – Geld, Besucher und Bauwerke gehören allen.</small></button><button data-v="visit">🏝️ Parks besuchen<br><small>Jeder baut seinen eigenen Park – besucht euch und vergleicht.</small></button></div>${can?'':'<p class="bad">Online ist gerade nicht erreichbar.</p>'}<div class="row"><button data-v="x">Zurück</button></div>`).then(v=>{if(!can||(v!=='coop'&&v!=='visit'))return;ONL.want=v;bootThen(()=>{if(!ME)enterGame();NET.create();});});}
+  modal(`<h2>🌐 Online spielen</h2><p>Spiele mit bis zu 8 Freunden!</p><div class="col"><button data-v="coop" class="primary">🤝 Neuen Wasserpark zusammen bauen<br><small>Ein ganz neuer, leerer Park entsteht – alle Spieler fangen dort gemeinsam an. Geld, Besucher und Bauwerke gehören allen. Dein eigener Park bleibt gespeichert.</small></button>${KIT.get('wp-coop',null)?'<button data-v="cont">▶️ Gemeinsamen Park weiterbauen<br><small>Den zuletzt gemeinsam gebauten Wasserpark mit Freunden fortsetzen.</small></button>':''}<button data-v="visit">🏝️ Parks besuchen<br><small>Jeder baut seinen eigenen Park – besucht euch und vergleicht.</small></button></div>${can?'':'<p class="bad">Online ist gerade nicht erreichbar.</p>'}<div class="row"><button data-v="x">Zurück</button></div>`).then(v=>{if(!can||(v!=='coop'&&v!=='visit'&&v!=='cont'))return;ONL.cont=v==='cont';ONL.want=v==='cont'?'coop':v;bootThen(()=>{if(!ME)enterGame();NET.create();});});}
 function onlineStart(seat){if(NET.isHost()){const m=ONL.want||'coop';NET.put('mode',m);startOnline(seat,m);}
   else{toast('⏳ Verbinde …');let n=0;const iv=setInterval(()=>{const m=NET.room&&NET.room.data&&NET.room.data.mode;if(m||++n>40){clearInterval(iv);startOnline(seat,m||'coop');}},250);}}
 function startOnline(seat,mode){ONL.on=true;ONL.seat=seat||0;ONL.mode=mode;netDirty=true;ONL.t=0;ONL.sp=0;
-  if(mode==='coop'){if(!NET.isHost()){GUEST=true;S0=S;S=Object.assign(newState(),{money:0});closePanel();endBuild();ME.bs.slice().forEach(b=>ME.removeB(b));ME.vis.length=0;ME.litter.length=0;ME.sig='';syncStaff(ME);PL.x=0;PL.z=-3;CAMS.cut=1;
-      toast(`🤝 Du baust jetzt mit am Wasserpark von ${esc(nameOf(NET.hostUid?NET.hostUid():''))}! Alles, was du baust, gehört allen.`,'good',5500);}
-    else toast('🤝 Gemeinsamer Park! Deine Freunde bauen jetzt in deinem Wasserpark mit (bis 8 Spieler).','good',5000);}
+  if(mode==='coop'){if(!NET.isHost()){GUEST=true;S0=S;S=Object.assign(newState(),{money:0,look:S0.look,gfx:S0.gfx});closePanel();endBuild();ME.bs.slice().forEach(b=>ME.removeB(b));ME.vis.length=0;ME.litter.length=0;ME.sig='';syncStaff(ME);PL.x=0;PL.z=-3;CAMS.cut=1;
+      toast(`🤝 Willkommen im gemeinsamen Wasserpark von ${esc(nameOf(NET.hostUid?NET.hostUid():''))}! Alles, was ihr baut, gehört allen.`,'good',5500);}
+    else{HOSTCO=true;S.bs=ME.bs.map(pickSave);save();S0=S;const old=ONL.cont?KIT.get('wp-coop',null):null;S=Object.assign(newState(),old||{},{look:S0.look,gfx:S0.gfx});loadPark(S);S.nid=Math.max(S.nid,...ME.bs.map(b=>b.id+1),1);ONL.cont=false;save();
+      toast(old?'🤝 Euer gemeinsamer Wasserpark ist wieder da – baut weiter (bis 8 Spieler)!':'🤝 Ein neuer Wasserpark ist entstanden! Alle Spieler fangen hier gemeinsam an (bis 8). Dein eigener Park ist gespeichert.','good',6000);}}
   else toast('👥 Online! Die Parks deiner Freunde erscheinen neben deinem. Öffne 🌐 zum Besuchen.','good',4500);}
 function stopOnline(){const was=ONL.on;ONL.on=false;for(const id in PARKS){if(PARKS[id]!==ME){SC.remove(PARKS[id].grp);disposeG(PARKS[id].grp);delete PARKS[id];}}for(const id in OREM){if(OREM[id].m)SC.remove(OREM[id].m);if(OREM[id].rm)SC.remove(OREM[id].rm);}OREM={};if(PL&&PL.park&&PL.park!==ME){PL.park=ME;PL.x=0;PL.z=-3;}
-  if(GUEST&&S0){GUEST=false;S=S0;S0=null;ME.bs.slice().forEach(b=>ME.removeB(b));ME.vis.length=0;ME.land=S.land;ME.ground=S.ground;buildGround(ME);S.bs.forEach(b=>{try{ME.addB({...b},true);}catch(e){}});syncStaff(ME);if(was)toast('🏠 Du bist zurück in deinem eigenen Wasserpark.','good');}GUEST=false;}
+  if(HOSTCO&&S0){S.bs=ME.bs.map(pickSave);save();}
+  if((GUEST||HOSTCO)&&S0){GUEST=false;HOSTCO=false;S=S0;S0=null;loadPark(S);if(was)toast('🏠 Du bist zurück in deinem eigenen Wasserpark.','good');}GUEST=false;HOSTCO=false;}
 /* Gast -> Gastgeber */
 function sendOp(o){if(!ONL.on)return;NET.emit({k:'c',...o});toast('📨 Wird im gemeinsamen Park gemacht …');}
 function hostOp(ev){const who=nameOf(ev.by);const b=ev.id!=null?ME.bs.find(x=>x.id===ev.id):null;const nm=t=>IT[t].custom?'Baukasten-Rutsche':IT[t].n;
@@ -763,7 +766,7 @@ function applyShared(d){const st=d.st||{};Object.assign(S,{money:st.money,lv:st.
   if(ch){S.bs=ME.bs.map(pickSave);}syncStaff(ME);if(PANB&&!ME.bs.includes(PANB))closePanel();}
 /* Takt */
 function netTick(dt){if(!ONL.on||!NET.roomId)return;const coop=ONL.mode==='coop';const base=coop?0:ONL.seat*220;
-  NET.live({x:+(PL.x+base).toFixed(2),z:+PL.z.toFixed(2),y:+PL.y.toFixed(2),r:+PL.ry.toFixed(2),c:S0?S0.look.col:S.look.col,rc:RACE&&RACE.online?+RACE.me.s.toFixed(1):0});
+  NET.live({x:+(PL.x+base).toFixed(2),z:+PL.z.toFixed(2),y:+PL.y.toFixed(2),r:+PL.ry.toFixed(2),c:S.look.col,rc:RACE&&RACE.online?+RACE.me.s.toFixed(1):0});
   for(const p of NET.players()){if(p.uid===NET.myUid())continue;const l=NET.liveOf(p.uid);let o=OREM[p.uid];if(!o){o=OREM[p.uid]={m:mkPerson(l&&l.c||'#2f7bff',{shorts:l&&l.c||'#2f7bff',skin:SKIN[2]}),name:p.name};const t=textSprite('👤 '+p.name,{fs:44,sx:2.2});t.position.y=2;o.m.add(t);SC.add(o.m);}
     if(l){o.m.visible=!RACE;o.m.position.set(lerp(o.m.position.x,l.x-base,.3),l.y||0,lerp(o.m.position.z,l.z,.3));o.m.rotation.y=l.r||0;animPerson(o.m,dt,Math.hypot(l.x-base-o.m.position.x,l.z-o.m.position.z)>.05?4:0);}}
   for(const id in OREM)if(!NET.players().find(p=>p.uid===id)){SC.remove(OREM[id].m);delete OREM[id];if(PARKS[id]){SC.remove(PARKS[id].grp);delete PARKS[id];}}
@@ -824,7 +827,7 @@ window.HELP=`<h2>🌊 Waterpark Tycoon – Anleitung</h2><p>💡 <b>Ausgesucht v
 <p><b>Bauen:</b> 🔨 öffnet das Bau-Menü mit Rutschen, Attraktionen, Läden und Deko. Am PC klickst du auf den Platz, am Handy tippst du auf den Platz und dann auf ✓. Das gelbe Feld ist der Eingang, an dem sich die Besucher anstellen. Mit der 🧩 Baukasten-Rutsche verbindest du Rutschenteile zu deiner eigenen Rutsche.</p>
 <p><b>Geld:</b> Eintritt, Läden (Essen, Getränke, Souvenirs) und Liegen bringen Münzen. Mitarbeiter kosten Lohn: 🎫 Kassierer lassen mehr Besucher herein, 🦺 Bademeister sorgen für Sicherheit, 🧹 Reinigungskräfte sammeln Müll, 🔧 Techniker reparieren kaputte Rutschen, 🧑‍🍳 Verkäufer machen Läden besser.</p>
 <p><b>Fortschritt:</b> Mit jedem Besucher sammelst du Erfahrung und erreichst neue Park-Level – dann werden größere Rutschen, Designs und Böden frei. Erledige 🎯 Aufgaben für Belohnungen. Nachts kannst du eine 🌙 Nachtshow mit bunten Fontänen starten.</p>
-<p><b>Mehrspieler:</b> Über „Wasserparks besuchen“ erscheinen die Parks deiner Freunde neben deinem. Besucht euch, vergleicht Besucher und Einnahmen und startet ein 🏁 Rutschen-Wettrennen!</p>`;
+<p><b>Mehrspieler (bis 8):</b> „🤝 Neuen Wasserpark zusammen bauen“ – es entsteht ein ganz neuer, leerer Park, in dem alle Spieler gemeinsam anfangen. Geld, Besucher und Bauwerke gehören allen. Dein eigener Park bleibt gespeichert, und der gemeinsame Park kann später mit „▶️ Weiterbauen“ fortgesetzt werden. Bei „🏝️ Parks besuchen“ erscheinen die Parks deiner Freunde neben deinem. Startet auch ein 🏁 Rutschen-Wettrennen!</p>`;
 showMenu();
 
 <!--/js-->
