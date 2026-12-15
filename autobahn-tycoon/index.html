@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Autobahn Tycoon – Baue deine eigene Autobahn</title>
+<title>Autobahn Tycoon – Baue dein Autobahnnetz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('bs-theme'))||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
@@ -157,13 +157,17 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 body.onfoot #wheel,body.onfoot .ped,body.onfoot #speedo,body.onfoot #bHorn{display:none}body.onfoot #bJump{display:block}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8;transition:opacity .15s}
 @media (hover:hover) and (pointer:fine){#wheel,.ped,#bHorn{opacity:.55}}
+
 .shero{background:linear-gradient(180deg,#0d47a1,#1565c0 55%,#ffb300)!important}
-#evt{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:6;background:#0b1622e8;border:2px solid #ffb300;border-radius:14px;padding:7px 14px;color:#fff;font-weight:800;max-width:calc(70vw / var(--vz,1));text-align:center;font-size:13px}
-#bbar{position:absolute;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;display:flex;gap:8px;align-items:center;background:#0b1622e8;border:2px solid #ffb300;border-radius:16px;padding:8px 10px;color:#fff}
-#bbar #bName{flex:1;font-weight:800;font-size:14px}#bbar #bName small{display:block;font-weight:600;opacity:.8;font-size:11.5px}#bbar #bCost{font-weight:900;color:#ffd23f}
-body.building #wheel,body.building .ped,body.building #speedo,body.building #bE{display:none}
-.chart{display:flex;align-items:flex-end;gap:2px;height:80px;background:#ffffff10;border-radius:10px;padding:6px}.chart i{flex:1;background:#2fbf71;border-radius:3px 3px 0 0;min-height:2px}
-#bBuild{left:172px;bottom:calc(76px + env(safe-area-inset-bottom));background:#ffb300;color:#222}#bHome{right:12px;top:110px}
+#gameScr{background:#ece7dc}
+.hud .hc.neg{color:#ff8a80}
+.spd{display:flex;gap:3px}.spd button{height:34px;min-width:34px;padding:0 6px;border-radius:9px;font-size:11px;background:#0b1622e0;color:#fff;border:1px solid #ffffff33}.spd button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.hb.on{background:var(--acc);color:var(--acc-ink)}
+#evt{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:6;background:#0b1622e8;border:2px solid #ffb300;border-radius:14px;padding:7px 14px;color:#fff;font-weight:800;max-width:calc(86vw / var(--vz,1));text-align:center;font-size:13px}
+#hint{top:auto!important;bottom:calc(132px + env(safe-area-inset-bottom));white-space:normal;text-align:center;max-width:calc(92vw / var(--vz,1))}
+#mis{position:absolute;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;background:#0b1622e8;color:#fff;border:2px solid var(--acc);border-radius:14px;padding:7px 12px;font-size:12.5px;font-weight:800}#mis small{color:#ffd23f}
+.chart{display:flex;align-items:flex-end;gap:2px;height:80px;background:#ffffff10;border-radius:10px;padding:6px}.chart i{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+.sheet{overflow:hidden!important;display:flex;flex-direction:column}.sheet:not(.hidden){display:flex!important}#shBody{overflow:auto;min-height:0;flex:1}
 
 </style>
 </head>
@@ -172,28 +176,20 @@ body.building #wheel,body.building .ped,body.building #speedo,body.building #bE{
   <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
   <header><span class="logo">🛣️</span><h1>Autobahn <b>Tycoon</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
 
-  <div class="idea">💡 <b>Ausgesucht von Tekin</b> · Baue deine eigene Autobahn</div>
+  <div class="idea">💡 <b>Ausgesucht von Tekin</b> · Verbinde echte Städte auf der Deutschlandkarte</div>
   <section id="menuScr">
     <img class="cover" src="titel.jpg" alt="Autobahn Tycoon">
-    <div class="shero"><div class="big2">🛣️🚧🚛☕</div><h2>Autobahn Tycoon</h2><p>Bau aus einer kleinen Straße das größte Autobahnnetz – und fahr selbst darauf!</p></div>
+    <div class="shero"><div class="big2">🗺️🛣️🚗💰</div><h2>Autobahn Tycoon</h2><p>Baue das größte Autobahnnetz Deutschlands – von Landshut bis Hamburg!</p></div>
     <div id="mBtns"></div>
-    <div class="feat"><div>🛣️ Straßen frei ziehen</div><div>🌉 Brücken & 🚇 Tunnel</div><div>🛣️ Bis 4 Spuren je Richtung</div><div>🚧 5 Mautsysteme</div><div>☕ Raststätten mit 9 Gebäuden</div><div>🚗 9 Fahrzeugarten im Verkehr</div><div>⚠️ Pannen, Baustellen, Staus</div><div>🗺️ 7 Landschaften</div><div>🚛 7 Fahrzeuge selbst fahren</div><div>🌐 Online bis 8 Spieler</div></div>
+    <div class="feat"><div>🗺️ Echte Deutschlandkarte</div><div>🏙️ Über 110 echte Städte</div><div>🌉 Brücken über Rhein, Donau & Co.</div><div>⛰️ Tunnel durch Gebirge</div><div>🛣️ Bis 4 Spuren je Richtung</div><div>🚦 Echter Verkehr mit Stau</div><div>💰 5 Mautsysteme</div><div>☕ Raststätten</div><div>✣ Autobahnkreuze</div><div>🇦🇹 Später ins Ausland</div><div>🌐 Online zusammen bauen</div></div>
   </section>
   <section id="gameScr" class="hidden">
-    <canvas id="cv" tabindex="0"></canvas>
-    <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc money" id="hMoney">0 €</div><div class="hc" id="hRate">0<small>€/Min</small></div><div class="hc" id="hCars">🚗 0</div><div class="hc lvbox" id="hLv">Lv 1<i></i></div><div class="hc" id="hDay">Mo</div>
-      <span class="hsp"></span><button class="hb" id="gMap" title="Karte (M)">🗺️</button><button class="hb" id="gCam" title="Kamera (C)">🎥</button></div>
-    <canvas id="map" width="150" height="150"></canvas>
-    <div id="evt" class="hidden"></div>
-    <div class="hint" id="hint"></div><div class="toasts" id="toasts"></div>
-    <div id="speedo"><div id="spd"><b>0</b><small>km/h</small></div></div>
-    <div id="wheel"><div></div></div><button class="ped" id="pBrk">🛑</button><button class="ped" id="pGas">⏩</button><button class="ped" id="pHb">P</button>
-    <button class="sbtn" id="bE">🛠️ E</button><button class="sbtn" id="bBuild">🔨 Bauen</button><button class="sbtn hidden" id="bHome">🏠 Zurück</button>
-    <div id="bbar" class="hidden"><div id="bName"></div><span id="bCost"></span><button class="tiny" id="bRot">⟲</button><button class="tiny primary" id="bDone">✓ Fertig</button></div>
-    <div id="flash"></div>
+    <canvas id="cv"></canvas>
+    <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc money" id="hMoney">0 €</div><div class="hc" id="hRate">0</div><div class="hc lvbox" id="hLv">⭐ 1<i></i></div><div class="hc" id="hTime"></div><div class="hc" id="hSat"></div>
+      <span class="hsp"></span><div class="spd"><button>❚❚</button><button>▶</button><button>▶▶</button><button>▶▶▶</button></div><button class="hb" id="gTraf" title="Verkehrslage (V)">🚦</button><button class="hb" id="zOut">－</button><button class="hb" id="zIn">＋</button><button class="hb" id="gCtr" title="Mein Netz">🎯</button></div>
+    <div id="evt" class="hidden"></div><div class="hint hidden" id="hint"></div><div class="toasts" id="toasts"></div><div id="mis" class="hidden"></div>
     <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
     <div class="tabs" id="tabs"></div>
-    <div class="loading hidden" id="loading"><div class="sp"></div><div id="loadTxt">Autobahn Tycoon wird geladen …</div></div>
   </section>
 
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
@@ -299,581 +295,441 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
   if(document.body)start();else addEventListener('DOMContentLoaded',start);})();
 
 
-/* =================== DATEN =================== */
-const GW=48,GH=48,CELL=40,RW=8;const NREG=GW/RW;
-const LS={felder:{n:'Felder',e:'🌾',g:'#7cbf5a',d:'Grüne Wiesen und Felder – leicht zu bauen.'},stadt:{n:'Große Städte',e:'🏙️',g:'#9aa3ad',d:'Viele Städte = viel Verkehr.'},wald:{n:'Wälder',e:'🌲',g:'#3f8f3f',d:'Bäume müssen gerodet werden.'},berg:{n:'Berge',e:'⛰️',g:'#8f8a7c',d:'Nur mit Tunneln – teuer, aber spannend.'},schnee:{n:'Schneelandschaft',e:'❄️',g:'#e9f1f7',d:'Im Winter Schnee auf der Straße – Winterdienst nötig.'},kueste:{n:'Küste',e:'🏖️',g:'#e6d3a1',d:'Brücken über das Wasser, Urlauber im Sommer.'},wueste:{n:'Wüste',e:'🏜️',g:'#e2c27a',d:'Heiß und weit – lange Strecken.'}};
-const REGMAP=[['schnee','schnee','berg','berg','wald','wald'],['berg','schnee','berg','wald','wald','stadt'],['felder','felder','wald','felder','stadt','stadt'],['felder','felder','felder','felder','stadt','kueste'],['wald','felder','wueste','wueste','kueste','kueste'],['wald','wald','wueste','wueste','kueste','kueste']];
-const START_REG=3*NREG+0;
-function regPrice(ri){const rx=ri%NREG,ry=Math.floor(ri/NREG);const d=Math.abs(rx-0)+Math.abs(ry-3);const t=REGMAP[ry][rx];return Math.round(6000*Math.pow(1.75,d)*(t==='berg'?1.4:t==='stadt'?1.3:1));}
-const LANES=[{n:'Landstraße',d:'1 Spur je Richtung',p:0},{n:'Autobahn 2-spurig',d:'2 Spuren je Richtung',p:600},{n:'Autobahn 3-spurig',d:'3 Spuren je Richtung',p:1800},{n:'Autobahn 4-spurig',d:'4 Spuren je Richtung',p:5000}];
-const MAUT=[{n:'Keine Maut',e:'',p:0,m:0},{n:'Einfache Mautstation mit Schranken',e:'🚧',p:1500,m:1,stop:1.6,lv:1},{n:'Mehrspurige Mautstation',e:'🛃',p:6000,m:1.25,stop:1.1,lv:3},{n:'Automatische Mauterkennung',e:'📷',p:20000,m:1.5,stop:0,lv:6},{n:'Elektronisches Mautsystem',e:'📡',p:70000,m:1.9,stop:0,lv:10},{n:'Großes Mautzentrum',e:'🏛️',p:250000,m:2.5,stop:0,lv:14}];
-const RAST=[{id:'park',n:'Parkplätze',e:'🅿️',p:2500,inc:1,lv:2,d:'Fahrer können anhalten.'},{id:'wc',n:'Toiletten',e:'🚻',p:3000,inc:1.5,lv:2},{id:'tank',n:'Tankstelle',e:'⛽',p:9000,inc:6,lv:3},{id:'cafe',n:'Café',e:'☕',p:7000,inc:3,lv:4},{id:'rest',n:'Restaurant',e:'🍽️',p:18000,inc:6,lv:5},{id:'ladest',n:'Elektroladestationen',e:'🔌',p:25000,inc:5,lv:6},{id:'markt',n:'Supermarkt',e:'🛒',p:35000,inc:7,lv:7},{id:'werk',n:'Werkstatt',e:'🔧',p:45000,inc:6,lv:8},{id:'hotel',n:'Hotel',e:'🏨',p:120000,inc:14,lv:11}];
+/* =================== DATEN: KARTE DEUTSCHLAND =================== */
+const SAVEK='ab2-save';
+const LAT0=51.2,LON0=10.4,KX=Math.cos(51*Math.PI/180)*111.3,KY=111.2;
+const P=(lat,lon)=>[(lon-LON0)*KX,-(lat-LAT0)*KY];
+/* Länder / Regionen */
+const REG={
+ BY:{n:'Bayern',e:'🥨',p:0},BW:{n:'Baden-Württemberg',e:'🏰',p:6e6},HE:{n:'Hessen',e:'🏙️',p:7e6},TH:{n:'Thüringen',e:'🌲',p:5e6},SN:{n:'Sachsen',e:'🏯',p:6e6},
+ NW:{n:'Nordrhein-Westfalen',e:'🏭',p:14e6},RP:{n:'Rheinland-Pfalz',e:'🍇',p:7e6},SL:{n:'Saarland',e:'⛏️',p:3e6},NI:{n:'Niedersachsen',e:'🐎',p:12e6},HB:{n:'Bremen',e:'🎺',p:4e6},
+ HH:{n:'Hamburg',e:'⚓',p:9e6},SH:{n:'Schleswig-Holstein',e:'🌊',p:8e6},MV:{n:'Mecklenburg-Vorpommern',e:'⛵',p:8e6},BB:{n:'Brandenburg',e:'🦅',p:8e6},BE:{n:'Berlin',e:'🐻',p:12e6},ST:{n:'Sachsen-Anhalt',e:'🏛️',p:6e6},
+ AT:{n:'Österreich',e:'🇦🇹',p:20e6,lv:8,ab:1},CH:{n:'Schweiz',e:'🇨🇭',p:24e6,lv:10,ab:1},FR:{n:'Frankreich',e:'🇫🇷',p:18e6,lv:9,ab:1},NL:{n:'Niederlande',e:'🇳🇱',p:20e6,lv:9,ab:1},BL:{n:'Belgien & Luxemburg',e:'🇧🇪',p:18e6,lv:10,ab:1},CZ:{n:'Tschechien',e:'🇨🇿',p:18e6,lv:9,ab:1},PL:{n:'Polen',e:'🇵🇱',p:20e6,lv:11,ab:1}};
+/* Städte: Name|Breite|Länge|Einwohner in Tausend|Region */
+const CITY_RAW=`München|48.137|11.575|1500|BY
+Nürnberg|49.452|11.077|520|BY
+Augsburg|48.371|10.898|300|BY
+Regensburg|49.013|12.101|155|BY
+Ingolstadt|48.766|11.426|140|BY
+Würzburg|49.792|9.953|128|BY
+Landshut|48.537|12.152|74|BY
+Passau|48.574|13.461|53|BY
+Rosenheim|47.856|12.128|64|BY
+Straubing|48.881|12.573|48|BY
+Deggendorf|48.84|12.96|34|BY
+Dingolfing|48.63|12.49|20|BY
+Freising|48.40|11.75|48|BY
+Erding|48.31|11.91|36|BY
+Moosburg|48.47|11.94|19|BY
+Vilsbiburg|48.45|12.36|12|BY
+Ergoldsbach|48.69|12.20|8|BY
+Essenbach|48.61|12.22|12|BY
+Rottenburg a.d. Laaber|48.70|12.03|8|BY
+Hohenthann|48.66|12.09|4|BY
+Bamberg|49.89|10.89|77|BY
+Bayreuth|49.95|11.58|74|BY
+Hof|50.31|11.92|46|BY
+Weiden|49.68|12.16|43|BY
+Amberg|49.44|11.86|42|BY
+Schweinfurt|50.05|10.23|54|BY
+Aschaffenburg|49.97|9.15|71|BY
+Kempten|47.73|10.31|70|BY
+Memmingen|47.99|10.18|45|BY
+Garmisch-Partenkirchen|47.49|11.10|27|BY
+Stuttgart|48.775|9.18|630|BW
+Karlsruhe|49.007|8.40|308|BW
+Mannheim|49.49|8.47|310|BW
+Freiburg|47.99|7.84|231|BW
+Heidelberg|49.40|8.67|160|BW
+Heilbronn|49.14|9.22|126|BW
+Ulm|48.40|9.99|126|BW
+Konstanz|47.66|9.17|85|BW
+Pforzheim|48.89|8.70|125|BW
+Frankfurt|50.11|8.68|760|HE
+Wiesbaden|50.08|8.24|278|HE
+Kassel|51.31|9.48|200|HE
+Darmstadt|49.87|8.65|160|HE
+Gießen|50.58|8.68|90|HE
+Fulda|50.55|9.68|68|HE
+Köln|50.94|6.96|1080|NW
+Düsseldorf|51.23|6.78|620|NW
+Dortmund|51.51|7.47|590|NW
+Essen|51.46|7.01|580|NW
+Duisburg|51.43|6.76|500|NW
+Bochum|51.48|7.22|365|NW
+Münster|51.96|7.63|315|NW
+Bielefeld|52.02|8.53|335|NW
+Bonn|50.73|7.10|330|NW
+Aachen|50.78|6.08|250|NW
+Wuppertal|51.26|7.15|355|NW
+Siegen|50.87|8.02|100|NW
+Paderborn|51.72|8.75|150|NW
+Hannover|52.37|9.73|535|NI
+Braunschweig|52.27|10.52|250|NI
+Osnabrück|52.28|8.05|165|NI
+Oldenburg|53.14|8.21|170|NI
+Göttingen|51.54|9.93|118|NI
+Wolfsburg|52.42|10.79|125|NI
+Lüneburg|53.25|10.41|77|NI
+Bremen|53.08|8.80|565|HB
+Bremerhaven|53.54|8.58|113|HB
+Hamburg|53.55|9.99|1850|HH
+Kiel|54.32|10.13|247|SH
+Lübeck|53.87|10.69|217|SH
+Flensburg|54.79|9.44|90|SH
+Rostock|54.09|12.10|209|MV
+Schwerin|53.63|11.41|96|MV
+Stralsund|54.31|13.09|59|MV
+Neubrandenburg|53.56|13.26|63|MV
+Potsdam|52.39|13.06|180|BB
+Cottbus|51.76|14.33|99|BB
+Frankfurt (Oder)|52.34|14.55|57|BB
+Berlin|52.52|13.40|3700|BE
+Magdeburg|52.13|11.63|237|ST
+Halle|51.48|11.97|238|ST
+Dessau|51.84|12.24|77|ST
+Leipzig|51.34|12.37|600|SN
+Dresden|51.05|13.74|560|SN
+Chemnitz|50.83|12.92|245|SN
+Zwickau|50.72|12.49|88|SN
+Görlitz|51.15|14.99|56|SN
+Plauen|50.50|12.14|64|SN
+Erfurt|50.98|11.03|214|TH
+Jena|50.93|11.59|110|TH
+Gera|50.88|12.08|93|TH
+Weimar|50.98|11.33|65|TH
+Eisenach|50.98|10.32|42|TH
+Mainz|50.00|8.27|218|RP
+Koblenz|50.36|7.59|114|RP
+Trier|49.75|6.64|110|RP
+Kaiserslautern|49.44|7.77|100|RP
+Ludwigshafen|49.48|8.44|172|RP
+Saarbrücken|49.24|6.99|180|SL
+Salzburg|47.81|13.04|155|AT
+Linz|48.31|14.29|207|AT
+Innsbruck|47.27|11.39|131|AT
+Wien|48.21|16.37|1900|AT
+Zürich|47.37|8.54|420|CH
+Basel|47.56|7.59|175|CH
+Straßburg|48.57|7.75|285|FR
+Metz|49.12|6.18|117|FR
+Amsterdam|52.37|4.90|870|NL
+Venlo|51.37|6.17|100|NL
+Arnheim|51.98|5.91|160|NL
+Lüttich|50.63|5.57|195|BL
+Luxemburg|49.61|6.13|130|BL
+Prag|50.08|14.43|1300|CZ
+Pilsen|49.75|13.38|175|CZ
+Stettin|53.43|14.55|400|PL
+Posen|52.41|16.93|530|PL`;
+const CITIES=CITY_RAW.split('\n').map((r,i)=>{const [n,la,lo,pop,reg]=r.split('|');const [x,y]=P(+la,+lo);return {i,n,la:+la,lo:+lo,pop:+pop,reg,x,y};});
+const CBYN={};CITIES.forEach(c=>CBYN[c.n]=c);
+/* Umriss Deutschland (Breite, Länge) */
+const DE_RAW=[[54.9,8.6],[54.8,9.4],[54.5,10.1],[54.35,10.85],[54.0,10.85],[54.05,11.6],[54.2,12.1],[54.45,12.6],[54.6,13.1],[54.55,13.65],[54.15,13.8],[53.95,14.25],[53.4,14.4],[52.85,14.15],[52.35,14.55],[51.85,14.75],[51.35,15.0],[50.85,14.8],[50.9,14.3],[50.75,13.9],[50.6,13.4],[50.4,12.9],[50.25,12.2],[50.1,12.1],[49.75,12.5],[49.35,12.85],[49.0,13.4],[48.75,13.8],[48.55,13.45],[48.25,13.0],[47.95,12.95],[47.65,13.05],[47.6,12.4],[47.45,11.3],[47.4,10.95],[47.3,10.4],[47.55,9.75],[47.65,9.5],[47.68,9.17],[47.6,8.6],[47.6,7.6],[48.0,7.55],[48.6,7.8],[48.95,8.2],[49.1,7.6],[49.1,7.0],[49.4,6.4],[49.6,6.4],[49.8,6.5],[50.1,6.1],[50.5,6.2],[50.75,6.0],[51.05,5.9],[51.45,6.15],[51.85,5.95],[52.1,6.75],[52.45,7.0],[52.65,6.7],[53.2,7.2],[53.6,7.2],[53.7,7.9],[53.55,8.1],[53.85,8.7],[54.0,8.85],[54.3,8.6],[54.6,8.8]];
+const DE_POLY=DE_RAW.map(([a,b])=>P(a,b));
+/* Meere */
+const SEA=[[[53.3,3],[53.55,6.0],[53.6,7.0],[53.75,7.9],[53.62,8.1],[53.9,8.6],[54.05,8.8],[54.35,8.55],[54.95,8.5],[55.6,8.0],[56,6],[56,3]],[[54.45,10.2],[54.38,10.9],[54.05,10.95],[54.12,11.6],[54.25,12.1],[54.5,12.6],[54.7,13.2],[54.65,13.7],[54.2,13.9],[54.02,14.3],[54.3,16],[56,16],[56,11.8],[55.2,10.8],[54.85,10.3]]].map(p=>p.map(([a,b])=>P(a,b)));
+/* Flüsse */
+const RIVERS=[['Rhein',[[47.6,7.6],[48.6,7.8],[49.0,8.4],[49.5,8.45],[50.0,8.25],[50.35,7.6],[50.75,7.1],[51.25,6.75],[51.85,6.1],[51.9,5.6]]],['Donau',[[47.95,8.5],[48.1,9.3],[48.4,10.0],[48.7,10.8],[48.75,11.4],[49.0,12.1],[48.88,12.6],[48.57,13.45],[48.3,14.3],[48.2,16.4]]],['Main',[[50.1,11.6],[49.9,10.9],[49.8,9.9],[50.0,9.4],[50.1,8.7],[50.0,8.25]]],['Elbe',[[50.8,14.0],[51.05,13.74],[51.16,13.47],[51.56,13.0],[51.87,12.6],[51.85,12.25],[52.13,11.64],[52.9,11.8],[53.37,10.4],[53.55,9.95],[53.85,9.1],[53.9,8.7]]],['Weser',[[51.4,9.65],[52.0,9.4],[52.3,8.9],[53.08,8.8],[53.5,8.5]]],['Isar',[[47.45,11.3],[48.14,11.58],[48.54,12.15],[48.8,12.9]]],['Oder',[[50.0,18],[51.1,17.0],[52.35,14.55],[52.85,14.15],[53.4,14.6]]],['Inn',[[47.27,11.39],[47.86,12.12],[48.25,13.0],[48.57,13.46]]],['Neckar',[[48.4,8.6],[48.78,9.2],[49.14,9.22],[49.4,8.67],[49.49,8.47]]],['Mosel',[[49.6,6.4],[49.75,6.64],[50.36,7.59]]]].map(([n,p])=>[n,p.map(([a,b])=>P(a,b))]);
+/* Gebirge (Mittelpunkt, Radius in km, Name) */
+const MOUNT=[[47.45,11.0,75,'Alpen'],[47.5,12.6,60,'Alpen'],[47.45,9.9,55,'Alpen'],[48.2,8.15,50,'Schwarzwald'],[49.0,13.2,42,'Bayerischer Wald'],[50.65,10.8,35,'Thüringer Wald'],[51.75,10.6,28,'Harz'],[50.6,13.0,38,'Erzgebirge'],[50.45,9.95,22,'Rhön'],[50.3,6.7,40,'Eifel'],[51.2,8.2,35,'Sauerland'],[48.4,9.5,35,'Schwäbische Alb']].map(([a,b,r,n])=>{const [x,y]=P(a,b);return {x,y,r,n};});
+/* Spuren */
+const LANES=[{n:'Landstraße',d:'Eine Spur je Richtung',kmc:30000,cap:18000,v:80},{n:'Autobahn 2-spurig',d:'Zwei Spuren je Richtung',kmc:90000,cap:70000,v:115},{n:'Autobahn 3-spurig',d:'Drei Spuren je Richtung',kmc:160000,cap:105000,v:125},{n:'Autobahn 4-spurig',d:'Vier Spuren je Richtung',kmc:260000,cap:140000,v:130}];
+const MAUT=[{n:'Keine Maut',e:'🆓',m:0,p:0},{n:'Mautstation mit Schranken',e:'🚧',m:1,p:250000,cap:.92,lv:1},{n:'Mehrspurige Mautstation',e:'🛃',m:1.25,p:900000,cap:.97,lv:3},{n:'Automatische Mauterkennung',e:'📷',m:1.5,p:2500000,cap:1,lv:6},{n:'Elektronisches Mautsystem',e:'📡',m:1.9,p:7000000,cap:1,lv:10},{n:'Großes Mautzentrum',e:'🏛️',m:2.5,p:20000000,cap:1,lv:14}];
+const RAST=[{id:'park',n:'Parkplätze',e:'🅿️',p:150000,inc:2,lv:1,d:'Fahrer machen Pause.'},{id:'wc',n:'Toiletten',e:'🚻',p:200000,inc:2,lv:1},{id:'tank',n:'Tankstelle',e:'⛽',p:900000,inc:9,lv:2},{id:'cafe',n:'Café',e:'☕',p:600000,inc:5,lv:3},{id:'rest',n:'Restaurant',e:'🍽️',p:1500000,inc:10,lv:4},{id:'ladest',n:'Elektroladestationen',e:'🔌',p:2000000,inc:8,lv:5},{id:'markt',n:'Supermarkt',e:'🛒',p:3000000,inc:12,lv:6},{id:'werk',n:'Werkstatt',e:'🔧',p:3500000,inc:10,lv:7},{id:'hotel',n:'Hotel',e:'🏨',p:9000000,inc:24,lv:9}];
 const RB={};RAST.forEach(r=>RB[r.id]=r);
-const UPG=[{id:'belag',n:'Besserer Straßenbelag',e:'🛣️',p:300,max:3,d:'Schneller fahren, weniger Abnutzung'},{id:'licht',n:'Beleuchtung',e:'💡',p:250,max:1,d:'Nachts mehr Verkehr'},{id:'schild',n:'Schilder & Wegweiser',e:'🪧',p:200,max:1,d:'+5 % Verkehr'},{id:'tempo',n:'Geschwindigkeitsanzeige',e:'🚦',p:800,max:1,d:'Weniger Staus'},{id:'ueber',n:'Verkehrsüberwachung',e:'📹',p:1500,max:1,d:'Pannen werden schneller gemeldet'}];
+const UPG=[{id:'belag',n:'Flüsterasphalt',e:'🛣️',d:'+5 % Tempo, leiser – weniger Verschleiß',kmc:20000,max:2},{id:'licht',n:'Beleuchtung',e:'💡',d:'Nachts sicherer: weniger Unfälle',kmc:12000,max:1},{id:'schild',n:'Verkehrsbeeinflussung',e:'🪧',d:'Schilderbrücken mit Tempo-Anzeige: +8 % Kapazität',kmc:35000,max:1},{id:'laerm',n:'Lärmschutzwände',e:'🧱',d:'Anwohner zufrieden: +Zufriedenheit',kmc:25000,max:1},{id:'kamera',n:'Verkehrsüberwachung',e:'📹',d:'Unfälle werden schneller geräumt',kmc:15000,max:1}];
 const UB={};UPG.forEach(u=>UB[u.id]=u);
-const BUILDS=[{id:'road',n:'Straße ziehen',e:'🛣️',p:250,d:'Ziehe mit dem Finger oder der Maus. Kurven, Kreuzungen, Brücken und Tunnel entstehen automatisch.',lv:1},
- {id:'ana',n:'Anschlussstelle',e:'↗️',p:2000,d:'Auf- und Abfahrt zu einer Stadt in der Nähe – bringt neuen Verkehr.',lv:1},
- {id:'maut',n:'Mautstation',e:'🚧',p:1500,d:'Auf ein gerades Straßenstück setzen. Jedes Fahrzeug zahlt Maut.',lv:1},
- {id:'rast',n:'Rastplatz',e:'☕',p:4000,d:'Neben die Autobahn setzen. Dort baust du Tankstelle, Restaurant & mehr.',lv:2},
- {id:'kreuz',n:'Autobahnkreuz',e:'❌',p:30000,d:'Macht eine Kreuzung zum Autobahnkreuz – Verkehr fließt ohne Bremsen.',lv:6},
- {id:'hq',n:'Autobahnverwaltung',e:'🏢',p:15000,d:'Großes Verwaltungsgebäude: Mitarbeiter, Statistiken, Bauprojekte.',lv:4},
- {id:'fuhr',n:'Fuhrpark & Werkstatt',e:'🚛',p:20000,d:'Für Wartungsfahrzeuge – nötig für die Straßenmeisterei.',lv:5},
- {id:'del',n:'Abreißen',e:'🗑️',p:0,d:'Tippe auf ein Teil, um es abzureißen (die Hälfte des Preises zurück).',lv:1}];
-const BB={};BUILDS.forEach(b=>BB[b.id]=b);
-const STAFF={meister:{n:'Straßenmeisterei',e:'👷',p:6000,lv:5,max:6,need:'fuhr',d:'Repariert Straßen und Baustellen automatisch.'},abschlepp:{n:'Abschleppdienst',e:'🚚',p:5000,lv:4,max:6,need:'hq',d:'Räumt Pannenfahrzeuge weg.'},winter:{n:'Winterdienst',e:'❄️',p:8000,lv:7,max:6,need:'fuhr',d:'Räumt Schnee von der Autobahn.'},leit:{n:'Verkehrsleitung',e:'🎧',p:12000,lv:6,max:4,need:'hq',d:'Weniger Staus, +8 % Verkehr.'},kasse:{n:'Mautpersonal',e:'🧾',p:4000,lv:3,max:6,need:'hq',d:'Schranken öffnen schneller.'}};
-/* Fahrzeuge im Verkehr: maut = Mautklasse, v = Wunschtempo m/s */
-const VT=[{id:'klein',n:'Kleinwagen',w:2,L:3.8,h:1.5,v:30,m:1,col:null,p:24},{id:'sport',n:'Sportwagen',w:2,L:4.4,h:1.2,v:42,m:1.2,p:6},{id:'familie',n:'Familienauto',w:2.1,L:4.8,h:1.8,v:32,m:1,p:18},{id:'liefer',n:'Lieferwagen',w:2.2,L:5.6,h:2.5,v:28,m:1.6,p:10},{id:'lkw',n:'LKW',w:2.55,L:15,h:3.8,v:23,m:3,p:16},{id:'bus',n:'Reisebus',w:2.55,L:12,h:3.6,v:27,m:2.5,p:6},{id:'elektro',n:'Elektroauto',w:2,L:4.6,h:1.5,v:34,m:1,p:10},{id:'luxus',n:'Luxusauto',w:2.1,L:5.3,h:1.45,v:38,m:1.4,p:5},{id:'schwer',n:'Schwertransport',w:3.2,L:20,h:4.2,v:16,m:6,p:2}];
-/* Selbst fahren */
-const PV={pkw:{n:'PKW',e:'🚗',p:0,lv:1,acc:6,vmax:42,t:'familie',col:'#2f7bff'},sport:{n:'Sportwagen',e:'🏎️',p:25000,lv:4,acc:11,vmax:70,t:'sport',col:'#ffd23f'},lkw:{n:'LKW',e:'🚛',p:15000,lv:3,acc:3.2,vmax:25,t:'lkw',col:'#e0453a'},bus:{n:'Bus',e:'🚌',p:20000,lv:4,acc:3.6,vmax:28,t:'bus',col:'#1e88e5'},abschlepp:{n:'Abschleppwagen',e:'🛻',p:8000,lv:3,acc:5,vmax:36,t:'abschlepp',col:'#ff8a1f',d:'Fahr zu Pannen und drück E zum Abschleppen.'},meister:{n:'Straßenmeisterei-Fahrzeug',e:'🚧',p:10000,lv:4,acc:5,vmax:34,t:'meister',col:'#ff8a1f',d:'Fahr zu Baustellen und drück E zum Reparieren.'},schnee:{n:'Schneeräumfahrzeug',e:'🚜',p:18000,lv:6,acc:4,vmax:26,t:'schnee',col:'#ff8a1f',d:'Räumt beim Fahren Schnee von der Straße.'}};
-const QL=[['cars',20,'Lass 20 Fahrzeuge deine Maut bezahlen'],['cells',12,'Baue 12 Straßenstücke'],['ana',2,'Baue eine zweite Anschlussstelle'],['maut',2,'Besitze 2 Mautstationen'],['lanes',2,'Baue eine Autobahn mit 2 Spuren je Richtung'],['rast',1,'Baue einen Rastplatz'],['rastb',3,'Baue 3 Gebäude an Raststätten'],['regs',2,'Kaufe neues Land'],['hq',1,'Baue die Autobahnverwaltung'],['cars',1000,'1.000 Fahrzeuge an deinen Mautstellen'],
- ['bridge',1,'Baue eine Brücke'],['tunnel',1,'Baue einen Tunnel'],['tow',3,'Schleppe 3 Pannenfahrzeuge ab'],['fix',3,'Repariere 3 Baustellen'],['kreuz',1,'Baue ein Autobahnkreuz'],['km',20,'Baue ein 20 km langes Netz'],['regs',8,'Besitze 8 Landstücke'],['earn',1000000,'Verdiene 1 Million €'],['lanes',4,'Baue eine 4-spurige Autobahn'],['km',60,'Baue ein 60 km langes Netz']];
-/* =================== ZUSTAND =================== */
-let S=null;
-function newState(){return {v:1,money:6000,earned:0,lv:1,xp:0,c:{},o:{},regs:[START_REG],toll:1,cars:0,tolls:0,rastE:0,st:{},pv:{pkw:1},veh:'pkw',qd:{},day:0,tow:0,fix:0,name:'',t:Date.now(),spent:0,sens:1,gfx:1,mautE:0,col:'#2f7bff'};}
-function save(){if(!S)return;S.t=Date.now();KIT.set('ab-save',S);}
-function loadS(){const s=KIT.get('ab-save',null);return s?Object.assign(newState(),s):null;}
-const fmt=n=>{n=Math.floor(n||0);const a=Math.abs(n);if(a>=1e9)return (n/1e9).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mrd.';if(a>=1e6)return (n/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mio.';return n.toLocaleString('de-DE');};
-const fmtE=n=>fmt(n)+' €';const esc2=s=>String(s??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-function toast(t,c,ms=2600){const d=document.createElement('div');d.className='tst '+(c||'');d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),ms);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
-const needXP=L=>Math.round(30*Math.pow(L,1.5));
-function addXP(n){S.xp+=n;let up=false;while(S.xp>=needXP(S.lv)){S.xp-=needXP(S.lv);S.lv++;up=true;}if(up){toast(`⭐ Level ${S.lv}!<br><small>Neue Bauteile könnten freigeschaltet sein.</small>`,'good',3200);sWin();}}
-const RATE=[];
-function earn(n,wx,wy,wz){n=Math.round(n*100)/100;if(!(n>0))return;S.money+=n;S.earned+=n;RATE.push([performance.now(),n]);if(wx!=null&&Math.random()<.4)popMoney(wx,wy,wz,'+'+(n<10?n.toFixed(1):fmt(n))+' €');}
-const staffN=id=>S.st[id]||0;const staffPrice=id=>Math.round(STAFF[id].p*Math.pow(1.4,staffN(id)));
-const idx=(x,y)=>y*GW+x;const cx=i=>i%GW,cy=i=>Math.floor(i/GW);const inMap=(x,y)=>x>=0&&y>=0&&x<GW&&y<GH;
-const regOf=(x,y)=>Math.floor(y/RW)*NREG+Math.floor(x/RW);
-const owned=(x,y)=>S.regs.includes(regOf(x,y));
-const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];  // N,E,S,W  (y wächst nach Süden = +z)
-const W2C=(x,z)=>[Math.floor(x/CELL),Math.floor(z/CELL)];const C2W=(x,y)=>[x*CELL+CELL/2,y*CELL+CELL/2];
-function netKm(){return Object.keys(S.c).length*CELL/1000;}
-function empireSize(){return Math.round(netKm()*10)+Object.values(S.o).length*5+S.regs.length*20;}
-
-/* =================== 3D-HELFER =================== */
-let T=null,R=null,SC=null,CAM=null,SUN=null,HEMI=null,V=null;const MATC={},GEOC={};
-function mat(c,o){const k=c+'|'+JSON.stringify(o||{});if(MATC[k])return MATC[k];const m=new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.05,...(o||{})});m.keep=1;return MATC[k]=m;}
-function glassMat(c,op){return mat(c,{transparent:true,opacity:op??.55,roughness:.08,metalness:.2,depthWrite:false});}
-function glowMat(c,i){return mat(c,{emissive:c,emissiveIntensity:i??1.2,roughness:.4});}
-const G=()=>GEOC.box||(GEOC.box=new T.BoxGeometry(1,1,1));
-function box(w,h,d,c,x,y,z){const m=new T.Mesh(G(),typeof c==='string'?mat(c):c);m.scale.set(w,h,d);m.position.set(x,y+h/2,z);return m;}
-function cyl(r1,r2,h,c,x,y,z,seg){const k='cy'+r1+'_'+r2+'_'+(seg||14);const g=GEOC[k]||(GEOC[k]=new T.CylinderGeometry(r1,r2,1,seg||14));const m=new T.Mesh(g,typeof c==='string'?mat(c):c);m.scale.y=h;m.position.set(x,y+h/2,z);return m;}
-function sph(r,c,x,y,z){const g=GEOC.sp||(GEOC.sp=new T.SphereGeometry(1,16,12));const m=new T.Mesh(g,typeof c==='string'?mat(c):c);m.scale.setScalar(r);m.position.set(x,y,z);return m;}
-function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.userData={c,x};return t;}
-function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
-function textSprite(lines,o){o=o||{};const w=o.w||512,h=o.h||(lines.length>2?256:160);const tex=canvasTex(w,h,(x)=>{rr(x,4,4,w-8,h-8,28);x.fillStyle=o.bg||'rgba(11,22,34,.86)';x.fill();if(o.border){x.lineWidth=8;x.strokeStyle=o.border;x.stroke();}
-  x.textAlign='center';x.textBaseline='middle';const n=lines.length;lines.forEach((L,i)=>{let fs=L.fs||46;x.font=`900 ${fs}px Nunito, sans-serif`;while(x.measureText(L.t).width>w-30&&fs>18){fs-=2;x.font=`900 ${fs}px Nunito, sans-serif`;}x.fillStyle=L.c||'#fff';x.fillText(L.t,w/2,h*(i+.5)/n+2);});});
-  const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthWrite:false,fog:false}));sp.scale.set(o.sx||4,(o.sx||4)*h/w,1);return sp;}
-function disposeTree(g){g.traverse(o=>{if(o.material&&!o.material.keep&&!o.material.shared){if(o.material.map)o.material.map.dispose();o.material.dispose();}if(o.geometry&&!o.geometry.keep&&!Object.values(GEOC).includes(o.geometry))o.geometry.dispose();});}
-/* Zusammenfügen vieler Kästen zu einem Modell mit Vertex-Farben */
-class MB{constructor(){this.p=[];this.n=[];this.c=[];this.i=[];this.v=0;}
- add(geo,mx,col){const g=geo.index?geo:geo;const P=g.attributes.position,N=g.attributes.normal;const c=new T.Color(col);const nm=new T.Matrix3().getNormalMatrix(mx);const v=new T.Vector3();
-  for(let k=0;k<P.count;k++){v.fromBufferAttribute(P,k).applyMatrix4(mx);this.p.push(v.x,v.y,v.z);v.fromBufferAttribute(N,k).applyMatrix3(nm).normalize();this.n.push(v.x,v.y,v.z);this.c.push(c.r,c.g,c.b);}
-  if(g.index){for(let k=0;k<g.index.count;k++)this.i.push(g.index.getX(k)+this.v);}else for(let k=0;k<P.count;k++)this.i.push(k+this.v);this.v+=P.count;}
- box(w,h,d,col,x,y,z,ry,rx,rz){const m=new T.Matrix4().compose(new T.Vector3(x,y+h/2,z),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),new T.Vector3(w,h,d));this.add(G(),m,col);}
- cyl(r1,r2,h,col,x,y,z,seg){const k='cy'+r1+'_'+r2+'_'+(seg||10);const g=GEOC[k]||(GEOC[k]=new T.CylinderGeometry(r1,r2,1,seg||10));const m=new T.Matrix4().compose(new T.Vector3(x,y+h/2,z),new T.Quaternion(),new T.Vector3(1,h,1));this.add(g,m,col);}
- cone(r,h,col,x,y,z,seg){const k='co'+(seg||8);const g=GEOC[k]||(GEOC[k]=new T.ConeGeometry(1,1,seg||8));const m=new T.Matrix4().compose(new T.Vector3(x,y+h/2,z),new T.Quaternion(),new T.Vector3(r,h,r));this.add(g,m,col);}
- ball(r,col,x,y,z){const g=GEOC.sp8||(GEOC.sp8=new T.SphereGeometry(1,8,6));const m=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(r,r,r));this.add(g,m,col);}
- mesh(material){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));g.setAttribute('color',new T.Float32BufferAttribute(this.c,3));g.setIndex(this.v>65000?new T.Uint32BufferAttribute(this.i,1):new T.Uint16BufferAttribute(this.i,1));g.computeBoundingSphere();g.keep=1;return new T.Mesh(g,material||VCM());}}
-function VCM(){return MATC.__vc||(MATC.__vc=Object.assign(new T.MeshStandardMaterial({vertexColors:true,roughness:.75,metalness:.05}),{keep:1}));}
-function WINM(){return MATC.__win||(MATC.__win=Object.assign(new T.MeshStandardMaterial({vertexColors:true,roughness:.3,metalness:.1,emissive:'#ffd98a',emissiveIntensity:.05}),{keep:1}));}
-function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return (s>>>0)/4294967296;};}
-/* --------- Figuren --------- */
-function mkAvatar(col,o){o=o||{};const g=new T.Group();const skin=o.skin||'#ffd29e';const lp=new T.Group(),rp=new T.Group(),la=new T.Group(),ra=new T.Group();
- lp.position.set(-.3,1.1,0);rp.position.set(.3,1.1,0);la.position.set(-.8,2.2,0);ra.position.set(.8,2.2,0);const pc=o.pants||'#2c3e50';
- lp.add(box(.5,1.1,.55,pc,0,-1.1,0));rp.add(box(.5,1.1,.55,pc,0,-1.1,0));const cm=mat(col);la.add(box(.45,1.05,.5,cm,0,-1.05,0));ra.add(box(.45,1.05,.5,cm,0,-1.05,0));
- la.add(box(.42,.3,.45,skin,0,-1.35,0));ra.add(box(.42,.3,.45,skin,0,-1.35,0));const torso=box(1.15,1.15,.62,cm,0,1.08,0);const head=box(.85,.85,.85,skin,0,2.25,0);
- g.add(lp,rp,la,ra,torso,head,box(.12,.16,.04,'#111',-.18,2.72,.43),box(.12,.16,.04,'#111',.18,2.72,.43),box(.34,.07,.04,'#7a2e1b',0,2.5,.43));
- if(o.cap!==false)g.add(box(.95,.28,.95,o.capc||'#c0392b',0,3.05,0),box(.95,.1,.45,o.capc||'#c0392b',0,3.05,.6));else g.add(box(.9,.18,.9,o.hair||'#3b2410',0,3.1,0));
- const stack=new T.Group();stack.position.set(0,1.75,.75);g.add(stack);
- g.userData={lp,rp,la,ra,torso,stack,n:-1};g.scale.setScalar(.62);return g;}
-function setAvatarColor(a,col){a.userData.torso.material=mat(col);a.userData.la.children[0].material=mat(col);a.userData.ra.children[0].material=mat(col);}
-function animAvatar(a,walk,t,ph){const s=walk?Math.sin(t*11+(ph||0))*.75:0;const u=a.userData;u.lp.rotation.x=s;u.rp.rotation.x=-s;if(u.n>0){u.la.rotation.x=u.ra.rotation.x=-1.3;}else{u.la.rotation.x=-s*.8;u.ra.rotation.x=s*.8;}}
-function setStack(a,n,gold){const u=a.userData;const k=Math.min(n,6)+(gold?100:0);if(u.n===k)return;u.n=k;while(u.stack.children.length)u.stack.remove(u.stack.children[0]);for(let i=0;i<Math.min(n,6);i++){const b=box(1.1,.75,.9,i===0&&gold?'#ffd23f':'#c8915a',(i%2)*.08,i*.78,0);u.stack.add(b);u.stack.add(box(1.12,.12,.2,'#e9d3a8',(i%2)*.08,i*.78+.6,0));}}
-function pkgMesh(gold){const g=new T.Group();g.add(box(1,.8,1,gold?'#ffd23f':'#c8915a',0,0,0),box(1.02,.82,.18,gold?'#fff4c2':'#e9d3a8',0,0,0));return g;}
-/* --------- Fahrzeuge --------- */
-function wheelM(r,w){const k='wh'+r+'_'+w;const g=GEOC[k]||(GEOC[k]=new T.CylinderGeometry(r,r,w,14).rotateZ(Math.PI/2));return new T.Mesh(g,mat('#1b1f24'));}
-
-/* =================== LANDSCHAFT =================== */
-// 0 Wiese,1 Wald,2 Fluss,3 Berg,4 Stadt,5 Schnee,6 Sand,7 Meer,8 Strand,9 Feld
-const TER=new Uint8Array(GW*GH);const TOWNS=[];const TOWNAT=new Int16Array(GW*GH).fill(-1);
-const TNAMES=['Bayazithausen','Lindenberg','Neustadt','Sonnenfeld','Eichstätt-Ost','Hafenburg','Bergheim','Kieselbach','Wüstenrode','Schneedorf','Großstadt Mitte','Rosental','Mühldorf am See','Talheim','Seehafen','Steinfurt','Goldküste','Waldkirchen','Nordhausen','Südstadt'];
-(function genTerrain(){const ra=rng(777);for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const t=REGMAP[Math.floor(y/RW)][Math.floor(x/RW)];let v=0;const r=ra();
-  if(t==='felder')v=r<.45?9:r<.55?1:0;else if(t==='wald')v=r<.62?1:0;else if(t==='berg')v=r<.5?3:r<.65?1:0;else if(t==='schnee')v=r<.2?3:5;else if(t==='wueste')v=r<.06?3:6;else if(t==='kueste')v=8;else v=r<.15?1:0;TER[idx(x,y)]=v;}
- // Meer im Südosten
- for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){if(REGMAP[Math.floor(y/RW)][Math.floor(x/RW)]==='kueste'&&(x+y>GW+GH-13||(x>=GW-4&&y>26)||(y>=GH-3&&x>30)))TER[idx(x,y)]=7;}
- // Berge zu Gruppen glätten
- for(let k=0;k<2;k++)for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){const i=idx(x,y);if(TER[i]!==3)continue;let n=0;for(const [dx,dy] of DIRS)if(TER[idx(x+dx,y+dy)]===3)n++;if(n===0&&ra()<.5)TER[i]=REGMAP[Math.floor(y/RW)][Math.floor(x/RW)]==='schnee'?5:0;}
- // Fluss
- let fx=21;for(let y=0;y<GH;y++){const i=idx(fx,y);if(TER[i]!==7)TER[i]=2;if(y%3===2){const nx=fx+(ra()<.5?-1:1);if(nx>12&&nx<34){TER[idx(nx,y)]=TER[idx(nx,y)]===7?7:2;fx=nx;}}}
- // Startregion frei machen
- for(let y=24;y<32;y++)for(let x=0;x<8;x++){const i=idx(x,y);if(TER[i]!==4)TER[i]=(y===27||y===28)?0:(ra()<.5?9:0);}
- // Städte
- const tw=[[6,29,1,'s'],[3,25,0],[13,26,1],[11,33,0],[19,18,1],[28,20,1],[36,17,2],[41,13,2],[37,24,2],[44,22,1],[29,29,1],[34,36,1],[42,32,1],[20,36,0],[13,44,0],[5,12,0],[11,5,1],[29,6,0],[36,4,1],[45,5,0]];
- tw.forEach(([x,y,sz,st],k)=>{const T0={id:k,x,y,sz,n:TNAMES[k%TNAMES.length],cells:[]};const r=sz+1;for(let dy=0;dy<r+ (sz>1?1:0);dy++)for(let dx=0;dx<r;dx++){const xx=x+dx,yy=y+dy;if(!inMap(xx,yy))continue;const i=idx(xx,yy);if(TER[i]===2||TER[i]===7)continue;TER[i]=4;TOWNAT[i]=k;T0.cells.push(i);}TOWNS.push(T0);});})();
-function terName(t){return ['Wiese','Wald','Fluss','Berg','Stadt','Schnee','Sand','Meer','Strand','Feld'][t];}
-function cellCost(x,y,base){const t=TER[idx(x,y)];return Math.round((base||250)*(t===2?6:t===3?12:t===1?1.4:t===5?1.3:1));}
-function canRoad(x,y){if(!inMap(x,y))return 'Außerhalb der Karte';const i=idx(x,y);const t=TER[i];if(t===7)return 'Im Meer kann man nicht bauen';if(t===4)return 'Hier stehen Häuser';if(WD.d.o[i])return 'Hier steht schon etwas';return null;}
-/* =================== WELT =================== */
-let WD=null;   // aktive Welt-Daten (eigene oder gemeinsame)
-class World{constructor(px,data,mine){this.px=px;this.d=data;this.mine=mine;this.g=new T.Group();this.g.position.x=px;SC.add(this.g);this.chunks={};this.veh=[];this.paths={};this.sig='';
-  const gr=new T.Mesh(new T.PlaneGeometry(GW*CELL,GH*CELL),new T.MeshStandardMaterial({map:this.groundTex(),roughness:.95}));gr.rotation.x=-Math.PI/2;gr.position.set(GW*CELL/2,0,GH*CELL/2);this.g.add(gr);this.gr=gr;
-  this.g.add(staticScenery());this.rebuildAll();}
- groundTex(){const px=1.1,S2=GW*CELL;const regs=this.d.regs;return canvasTex(Math.round(S2*px),Math.round(S2*px),(x)=>{const ra=rng(9);for(let y=0;y<GH;y++)for(let xx=0;xx<GW;xx++){const t=TER[idx(xx,y)];const c={0:'#7cbf5a',1:'#4f9a46',2:'#3a8fd0',3:'#8f8a7c',4:'#a7a9a3',5:'#eef4fa',6:'#e2c27a',7:'#2b78c0',8:'#ecdcab',9:'#b8c55a'}[t];x.fillStyle=c;x.fillRect(xx*CELL*px,y*CELL*px,CELL*px+1,CELL*px+1);
-    if(t===9){x.strokeStyle='#a3b04a';x.lineWidth=2;for(let k=0;k<8;k++){x.beginPath();x.moveTo(xx*CELL*px,(y*CELL+k*5)*px);x.lineTo((xx+1)*CELL*px,(y*CELL+k*5)*px);x.stroke();}}
-    if(t===0||t===1||t===5||t===6){for(let k=0;k<6;k++){x.fillStyle=t===5?'#dbe6ef':t===6?'#d4b46a':'#6fb04d';x.fillRect((xx*CELL+ra()*CELL)*px,(y*CELL+ra()*CELL)*px,3,3);}}}
-   for(let ry=0;ry<NREG;ry++)for(let rx=0;rx<NREG;rx++){if(regs.includes(ry*NREG+rx))continue;x.fillStyle='rgba(30,30,40,.38)';x.fillRect(rx*RW*CELL*px,ry*RW*CELL*px,RW*CELL*px,RW*CELL*px);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.setLineDash([12,10]);x.strokeRect(rx*RW*CELL*px+2,ry*RW*CELL*px+2,RW*CELL*px-4,RW*CELL*px-4);x.setLineDash([]);}});}
- refreshGround(){const m=this.gr.material;m.map.dispose();m.map=this.groundTex();m.needsUpdate=true;this.buySigns();}
- buySigns(){if(this.signs){this.g.remove(this.signs);disposeTree(this.signs);}this.signs=new T.Group();this.g.add(this.signs);if(!this.mine)return;for(let ri=0;ri<NREG*NREG;ri++){if(this.d.regs.includes(ri))continue;const rx=ri%NREG,ry=Math.floor(ri/NREG);if(!this.d.regs.some(r=>Math.abs(r%NREG-rx)+Math.abs(Math.floor(r/NREG)-ry)===1))continue;const L=LS[REGMAP[ry][rx]];const sp=textSprite([{t:`🔒 ${L.e} ${L.n}`,fs:46},{t:`Land kaufen: ${fmtE(regPrice(ri))}`,fs:34,c:'#ffd23f'}],{sx:60,border:'#ffd23f'});sp.position.set((rx*RW+RW/2)*CELL,40,(ry*RW+RW/2)*CELL);this.signs.add(sp);}}
- isRoad(x,y){return inMap(x,y)&&!!this.d.c[idx(x,y)];}
- mask(x,y){let m=0;DIRS.forEach(([dx,dy],k)=>{const nx=x+dx,ny=y+dy;if(this.isRoad(nx,ny))m|=1<<k;else if(!inMap(nx,ny))m|=1<<k;else{const o=this.d.o[idx(nx,ny)];if(o&&(o.t==='ana'||o.t==='rast'||o.t==='hq'||o.t==='fuhr')&&o.r===idx(x,y))m|=0;}});
-  if(x>0&&x<GW-1&&y>0&&y<GH-1){}else{/* Rand: nur nach außen offen, wenn Straße am Rand */}return m;}
- rebuildAll(){for(let ry=0;ry<NREG;ry++)for(let rx=0;rx<NREG;rx++)this.rebuildChunk(rx,ry);this.buySigns();this.graphDirty=true;}
- dirtyCell(x,y){const s=new Set();for(const [dx,dy] of [[0,0],...DIRS]){const xx=x+dx,yy=y+dy;if(inMap(xx,yy))s.add(Math.floor(xx/RW)+','+Math.floor(yy/RW));}for(const k of s){const [a,b]=k.split(',').map(Number);this.rebuildChunk(a,b);}this.graphDirty=true;}
- rebuildChunk(rx,ry){const key=rx+','+ry;if(this.chunks[key]){this.g.remove(this.chunks[key]);disposeTree(this.chunks[key]);}const g=new T.Group();this.chunks[key]=g;this.g.add(g);const mb=new MB(),wm=new MB();
-  for(let y=ry*RW;y<ry*RW+RW;y++)for(let x=rx*RW;x<rx*RW+RW;x++){const i=idx(x,y);const c=this.d.c[i];if(c)roadCell(this,mb,wm,g,x,y,c);const o=this.d.o[i];if(o)objCell(this,mb,wm,g,x,y,o);
-   if(!c&&!o){const t=TER[i];if(t===1)forestCell(mb,x,y);else if(t===3)mountCell(mb,x,y,false);else if(t===4)townCell(mb,wm,x,y);}}
-  if(mb.v)g.add(mb.mesh());if(wm.v)g.add(wm.mesh(WINM()));}}
-function staticScenery(){const g=new T.Group();const mb=new MB();const ra=rng(31);for(let k=0;k<60;k++){const a=k/60*Math.PI*2;const R=GW*CELL*.78;const x=GW*CELL/2+Math.cos(a)*R,z=GH*CELL/2+Math.sin(a)*R;if(z>GH*CELL*.8&&x>GW*CELL*.5)continue;mb.cone(90+ra()*80,120+ra()*140,ra()<.5?'#6d7b68':'#7d8a76',x,0,z,7);}
- const sea=new T.Mesh(new T.PlaneGeometry(8000,4000),new T.MeshStandardMaterial({color:'#2b78c0',roughness:.2,metalness:.3}));sea.rotation.x=-Math.PI/2;sea.position.set(GW*CELL+1500,-.3,GH*CELL+1500);g.add(sea,mb.mesh());return g;}
-/* ---- Zeichnen ---- */
-const LW=3.6;
-function rwidth(ln){return 2*ln*LW+(ln>1?3:1)+3;}
-function forestCell(mb,x,y){const ra=rng(x*131+y*17);for(let k=0;k<7;k++){const px=x*CELL+4+ra()*32,pz=y*CELL+4+ra()*32,s=1+ra()*.9;mb.cyl(.5*s,.6*s,3*s,'#6b4a2b',px,0,pz,5);mb.cone(3.2*s,9*s,ra()<.5?'#2f6b34':'#3a7d3a',px,2.4*s,pz,7);}}
-function mountCell(mb,x,y,tunnel){const ra=rng(x*71+y*29);const snowy=REGMAP[Math.floor(y/RW)][Math.floor(x/RW)]==='schnee';const h=24+ra()*22;const cxw=x*CELL+20,czw=y*CELL+20;
- if(!tunnel){mb.cone(26,h,snowy?'#a8b0b6':'#8a8272',cxw,0,czw,7);mb.cone(10,h*.35,'#f5f8fa',cxw,h*.65,czw,7);}
- else{mb.cone(26,h,snowy?'#a8b0b6':'#8a8272',cxw,8,czw,7);mb.cone(10,h*.35,'#f5f8fa',cxw,h*.65+8,czw,7);}}
-function townCell(mb,wm,x,y){const ra=rng(x*53+y*91);const t=TOWNS[TOWNAT[idx(x,y)]];const big=t&&t.sz>=2;for(let k=0;k<(big?4:6);k++){const px=x*CELL+6+(k%2)*18+ra()*6,pz=y*CELL+6+Math.floor(k/2)*(big?18:12)+ra()*3;const w=big?12:8,d=big?12:7,h=big?14+ra()*40:5+ra()*4;
-  mb.box(w,h,d,big?['#90a4ae','#b0bec5','#cfd8dc','#78909c'][k%4]:['#f5e6c8','#e8c39e','#d7e3f0','#f3d1d1'][k%4],px,0,pz);if(!big)mb.box(w+.6,d/1.414,d/1.414,'#a63d2f',px,h-d/2.828,pz,0,Math.PI/4);for(let f=1;f<h/4;f++)wm.box(w*.8,1.2,.1,'#ffe9a8',px,f*4,pz+d/2+.05);}}
-/* Straßenstück */
-function sideVec(k){return DIRS[k];}
-function roadCell(Wd,mb,wm,g,x,y,c){const i=idx(x,y);const t=TER[i];const ln=c.ln||1;const W=rwidth(ln);const cxw=x*CELL+20,czw=y*CELL+20;let m=Wd.mask(x,y);
- // Rand: Verbindung zur Fernstraße
- const edges=[];DIRS.forEach(([dx,dy],k)=>{if(!inMap(x+dx,y+dy))edges.push(k);});
- const sides=[];for(let k=0;k<4;k++)if(m&(1<<k)){const nx=x+DIRS[k][0],ny=y+DIRS[k][1];if(inMap(nx,ny)||edges.includes(k))sides.push(k);}
- for(let k=0;k<4;k++){const nx=x+DIRS[k][0],ny=y+DIRS[k][1];if(inMap(nx,ny)){const o=Wd.d.o[idx(nx,ny)];if(o&&o.r===i&&!sides.includes(k))sides.push(k);}}
- const asph=c.belag>=2?'#2f3338':'#3a3f46';const y0=t===2?1.2:0.06;const bridge=t===2,tunnel=t===3;
- const seg=(x1,z1,x2,z2,w)=>{const dx=x2-x1,dz=z2-z1,L=Math.hypot(dx,dz);if(L<.01)return;mb.box(w,.12,L,asph,(x1+x2)/2,y0,(z1+z2)/2,Math.atan2(dx,dz));};
- const straight=sides.length===2&&Math.abs(sides[0]-sides[1])===2;const curve=sides.length===2&&!straight;
- const P=k=>[cxw+DIRS[k][0]*20,czw+DIRS[k][1]*20];
- if(straight){const [a,b]=sides;const A=P(a),B=P(b);seg(A[0],A[1],B[0],B[1],W);lanes(mb,A,B,ln,y0,c,wm);}
- else if(curve){const [a,b]=sides;const corner=[cxw+(DIRS[a][0]+DIRS[b][0])*20,czw+(DIRS[a][1]+DIRS[b][1])*20];const a0=Math.atan2(P(a)[0]-corner[0],P(a)[1]-corner[1]),a1=Math.atan2(P(b)[0]-corner[0],P(b)[1]-corner[1]);let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;const N=8;let prev=null;
-  for(let k=0;k<=N;k++){const an=a0+da*k/N;const p=[corner[0]+Math.sin(an)*20,corner[1]+Math.cos(an)*20];if(prev){seg(prev[0],prev[1],p[0],p[1],W);lanes(mb,prev,p,ln,y0,c,null,true);}prev=p;}}
- else{mb.box(W,.12,W,asph,cxw,y0,czw);for(const k of sides){const A=P(k);const B=[cxw+DIRS[k][0]*W/2,czw+DIRS[k][1]*W/2];seg(A[0],A[1],B[0],B[1],W);lanes(mb,A,B,ln,y0,c,null);}if(sides.length<=1){mb.box(W,.6,1,'#c62828',cxw,y0,czw);}
-  if(c.kreuz){for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const ox=cxw+sx*(W/2+6),oz=czw+sz*(W/2+6);for(let k=0;k<6;k++){const an=k/6*Math.PI*2;mb.box(5,.12,3.2,asph,ox+Math.sin(an)*5,y0,oz+Math.cos(an)*5,an+Math.PI/2);}mb.cyl(3,3,.2,'#5fa04e',ox,y0,oz,10);}}}
- if(bridge){for(const k of [0,1]){mb.box(2.2,4,2.2,'#9e9e9e',cxw+(k?-1:1)*(W/2-2)*(straight&&sides[0]%2===1?0:1),0,czw+(k?-1:1)*(W/2-2)*(straight&&sides[0]%2===1?1:0));}mb.box(W+1,1,W+1,'#b0b0b0',cxw,y0-1,czw);}
- if(tunnel){mountCell(mb,x,y,true);const L=CELL,H=7.5;if(straight&&sides[0]%2===0){mb.box(1.5,H,L,'#9e9e9e',cxw-W/2-.8,0,czw);mb.box(1.5,H,L,'#9e9e9e',cxw+W/2+.8,0,czw);mb.box(W+4.6,1.5,L,'#8d8d8d',cxw,H,czw);}else{mb.box(L,H,1.5,'#9e9e9e',cxw,0,czw-W/2-.8);mb.box(L,H,1.5,'#9e9e9e',cxw,0,czw+W/2+.8);mb.box(L,1.5,W+4.6,'#8d8d8d',cxw,H,czw);}}
- if(c.m){const M=MAUT[c.m];const rot=straight&&sides[0]%2===1;const L=W+6;const R=(dx,dz,w,h,d,col,yy)=>mb.box(rot?d:w,h,rot?w:d,col,cxw+(rot?dz:dx),yy||y0,czw+(rot?dx:dz));
-  if(c.m<=2){R(0,0,L,1,7,c.m===1?'#e0453a':'#1e88e5',7);for(let k=-ln;k<=ln;k++){if(k===0)continue;R(Math.sign(k)*((Math.abs(k)-.5)*LW+ (ln>1?1.5:.5)),0,.9,2.6,2.2,'#eceff1');}R(-L/2,0,.6,7,.6,'#888');R(L/2,0,.6,7,.6,'#888');}
-  else{R(0,0,L,1.2,1.2,'#455a64',7);R(-L/2,0,.8,7.6,.8,'#455a64');R(L/2,0,.8,7.6,.8,'#455a64');for(let k=-2;k<=2;k++)R(k*W/6,0,.8,.6,.8,c.m>=4?'#29b6f6':'#ffd23f',6.3);if(c.m===5){R(0,0,L,3,10,'#cfd8dc',9);}}
-  const sp=textSprite([{t:`${M.e} MAUT`,fs:56,c:'#fff'}],{sx:8,bg:'rgba(13,71,161,.92)'});sp.position.set(cxw,y0+11,czw);g.add(sp);}
- if(c.cs||c.bt){for(let k=0;k<6;k++){const s=(k-2.5)*6;const along=straight&&sides[0]%2===1;mb.cone(.4,.9,'#ff6d00',cxw+(along?s:W/2-LW/2),y0,czw+(along?W/2-LW/2:s),6);mb.cone(.4,.9,'#ff6d00',cxw+(along?s:-W/2+LW/2),y0,czw+(along?-W/2+LW/2:s),6);}mb.box(2,1.2,.2,'#ffd23f',cxw+2,y0,czw+2);}
- if(c.snow>.2){mb.box(W*.9,.05,W*.9,'#f5f8fa',cxw,y0+.1,czw);}
- if(c.schild&&straight){const rot=sides[0]%2===1;const nm=nearTownName(x,y);const sp=textSprite([{t:'⬆ '+nm,fs:44,c:'#fff'}],{sx:11,bg:'rgba(13,71,161,.95)',border:'#fff'});sp.position.set(cxw+(rot?8:0),y0+9,czw+(rot?0:8));g.add(sp);mb.box(rot?.5:W,0.5,rot?W:.5,'#9e9e9e',cxw+(rot?8:0),y0+7.2,czw+(rot?0:8));}
- if(c.tempo&&straight){const rot=sides[0]%2===1;mb.box(.4,6,.4,'#555',cxw+(rot?0:W/2+1),0,czw+(rot?W/2+1:0));wm.box(2.2,1.4,.3,'#29ffe4',cxw+(rot?0:W/2+1),y0+6,czw+(rot?W/2+1:0));}}
-function lanes(mb,A,B,ln,y0,c,wm,curve){const dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz);if(L<.5)return;const h=Math.atan2(dx,dz);const rx=-Math.cos(h),rz=Math.sin(h);const med=ln>1?3:1;
- const line=(off,dash,col,w)=>{const n=dash?Math.floor(L/9):1;for(let k=0;k<n;k++){const s0=dash?k*9+1.5:0,s1=dash?s0+4:L;const m=(s0+s1)/2;mb.box(w||.2,.05,s1-s0,col||'#f2f2f2',A[0]+dx/L*m+rx*off,y0+.07,A[1]+dz/L*m+rz*off,h);}};
- for(const s of [-1,1]){line(s*(med/2+ln*LW),false);for(let k=1;k<ln;k++)line(s*(med/2+k*LW),!curve);}
- if(ln>1){mb.box(.7,.9,L,'#bdbdbd',A[0]+dx/2,y0,A[1]+dz/2,h);}else line(0,false,'#ffd23f',.25);
- const ow=med/2+ln*LW+1.4;for(const s of [-1,1])mb.box(.25,.55,L,'#cfd8dc',A[0]+dx/2+rx*s*ow,y0+.4,A[1]+dz/2+rz*s*ow,h);
- if(c.licht&&wm&&!curve){for(const f of [.25,.75]){const px=A[0]+dx*f,pz=A[1]+dz*f;mb.box(.3,9,.3,'#90a4ae',px,y0,pz);wm.box(3,.25,.6,'#fff2c0',px,y0+9,pz,h+Math.PI/2);}}}
-function nearTownName(x,y){let best=null,bd=1e9;for(const t of TOWNS){const d=Math.hypot(t.x-x,t.y-y);if(d<bd&&d>2){bd=d;best=t;}}return best?best.n:'Fernverkehr';}
-/* Objekte: Anschlussstelle, Rastplatz, Verwaltung, Fuhrpark */
-function objCell(Wd,mb,wm,g,x,y,o){const cxw=x*CELL+20,czw=y*CELL+20;const r=o.r;const rk=r!=null?DIRS.findIndex(([dx,dy])=>idx(x+dx,y+dy)===r):-1;const dv=rk>=0?DIRS[rk]:[0,1];const asph='#3a3f46';
- const toward=(s)=>[cxw+dv[0]*s,czw+dv[1]*s];
- if(o.t==='ana'){for(let k=0;k<10;k++){const an=k/10*Math.PI*2;mb.box(6,.12,4,asph,cxw+Math.sin(an)*9,.07,czw+Math.cos(an)*9,an+Math.PI/2);}mb.cyl(6,6,.3,'#5fa04e',cxw,0,czw,14);const e=toward(20),s=toward(9);mb.box(5,.12,11,asph,(e[0]+s[0])/2,.07,(e[1]+s[1])/2,Math.atan2(dv[0],dv[1]));
-  const sp=textSprite([{t:'↗ '+(TOWNS[o.town]||{n:'Stadt'}).n,fs:44,c:'#fff'}],{sx:12,bg:'rgba(255,193,7,.95)',border:'#fff'});sp.children;sp.material.map.needsUpdate=true;sp.position.set(cxw,9,czw);g.add(sp);}
- else if(o.t==='rast'){mb.box(34,.1,30,'#55595f',cxw,.05,czw);const e=toward(20),s=toward(13);mb.box(6,.12,8,asph,(e[0]+s[0])/2,.07,(e[1]+s[1])/2,Math.atan2(dv[0],dv[1]));for(let k=0;k<8;k++)mb.box(.15,.06,5,'#fff',cxw-14+k*4,.1,czw+8);
-  const B=o.b||{};const sl=[[-11,-8],[0,-8],[11,-8],[-11,0],[11,0],[0,4]];let n=0;const put=(f)=>{const p=sl[n++%sl.length];f(cxw+p[0],czw+p[1]);};
-  if(B.tank)put((px,pz)=>{mb.box(10,.6,7,'#e0453a',px,5,pz);mb.box(.4,5,.4,'#bbb',px-4,0,pz-3);mb.box(.4,5,.4,'#bbb',px+4,0,pz+3);mb.box(1,1.6,.8,'#eceff1',px,0,pz);});
-  if(B.rest)put((px,pz)=>{mb.box(9,5,7,'#ffcc80',px,0,pz);mb.box(9.4,.6,7.4,'#6d4c41',px,5,pz);wm.box(7,1.5,.1,'#ffe9a8',px,1.6,pz+3.55);});
-  if(B.cafe)put((px,pz)=>{mb.box(6,3.6,5,'#d7ccc8',px,0,pz);mb.box(6.4,.4,5.4,'#4e342e',px,3.6,pz);});
-  if(B.markt)put((px,pz)=>{mb.box(10,4.5,7,'#eceff1',px,0,pz);mb.box(10.2,.8,7.2,'#43a047',px,4.5,pz);wm.box(8,1.4,.1,'#ffe9a8',px,1.5,pz+3.55);});
-  if(B.hotel)put((px,pz)=>{mb.box(8,16,7,'#90caf9',px,0,pz);for(let f=1;f<5;f++)wm.box(6.5,1.3,.1,'#ffe9a8',px,f*3.3,pz+3.55);});
-  if(B.werk)put((px,pz)=>{mb.box(8,5,7,'#78909c',px,0,pz);mb.box(4,3.6,.2,'#37474f',px,0,pz+3.55);});
-  if(B.wc)mb.box(3,2.8,3,'#bcaaa4',cxw+15,0,czw-13);if(B.ladest)for(let k=0;k<3;k++){mb.box(.7,1.7,.5,'#43a047',cxw-14+k*3,0,czw+13);wm.box(.4,.3,.1,'#7dff9a',cxw-14+k*3,1.2,czw+13.3);}
-  const sp=textSprite([{t:'☕ Raststätte'+(o.nm?' '+o.nm:''),fs:44,c:'#fff'}],{sx:12,bg:'rgba(46,125,50,.95)',border:'#fff'});sp.position.set(cxw,14,czw);g.add(sp);o._park=[cxw,czw+8];}
- else if(o.t==='hq'){mb.box(26,22,18,'#eceff1',cxw,0,czw);mb.box(26.4,1.2,18.4,'#1565c0',cxw,22,czw);for(let f=1;f<6;f++)for(let k=0;k<6;k++)wm.box(2.8,2,.12,'#bfe3ff',cxw-11+k*4.4,f*3.8,czw+9.05);const sp=textSprite([{t:'🏢 Autobahnverwaltung',fs:42,c:'#fff'}],{sx:14,bg:'rgba(13,71,161,.95)'});sp.position.set(cxw,28,czw);g.add(sp);}
- else if(o.t==='fuhr'){mb.box(30,8,14,'#ffb74d',cxw,0,czw-6);mb.box(30.4,.8,14.4,'#e65100',cxw,8,czw-6);for(let k=0;k<3;k++)mb.box(7,6,.3,'#4e342e',cxw-9+k*9,0,czw+1.05);for(let k=0;k<3;k++)mb.box(2.4,2.4,6,'#ff8a1f',cxw-9+k*9,.4,czw+8);const sp=textSprite([{t:'🚛 Fuhrpark',fs:44,c:'#fff'}],{sx:9,bg:'rgba(230,81,0,.95)'});sp.position.set(cxw,13,czw);g.add(sp);}}
-
-/* =================== VERKEHR =================== */
-const VGEO={};let VIM={};
-function vgeo(id){if(VGEO[id])return VGEO[id];const t=VT.find(v=>v.id===id)||VT[0];const mb=new MB();const w=t.w,L=t.L,h=t.h;const gl='#1c2a38',wh='#151515';
- const wheels=(zs,r)=>{for(const z of zs)for(const s of [-1,1])mb.cyl(r,r,.35,wh,s*(w/2-.1),0,z,8);};
- if(id==='lkw'||id==='schwer'){mb.box(w,2.9,2.4,'#ffffff',0,.6,L/2-1.2);mb.box(w-.2,1,.08,gl,0,2.2,L/2+.01);mb.box(w+.05,h-.8,L-2.8,'#e8e8e8',0,.9,-1.3);if(id==='schwer')mb.box(w*.9,2,L*.5,'#ffd23f',0,1,-2);wheels([L/2-1.3,-L/2+1.4,-L/2+2.8,-L/2+4.2],.55);}
- else if(id==='bus'){mb.box(w,h-.5,L,'#ffffff',0,.5,0);mb.box(w+.02,1,L*.92,gl,0,1.9,0);mb.box(w-.2,1.2,.08,gl,0,1.8,L/2+.01);wheels([L*.32,-L*.32],.55);}
- else if(id==='liefer'){mb.box(w,h-.5,L,'#ffffff',0,.45,0);mb.box(w-.15,.8,.08,gl,0,h-1.2,L/2+.01);wheels([L*.32,-L*.32],.42);}
- else{const low=h*.55;mb.box(w,low,L,'#ffffff',0,.42,0);mb.box(w*.86,h-low,L*(id==='sport'?.4:.5),gl,0,.42+low,-L*.05);if(id==='sport')mb.box(w*.9,.12,.5,'#ffffff',0,.42+low+.3,-L/2+.3);wheels([L*.32,-L*.32],.4);}
- mb.box(w*.7,.18,.06,'#fff6d0',0,.75,L/2+.02);mb.box(w*.7,.18,.06,'#ff3030',0,.75,-L/2-.02);
- return VGEO[id]=mb.mesh().geometry;}
-const VCOLS=['#e0453a','#2f7bff','#f2f2f2','#3a3f46','#2fbf71','#9e9e9e','#ff8a1f','#9b5cff','#6d4c41','#90a4ae','#ffd23f','#1e3a8a'];
-function initVIM(){for(const k in VIM){SC.remove(VIM[k]);}VIM={};for(const t of VT){const n=t.id==='schwer'?12:t.id==='sport'||t.id==='luxus'?40:120;const im=new T.InstancedMesh(vgeo(t.id),VCM(),n);im.count=0;im.frustumCulled=false;im.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3),3);SC.add(im);VIM[t.id]=im;}
- VIM.__park=new T.InstancedMesh(vgeo('klein'),VCM(),200);VIM.__park.count=0;VIM.__park.frustumCulled=false;VIM.__park.instanceColor=new T.InstancedBufferAttribute(new Float32Array(600),3);SC.add(VIM.__park);}
-/* ---- Graph ---- */
-function sideTo(a,b){const dx=cx(b)-cx(a),dy=cy(b)-cy(a);return DIRS.findIndex(d=>d[0]===dx&&d[1]===dy);}
-function buildGraph(Wd){const c=Wd.d.c,o=Wd.d.o;const src=[];for(const k in c){const i=+k;const x=cx(i),y=cy(i);DIRS.forEach(([dx,dy],s)=>{if(!inMap(x+dx,y+dy))src.push({cell:i,side:s,w:3.2,edge:1,n:'Fernverkehr'});});}
- for(const k in o){const ob=o[k];if(ob.t==='ana'&&c[ob.r]){const tw=TOWNS[ob.town];src.push({cell:ob.r,side:sideTo(ob.r,+k),w:1+(tw?tw.sz*1.3:1),ana:+k,n:tw?tw.n:'Stadt'});}}
- Wd.src=src;Wd.paths={};Wd.graphDirty=false;
- // Erreichbarkeit
- const comp={};let ci=0;for(const k in c){if(comp[k]!=null)continue;const q=[+k];comp[k]=ci;while(q.length){const a=q.pop();DIRS.forEach(([dx,dy])=>{const nx=cx(a)+dx,ny=cy(a)+dy;if(!inMap(nx,ny))return;const b=idx(nx,ny);if(c[b]&&comp[b]==null){comp[b]=ci;q.push(b);}});}ci++;}Wd.comp=comp;
- const rs=[];for(const k in o){const ob=o[k];if(ob.t==='rast'&&c[ob.r])rs.push({cell:ob.r,o:ob,i:+k});}Wd.rasts=rs;}
-function findPath(Wd,a,b){const key=a+'>'+b;if(Wd.paths[key])return Wd.paths[key];const c=Wd.d.c;const prev={};prev[a]=-1;const q=[a];let h=0;while(h<q.length){const u=q[h++];if(u===b)break;for(const [dx,dy] of DIRS){const nx=cx(u)+dx,ny=cy(u)+dy;if(!inMap(nx,ny))continue;const v=idx(nx,ny);if(c[v]&&prev[v]===undefined){prev[v]=u;q.push(v);}}}
- if(prev[b]===undefined)return Wd.paths[key]=null;const p=[b];while(prev[p[0]]!==-1)p.unshift(prev[p[0]]);if(Object.keys(Wd.paths).length>400)Wd.paths={};return Wd.paths[key]=p;}
-/* ---- Geometrie einer Zelle ---- */
-function cellSeg(i,inS,outS){const cxw=cx(i)*CELL+20,czw=cy(i)*CELL+20;const A=[cxw+DIRS[inS][0]*20,czw+DIRS[inS][1]*20],B=[cxw+DIRS[outS][0]*20,czw+DIRS[outS][1]*20];const pts=[];
- if((inS+2)%4===outS){pts.push(A,B);}else if(inS===outS){pts.push(A,[cxw,czw],B);}else{for(let k=0;k<=8;k++){const t=k/8;pts.push([(1-t)*(1-t)*A[0]+2*(1-t)*t*cxw+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*czw+t*t*B[1]]);}}
- let L=0;const cum=[0];for(let k=1;k<pts.length;k++){L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);cum.push(L);}return {pts,cum,len:L,curve:(inS+2)%4!==outS};}
-function segAt(sg,s){const p=sg.pts,c=sg.cum;for(let k=1;k<p.length;k++){if(s<=c[k]||k===p.length-1){const l=c[k]-c[k-1]||1;const f=Math.max(0,Math.min(1,(s-c[k-1])/l));return [p[k-1][0]+(p[k][0]-p[k-1][0])*f,p[k-1][1]+(p[k][1]-p[k-1][1])*f,Math.atan2(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1])];}}return [p[0][0],p[0][1],0];}
-/* ---- Fahrzeuge ---- */
-function pickVT(){let tot=VT.reduce((a,b)=>a+b.p,0),r=Math.random()*tot;for(const t of VT){r-=t.p;if(r<=0)return t;}return VT[0];}
-function spawnVeh(Wd){const S2=Wd.src;if(S2.length<2)return;let tot=S2.reduce((a,b)=>a+b.w,0);const pick=()=>{let r=Math.random()*tot;for(const s of S2){r-=s.w;if(r<=0)return s;}return S2[0];};const a=pick();let b=null;for(let k=0;k<6;k++){const c=pick();if(c!==a&&Wd.comp[c.cell]===Wd.comp[a.cell]&&!(c.cell===a.cell&&c.side===a.side)){b=c;break;}}if(!b)return;
- const path=findPath(Wd,a.cell,b.cell);if(!path)return;const vt=pickVT();// nicht direkt in einen Stau setzen
- const v={w:Wd,path,k:0,inS:a.side,dst:b,src:a,s:0,lane:0,lat:null,v:vt.v*.6,vt,col:VCOLS[Math.floor(Math.random()*VCOLS.length)],x:0,z:0,h:0,y:0,paid:{},lc:0};
- v.vd=vt.v*(.85+Math.random()*.25);setSeg(v);const p=segAt(v.sg,0);for(const o of Wd.veh){if(Math.hypot(o.x-p[0],o.z-p[1])<12)return;}Wd.veh.push(v);}
-function outSideOf(v){const i=v.path[v.k];if(v.k===v.path.length-1)return v.dst.side;return sideTo(i,v.path[v.k+1]);}
-function setSeg(v){v.outS=outSideOf(v);v.sg=cellSeg(v.path[v.k],v.inS,v.outS);const c=v.w.d.c[v.path[v.k]];v.ln=c?c.ln||1:1;}
-function laneOff(ln,lane){return (ln>1?1.5:.5)+(ln-1-lane+.5)*LW;}
-function trafficStep(Wd,dt,own){if(Wd.graphDirty)buildGraph(Wd);const C=Wd.d.c;
- // Verkehrsmenge
- const ev=eventMul();const demand=Math.max(.15,Math.min(1.25,1.38-.38*S.toll))*ev*(1+.08*staffN('leit'));let cap=0;for(const k in C)cap+=(C[k].ln||1);const want=Math.min(S.gfx===0?70:150,Math.round(Math.pow(Wd.src.reduce((a,b)=>a+b.w,0),.85)*4.5*demand*Math.min(1.6,.55+cap/60)));Wd.want=want;
- Wd.spT=(Wd.spT||0)-dt;if(Wd.spT<=0&&Wd.veh.length<want){Wd.spT=.35+Math.random()*.4;spawnVeh(Wd);}
- // Eimer je Zelle
- const B={};for(const v of Wd.veh){if(v.inRast)continue;const i=v.path[v.k];(B[i]=B[i]||[]).push(v);}
- const PLR=own!==false&&PLAYER.w===Wd&&!PLAYER.walk&&!(PLAYER.idle>4)&&!BUILD.on?PLAYER:null;
- for(let n=Wd.veh.length-1;n>=0;n--){const v=Wd.veh[n];
-  if(v.inRast){v.rt-=dt;if(v.rt<=0){v.inRast=null;v.lane=0;v.v=10;}else continue;}
-  if(v.gone){Wd.veh.splice(n,1);continue;}
-  const i=v.path[v.k];const c=C[i];if(!c){Wd.veh.splice(n,1);continue;}const ln=c.ln||1;
-  if(v.lane>ln-1)v.lane=ln-1;if((c.cs||c.bt)&&v.lane===0&&ln>1)v.lane=1;
-  const fx=Math.sin(v.h),fz=Math.cos(v.h);
-  // Vordermann
-  let lead=null,gap=1e9;const nxt=v.path[v.k+1];const cand=(B[i]||[]).concat(nxt!=null?B[nxt]||[]:[]);if(PLR)cand.push(PLR);
-  for(const o of cand){if(o===v)continue;const rx=o.x-v.x,rz=o.z-v.z;const fw=rx*fx+rz*fz;if(fw<=0||fw>60)continue;const lat=Math.abs(rx*fz-rz*fx);const od=Math.sin(o.h)*fx+Math.cos(o.h)*fz;if(od<.2&&o!==PLR)continue;if(lat>2.1)continue;const g=fw-((o.vt?o.vt.L:4.5)+v.vt.L)/2;if(g<gap){gap=g;lead=o;}}
-  // Wunschtempo
-  let tgt=v.vd*(.78+.08*(c.belag||0))*(.6+.4*Math.min(1,(c.cond??100)/70))*(c.snow>.2?.5:1)*wxSpeed();if(v.sg.curve&&!c.kreuz)tgt=Math.min(tgt,ln>1?24:17);if(ln===1)tgt=Math.min(tgt,25);if((c.cs||c.bt)&&ln===1)tgt=Math.min(tgt,8);if(c.cs||c.bt)tgt=Math.min(tgt,22);
-  if(v.broken){tgt=0;v.v=0;}
-  // Maut
-  if(c.m&&!v.paid[i]){const M=MAUT[c.m];const mid=v.sg.len/2;if(M.stop>0){if(v.s<mid)tgt=Math.min(tgt,Math.max(0,(mid-v.s)*.9));if(Math.abs(v.s-mid)<1.2&&v.v<.8){v.wt=(v.wt||0)+dt;if(v.wt>M.stop*(1-.12*staffN('kasse'))){payToll(v,c);v.wt=0;}else tgt=0;}}else if(v.s>=mid)payToll(v,c);}
-  if(lead){const dgap=7+v.v*.9;if(gap<dgap)tgt=Math.min(tgt,Math.max(0,(lead.v||0)+(gap-dgap)*.6));if(gap<3)tgt=0;}
-  // Überholen
-  v.lc-=dt;if(lead&&ln>1&&v.lc<=0&&gap<35&&(lead.v||0)<v.vd*.85&&v.lane<ln-1&&!v.broken){if(laneFree(v,cand,v.lane+1)){v.lane++;v.lc=3;}}
-  else if(v.lane>0&&v.lc<=0&&!(c.cs||c.bt)){if(laneFree(v,cand,v.lane-1,40)){v.lane--;v.lc=4;}}
-  const acc=tgt>v.v?2.6:9;v.v+=Math.max(-acc*dt,Math.min(acc*dt,tgt-v.v));v.s+=v.v*dt;
-  // Rastplatz
-  if(own!==false&&!v.rastChk&&v.s>v.sg.len*.5){v.rastChk=true;const r=Wd.rasts&&Wd.rasts.find(r=>r.cell===i);if(r&&r.o.b&&r.o.b.park&&Math.random()<.14&&!v.broken){visitRast(Wd,v,r);continue;}}
-  if(v.s>=v.sg.len){v.s-=v.sg.len;v.k++;v.rastChk=false;if(v.k>=v.path.length){Wd.veh.splice(n,1);continue;}v.inS=(outSideOfPrev(v)+2)%4;setSeg(v);}
-  const p=segAt(v.sg,v.s);const off=laneOff(v.ln,v.lane);if(v.lat==null)v.lat=off;v.lat+=(off-v.lat)*Math.min(1,dt*1.6);const rx=-Math.cos(p[2]),rz=Math.sin(p[2]);v.x=p[0]+rx*v.lat;v.z=p[1]+rz*v.lat;v.h=p[2];const ty=TER[i]===2?1.2:0;v.y+=(ty-v.y)*Math.min(1,dt*4);}
- // Rast-Besucher sichtbar
- if(own!==false){WEAR(Wd,dt);}}
-function outSideOfPrev(v){return sideTo(v.path[v.k-1],v.path[v.k]);}
-function laneFree(v,cand,lane,ahead){const off=laneOff(v.ln,lane);const fx=Math.sin(v.h),fz=Math.cos(v.h);for(const o of cand){if(o===v)continue;const rx=o.x-v.x,rz=o.z-v.z;const fw=rx*fx+rz*fz;if(fw<-14||fw>(ahead||22))continue;const od=Math.sin(o.h)*fx+Math.cos(o.h)*fz;if(od<.2)continue;const lat=rx*fz-rz*fx;const myLat=v.lat;const want=-(off-myLat);// rechts = negative Kreuzprodukt
-  if(Math.abs(lat-want)<2.2)return false;}return true;}
-function payToll(v,c){v.paid[v.path[v.k]]=1;const M=MAUT[c.m];if(v.w!==WD||ONL.coopGuest)return;const amt=6*v.vt.m*S.toll*M.m*(1+.06*Object.keys(S.st).length*0);earn(amt,v.w.px+v.x,4,v.z);S.cars++;S.mautE+=amt;addXP(.15);}
-function visitRast(Wd,v,r){const B=r.o.b;let inc=0;for(const k in B)if(B[k]&&RB[k])inc+=RB[k].inc;const amt=inc*(v.vt.m>2?1.6:1)*(.8+Math.random()*.4);if(Wd===WD&&!ONL.coopGuest){earn(amt,Wd.px+cx(r.i)*CELL+20,5,cy(r.i)*CELL+20);S.rastE+=amt;r.o.vis=(r.o.vis||0)+1;}v.inRast=r;v.rt=10+Math.random()*20;}
-/* Abnutzung, Baustellen, Schnee */
-function WEAR(Wd,dt){Wd.wearT=(Wd.wearT||0)-dt;if(Wd.wearT>0)return;Wd.wearT=2;const C=Wd.d.c;const cnt={};for(const v of Wd.veh)if(!v.inRast)cnt[v.path[v.k]]=(cnt[v.path[v.k]]||0)+(v.vt.m>2?3:1);
- let dirty=new Set();for(const k in C){const c=C[k];const before=!!c.cs;c.cond=Math.max(0,(c.cond??100)-(cnt[k]||0)*.035*(1-.22*(c.belag||0)));if(!c.cs&&c.cond<30&&Math.random()<.08)c.cs=1;
-  if(c.bt){c.bt-=2;if(c.bt<=0){c.bt=0;if(c.pln){c.ln=c.pln;c.pln=0;}dirty.add(+k);}}
-  if(c.cs&&staffN('meister')&&Math.random()<.05*staffN('meister')){c.cs=0;c.cond=100;S.fix=(S.fix||0)+.0;}
-  const snowy=REGMAP[Math.floor(cy(+k)/RW)][Math.floor(cx(+k)/RW)]==='schnee'||WEA.id==='schnee';if(WEA.id==='schnee'&&snowy)c.snow=Math.min(1,(c.snow||0)+.02);else if(c.snow)c.snow=Math.max(0,c.snow-.03);if(c.snow&&staffN('winter'))c.snow=Math.max(0,c.snow-.04*staffN('winter'));
-  if(before!==!!c.cs||(c.snow>.2)!==!!c._sv){c._sv=c.snow>.2;dirty.add(+k);}}
- for(const k of dirty)Wd.dirtyCell(cx(k),cy(k));if(dirty.size)Wd.graphDirty=false;
- // Pannen
- if(Wd===WD&&Math.random()<.05&&Wd.veh.length>10&&!Wd.veh.some(v=>v.broken&&!v.gone)){const v=Wd.veh[Math.floor(Math.random()*Wd.veh.length)];const c=C[v.path[v.k]];if(c&&!c.m&&!v.inRast){v.broken=1;v.bt=0;showEvent('⚠️ Panne auf deiner Autobahn! Ein Fahrzeug steht auf der Fahrbahn.'+(staffN('abschlepp')?' Der Abschleppdienst ist unterwegs.':' Fahr mit dem Abschleppwagen hin (E) oder stelle einen Abschleppdienst ein.'));}}
- for(const v of Wd.veh)if(v.broken){v.bt+=2;if((staffN('abschlepp')&&v.bt>Math.max(15,50/staffN('abschlepp')))||v.bt>140){v.gone=1;if(staffN('abschlepp'))toast('🚚 Panne abgeschleppt – die Fahrbahn ist wieder frei.');}}}
-function drawVehicles(){const cnt={};for(const k in VIM)cnt[k]=0;const o=new T.Object3D();const col=new T.Color();for(const Wd of WORLDS){for(const v of Wd.veh){if(v.inRast||v.gone)continue;const im=VIM[v.vt.id];const n=cnt[v.vt.id];if(n>=im.instanceMatrix.count)continue;o.position.set(Wd.px+v.x,v.y,v.z);o.rotation.set(0,v.h,0);o.updateMatrix();im.setMatrixAt(n,o.matrix);col.set(v.broken&&Math.sin(W.t*8)>0?'#ff9800':v.col);im.setColorAt(n,col);cnt[v.vt.id]=n+1;}
-  if(Wd.rasts)for(const r of Wd.rasts){const n2=Wd.veh.filter(v=>v.inRast===r).length;const base=[cx(r.i)*CELL+20,cy(r.i)*CELL+20];for(let k=0;k<Math.min(n2,10);k++){const im=VIM.__park;const n=cnt.__park;if(n>=200)break;o.position.set(Wd.px+base[0]-14+k*3.2,0,base[1]+10);o.rotation.set(0,0,0);o.updateMatrix();im.setMatrixAt(n,o.matrix);col.set(VCOLS[k%VCOLS.length]);im.setColorAt(n,col);cnt.__park=n+1;}}}
- for(const k in VIM){VIM[k].count=cnt[k];VIM[k].instanceMatrix.needsUpdate=true;if(VIM[k].instanceColor)VIM[k].instanceColor.needsUpdate=true;}}
-/* Ereignisse & Kalender */
+const STAFF={meister:{n:'Straßenmeisterei',e:'🦺',d:'Repariert abgenutzte Straßen automatisch',p:400000,pay:3000,max:6},winter:{n:'Winterdienst',e:'❄️',d:'Räumt Schnee – keine Schneestaus',p:500000,pay:3500,max:5,lv:3},abschlepp:{n:'Abschleppdienst',e:'🛻',d:'Räumt Unfälle doppelt so schnell',p:300000,pay:2500,max:5,lv:2},leit:{n:'Verkehrsleitzentrale',e:'🚦',d:'+5 % Kapazität im ganzen Netz',p:2500000,pay:8000,max:3,lv:5},kasse:{n:'Mautpersonal',e:'🧾',d:'+4 % Mauteinnahmen',p:350000,pay:2200,max:5,lv:2}};
+const KREUZ_P=2500000;
+const QL=[['seg',1,'Verbinde zwei Städte mit einer Straße (Stadt antippen, dann zweite Stadt)'],['maut',1,'Baue eine Mautstation auf eine Straße (Straße antippen)'],['cities',4,'Verbinde 4 Städte'],['lanes',2,'Baue eine Straße zur 2-spurigen Autobahn aus'],['rast',1,'Baue einen Rastplatz'],['km',150,'Habe 150 km Straßen'],['regs',2,'Kaufe ein zweites Bundesland'],['earn',5e6,'Verdiene insgesamt 5 Mio. €'],['staff',1,'Stelle Mitarbeiter ein (🏢 Verwaltung)'],['kreuz',1,'Baue ein Autobahnkreuz (Stadt mit 3 Straßen antippen)'],['cities',12,'Verbinde 12 Städte'],['bridge',3,'Baue 3 Brücken über Flüsse'],['tunnel',1,'Baue eine Strecke durchs Gebirge'],['lanes',3,'Baue eine 3-spurige Autobahn'],['km',600,'Habe 600 km Autobahn'],['big4',1,'Verbinde München, Berlin, Hamburg und Köln'],['regs',8,'Besitze 8 Bundesländer'],['lanes',4,'Baue eine 4-spurige Autobahn'],['abroad',1,'Baue eine Verbindung ins Ausland'],['cities',40,'Verbinde 40 Städte'],['earn',1e9,'Verdiene insgesamt 1 Milliarde €'],['km',3000,'Habe 3.000 km Autobahn']];
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WDAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-function dayIdx(){return Math.floor(S.day)%7;}function ferien(){return Math.floor(S.day)%28>=21;}
-function eventMul(){let m=1;const d=dayIdx();if(d===4)m*=1.15;if(d>=5)m*=1.35;if(ferien())m*=1.3;if(DAY.light<.35)m*=has('licht')?.75:.55;for(const k in WD.d.c){if(WD.d.c[k].schild){m*=1.05;break;}}return m;}
-function has(u){for(const k in WD.d.c)if(WD.d.c[k][u])return true;return false;}
-function wxSpeed(){return WEA.id==='schnee'?.75:WEA.id==='regen'||WEA.id==='gewitter'?.88:WEA.id==='nebel'?.8:1;}
-let EVT=0;function showEvent(t){$('#evt').innerHTML=t;$('#evt').classList.remove('hidden');EVT=6;}
+function newState(){return {v:2,money:6e6,earned:0,spent:0,regs:['BY'],seg:[],sid:1,kreuz:{},toll:1,st:{},day:0,hour:8,lv:1,xp:0,qd:{},hist:[],name:'',speed:1,sat:80,stat:{bridge:0,tunnel:0},t:Date.now(),autoRate:0,view:{x:0,y:0,z:0}};}
+let S=null;
+function loadS(){try{const s=JSON.parse(localStorage.getItem(SAVEK));if(s&&s.v===2)return Object.assign(newState(),s);}catch(e){}return null;}
+function save(){if(!S||ONL.coopGuest)return;S.t=Date.now();try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}}
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+const fmtE=n=>{const a=Math.abs(n);return (n<0?'−':'')+(a>=1e9?(a/1e9).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mrd. €':a>=1e6?(a/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mio. €':fmt(a)+' €');};
+const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t,c,ms=2800){const d=document.createElement('div');d.className='tst '+(c||'');d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),ms);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
+const needXP=l=>Math.round(300*Math.pow(l,1.45));
+function addXP(n){S.xp+=n;while(S.xp>=needXP(S.lv)){S.xp-=needXP(S.lv);S.lv++;toast(`⭐ Level ${S.lv}! Neue Bauteile freigeschaltet.`,'good',3500);try{sWin();}catch(e){}}}
 
-/* =================== SELBST FAHREN =================== */
-const W={t:0};const DAY={t:.3,light:1};let WORLDS=[];let ME=null;
-const PLAYER={w:null,x:0,z:0,h:0,v:0,vl:0,steer:0,vt:{L:4.8},m:null,mk:'',walk:false,y:0};
-const IN={thr:0,brk:0,st:0,hb:0};
-function pvMesh(){const k=S.veh+S.col;if(PLAYER.mk===k)return;PLAYER.mk=k;if(PLAYER.m){SC.remove(PLAYER.m);disposeTree(PLAYER.m);}const P=PV[S.veh];const g=new T.Group();
- const geo=vgeo(P.t==='abschlepp'||P.t==='meister'||P.t==='schnee'?'liefer':P.t);const body=new T.Mesh(geo,VCM().clone());body.material.vertexColors=true;g.add(body);const tint=new T.Color(S.veh==='pkw'?S.col:P.col);body.geometry=geo;body.material=new T.MeshStandardMaterial({vertexColors:true,color:tint,roughness:.5,metalness:.15});
- if(S.veh==='abschlepp'){g.add(box(2,.4,3.5,'#555',0,1.2,-3.2),box(.3,2.2,.3,'#555',0,1.4,-4.5));}if(S.veh==='meister'||S.veh==='abschlepp'||S.veh==='schnee'){const lb=box(1.6,.25,.4,glowMat('#ffb300',2.2),0,2.55,1);g.add(lb);g.userData.blink=lb;}
- if(S.veh==='schnee'){g.add(box(3.4,1.2,.4,'#ffd23f',0,.2,3.2));}
- g.userData.tail=body.material;PLAYER.m=g;PLAYER.vt=VT.find(v=>v.id===P.t)||{L:5};if(P.t==='abschlepp'||P.t==='meister'||P.t==='schnee')PLAYER.vt={L:5.6,id:'liefer',m:1.6};SC.add(g);}
-function blockedAt(Wd,lx,lz){const [x,y]=W2C(lx,lz);if(!inMap(x,y))return true;const i=idx(x,y);if(Wd.d.c[i])return false;const o=Wd.d.o[i];if(o){if(o.t==='hq'||o.t==='fuhr'){const cxw=x*CELL+20,czw=y*CELL+20;return Math.abs(lx-cxw)<14&&Math.abs(lz-czw)<10;}return false;}const t=TER[i];if(t===2||t===7)return true;if(t===3){const cxw=x*CELL+20,czw=y*CELL+20;return Math.hypot(lx-cxw,lz-czw)<20;}if(t===4){const ra=x%2;return true;}return false;}
-function offRoad(Wd,lx,lz){const [x,y]=W2C(lx,lz);if(!inMap(x,y))return 1;const i=idx(x,y);if(Wd.d.c[i]||Wd.d.o[i])return 0;return TER[i]===1?2:1;}
-function stepPlayer(dt){pvMesh();const P=PV[S.veh];const Wd=PLAYER.w||ME;const lx0=PLAYER.x-Wd.px,lz0=PLAYER.z;
- let thr=IN.thr,brk=IN.brk,s=IN.st,hb=IN.hb;if(BUILD.on){thr=brk=s=0;hb=1;}
- const off=offRoad(Wd,lx0,lz0);const [cxx,cyy]=W2C(lx0,lz0);const c=inMap(cxx,cyy)?Wd.d.c[idx(cxx,cyy)]:null;const snow=c&&c.snow>.2&&S.veh!=='schnee';
- const vmax=P.vmax*(off===2?.35:off?.55:1)*(snow?.55:1);const acc=P.acc;const grip=(WEA.id==='schnee'||snow?.6:WEA.id==='regen'?.85:1);
- if(thr>0){if(PLAYER.v<-.4)PLAYER.v=Math.min(0,PLAYER.v+12*dt);else PLAYER.v+=acc*thr*Math.max(0,1-PLAYER.v/vmax)*dt;}
- if(brk>0){if(PLAYER.v>.4)PLAYER.v=Math.max(0,PLAYER.v-12*brk*dt);else PLAYER.v=Math.max(-7,PLAYER.v-acc*.5*brk*dt);}
- if(!thr&&!brk){const d=(1.2+.003*PLAYER.v*PLAYER.v)*dt;PLAYER.v=Math.abs(PLAYER.v)<d?0:PLAYER.v-Math.sign(PLAYER.v)*d;}if(hb){const d=8*dt;PLAYER.v=Math.abs(PLAYER.v)<d?0:PLAYER.v-Math.sign(PLAYER.v)*d;}
- if(PLAYER.v>vmax)PLAYER.v=Math.max(vmax,PLAYER.v-8*dt);
- PLAYER.steer+=(s-PLAYER.steer)*Math.min(1,dt*6);const L=Math.max(2.8,PLAYER.vt.L*.6);const maxA=.55*(1-Math.min(.6,Math.abs(PLAYER.v)/70));const yaw=-PLAYER.steer*maxA*PLAYER.v/L;PLAYER.h+=yaw*dt;
- const slip=hb?.85:Math.max(0,.55-grip*.45);PLAYER.vl+=-yaw*PLAYER.v*slip*dt*.6;PLAYER.vl*=Math.exp(-dt*(hb?1.2:6*grip));
- const rx=-Math.cos(PLAYER.h),rz=Math.sin(PLAYER.h);const nx=PLAYER.x+(Math.sin(PLAYER.h)*PLAYER.v+rx*PLAYER.vl)*dt,nz=PLAYER.z+(Math.cos(PLAYER.h)*PLAYER.v+rz*PLAYER.vl)*dt;
- const fx=nx-Wd.px+Math.sin(PLAYER.h)*L*.7*Math.sign(PLAYER.v||1),fz=nz+Math.cos(PLAYER.h)*L*.7*Math.sign(PLAYER.v||1);
- if(blockedAt(Wd,fx,fz)||blockedAt(Wd,nx-Wd.px,nz)){if(Math.abs(PLAYER.v)>6){tone(90,.2,0,'sawtooth',.1);shakeT=.3;}PLAYER.v*=-.25;PLAYER.vl=0;}else{PLAYER.x=nx;PLAYER.z=nz;}
- for(const o of Wd.veh){if(o.inRast||o.gone)continue;const ox=o.x+Wd.px;const d=Math.hypot(ox-PLAYER.x,o.z-PLAYER.z),m=1.6+o.vt.w*.7+(o.vt.L>10?1.5:0);if(d<m&&d>.01){PLAYER.x+=(PLAYER.x-ox)/d*(m-d);PLAYER.z+=(PLAYER.z-o.z)/d*(m-d);if(Math.abs(PLAYER.v)>8){tone(90,.2,0,'sawtooth',.1);shakeT=.3;}PLAYER.v*=.4;}}
- PLAYER.x=Math.max(Wd.px+5,Math.min(Wd.px+GW*CELL-5,PLAYER.x));PLAYER.z=Math.max(5,Math.min(GH*CELL-5,PLAYER.z));
- const [qx,qy]=W2C(PLAYER.x-Wd.px,PLAYER.z);const ty=inMap(qx,qy)&&Wd.d.c[idx(qx,qy)]&&TER[idx(qx,qy)]===2?1.2:0;PLAYER.y+=(ty-PLAYER.y)*Math.min(1,dt*5);
- const m=PLAYER.m;m.position.set(PLAYER.x,PLAYER.y,PLAYER.z);m.rotation.y=PLAYER.h;if(m.userData.blink)m.userData.blink.visible=Math.sin(W.t*8)>0;
- // Schneeräumer
- if(S.veh==='schnee'&&c&&c.snow>0&&Math.abs(PLAYER.v)>2){c.snow=Math.max(0,c.snow-dt*.6);if(c.snow<.2&&c._sv){c._sv=false;Wd.dirtyCell(cxx,cyy);addXP(2);earn(15);}}
- // Rastplatz erreicht
- const o=inMap(cxx,cyy)?Wd.d.o[idx(cxx,cyy)]:null;if(o&&o.t==='rast'&&Math.abs(PLAYER.v)<1&&Wd===WD){if(!PLAYER.inR){PLAYER.inR=o;openRast(idx(cxx,cyy));}}else PLAYER.inR=null;}
-function actE(){const Wd=PLAYER.w||ME;if(S.veh==='abschlepp'){for(const v of Wd.veh){if(v.broken&&!v.gone&&Math.hypot(v.x+Wd.px-PLAYER.x,v.z-PLAYER.z)<14){v.gone=1;S.tow=(S.tow||0)+1;earn(250);addXP(20);toast('🛻 Abgeschleppt! +250 € – die Fahrbahn ist frei.','good');burst(PLAYER.x,2,PLAYER.z,'#ffb300');checkQuests();return;}}}
- if(S.veh==='meister'){const [x,y]=W2C(PLAYER.x-Wd.px,PLAYER.z);for(const [dx,dy] of [[0,0],...DIRS]){const i=idx(x+dx,y+dy);const c=Wd.d.c[i];if(c&&(c.cs||(c.cond??100)<60)){c.cs=0;c.cond=100;S.fix=(S.fix||0)+1;Wd.dirtyCell(x+dx,y+dy);earn(120);addXP(15);toast('🚧 Baustelle repariert! Die Straße ist wie neu.','good');checkQuests();return;}}}
- const br=Wd.veh.find(v=>v.broken&&!v.gone);if(br){toast(S.veh==='abschlepp'?'🛻 Fahr näher an das Pannenfahrzeug heran (orange blinkend).':'⚠️ Eine Panne! Nimm den 🛻 Abschleppwagen (🚗 Fahren).');return;}
- const cs=Object.keys(Wd.d.c).find(k=>Wd.d.c[k].cs);if(cs&&S.veh==='meister'){toast('🚧 Fahr zur Baustelle (orange Hütchen auf der Karte).');return;}
- toast('🙂 Gerade gibt es hier nichts zu tun. Tipp: Bei Pannen 🛻 Abschleppwagen, bei Baustellen 🚧 Straßenmeisterei nehmen.');}
-/* =================== BAUEN =================== */
-const BUILD={on:false,tool:null,stroke:[],ghost:[],down:false};
-function setTool(t){BUILD.tool=t;BUILD.on=!!t;CAMS.mode=BUILD.on?3:0;if(BUILD.on){const [x,y]=[PLAYER.x,PLAYER.z];CAMS.bx=x;CAMS.bz=y;}clearGhost();$('#bbar').classList.toggle('hidden',!BUILD.on);$('#bName').innerHTML=t?`${BB[t].e} ${BB[t].n}${BB[t].p?` · ${t==='road'?'ab ':''}${fmtE(BB[t].p)}`:''}<small>${BB[t].d}</small>`:'';document.body.classList.toggle('building',BUILD.on);}
-function clearGhost(){for(const g of BUILD.ghost)g.visible=false;}
-function ghostAt(k,x,y,ok){let g=BUILD.ghost[k];if(!g){g=new T.Mesh(new T.PlaneGeometry(CELL-2,CELL-2).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#2bff6a',transparent:true,opacity:.35,depthWrite:false}));g.renderOrder=3;SC.add(g);BUILD.ghost[k]=g;}g.visible=true;g.material.color.set(ok?'#2bff6a':'#ff3d3d');g.position.set(WD.px+x*CELL+20,.4,y*CELL+20);}
-function rayCell(cxp,cyp){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(cxp/innerWidth*2-1,-(cyp/innerHeight)*2+1),CAM);const pt=new T.Vector3();if(!ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),pt))return null;const [x,y]=W2C(pt.x-WD.px,pt.z);return inMap(x,y)?[x,y]:null;}
-function roadOk(x,y){const why=canRoad(x,y);if(why)return why;if(!owned(x,y))return '🔒 Dieses Land gehört dir noch nicht';return null;}
-function strokeAdd(c){const L=BUILD.stroke;if(!c)return;const last=L[L.length-1];if(last&&last[0]===c[0]&&last[1]===c[1])return;if(last){let [x,y]=last;while(x!==c[0]||y!==c[1]){if(x!==c[0])x+=Math.sign(c[0]-x);else y+=Math.sign(c[1]-y);L.push([x,y]);}}else L.push(c);
- clearGhost();L.forEach(([x,y],k)=>ghostAt(k,x,y,!roadOk(x,y)));const cost=L.filter(([x,y])=>!roadOk(x,y)&&!WD.d.c[idx(x,y)]).reduce((a,[x,y])=>a+cellCost(x,y),0);$('#bCost').textContent=cost?'💰 '+fmtE(cost):'';}
-function strokeCommit(){const L=BUILD.stroke.filter(([x,y])=>!roadOk(x,y)&&!WD.d.c[idx(x,y)]);BUILD.stroke=[];clearGhost();$('#bCost').textContent='';if(!L.length)return;let cost=L.reduce((a,[x,y])=>a+cellCost(x,y),0);
- if(ONL.coopGuest){sendOp({a:'road',cells:L});return;}if(S.money<cost){toast(`💰 Dir fehlen ${fmtE(cost-S.money)}`,'bad');return;}applyRoad(WD,L,true);}
-function applyRoad(Wd,L,pay){let cost=0,br=0,tu=0;for(const [x,y] of L){const i=idx(x,y);if(Wd.d.c[i])continue;cost+=cellCost(x,y);Wd.d.c[i]={ln:1,cond:100};if(TER[i]===2)br++;if(TER[i]===3)tu++;Wd.dirtyCell(x,y);}if(pay){S.money-=cost;S.spent+=cost;addXP(Math.round(L.length*2));}
- if(br){S.bridge=(S.bridge||0)+br;toast(`🌉 ${br} Brückenstück${br>1?'e':''} gebaut!`,'good');}if(tu){S.tunnel=(S.tunnel||0)+tu;toast(`🚇 ${tu} Tunnelstück${tu>1?'e':''} gebaut!`,'good');}sBuild();afterBuild();}
-function tapBuild(c){if(!c)return;const [x,y]=c;const i=idx(x,y);const t=BUILD.tool;const Wd=WD;
- if(t==='del'){const o=Wd.d.o[i],r=Wd.d.c[i];if(!o&&!r){toast('Hier ist nichts zum Abreißen.');return;}confirmBox(o?`${BB[o.t].n} abreißen?`:'Straßenstück abreißen?','Abreißen').then(ok=>{if(!ok)return;if(ONL.coopGuest){sendOp({a:'del',i});return;}doDel(Wd,i,true);});return;}
- if(t==='kreuz'){const c2=Wd.d.c[i];if(!c2){toast('Tippe auf eine Kreuzung.');return;}let n=0;DIRS.forEach(([dx,dy])=>{if(Wd.isRoad(x+dx,y+dy))n++;});if(n<3){toast('❌ Ein Autobahnkreuz geht nur an einer Kreuzung mit 3 oder 4 Straßen.','bad');return;}if(c2.kreuz){toast('Hier ist schon ein Autobahnkreuz.');return;}if(!payB('kreuz'))return;c2.kreuz=1;Wd.dirtyCell(x,y);S.kreuzN=(S.kreuzN||0)+1;afterBuild();return;}
- if(t==='maut'){const c2=Wd.d.c[i];if(!c2){toast('🚧 Setze die Mautstation auf ein Straßenstück.','bad');return;}if(c2.m){openCell(i);return;}const m=Wd.mask(x,y);if(!(m===5||m===10)){toast('🚧 Mautstationen gehen nur auf gerade Straßenstücke.','bad');return;}if(ONL.coopGuest){sendOp({a:'maut',i});return;}if(!payB('maut'))return;c2.m=1;Wd.dirtyCell(x,y);afterBuild();toast('🚧 Mautstation gebaut! Jedes Fahrzeug zahlt jetzt.','good');return;}
- if(Wd.d.c[i]||Wd.d.o[i]){openCell(i);return;}
- if(!owned(x,y)){toast('🔒 Dieses Land gehört dir noch nicht – kaufe es bei 🗺️ Land.','bad');return;}const why=canRoad(x,y);if(why){toast('❌ '+why,'bad');return;}
- let r=null;DIRS.forEach(([dx,dy])=>{if(r==null&&Wd.isRoad(x+dx,y+dy))r=idx(x+dx,y+dy);});if(r==null){toast('❌ Das muss direkt neben einer Straße stehen.','bad');return;}
- if(t==='ana'){let town=-1,bd=9;for(const T0 of TOWNS)for(const ci of T0.cells){const d=Math.abs(cx(ci)-x)+Math.abs(cy(ci)-y);if(d<bd){bd=d;town=T0.id;}}if(bd>2){toast('❌ Eine Anschlussstelle braucht eine Stadt in der Nähe (höchstens 2 Felder entfernt).','bad');return;}if(Object.values(Wd.d.o).some(o=>o.t==='ana'&&o.town===town)){toast('Diese Stadt hat schon eine Anschlussstelle.','bad');return;}
-  if(ONL.coopGuest){sendOp({a:'obj',i,o:{t:'ana',r,town}});return;}if(!payB('ana'))return;Wd.d.o[i]={t:'ana',r,town};toast(`↗️ Anschlussstelle nach ${TOWNS[town].n} gebaut – neuer Verkehr kommt!`,'good',3500);}
- else if(t==='rast'||t==='hq'||t==='fuhr'){if((t==='hq'||t==='fuhr')&&Object.values(Wd.d.o).some(o=>o.t===t)){toast('Das hast du schon.');return;}if(ONL.coopGuest){sendOp({a:'obj',i,o:{t,r,b:t==='rast'?{}:undefined}});return;}if(!payB(t))return;Wd.d.o[i]={t,r,b:t==='rast'?{}:undefined,nm:t==='rast'?nearTownName(x,y):undefined};if(t==='rast'){toast('☕ Rastplatz gebaut! Tippe darauf, um Tankstelle, Restaurant & mehr zu bauen.','good',3800);}}
- Wd.dirtyCell(x,y);afterBuild();}
-function doDel(Wd,i,refund){const o=Wd.d.o[i],r=Wd.d.c[i];if(o){if(refund)S.money+=Math.round((BB[o.t]?BB[o.t].p:0)/2);delete Wd.d.o[i];}else if(r){if(refund)S.money+=Math.round(cellCost(cx(i),cy(i))/2);delete Wd.d.c[i];for(const k in Wd.d.o)if(Wd.d.o[k].r===i)delete Wd.d.o[k];}Wd.veh.length=0;Wd.dirtyCell(cx(i),cy(i));afterBuild();}
-function payB(t){const p=BB[t].p;if(S.lv<BB[t].lv){toast(`🔒 Ab Level ${BB[t].lv}`,'bad');return false;}if(S.money<p){toast(`💰 Dir fehlen ${fmtE(p-S.money)}`,'bad');tone(200,.12);return false;}S.money-=p;S.spent+=p;addXP(Math.round(Math.sqrt(p)*.4));sBuild();return true;}
-function sBuild(){tone(520,.06);tone(780,.08,.06);}
+/* =================== NETZ, VERKEHR, WIRTSCHAFT =================== */
+function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function segInter(a,b,c,d){const r=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]);if(!r)return false;const t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/r,u=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/r;return t>0&&t<1&&u>0&&u<1;}
+const owned=reg=>S.regs.includes(reg);
+const segKm=(a,b)=>Math.round(Math.hypot(a.x-b.x,a.y-b.y)*1.15);
+/* Plan einer Strecke: Kosten, Brücken, Gebirge */
+function planSeg(A,B,ln){ln=ln||1;const km=segKm(A,B);let sea=0,mount=0,mname='';const N=Math.max(6,Math.round(km/4));
+ for(let i=1;i<N;i++){const t=i/N;const x=A.x+(B.x-A.x)*t,y=A.y+(B.y-A.y)*t;if(SEA.some(p=>inPoly(x,y,p)))sea++;for(const m of MOUNT)if(Math.hypot(x-m.x,y-m.y)<m.r){mount++;mname=m.n;break;}}
+ const bridges=[];for(const [n,pts] of RIVERS){for(let i=0;i<pts.length-1;i++)if(segInter([A.x,A.y],[B.x,B.y],pts[i],pts[i+1])){bridges.push(n);break;}}
+ const mf=mount/N;const cost=Math.round((km*LANES[ln-1].kmc*(1+mf*2.2)+bridges.length*1.2e6*ln)/1000)*1000;
+ return {km,cost,sea:sea>N*.15,bridges,tunnel:mf>.15?mname:'',mf};}
+function segBetween(a,b){return S.seg.find(s=>(s.a===a&&s.b===b)||(s.a===b&&s.b===a));}
+function degree(ci){return S.seg.filter(s=>s.a===ci||s.b===ci).length;}
+function netCities(){const set=new Set();for(const s of S.seg){set.add(s.a);set.add(s.b);}return set;}
+function netKm(){return S.seg.reduce((a,s)=>a+s.km,0);}
+function nextA(){const used=new Set(S.seg.map(s=>s.an));for(let i=1;i<999;i++)if(!used.has('A'+i))return 'A'+i;return 'A'+(S.seg.length+1);}
+/* Verkehrsfluss: Schwerkraft-Modell über kürzeste Wege */
+let FLOWDIRTY=true;const FLOW={};// sid -> Fahrzeuge/Tag (Bedarf)
+function segSpeed(s){return LANES[s.ln-1].v*(1+.05*(s.belag||0))*(s.cs?.6:1);}
+function computeFlows(){FLOWDIRTY=false;for(const k in FLOW)delete FLOW[k];const adj={};for(const s of S.seg){(adj[s.a]=adj[s.a]||[]).push(s);(adj[s.b]=adj[s.b]||[]).push(s);}
+ const nodes=Object.keys(adj).map(Number);const dem=Math.max(.15,Math.min(1.25,1.38-.38*S.toll))*(.6+S.sat/250);
+ for(const src of nodes){const dist={},prev={};dist[src]=0;const Q=new Set([src]);const done=new Set();
+  while(Q.size){let u=null,bd=1e18;for(const q of Q)if(dist[q]<bd){bd=dist[q];u=q;}Q.delete(u);done.add(u);
+   for(const s of adj[u]){const v=s.a===u?s.b:s.a;if(done.has(v))continue;const pen=(degree(v)>=3&&!S.kreuz[v])?.18:0;const nd=dist[u]+s.km/segSpeed(s)+pen;if(dist[v]==null||nd<dist[v]){dist[v]=nd;prev[v]=s;Q.add(v);}}}
+  const A=CITIES[src];for(const t of nodes){if(t<=src||dist[t]==null)continue;const B=CITIES[t];let km=0;let cur=t;const path=[];while(cur!==src){const s=prev[cur];path.push(s);km+=s.km;cur=s.a===cur?s.b:s.a;}
+   if(km>900)continue;const d=60000*Math.pow(A.pop,.65)*Math.pow(B.pop,.65)/Math.pow(km+30,1.8)*dem*(A.reg!==B.reg&&(REG[A.reg].ab||REG[B.reg].ab)?1.3:1);
+   for(const s of path)FLOW[s.id]=(FLOW[s.id]||0)+d;}}
+ for(const s of S.seg)if(!FLOW[s.id])FLOW[s.id]=0;}
+function segCap(s){const m=MAUT[s.m||0];return LANES[s.ln-1].cap*(s.cs?.5:1)*(s.acc>0?.35:1)*(s.snow>0?.6:1)*(m.cap||1)*(1+(s.schild?.08:0))*(1+.05*staffN('leit'));}
+function hourMul(h){return h<5?.35:h<7?.8:h<9?1.45:h<16?1:h<19?1.4:h<22?.8:.5;}
+function dayMul(){const wd=S.day%7;const mo=monthOf();let m=wd>=5?.85:1;if(mo===6||mo===7)m*=1.15;if(mo===11&&dayOfMonth()>18)m*=1.2;return m;}
+const monthOf=()=>Math.floor((S.day%360)/30);const dayOfMonth=()=>(S.day%30)+1;
+const staffN=id=>S.st[id]||0;
+/* Ein Schritt in Spielstunden */
+const RATE=[];let LIVE={rev:0,rast:0,maint:0,flow:0,cap:0,stau:0};
+function econStep(dh){const hm=hourMul(S.hour)*dayMul();const tm=1+.04*staffN('kasse');let rev=0,rast=0,stau=0,tot=0,totCap=0;
+ for(const s of S.seg){const f=(FLOW[s.id]||0)*hm;const cap=segCap(s);const served=Math.min(f,cap);s.util=cap?f/cap:0;tot+=served;totCap+=cap;if(s.util>1)stau++;
+  const r=served/24*dh*s.km*.3*S.toll*MAUT[s.m||0].m*tm;rev+=r;s.rev=(s.rev||0)+r;
+  if(s.rast){let inc=0;for(const k in s.rast)inc+=RB[k].inc;const rr=served/24*dh*.12*inc;rast+=rr;s.rev+=rr;}
+  // Verschleiß
+  s.cond=Math.max(0,(s.cond??100)-dh*served/2e6*(s.belag?.7:1));if(s.cond<25&&!s.cs){s.cs=48;}
+  if(s.cs){s.cs-=dh*(1+staffN('meister')*.5);if(s.cs<=0){s.cs=0;s.cond=100;}}
+  else if(staffN('meister')&&s.cond<60&&Math.random()<dh*.02*staffN('meister'))s.cond=100;
+  if(s.acc>0){s.acc-=dh*(1+staffN('abschlepp'))*(s.kamera?1.5:1);if(s.acc<=0)s.acc=0;}
+  if(s.snow>0){s.snow-=dh*(1+staffN('winter')*2);}}
+ const maint=S.seg.reduce((a,s)=>a+s.km*s.ln*4,0)/24*dh+Object.entries(S.st).reduce((a,[k,n])=>a+STAFF[k].pay*n,0)/24*dh;
+ const net=rev+rast-maint;S.money+=net;if(net>0)S.earned+=rev+rast;LIVE={rev,rast,maint,flow:tot,cap:totCap,stau,dh};RATE.push([performance.now(),rev+rast-maint]);
+ // Zufriedenheit
+ const stauR=S.seg.length?stau/S.seg.length:0;const lae=S.seg.filter(s=>s.laerm).length/Math.max(1,S.seg.length);S.sat+=((90-stauR*120+lae*10-(S.toll-1)*25)-S.sat)*Math.min(1,dh*.02);S.sat=Math.max(10,Math.min(100,S.sat));}
+/* Ereignisse */
+function rollEvents(dh){if(!S.seg.length)return;const p=dh/24;
+ if(Math.random()<p*Math.min(3,S.seg.length*.15)){const s=S.seg[Math.floor(Math.random()*S.seg.length)];if(!s.acc&&!(s.licht&&Math.random()<.4)){s.acc=3+Math.random()*3;evMsg(`💥 Unfall auf der ${s.an} zwischen ${CITIES[s.a].n} und ${CITIES[s.b].n} – Stau!`);}}
+ const mo=monthOf();if((mo===11||mo<=1)&&Math.random()<p*1.2){for(const s of S.seg){const y=(CITIES[s.a].la+CITIES[s.b].la)/2;if(y<48.6||Math.random()<.15){if(!staffN('winter')||Math.random()<.3)s.snow=6+Math.random()*8;}}evMsg('❄️ Schneefall! '+(staffN('winter')?'Der Winterdienst räumt.':'Ohne Winterdienst gibt es Schneestaus.'));}
+ FLOWDIRTY=FLOWDIRTY||Math.random()<p*.2;}
+let EVT=0;function evMsg(t){const e=$('#evt');e.innerHTML=t;e.classList.remove('hidden');EVT=8;}
+/* Bauen */
+function buildSeg(a,b,an,pay){const A=CITIES[a],B=CITIES[b];if(segBetween(a,b))return {err:'Diese Strecke gibt es schon.'};const pl=planSeg(A,B,1);
+ if(!owned(A.reg)||!owned(B.reg))return {err:'🔒 Beide Städte müssen in deinen Ländern liegen (🗺️ Länder kaufen).'};if(pl.km>260)return {err:'📏 Zu weit! Höchstens 260 km pro Teilstück – baue über eine Stadt dazwischen.'};if(pl.sea)return {err:'🌊 Da ist das Meer im Weg.'};
+ if(pay){if(S.money<pl.cost)return {err:`💰 Dir fehlen ${fmtE(pl.cost-S.money)}`};S.money-=pl.cost;S.spent+=pl.cost;addXP(Math.round(pl.km*2));}
+ const s={id:S.sid++,a,b,km:pl.km,ln:1,m:0,cond:100,an:an||nextA(),br:pl.bridges.length,tun:pl.tunnel?1:0};S.seg.push(s);S.stat.bridge+=s.br;S.stat.tunnel+=s.tun;FLOWDIRTY=true;return {ok:s,pl};}
+function laneCost(s,n){return Math.round((s.km*(LANES[n-1].kmc-LANES[s.ln-1].kmc*.5)*(1+(s.tun?1.5:0))+s.br*1.2e6*(n-s.ln))/1000)*1000;}
+function upCost(s,u){return Math.round(s.km*UB[u].kmc*((s[u]||0)+1));}
+function mautCost(s,l){return Math.round(MAUT[l].p*(1+s.km/80)/1000)*1000;}
 
-/* =================== KAMERA & EINGABE =================== */
-const CAMS={yaw:0,pitch:.32,dist:14,mode:0,ox:0,free:0,bx:0,bz:0,bd:320,by:.8};const KEYS={};let shakeT=0;
-let running=false,lastT=0,uiT=0,saveT=0,netT=0,netDirty=true,booted=false,bootQ=[];
-function updCam(dt){let tx,ty,tz,d,p,yaw;const L=PLAYER.vt.L||5;
- if(CAMS.mode===3){tx=CAMS.bx;ty=0;tz=CAMS.bz;d=CAMS.bd;p=1.05;yaw=CAMS.by;}
- else if(CAMS.mode===1){CAM.position.set(PLAYER.x+Math.sin(PLAYER.h)*1.4,PLAYER.y+1.5+(L>8?1.6:0),PLAYER.z+Math.cos(PLAYER.h)*1.4);CAM.lookAt(PLAYER.x+Math.sin(PLAYER.h)*30,PLAYER.y+1,PLAYER.z+Math.cos(PLAYER.h)*30);CAM.fov=68;CAM.updateProjectionMatrix();return;}
- else if(CAMS.mode===2){tx=PLAYER.x;ty=0;tz=PLAYER.z;d=120;p=1.3;yaw=PLAYER.h+Math.PI;}
- else{tx=PLAYER.x;ty=PLAYER.y+1.8;tz=PLAYER.z;d=CAMS.dist*(.7+L/12);p=CAMS.pitch;CAMS.free=Math.max(0,CAMS.free-dt);if(CAMS.free<=0)CAMS.ox*=Math.exp(-dt*2);yaw=(PLAYER.v<-1?PLAYER.h:PLAYER.h+Math.PI)+CAMS.ox;}
- const k=Math.min(1,dt*(CAMS.mode===3?8:4));CAMS.cy=CAMS.cy==null?yaw:CAMS.cy+Math.atan2(Math.sin(yaw-CAMS.cy),Math.cos(yaw-CAMS.cy))*k;CAMS.cd=(CAMS.cd??d)+(d-(CAMS.cd??d))*k;CAMS.cp=(CAMS.cp??p)+(p-(CAMS.cp??p))*k;
- const ctx=CAMS.ctx=(CAMS.ctx??tx)+(tx-(CAMS.ctx??tx))*Math.min(1,dt*(CAMS.mode===3?10:30)),ctz=CAMS.ctz=(CAMS.ctz??tz)+(tz-(CAMS.ctz??tz))*Math.min(1,dt*(CAMS.mode===3?10:30));
- let sx=0,sy=0;if(shakeT>0){shakeT-=dt;sx=(Math.random()-.5)*shakeT;sy=(Math.random()-.5)*shakeT;}
- CAM.position.set(ctx+Math.sin(CAMS.cy)*Math.cos(CAMS.cp)*CAMS.cd+sx,ty+Math.sin(CAMS.cp)*CAMS.cd+sy,ctz+Math.cos(CAMS.cy)*Math.cos(CAMS.cp)*CAMS.cd);CAM.lookAt(ctx,ty+(CAMS.mode===0?.8:0),ctz);
- CAM.fov=(innerWidth/innerHeight<1.1?66:58)+(CAMS.mode===0?Math.min(10,Math.abs(PLAYER.v)*3.6/25):0);CAM.far=CAMS.mode===3?6000:4000;CAM.updateProjectionMatrix();}
-function toggleCam(){if(BUILD.on)return;CAMS.mode=(CAMS.mode+1)%3;CAMS.cy=null;toast(['🚗 Kamera hinter dem Fahrzeug','👀 Fahrer-Sicht','🗺️ Von oben'][CAMS.mode],'',1300);}
-const PTR={};let pinch=null;const TOUCH={thr:0,brk:0,st:0,hb:0};
-function setupInput(){const cv=$('#cv');
- addEventListener('keydown',e=>{if(!running||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();KEYS[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();
-  if(k==='c')toggleCam();if(k==='m')toggleMap();if(k==='e')actE();if(k==='b'){if(BUILD.on)setTool(null);else setTool('road');}if(k==='h')tone(330,.3,0,'square',.05);
-  if(k==='escape'){if(!$('#sheet').classList.contains('hidden'))closeSheet();else if(BUILD.on)setTool(null);else if(mapBig)toggleMap();else{curTab='set';drawTabs();openTab('set');}}});
- addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=false;});addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=false;});
- cv.addEventListener('pointerdown',e=>{cv.focus();try{cv.setPointerCapture(e.pointerId);}catch(_){}const o={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};PTR[e.pointerId]=o;const n=Object.keys(PTR).length;
-  if(n===2){const a=Object.values(PTR);pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),bd:CAMS.bd,dist:CAMS.dist};BUILD.stroke=[];clearGhost();BUILD.down=false;return;}
-  if(BUILD.on&&BUILD.tool==='road'&&!e.shiftKey&&e.button!==2){BUILD.down=true;BUILD.stroke=[];strokeAdd(rayCell(e.clientX,e.clientY));}});
- cv.addEventListener('pointermove',e=>{const o=PTR[e.pointerId];if(BUILD.on&&!o){const c=rayCell(e.clientX,e.clientY);if(c&&BUILD.tool!=='road'){clearGhost();ghostAt(0,c[0],c[1],!roadOk(c[0],c[1])||!!WD.d.c[idx(c[0],c[1])]);}return;}if(!o)return;const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;
-  const a=Object.values(PTR);if(a.length>=2&&pinch){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(BUILD.on)CAMS.bd=Math.max(60,Math.min(1400,pinch.bd*pinch.d/Math.max(20,d)));else CAMS.dist=Math.max(6,Math.min(60,pinch.dist*pinch.d/Math.max(20,d)));return;}
-  if(BUILD.on){if(BUILD.down){strokeAdd(rayCell(e.clientX,e.clientY));return;}const sc=CAMS.bd/innerHeight*1.4;const c=Math.cos(CAMS.by),s=Math.sin(CAMS.by);CAMS.bx-=(dx*c+dy*s)*sc;CAMS.bz-=(-dx*s+dy*c)*sc;CAMS.bx=Math.max(WD.px-200,Math.min(WD.px+GW*CELL+200,CAMS.bx));CAMS.bz=Math.max(-200,Math.min(GH*CELL+200,CAMS.bz));return;}
-  const s=.006*(S.sens||1);CAMS.ox-=dx*s;CAMS.free=2;CAMS.pitch=Math.max(.06,Math.min(1.3,CAMS.pitch+dy*s));});
- const up=e=>{const o=PTR[e.pointerId];if(!o)return;delete PTR[e.pointerId];if(Object.keys(PTR).length<2)pinch=null;if(BUILD.on){if(BUILD.down){BUILD.down=false;strokeCommit();return;}if(Math.hypot(e.clientX-o.sx,e.clientY-o.sy)<10&&e.type==='pointerup'&&BUILD.tool!=='road')tapBuild(rayCell(e.clientX,e.clientY));else if(Math.hypot(e.clientX-o.sx,e.clientY-o.sy)<10&&BUILD.tool==='road'){}}
-  else if(Math.hypot(e.clientX-o.sx,e.clientY-o.sy)<10&&e.type==='pointerup'&&performance.now()-o.t<350&&CAMS.mode===2){const c=rayCell(e.clientX,e.clientY);if(c&&(WD.d.c[idx(...c)]||WD.d.o[idx(...c)]))openCell(idx(...c));}};
- cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
- cv.addEventListener('wheel',e=>{e.preventDefault();if(BUILD.on)CAMS.bd=Math.max(60,Math.min(1400,CAMS.bd*(1+Math.sign(e.deltaY)*.12)));else CAMS.dist=Math.max(6,Math.min(60,CAMS.dist*(1+Math.sign(e.deltaY)*.1)));},{passive:false});
- const wh=$('#wheel');let wp=null;const wset=x=>{const r=wh.getBoundingClientRect();const v=Math.max(-1,Math.min(1,(x-(r.left+r.width/2))/(r.width*.42)));TOUCH.st=v;wh.firstElementChild.style.transform=`rotate(${v*120}deg)`;};
- wh.addEventListener('pointerdown',e=>{wp=e.pointerId;try{wh.setPointerCapture(e.pointerId);}catch(_){}wset(e.clientX);e.preventDefault();});wh.addEventListener('pointermove',e=>{if(e.pointerId===wp)wset(e.clientX);});const wend=e=>{if(e.pointerId!==wp)return;wp=null;TOUCH.st=0;wh.firstElementChild.style.transform='';};wh.addEventListener('pointerup',wend);wh.addEventListener('pointercancel',wend);
- for(const [id,k] of [['#pGas','thr'],['#pBrk','brk'],['#pHb','hb']]){const b=$(id);b.addEventListener('pointerdown',e=>{TOUCH[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});const off=()=>{TOUCH[k]=0;b.classList.remove('on');};b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);}
- $('#bE').onclick=()=>actE();$('#bBuild').onclick=()=>{if(BUILD.on)setTool(null);else{curTab='build';drawTabs();openTab('build');}};$('#bDone').onclick=()=>setTool(null);$('#bRot').onclick=()=>{CAMS.by+=Math.PI/4;};}
-function readInput(){IN.thr=Math.max(KEYS.w||KEYS.arrowup?1:0,TOUCH.thr);IN.brk=Math.max(KEYS.s||KEYS.arrowdown?1:0,TOUCH.brk);IN.hb=Math.max(KEYS[' ']?1:0,TOUCH.hb);const k=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0);IN.st=k||TOUCH.st;
- if(BUILD.on){const sp=CAMS.bd*.9*(1/60);if(KEYS.w)CAMS.bz-=sp*8;if(KEYS.s)CAMS.bz+=sp*8;if(KEYS.a)CAMS.bx-=sp*8;if(KEYS.d)CAMS.bx+=sp*8;}}
-/* --------- Karte --------- */
-let MAPBG=null,mapBig=false;
-function toggleMap(){mapBig=!mapBig;$('#map').classList.toggle('big',mapBig);resizeMap();}
-function resizeMap(){const m=$('#map');const w=innerWidth,h=innerHeight;m.width=m.height=Math.round(mapBig?Math.min(w,h)*.82:Math.min(170,Math.max(110,Math.min(w,h)*.2)));MAPBG=null;}
-function drawMap(){const cv=$('#map');const W2=cv.width;const x=cv.getContext('2d');const sc=W2/GW;const Wd=PLAYER.w||WD;
- if(!MAPBG||MAPBG.k!==Wd.d.regs.join()){MAPBG=document.createElement('canvas');MAPBG.width=MAPBG.height=W2;MAPBG.k=Wd.d.regs.join();const b=MAPBG.getContext('2d');for(let y=0;y<GH;y++)for(let xx=0;xx<GW;xx++){b.fillStyle={0:'#6fb04d',1:'#3f7d34',2:'#3a8fd0',3:'#8f8a7c',4:'#c9c9c9',5:'#eef4fa',6:'#e2c27a',7:'#2b78c0',8:'#ecdcab',9:'#a9b84d'}[TER[idx(xx,y)]];b.fillRect(xx*sc,y*sc,sc+.5,sc+.5);}
-  b.fillStyle='rgba(20,20,30,.45)';for(let ri=0;ri<NREG*NREG;ri++)if(!Wd.d.regs.includes(ri))b.fillRect((ri%NREG)*RW*sc,Math.floor(ri/NREG)*RW*sc,RW*sc,RW*sc);}
- x.drawImage(MAPBG,0,0);for(const k in Wd.d.c){const c=Wd.d.c[k];x.fillStyle=c.cs?'#ff6d00':c.m?'#ffd23f':['#222','#333','#1a1a1a','#000'][Math.min(3,(c.ln||1)-1)];x.fillRect(cx(+k)*sc,cy(+k)*sc,sc+.5,sc+.5);}
- for(const k in Wd.d.o){const o=Wd.d.o[k];x.fillStyle=o.t==='rast'?'#2e7d32':o.t==='ana'?'#ffb300':'#1565c0';x.fillRect(cx(+k)*sc+1,cy(+k)*sc+1,sc-2,sc-2);}
- if(mapBig||W2>130){x.fillStyle='#fff';for(const v of Wd.veh){if(v.inRast)continue;x.fillRect(v.x/CELL*sc-1,v.z/CELL*sc-1,2,2);}}for(const v of Wd.veh)if(v.broken&&!v.gone){x.fillStyle='#ff1744';x.beginPath();x.arc(v.x/CELL*sc,v.z/CELL*sc,4,0,7);x.fill();}
- const px=(PLAYER.x-Wd.px)/CELL*sc,pz=PLAYER.z/CELL*sc;x.save();x.translate(px,pz);x.rotate(-PLAYER.h+Math.PI);x.fillStyle='#ff3d3d';x.beginPath();x.moveTo(0,-7);x.lineTo(5,6);x.lineTo(-5,6);x.closePath();x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();x.restore();}
-/* --------- Effekte --------- */
-function popMoney(wx,wy,wz,txt){if(!CAM)return;const V=new T.Vector3(wx,wy,wz).project(CAM);if(V.z>1||Math.abs(V.x)>1.05||Math.abs(V.y)>1.05)return;if(document.querySelectorAll('.mpop').length>8)return;const d=document.createElement('div');d.className='mpop';d.textContent=txt;d.style.left=(V.x+1)/2*innerWidth+'px';d.style.top=(1-V.y)/2*innerHeight+'px';$('#gameScr').appendChild(d);setTimeout(()=>d.remove(),1100);}
-const BURST=[];function burst(x,y,z,c){for(let i=0;i<14;i++){const m=new T.Mesh(G(),glowMat(c,1.5));m.scale.setScalar(.4);m.position.set(x,y,z);SC.add(m);BURST.push({m,vx:(Math.random()-.5)*8,vy:4+Math.random()*6,vz:(Math.random()-.5)*8,t:0});}}
-function stepBurst(dt){for(let i=BURST.length-1;i>=0;i--){const p=BURST[i];p.t+=dt;p.vy-=18*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;if(p.t>1.2){SC.remove(p.m);BURST.splice(i,1);}}}
-/* --------- Tag, Woche, Wetter --------- */
-const WEA={id:'sonnig',t:120,parts:null};const WLIST=[['sonnig','☀️ Sonnig',5],['wolkig','⛅ Bewölkt',3],['regen','🌧️ Regen',2],['nebel','🌫️ Nebel',1],['gewitter','⛈️ Gewitter',1],['schnee','🌨️ Schnee',1]];
-function stepWeather(dt){WEA.t-=dt;if(WEA.t<=0){WEA.t=160+Math.random()*160;let tot=WLIST.reduce((a,b)=>a+b[2],0),r=Math.random()*tot;for(const w of WLIST){r-=w[2];if(r<=0){if(w[0]!==WEA.id){WEA.id=w[0];showEvent('Wetter: '+w[1]+(w[0]==='schnee'?' – im Schneegebiet braucht es den Winterdienst!':w[0]==='regen'?' – die Fahrzeuge fahren langsamer.':''));}break;}}}
- const pr=WEA.id==='regen'||WEA.id==='gewitter'?1:WEA.id==='schnee'?2:0;if(!WEA.parts){WEA.parts=new T.InstancedMesh(new T.BoxGeometry(.05,1.1,.05),new T.MeshBasicMaterial({color:'#bcd7ff',transparent:true,opacity:.5}),500);WEA.parts.frustumCulled=false;WEA.pos=[];for(let i=0;i<500;i++)WEA.pos.push([Math.random()*90-45,Math.random()*45,Math.random()*90-45]);SC.add(WEA.parts);}
- WEA.parts.visible=!!pr&&CAMS.mode!==3;if(WEA.parts.visible){const o=new T.Object3D();const c0=CAM.position;WEA.parts.material.color.set(pr===2?'#fff':'#bcd7ff');for(let i=0;i<500;i++){const p=WEA.pos[i];p[1]-=(pr===2?3:28)*dt;if(p[1]<0)p[1]+=45;o.position.set(c0.x+p[0],p[1],c0.z+p[2]);o.scale.set(pr===2?3:1,pr===2?.1:1,pr===2?3:1);o.updateMatrix();WEA.parts.setMatrixAt(i,o.matrix);}WEA.parts.instanceMatrix.needsUpdate=true;}}
-function stepDay(dt){const prevD=Math.floor(S.day);S.day+=dt/420;DAY.t=S.day%1;if(Math.floor(S.day)!==prevD){const d=dayIdx();showEvent(`📅 ${WDAYS[d]}${d>=5?' – Wochenende: viel mehr Verkehr!':d===4?' – Freitag: es wird voller.':''}${ferien()?' 🏖️ Ferienzeit!':''}`);}
- const s=Math.sin(DAY.t*Math.PI*2);DAY.light=Math.max(.13,Math.min(1,s*1.6+.5));let L=DAY.light;const wet=['regen','gewitter','nebel'].includes(WEA.id);if(wet||WEA.id==='wolkig')L*=.8;
- const sky=new T.Color('#0f1636').lerp(new T.Color(wet?'#9aa7b4':'#9fd8f5'),L);if(DAY.light<.65&&DAY.light>.3&&!wet)sky.lerp(new T.Color('#ff9a5a'),.25);SC.background=sky;SC.fog.color.copy(sky);SC.fog.near=WEA.id==='nebel'?20:CAMS.mode===3?900:300;SC.fog.far=WEA.id==='nebel'?220:CAMS.mode===3?5000:2200;
- HEMI.intensity=.4+.8*L;SUN.intensity=.15+1.9*L*(wet?.6:1);SUN.position.set(Math.cos(DAY.t*Math.PI*2)*300+PLAYER.x,Math.max(30,s*400),200+PLAYER.z);SUN.target.position.set(PLAYER.x,0,PLAYER.z);WINM().emissiveIntensity=DAY.light<.55?1.4:.05;
- if(WEA.id==='gewitter'&&Math.random()<dt*.06){const f=$('#flash');f.style.opacity=.5;setTimeout(()=>f.style.opacity=0,100);}}
+/* =================== KARTE ZEICHNEN & BEDIENEN =================== */
+const cv=$('#cv');const ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1;const CAM={x:0,y:0,z:1.6};let SEL=null,TRAFV=false,running=false,lastT=0,tAnim=0;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;}addEventListener('resize',resize);
+const w2s=(x,y)=>[(x-CAM.x)*CAM.z+VW/2,(y-CAM.y)*CAM.z+VH/2];const s2w=(sx,sy)=>[(sx-VW/2)/CAM.z+CAM.x,(sy-VH/2)/CAM.z+CAM.y];
+const LBL={AT:[47.6,14.2,'ÖSTERREICH'],CH:[47.05,8.3,'SCHWEIZ'],FR:[48.6,6.3,'FRANKREICH'],NL:[52.6,5.6,'NIEDERLANDE'],BL:[50.4,4.9,'BELGIEN'],CZ:[49.9,14.6,'TSCHECHIEN'],PL:[52.6,16.0,'POLEN'],DK:[55.3,9.3,'DÄNEMARK']};
+const BL_LBL=[['BY',48.95,11.4],['BW',48.5,9.0],['HE',50.6,9.0],['TH',50.85,11.0],['SN',51.0,13.3],['NW',51.5,7.6],['RP',49.95,7.3],['SL',49.38,6.85],['NI',52.6,9.4],['HB',53.15,8.65],['HH',53.6,10.05],['SH',54.2,9.7],['MV',53.75,12.5],['BB',52.3,13.8],['BE',52.52,13.4],['ST',52.0,11.7]];
+function roadCol(s){if(TRAFV){const u=s.util||0;return u>=1?'#e0453a':u>.8?'#f39c12':'#2fbf71';}return s.ln>1?'#f08a24':'#f5c842';}
+function draw(dt){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);const night=S.hour<6||S.hour>=21;
+ c.fillStyle='#ece7dc';c.fillRect(0,0,VW,VH);
+ c.setTransform(DPR*CAM.z,0,0,DPR*CAM.z,DPR*(VW/2-CAM.x*CAM.z),DPR*(VH/2-CAM.y*CAM.z));const z=CAM.z;
+ // Meer
+ c.fillStyle='#a9d3e6';for(const p of SEA){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
+ // Deutschland
+ c.fillStyle='#f6f3ec';c.beginPath();DE_POLY.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();
+ // Gebirge
+ for(const m of MOUNT){const g=c.createRadialGradient(m.x,m.y,0,m.x,m.y,m.r);g.addColorStop(0,m.n==='Alpen'?'rgba(150,140,120,.45)':'rgba(120,160,100,.32)');g.addColorStop(1,'rgba(150,140,120,0)');c.fillStyle=g;c.beginPath();c.arc(m.x,m.y,m.r,0,7);c.fill();}
+ c.strokeStyle='#9b8f7a';c.lineWidth=1.6/z;c.setLineDash([6/z,4/z]);c.beginPath();DE_POLY.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.stroke();c.setLineDash([]);
+ // Flüsse
+ c.strokeStyle='#8fc3e3';c.lineCap='round';c.lineJoin='round';for(const [n,p] of RIVERS){c.lineWidth=Math.max(1.2/z,2.2/z*Math.min(2,z));c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
+ // Beschriftungen
+ c.textAlign='center';c.textBaseline='middle';c.font=`900 ${14/z}px Nunito,sans-serif`;c.fillStyle='rgba(120,110,95,.55)';for(const k in LBL){const [a,b,t]=LBL[k];const [x,y]=P(a,b);c.fillText(t,x,y);}
+ if(z<3){c.font=`800 ${11/z}px Nunito,sans-serif`;for(const [r,a,b] of BL_LBL){const [x,y]=P(a,b);c.fillStyle=owned(r)?'rgba(47,111,214,.35)':'rgba(120,110,95,.28)';c.fillText((owned(r)?'':'🔒 ')+REG[r].n.toUpperCase(),x,y);}}
+ if(z>1.2){c.font=`italic 700 ${10/z}px Nunito,sans-serif`;c.fillStyle='#5d9ccc';for(const [n,p] of RIVERS){const q=p[Math.floor(p.length/2)];c.fillText(n,q[0],q[1]-6/z);}}
+ // Vorschau
+ if(SEL&&HOVER!=null&&HOVER!==SEL){const A=CITIES[SEL],B=CITIES[HOVER];c.strokeStyle='rgba(47,111,214,.7)';c.lineWidth=4/z;c.setLineDash([8/z,6/z]);c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke();c.setLineDash([]);}
+ // Straßen
+ for(const s of S.seg){const A=CITIES[s.a],B=CITIES[s.b];const w=(2.2+s.ln*1.6)/z*Math.min(1.8,.7+z*.25);c.lineCap='round';
+  c.strokeStyle='rgba(60,40,10,.55)';c.lineWidth=w+2/z;c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke();
+  c.strokeStyle=roadCol(s);c.lineWidth=w;c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke();
+  if(s.cs){c.strokeStyle='#ffffff';c.setLineDash([4/z,4/z]);c.lineWidth=w*.45;c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke();c.setLineDash([]);}
+  if(s.ln>1&&!TRAFV&&z>1.3){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.8/z;c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke();}}
+ // Fahrzeuge
+ if(z>.9){for(const s of S.seg){const A=CITIES[s.a],B=CITIES[s.b];const f=(FLOW[s.id]||0)*hourMul(S.hour);const n=Math.max(1,Math.min(26,Math.round(Math.sqrt(f)/22)));const dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;const off=(1.2+s.ln*.6)/z;const v=(segSpeed(s)*(s.util>1?.25:s.util>.8?.6:1)/3600)*60/L;// Anteil pro Sek.
+   for(let i=0;i<n;i++){for(const dir of [1,-1]){let t=((tAnim*v*S.speed*1.5+i/n+(dir<0?.5/n:0))%1);if(dir<0)t=1-t;const x=A.x+dx*t+nx*off*dir,y=A.y+dy*t+ny*off*dir;c.fillStyle=(i%5===0)?'#ffd23f':'#ffffff';c.beginPath();c.arc(x,y,1.3/z*Math.min(1.6,z*.5+.5),0,7);c.fill();}}}}
+ // Symbole auf Straßen
+ c.font=`${13/z}px sans-serif`;for(const s of S.seg){const A=CITIES[s.a],B=CITIES[s.b];const mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+  if(z>.7){const t=s.an;c.font=`900 ${9/z}px Nunito,sans-serif`;const w=c.measureText(t).width+6/z;c.fillStyle='#1f5fbf';c.strokeStyle='#fff';c.lineWidth=1.2/z;c.beginPath();c.roundRect(mx-w/2,my-6/z,w,12/z,3/z);c.fill();c.stroke();c.fillStyle='#fff';c.fillText(t,mx,my+.5/z);}
+  c.font=`${12/z}px sans-serif`;if(s.m&&z>1.1)c.fillText(MAUT[s.m].e,A.x+(B.x-A.x)*.3,A.y+(B.y-A.y)*.3-8/z);if(s.rast&&z>1.1)c.fillText('☕',A.x+(B.x-A.x)*.7,A.y+(B.y-A.y)*.7-8/z);
+  if(s.acc>0)c.fillText('💥',mx+10/z,my-12/z);else if(s.cs)c.fillText('🚧',mx+10/z,my-12/z);else if(s.snow>0)c.fillText('❄️',mx+10/z,my-12/z);else if(s.util>1&&z>.8)c.fillText('🚗',mx+10/z,my-12/z);}
+ // Städte
+ const net=netCities();for(const ci of CITIES){const own=owned(ci.reg);const r=(3+Math.sqrt(ci.pop)/5.5)/z*Math.min(1.5,.6+z*.3);const sel=SEL===ci.i;
+  c.fillStyle=own?(net.has(ci.i)?'#ffffff':'#e9e4da'):'#d9d4ca';c.strokeStyle=sel?'#2f6fd6':own?'#3b3428':'#9a9284';c.lineWidth=(sel?3:1.5)/z;c.beginPath();c.arc(ci.x,ci.y,r,0,7);c.fill();c.stroke();
+  if(S.kreuz[ci.i]){c.fillStyle='#1f5fbf';c.font=`${11/z}px sans-serif`;c.fillText('✣',ci.x,ci.y+.5/z);}
+  if(sel){c.strokeStyle='rgba(47,111,214,.5)';c.lineWidth=2/z;c.beginPath();c.arc(ci.x,ci.y,r+(4+Math.sin(tAnim*5)*2)/z,0,7);c.stroke();}
+  const show=ci.pop>=300||z>1.4&&ci.pop>=60||z>2.6||sel||net.has(ci.i)&&z>.9;if(show){c.font=`${ci.pop>=500?900:800} ${(ci.pop>=500?12:10.5)/z}px Nunito,sans-serif`;c.lineWidth=3/z;c.strokeStyle='rgba(246,243,236,.9)';const ty=ci.y-r-7/z;c.strokeText((own?'':'🔒')+ci.n,ci.x,ty);c.fillStyle=own?'#2b2418':'#8a8273';c.fillText((own?'':'🔒')+ci.n,ci.x,ty);}}
+ // Geld-Flug
+ for(const f of FLIES){f.l-=dt;const [x,y]=[f.x,f.y-(1.5-f.l)*20/z];c.globalAlpha=Math.min(1,f.l*2);c.font=`900 ${11/z}px Nunito,sans-serif`;c.lineWidth=3/z;c.strokeStyle='#0008';c.strokeText(f.t,x,y);c.fillStyle='#2fbf71';c.fillText(f.t,x,y);c.globalAlpha=1;}for(let i=FLIES.length-1;i>=0;i--)if(FLIES[i].l<=0)FLIES.splice(i,1);
+ c.setTransform(DPR,0,0,DPR,0,0);if(night){c.fillStyle='rgba(10,20,60,.18)';c.fillRect(0,0,VW,VH);}}
+const FLIES=[];function fly(x,y,t){if(FLIES.length<20)FLIES.push({x,y,t,l:1.5});}
+/* Bedienung */
+let HOVER=null;const PTR=new Map();let G=null,moved=0;
+function cityAt(sx,sy){let best=null,bd=22;for(const ci of CITIES){const [x,y]=w2s(ci.x,ci.y);const d=Math.hypot(x-sx,y-sy);const show=ci.pop>=300||CAM.z>1.4&&ci.pop>=60||CAM.z>2.6||netCities().has(ci.i)||SEL===ci.i;if(d<(show?bd:12)&&d<bd){bd=d;best=ci.i;}}return best;}
+function segAt(sx,sy){let best=null,bd=14;for(const s of S.seg){const [x1,y1]=w2s(CITIES[s.a].x,CITIES[s.a].y),[x2,y2]=w2s(CITIES[s.b].x,CITIES[s.b].y);const dx=x2-x1,dy=y2-y1;const L2=dx*dx+dy*dy||1;let q=((sx-x1)*dx+(sy-y1)*dy)/L2;q=Math.max(0,Math.min(1,q));const d=Math.hypot(x1+q*dx-sx,y1+q*dy-sy);if(d<bd){bd=d;best=s;}}return best;}
+function setupInput(){
+ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(PTR.size===2){const [a,b]=[...PTR.values()];G={t:'p',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:CAM.z,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,w:s2w((a.x+b.x)/2,(a.y+b.y)/2)};}else G={t:'m',x:e.clientX,y:e.clientY,cx:CAM.x,cy:CAM.y};});
+ cv.addEventListener('pointermove',e=>{if(!PTR.has(e.pointerId)){if(SEL!=null)HOVER=cityAt(e.clientX,e.clientY);return;}const p=PTR.get(e.pointerId);moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;if(!G)return;
+  if(G.t==='p'&&PTR.size>=2){const [a,b]=[...PTR.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);CAM.z=Math.max(.35,Math.min(12,G.z*d/G.d));const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;CAM.x=G.w[0]-(mx-VW/2)/CAM.z;CAM.y=G.w[1]-(my-VH/2)/CAM.z;}
+  else if(G.t==='m'){CAM.x=G.cx-(e.clientX-G.x)/CAM.z;CAM.y=G.cy-(e.clientY-G.y)/CAM.z;}});
+ const up=e=>{if(!PTR.has(e.pointerId))return;PTR.delete(e.pointerId);if(PTR.size===0){if(moved<10&&G&&G.t==='m')tap(e.clientX,e.clientY);G=null;}else if(PTR.size===1){const p=[...PTR.values()][0];G={t:'m',x:p.x,y:p.y,cx:CAM.x,cy:CAM.y};}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();const w=s2w(e.clientX,e.clientY);CAM.z=Math.max(.35,Math.min(12,CAM.z*(1-Math.sign(e.deltaY)*.12)));CAM.x=w[0]-(e.clientX-VW/2)/CAM.z;CAM.y=w[1]-(e.clientY-VH/2)/CAM.z;},{passive:false});
+ addEventListener('keydown',e=>{if(!running||/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='escape'){if(SEL!=null){SEL=null;HOVER=null;}else closeSheet();}if(k==='v')toggleTraf();if(k==='+')zoomBy(1.25);if(k==='-')zoomBy(.8);});}
+function zoomBy(f){CAM.z=Math.max(.35,Math.min(12,CAM.z*f));}
+function toggleTraf(){TRAFV=!TRAFV;$('#gTraf').classList.toggle('on',TRAFV);toast(TRAFV?'🚦 Verkehrslage: grün = frei, orange = dicht, rot = Stau':'🗺️ Normale Karte','',1600);}
+async function tap(sx,sy){const ci=cityAt(sx,sy);
+ if(ci!=null){if(SEL==null){SEL=ci;HOVER=null;const C=CITIES[ci];if(!owned(C.reg)){toast(`🔒 ${C.n} liegt in ${REG[C.reg].n} – kaufe das Land unter 🗺️ Länder.`,'bad');SEL=null;return;}cityHint(ci);return;}
+  if(SEL===ci){openCity(ci);SEL=null;$('#hint').classList.add('hidden');return;}
+  const a=SEL,b=ci;SEL=null;$('#hint').classList.add('hidden');const A=CITIES[a],B=CITIES[b];const ex=segBetween(a,b);if(ex){openSeg(ex);return;}
+  if(!owned(B.reg)){toast(`🔒 ${B.n} liegt in ${REG[B.reg].n} – kaufe das Land unter 🗺️ Länder.`,'bad');return;}
+  const pl=planSeg(A,B,1);if(pl.km>260){toast('📏 Zu weit! Höchstens 260 km pro Teilstück – baue über eine Stadt dazwischen.','bad');return;}if(pl.sea){toast('🌊 Da ist das Meer im Weg.','bad');return;}
+  const an=nextA();const ok=await confirmBox(`<b>${esc2(A.n)} ↔ ${esc2(B.n)}</b><br>📏 ${pl.km} km Landstraße${pl.bridges.length?`<br>🌉 ${pl.bridges.length} Brücke${pl.bridges.length>1?'n':''} (${pl.bridges.join(', ')})`:''}${pl.tunnel?`<br>⛰️ Durch das Gebirge (${pl.tunnel}) – Tunnel nötig`:''}<br>Nummer: <b>${an}</b><br><br>Kosten: <b>${fmtE(pl.cost)}</b>`,'🛣️ Bauen','Abbrechen');
+  if(ok)doOp({a:'build',x:a,y:b,an});return;}
+ const s=segAt(sx,sy);if(s){SEL=null;openSeg(s);return;}SEL=null;$('#hint').classList.add('hidden');}
+function cityHint(ci){const h=$('#hint');h.innerHTML=`📍 <b>${esc2(CITIES[ci].n)}</b> gewählt – tippe eine zweite Stadt zum Verbinden (nochmal antippen = Infos)`;h.classList.remove('hidden');}
 
 /* =================== OBERFLÄCHE =================== */
 let curTab=null;
-const TABS=[['build','🔨','Bauen'],['maut','💰','Maut'],['rast','☕','Rasten'],['land','🗺️','Land'],['admin','🏢','Verwaltung'],['drive','🚗','Fahren'],['q','⭐','Aufgaben'],['rank','🏆','Ranglisten'],['coop','🌐','Online'],['set','⚙️','Optionen']];
-function drawTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${curTab===t[0]?'on':''}"><span>${t[1]}</span><small>${t[2]}</small>${t[0]==='q'&&activeQ().some(i=>qDone(i))?'<i class="dot"></i>':''}</button>`).join('');$('#tabs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;tone(600,.04);if(curTab===t){closeSheet();return;}curTab=t;drawTabs();openTab(t);});}
-function sheet(title,html,setup){$('#shTitle').textContent=title;const sb=$('#shBody');const st=sb.scrollTop;sb.innerHTML=html;$('#sheet').classList.remove('hidden');if(setup)setup(sb);if($('#sheet').dataset.t===title)sb.scrollTop=st;$('#sheet').dataset.t=title;}
-function closeSheet(){$('#sheet').classList.add('hidden');curTab=null;drawTabs();}
-function openTab(t){({build:tBuild,maut:tMaut,rast:tRast,land:tLand,admin:tAdmin,drive:tDrive,q:tQuest,rank:tRank,coop:tCoop,set:tSet}[t]||closeSheet)();}
-function reopen(){if(curTab)openTab(curTab);}
-const lk=lv=>S.lv<lv;
-function row(e,n,sub,btn,cls){return `<div class="li ${cls||''}"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${sub}</small></div>${btn||''}</div>`;}
-function pay(p){if(S.money<p){tone(200,.12);toast(`💰 Dir fehlen noch ${fmtE(p-S.money)}`,'bad');return false;}S.money-=p;S.spent+=p;addXP(Math.max(3,Math.round(Math.sqrt(p)*.4)));sWin();return true;}
-function tBuild(){sheet('🔨 Bauen',`<p class="note">Wähle ein Bauteil – die Kamera wechselt in die Bau-Ansicht. Ziehe Straßen mit dem Finger (zwei Finger = Kamera verschieben/zoomen). Kurven, Kreuzungen, Brücken (über Wasser) und Tunnel (durch Berge) entstehen automatisch.</p><div class="lst">${BUILDS.map(b=>row(b.e,b.n,b.d+(b.id==='road'?` · ab ${fmtE(250)} je Stück (Brücke ×6, Tunnel ×12)`:''),lk(b.lv)?`<button class="tiny" disabled>🔒 Lv ${b.lv}</button>`:`<button class="tiny primary" data-tool="${b.id}">${b.p&&b.id!=='road'?fmtE(b.p):'Wählen'}</button>`,lk(b.lv)?'off':'')).join('')}</div>
- <p class="note">Tipp: Tippe in der Bau-Ansicht auf ein fertiges Straßenstück, um Spuren, Beleuchtung, Schilder & mehr auszubauen.</p>`,b=>b.querySelectorAll('[data-tool]').forEach(x=>x.onclick=()=>{closeSheet();setTool(x.dataset.tool);toast(x.dataset.tool==='road'?'🛣️ Ziehe eine Straße auf deinem Land (helle Fläche).':'👆 Tippe auf die Stelle, an der gebaut werden soll.');}));}
-/* Abschnitt = zusammenhängende Stücke ohne Kreuzung */
-function stretch(Wd,i){const out=new Set([i]);const q=[i];while(q.length){const a=q.pop();for(const [dx,dy] of DIRS){const nx=cx(a)+dx,ny=cy(a)+dy;if(!inMap(nx,ny))continue;const b=idx(nx,ny);if(!Wd.d.c[b]||out.has(b))continue;let n=0;DIRS.forEach(([ex,ey])=>{if(Wd.isRoad(nx+ex,ny+ey))n++;});out.add(b);if(n<=2)q.push(b);}}return [...out];}
-function laneCost(cells,ln){let p=0;for(const i of cells){const c=WD.d.c[i];if((c.pln||c.ln||1)>=ln)continue;p+=LANES[ln-1].p*cellCost(cx(i),cy(i),1)/1;}return Math.round(p);}
-function upCost(cells,u){let p=0;for(const i of cells){if((WD.d.c[i][u]||0)<UB[u].max)p+=UB[u].p*(u==='belag'?((WD.d.c[i].belag||0)+1):1);}return p;}
-function openCell(i){const Wd=WD;const c=Wd.d.c[i],o=Wd.d.o[i];if(o){if(o.t==='rast'){openRast(i);return;}if(o.t==='hq'){curTab='admin';drawTabs();tAdmin();return;}const tw=TOWNS[o.town];sheet(BB[o.t].e+' '+BB[o.t].n,o.t==='ana'?`<p>Verbindet die Stadt <b>${tw?tw.n:''}</b> mit deiner Autobahn. Von hier fahren ständig Autos auf und ab.</p>`:`<p>${BB[o.t].d}</p>`);return;}
- if(!c)return;const st=stretch(Wd,i);const all=Object.keys(Wd.d.c).map(Number);const ln=c.pln||c.ln||1;const M=MAUT[c.m||0];
- let h=`<div class="kv"><span>🛣️ Art</span><b>${LANES[ln-1].n}${c.bt?' (im Bau)':''}</b><span>📍 Gelände</span><b>${TER[i]===2?'🌉 Brücke':TER[i]===3?'🚇 Tunnel':terName(TER[i])}</b><span>🔧 Zustand</span><b>${Math.round(c.cond??100)} %${c.cs?' · 🚧 Baustelle':''}</b>${c.m?`<span>💰 Maut</span><b>${M.e} ${M.n}</b>`:''}<span>📏 Abschnitt</span><b>${st.length} Stücke</b></div>`;
- h+='<div class="lbl">Spuren</div><div class="lst">';for(let n=ln+1;n<=4;n++){h+=row('🛣️',LANES[n-1].n,LANES[n-1].d,`<button class="tiny primary" data-ln="${n}" data-sc="1">Abschnitt ${fmtE(laneCost(st,n))}</button><button class="tiny" data-ln="${n}" data-sc="2">Alles ${fmtE(laneCost(all,n))}</button>`);break;}h+='</div>';
- h+='<div class="lbl">Ausbau</div><div class="lst">'+UPG.map(u=>{const l=c[u.id]||0;return row(u.e,u.n+` <small style="display:inline">${l}/${u.max}</small>`,u.d,l>=u.max?'<span class="good">✅</span>':`<button class="tiny primary" data-up="${u.id}" data-sc="1">Abschnitt ${fmtE(upCost(st,u.id))}</button><button class="tiny" data-up="${u.id}" data-sc="2">Alles ${fmtE(upCost(all,u.id))}</button>`);}).join('')+'</div>';
- if(c.m&&c.m<MAUT.length-1){const N=MAUT[c.m+1];h+=`<div class="lbl">Mautsystem</div>`+row(N.e,N.n,`Bringt ×${N.m} Maut${N.stop?'':' · ohne Anhalten'}`,lk(N.lv)?`<button class="tiny" disabled>🔒 Lv ${N.lv}</button>`:`<button class="tiny primary" data-mu="1">${fmtE(N.p)}</button>`);}
- if(c.cs||(c.cond??100)<80){const rc=Math.round(cellCost(cx(i),cy(i))*.4);h+=row('🔧','Reparieren',c.cs?'Baustelle beseitigen':'Belag erneuern',`<button class="tiny primary" data-rep="1">${fmtE(rc)}</button>`);}
- sheet('🛣️ Straßenstück',h,b=>{const cells=sc=>sc==='1'?st:all;b.querySelectorAll('[data-ln]').forEach(x=>x.onclick=()=>doOp({a:'lane',cells:cells(x.dataset.sc),n:+x.dataset.ln},()=>openCell(i)));b.querySelectorAll('[data-up]').forEach(x=>x.onclick=()=>doOp({a:'up',cells:cells(x.dataset.sc),u:x.dataset.up},()=>openCell(i)));
-  const mu=b.querySelector('[data-mu]');if(mu)mu.onclick=()=>doOp({a:'mautup',i},()=>openCell(i));const rp=b.querySelector('[data-rep]');if(rp)rp.onclick=()=>doOp({a:'rep',i},()=>openCell(i));});}
-function doOp(op,after){if(ONL.coopGuest){sendOp(op);toast('📨 Gesendet an den Gastgeber …');if(after)setTimeout(after,1500);return;}if(applyOp(WD,op,true)&&after)after();}
-function applyOp(Wd,op,pay){const C=Wd.d.c;const money=p=>{if(!pay)return true;if(S.money<p){tone(200,.12);toast(`💰 Dir fehlen ${fmtE(p-S.money)}`,'bad');return false;}S.money-=p;S.spent+=p;addXP(Math.max(2,Math.round(Math.sqrt(p)*.3)));sBuild();return true;};
- if(op.a==='lane'){const cs=op.cells.filter(i=>C[i]&&(C[i].pln||C[i].ln||1)<op.n);const p=laneCost(cs,op.n);if(!cs.length||!money(p))return false;for(const i of cs){C[i].pln=op.n;C[i].bt=12+Math.random()*10;Wd.dirtyCell(cx(i),cy(i));}toast(`🚧 Bauprojekt gestartet: ${cs.length} Stücke werden auf ${op.n} Spuren je Richtung ausgebaut.`,'good',3500);}
- else if(op.a==='up'){const cs=op.cells.filter(i=>C[i]&&(C[i][op.u]||0)<UB[op.u].max);const p=upCost(cs,op.u);if(!cs.length||!money(p))return false;for(const i of cs){C[i][op.u]=(C[i][op.u]||0)+1;Wd.dirtyCell(cx(i),cy(i));}toast(`✅ ${UB[op.u].e} ${UB[op.u].n} für ${cs.length} Stücke!`,'good');}
- else if(op.a==='mautup'){const c=C[op.i];if(!c||!c.m||c.m>=MAUT.length-1)return false;const N=MAUT[c.m+1];if(pay&&S.lv<N.lv)return false;if(!money(N.p))return false;c.m++;Wd.dirtyCell(cx(op.i),cy(op.i));toast(`✅ ${N.e} ${N.n}!`,'good');}
- else if(op.a==='rep'){const c=C[op.i];if(!c||!money(Math.round(cellCost(cx(op.i),cy(op.i))*.4)))return false;c.cs=0;c.cond=100;Wd.dirtyCell(cx(op.i),cy(op.i));}
- else if(op.a==='rastb'){const o=Wd.d.o[op.i];const r=RB[op.id];if(!o||!r||(o.b||{})[op.id])return false;if(!money(r.p))return false;o.b=o.b||{};o.b[op.id]=1;Wd.dirtyCell(cx(op.i),cy(op.i));Wd.graphDirty=true;toast(`✅ ${r.e} ${r.n} gebaut!`,'good');}
- else if(op.a==='road'){const L=op.cells.filter(([x,y])=>!canRoad(x,y)&&Wd.d.regs.includes(regOf(x,y))&&!C[idx(x,y)]);const p=L.reduce((a,[x,y])=>a+cellCost(x,y),0);if(!L.length||!money(p))return false;applyRoad(Wd,L,false);}
- else if(op.a==='maut'){const c=C[op.i];if(!c||c.m||!money(BB.maut.p))return false;c.m=1;Wd.dirtyCell(cx(op.i),cy(op.i));}
- else if(op.a==='obj'){if(Wd.d.o[op.i]||!money(BB[op.o.t].p))return false;Wd.d.o[op.i]=op.o;Wd.dirtyCell(cx(op.i),cy(op.i));}
- else if(op.a==='del'){doDel(Wd,op.i,pay);}
- afterBuild();return true;}
-function afterBuild(){netDirty=true;checkQuests();save();if(PUB)PUB.t=0;}
-/* Maut */
-function tMaut(){const ms=Object.keys(WD.d.c).filter(k=>WD.d.c[k].m).map(Number);const dem=Math.max(.15,Math.min(1.25,1.38-.38*S.toll));
- sheet('💰 Maut',`<div class="kv"><span>🚗 Bezahlt insgesamt</span><b>${fmt(S.cars)} Fahrzeuge</b><span>💰 Maut verdient</span><b>${fmtE(S.mautE)}</b></div><div class="lbl">Mautgebühr</div><input type="range" id="tl" min=".5" max="3" step=".1" value="${S.toll}" style="width:100%"><p class="note" id="tlI">Gebühr: <b>×${S.toll.toFixed(1)}</b> (PKW ${(6*S.toll).toFixed(2)} €, LKW ${(18*S.toll).toFixed(2)} €) · Verkehr: <b>${Math.round(dem*100)} %</b><br>Höhere Maut = mehr Geld pro Fahrzeug, aber weniger Fahrzeuge.</p>
- <div class="lbl">Deine Mautstationen</div><div class="lst">${ms.map(i=>{const M=MAUT[WD.d.c[i].m];return row(M.e,M.n,`Feld ${cx(i)}/${cy(i)} · ×${M.m}`,`<button class="tiny primary" data-c="${i}">Ausbauen</button>`);}).join('')||'<p>Noch keine Mautstation. Baue eine bei 🔨 Bauen!</p>'}</div>
- <div class="lbl">Mautsysteme</div><p class="note">${MAUT.slice(1).map(m=>`${m.e} ${m.n} (×${m.m}${m.stop?', Anhalten':''}, ab Lv ${m.lv})`).join('<br>')}</p>`,b=>{b.querySelector('#tl').oninput=e=>{S.toll=+e.target.value;const d=Math.max(.15,Math.min(1.25,1.38-.38*S.toll));b.querySelector('#tlI').innerHTML=`Gebühr: <b>×${S.toll.toFixed(1)}</b> (PKW ${(6*S.toll).toFixed(2)} €, LKW ${(18*S.toll).toFixed(2)} €) · Verkehr: <b>${Math.round(d*100)} %</b><br>Höhere Maut = mehr Geld pro Fahrzeug, aber weniger Fahrzeuge.`;save();netDirty=true;};b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>openCell(+x.dataset.c));});}
-/* Raststätten */
-function tRast(){const rs=Object.keys(WD.d.o).filter(k=>WD.d.o[k].t==='rast').map(Number);sheet('☕ Raststätten',`<div class="kv"><span>💰 Raststätten verdient</span><b>${fmtE(S.rastE)}</b></div><div class="lst">${rs.map(i=>{const o=WD.d.o[i];return row('☕','Raststätte '+(o.nm||''),`${Object.keys(o.b||{}).map(k=>RB[k].e).join(' ')||'noch leer'} · 🚗 ${fmt(o.vis||0)} Besucher`,`<button class="tiny primary" data-r="${i}">Öffnen</button>`);}).join('')||'<p>Noch kein Rastplatz. Baue einen bei 🔨 Bauen (ab Level 2) direkt neben die Autobahn.</p>'}</div>`,b=>b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>openRast(+x.dataset.r)));}
-function openRast(i){const o=WD.d.o[i];if(!o)return;sheet('☕ Raststätte '+(o.nm||''),`<p class="note">Autofahrer halten an und kaufen ein – jedes Gebäude bringt pro Besucher Geld. Zuerst brauchst du 🅿️ Parkplätze.</p><div class="kv"><span>🚗 Besucher</span><b>${fmt(o.vis||0)}</b></div><div class="lst">${RAST.map(r=>{const h=(o.b||{})[r.id];return row(r.e,r.n,`+${r.inc} € pro Besucher`+(r.d?' · '+r.d:''),h?'<span class="good">✅</span>':lk(r.lv)?`<button class="tiny" disabled>🔒 Lv ${r.lv}</button>`:`<button class="tiny primary" data-b="${r.id}">${fmtE(r.p)}</button>`,h?'done':'');}).join('')}</div>`,b=>b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>doOp({a:'rastb',i,id:x.dataset.b},()=>openRast(i))));}
-/* Land */
-function tLand(){const L=[];for(let ri=0;ri<NREG*NREG;ri++){if(S.regs.includes(ri))continue;const rx=ri%NREG,ry=Math.floor(ri/NREG);if(!S.regs.some(r=>Math.abs(r%NREG-rx)+Math.abs(Math.floor(r/NREG)-ry)===1))continue;L.push(ri);}L.sort((a,b)=>regPrice(a)-regPrice(b));
- sheet('🗺️ Land kaufen',`<p class="note">Du besitzt ${S.regs.length} von ${NREG*NREG} Landstücken. Kaufen kannst du Land direkt neben deinem.</p><div class="lst">${L.map(ri=>{const t=REGMAP[Math.floor(ri/NREG)][ri%NREG];const Ls=LS[t];const tw=TOWNS.filter(T0=>regOf(T0.x,T0.y)===ri);return row(Ls.e,Ls.n,Ls.d+(tw.length?' · 🏘️ '+tw.map(t=>t.n).join(', '):''),`<button class="tiny primary" data-ri="${ri}">${fmtE(regPrice(ri))}</button>`);}).join('')}</div>`,b=>b.querySelectorAll('[data-ri]').forEach(x=>x.onclick=()=>{if(ONL.coopGuest){toast('Land kauft der Gastgeber.');return;}const ri=+x.dataset.ri;if(!pay(regPrice(ri)))return;S.regs.push(ri);ME.d.regs=S.regs;ME.refreshGround();MAPBG=null;toast(`🗺️ Neues Land gekauft: ${LS[REGMAP[Math.floor(ri/NREG)][ri%NREG]].n}!`,'good');confetti();afterBuild();tLand();}));}
-/* Verwaltung */
-function tAdmin(){const hq=Object.values(WD.d.o).some(o=>o.t==='hq');const fu=Object.values(WD.d.o).some(o=>o.t==='fuhr');const now=performance.now();while(RATE.length&&now-RATE[0][0]>60000)RATE.shift();const rpm=RATE.reduce((a,b)=>a+b[1],0);const jam=WD.veh.filter(v=>!v.inRast&&v.v<3&&!WD.d.c[v.path[v.k]]?.m).length;const cs=Object.values(WD.d.c).filter(c=>c.cs).length;
- const hist=S.hist||[];const mx=Math.max(1,...hist);
- sheet('🏢 Autobahnverwaltung',`<div class="kv"><span>📅 Heute</span><b>${WDAYS[dayIdx()]}${ferien()?' · 🏖️ Ferien':''}</b><span>💰 Einnahmen pro Minute</span><b>${fmtE(rpm)}</b><span>🚗 Fahrzeuge jetzt</span><b>${WD.veh.length} / ${WD.want||0}</b><span>🚦 Im Stau</span><b>${jam}</b><span>🚧 Baustellen</span><b>${cs}</b><span>📏 Netz</span><b>${netKm().toFixed(1)} km</b><span>💰 Insgesamt</span><b>${fmtE(S.earned)}</b></div>
- <div class="lbl">📈 Einnahmen (letzte ${hist.length} Minuten)</div><div class="chart">${hist.map(v=>`<i style="height:${Math.round(v/mx*100)}%"></i>`).join('')}</div>
- ${hq?'':'<p class="bad">Baue die 🏢 Autobahnverwaltung (🔨 Bauen, ab Level 4), um Mitarbeiter einzustellen.</p>'}
- <div class="lbl">👷 Mitarbeiter</div><div class="lst">${Object.entries(STAFF).map(([id,s])=>{const n=staffN(id);const need=s.need==='hq'?!hq:!fu;return row(s.e,`${s.n} <small style="display:inline">${n}/${s.max}</small>`,s.d+(need?` · 🔒 erst: ${s.need==='hq'?'Verwaltung':'Fuhrpark'}`:''),n>=s.max?'<span class="good">✅</span>':lk(s.lv)?`<button class="tiny" disabled>🔒 Lv ${s.lv}</button>`:`<button class="tiny primary" data-s="${id}" ${need?'disabled':''}>${fmtE(staffPrice(id))}</button>`);}).join('')}</div>
- <div class="lbl">🏗️ Bauprojekte</div><div class="lst">${row('🔧','Alle Straßen sanieren',`${Object.values(WD.d.c).filter(c=>(c.cond??100)<80||c.cs).length} Stücke`,`<button class="tiny primary" id="repAll">${fmtE(Object.keys(WD.d.c).filter(k=>(WD.d.c[k].cond??100)<80||WD.d.c[k].cs).reduce((a,k)=>a+Math.round(cellCost(cx(+k),cy(+k))*.4),0))}</button>`)}</div>`,b=>{
- b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{if(ONL.coopGuest){toast('Mitarbeiter stellt der Gastgeber ein.');return;}const id=x.dataset.s;if(!pay(staffPrice(id)))return;S.st[id]=staffN(id)+1;toast(`✅ ${STAFF[id].e} ${STAFF[id].n} eingestellt!`,'good');afterBuild();tAdmin();});
- b.querySelector('#repAll').onclick=()=>{const L=Object.keys(WD.d.c).map(Number).filter(k=>(WD.d.c[k].cond??100)<80||WD.d.c[k].cs);for(const i of L)doOp({a:'rep',i});tAdmin();};});}
-/* Fahren */
-function tDrive(){const br=WD.veh.find(v=>v.broken&&!v.gone);const cs=Object.keys(WD.d.c).find(k=>WD.d.c[k].cs);sheet('🚗 Selbst fahren',`<p class="note">Fahr selbst über deine Autobahn! Steuerung: W/S Gas & Bremse, A/D lenken, Leertaste Handbremse, E Aktion, C Kamera. Am Handy Lenkrad und Pedale.</p><div class="lst">${Object.entries(PV).map(([id,v])=>{const own=S.pv[id];return row(v.e,v.n+(S.veh===id?' <span class="good">(fährst du)</span>':''),`💨 ${Math.round(v.vmax*3.6)} km/h${v.d?' · '+v.d:''}`,own?(S.veh===id?'':`<button class="tiny primary" data-u="${id}">Einsteigen</button>`):lk(v.lv)?`<button class="tiny" disabled>🔒 Lv ${v.lv}</button>`:`<button class="tiny primary" data-b="${id}">${fmtE(v.p)}</button>`,S.veh===id?'gold':'');}).join('')}</div>
- <div class="lbl">🎨 Farbe deines PKW</div><div class="chips">${VCOLS.map(c=>`<button class="cc ${S.col===c?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
- <div class="row" style="margin-top:8px;flex-wrap:wrap">${br?'<button class="tiny primary" id="goBr">⚠️ Zur Panne fahren</button>':''}${cs?'<button class="tiny primary" id="goCs">🚧 Zur Baustelle fahren</button>':''}<button class="tiny" id="goSt">🏠 Zum Start</button></div>`,b=>{
- b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{const id=x.dataset.b;if(!pay(PV[id].p))return;S.pv[id]=1;S.veh=id;PLAYER.mk='';toast(`✅ ${PV[id].e} ${PV[id].n} gekauft!`,'good');save();tDrive();});b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{S.veh=x.dataset.u;PLAYER.mk='';PLAYER.v=0;save();netDirty=true;tDrive();});
- b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{S.col=x.dataset.c;PLAYER.mk='';save();netDirty=true;tDrive();});
- const tp=(x,z,h)=>{PLAYER.x=WD.px+x;PLAYER.z=z;PLAYER.h=h||0;PLAYER.v=0;PLAYER.w=WD;setTool(null);closeSheet();};
- const g1=b.querySelector('#goBr');if(g1)g1.onclick=()=>{const v=WD.veh.find(v=>v.broken&&!v.gone);if(!v)return;if(S.pv.abschlepp)S.veh='abschlepp';PLAYER.mk='';tp(v.x-Math.sin(v.h)*30,v.z-Math.cos(v.h)*30,v.h);toast(S.pv.abschlepp?'🛻 Fahr an die Panne heran und drück E!':'⚠️ Du brauchst einen 🛻 Abschleppwagen (kaufen bei 🚗 Fahren).');};
- const g2=b.querySelector('#goCs');if(g2)g2.onclick=()=>{const i=+cs;if(S.pv.meister)S.veh='meister';PLAYER.mk='';tp(cx(i)*CELL+20,cy(i)*CELL-10,Math.PI);toast(S.pv.meister?'🚧 Drück E an der Baustelle!':'🚧 Du brauchst das Straßenmeisterei-Fahrzeug (🚗 Fahren).');};
- b.querySelector('#goSt').onclick=()=>{const k=Object.keys(WD.d.c)[0];tp(cx(+k)*CELL+20,cy(+k)*CELL+20,Math.PI/2);};});}
+const TABS=[['bau','🛣️','Bauen'],['maut','💰','Maut'],['rast','☕','Rasten'],['land','🗺️','Länder'],['admin','🏢','Verwaltung'],['verkehr','🚦','Verkehr'],['q','⭐','Aufgaben'],['rank','🏆','Ranglisten'],['coop','🌐','Online'],['set','⚙️','Optionen']];
+function drawTabs(){$('#tabs').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${curTab===t[0]?'on':''}"><span>${t[1]}</span><small>${t[2]}</small></button>`).join('');$('#tabs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;try{tone(600,.04);}catch(e){}if(curTab===t){closeSheet();return;}curTab=t;drawTabs();openTab(t);});}
+function sheet(title,html,setup){$('#shTitle').textContent=title;const sb=$('#shBody');const keep=$('#sheet').dataset.t===title;const st=sb.scrollTop;sb.innerHTML=html;$('#sheet').classList.remove('hidden');if(setup)setup(sb);if(keep)sb.scrollTop=st;$('#sheet').dataset.t=title;}
+function closeSheet(){$('#sheet').classList.add('hidden');$('#sheet').dataset.t='';curTab=null;drawTabs();}
+function openTab(t){({bau:tBau,maut:tMaut,rast:tRast,land:tLand,admin:tAdmin,verkehr:tVerkehr,q:tQuest,rank:tRank,coop:tCoop,set:tSet}[t]||closeSheet)();}
+const row=(e,n,sub,btn,cls)=>`<div class="li ${cls||''}"><span class="e">${e}</span><div class="m"><b>${n}</b><small>${sub}</small></div>${btn||''}</div>`;
+const segName=s=>`${s.an} ${CITIES[s.a].n} – ${CITIES[s.b].n}`;
+function routes(){const R={};for(const s of S.seg)(R[s.an]=R[s.an]||[]).push(s);return R;}
+function tBau(){const R=routes();sheet('🛣️ Bauen',`<p class="note"><b>So baust du:</b> Tippe auf der Karte eine Stadt an, dann eine zweite – schon siehst du Länge und Kosten. Jede Verbindung startet als Landstraße. Tippe eine Straße an, um sie zur Autobahn auszubauen, Maut zu kassieren oder einen Rastplatz zu bauen. Flüsse brauchen Brücken, Gebirge Tunnel – das kostet mehr.</p>
+ <div class="kv"><span>📏 Netz</span><b>${fmt(netKm())} km</b><span>🏙️ Verbundene Städte</span><b>${netCities().size}</b><span>🛣️ Strecken</span><b>${S.seg.length}</b></div>
+ <div class="lbl">Deine Autobahnen</div><div class="lst">${Object.entries(R).sort((a,b)=>parseInt(a[0].slice(1))-parseInt(b[0].slice(1))).map(([an,ls])=>row('🟦',an,`${ls.length} Teilstücke · ${fmt(ls.reduce((a,s)=>a+s.km,0))} km · ${ls.map(s=>CITIES[s.a].n.split(' ')[0]+'–'+CITIES[s.b].n.split(' ')[0]).slice(0,3).join(', ')}${ls.length>3?' …':''}`,`<button class="tiny primary" data-an="${an}">Ausbau</button>`)).join('')||'<p class="note">Noch keine Straße. Tipp: Verbinde Landshut mit Regensburg!</p>'}</div>`,b=>b.querySelectorAll('[data-an]').forEach(x=>x.onclick=()=>openRoute(x.dataset.an)));}
+function openRoute(an){const ls=S.seg.filter(s=>s.an===an);const minLn=Math.min(...ls.map(s=>s.ln));const nx=minLn+1;const lc=nx<=4?ls.filter(s=>s.ln<nx).reduce((a,s)=>a+laneCost(s,nx),0):0;
+ sheet('🟦 '+an,`<div class="kv"><span>📏 Länge</span><b>${fmt(ls.reduce((a,s)=>a+s.km,0))} km</b><span>🛣️ Ausbau</span><b>${LANES[minLn-1].n}${ls.some(s=>s.ln>minLn)?' (teilweise mehr)':''}</b></div>
+ ${nx<=4?`<button class="primary" id="rUp" ${S.lv<nx*2-2?'disabled':''}>⬆️ Ganze ${an} auf ${LANES[nx-1].n} · ${fmtE(lc)}${S.lv<nx*2-2?` · 🔒 Lv ${nx*2-2}`:''}</button>`:'<p class="good">✅ Voll ausgebaut</p>'}
+ <div class="lbl">Umbenennen</div><div class="row"><input id="rN" maxlength="6" value="${esc2(an)}" style="width:90px"><button class="tiny" id="rS">OK</button></div>
+ <div class="lbl">Teilstücke</div><div class="lst">${ls.map(s=>row(s.ln>1?'🛣️':'🟨',CITIES[s.a].n+' – '+CITIES[s.b].n,`${s.km} km · ${LANES[s.ln-1].n}`,`<button class="tiny" data-s="${s.id}">Öffnen</button>`)).join('')}</div>`,b=>{
+ const u=b.querySelector('#rUp');if(u)u.onclick=()=>doOp({a:'lanes',ids:ls.filter(s=>s.ln<nx).map(s=>s.id),n:nx},()=>openRoute(an));
+ b.querySelector('#rS').onclick=()=>{const v=b.querySelector('#rN').value.trim().toUpperCase().slice(0,6);if(!v)return;doOp({a:'rename',ids:ls.map(s=>s.id),an:v},()=>openRoute(v));};
+ b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openSeg(S.seg.find(s=>s.id===+x.dataset.s)));});}
+function openSeg(s){if(!s)return;const f=(FLOW[s.id]||0);const cap=segCap(s);const M=MAUT[s.m||0];
+ let h=`<div class="kv"><span>🛣️ Art</span><b>${LANES[s.ln-1].n}</b><span>📏 Länge</span><b>${s.km} km${s.br?` · 🌉 ${s.br}`:''}${s.tun?' · ⛰️ Tunnel':''}</b><span>🚗 Verkehr</span><b>${fmt(f)} / Tag</b><span>📦 Kapazität</span><b>${fmt(cap)} / Tag</b><span>🚦 Lage</span><b class="${s.util>1?'bad':s.util>.8?'':'good'}">${s.util>1?'🔴 Stau':s.util>.8?'🟠 Dicht':'🟢 Frei'}${s.acc>0?' · 💥 Unfall':''}${s.cs?' · 🚧 Baustelle':''}${s.snow>0?' · ❄️ Schnee':''}</b><span>🔧 Zustand</span><b>${Math.round(s.cond??100)} %</b><span>💰 Maut</span><b>${M.e} ${M.n}</b><span>💶 Verdient</span><b>${fmtE(s.rev||0)}</b></div>`;
+ if(s.ln<4){const n=s.ln+1;h+=`<div class="lbl">Ausbau</div>`+row('⬆️',LANES[n-1].n,LANES[n-1].d+` · Kapazität ${fmt(LANES[n-1].cap)}/Tag`,S.lv<n*2-2?`<button class="tiny" disabled>🔒 Lv ${n*2-2}</button>`:`<button class="tiny primary" id="sLn">${fmtE(laneCost(s,n))}</button>`);}
+ if((s.m||0)<MAUT.length-1){const n=(s.m||0)+1;const N=MAUT[n];h+=`<div class="lbl">Maut</div>`+row(N.e,N.n,`Mauteinnahmen ×${N.m}`+(N.cap<1?` · Stau-Gefahr (−${Math.round((1-N.cap)*100)} % Kapazität)`:''),S.lv<N.lv?`<button class="tiny" disabled>🔒 Lv ${N.lv}</button>`:`<button class="tiny primary" id="sM">${fmtE(mautCost(s,n))}</button>`);}
+ h+=`<div class="lbl">Ausstattung</div><div class="lst">`+UPG.map(u=>{const l=s[u.id]||0;return row(u.e,u.n,u.d,l>=u.max?'<span class="good">✅</span>':`<button class="tiny primary" data-u="${u.id}">${fmtE(upCost(s,u.id))}</button>`);}).join('')+'</div>';
+ h+=`<div class="lbl">Rastplatz</div>`+(s.rast?row('☕','Rastplatz','Bauten: '+Object.keys(s.rast).map(k=>RB[k].e).join(' '),`<button class="tiny primary" id="sR">Öffnen</button>`):s.km<25?'<p class="note">Erst ab 25 km Strecke.</p>':row('☕','Rastplatz bauen','Autofahrer machen Pause und kaufen ein',`<button class="tiny primary" id="sRB">${fmtE(500000)}</button>`));
+ if(s.cs||(s.cond??100)<80)h+=row('🔧','Reparieren',s.cs?'Baustelle beenden':'Neuer Belag',`<button class="tiny primary" id="sRep">${fmtE(s.km*8000)}</button>`);
+ h+=`<div class="row" style="margin-top:10px"><button class="tiny" id="sDel">🗑️ Abreißen</button></div>`;
+ sheet('🛣️ '+segName(s),h,b=>{const g=(id,f)=>{const x=b.querySelector(id);if(x)x.onclick=f;};const re=()=>openSeg(S.seg.find(q=>q.id===s.id));
+  g('#sLn',()=>doOp({a:'lanes',ids:[s.id],n:s.ln+1},re));g('#sM',()=>doOp({a:'maut',id:s.id},re));g('#sRB',()=>doOp({a:'rastnew',id:s.id},re));g('#sR',()=>openRast(s));g('#sRep',()=>doOp({a:'rep',id:s.id},re));
+  g('#sDel',async()=>{if(await confirmBox('Strecke wirklich abreißen? Du bekommst nichts zurück.','🗑️ Abreißen'))doOp({a:'del',id:s.id},closeSheet);});
+  b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>doOp({a:'up',id:s.id,u:x.dataset.u},re));});}
+function openRast(s){sheet('☕ Rastplatz an der '+s.an,`<p class="note">${CITIES[s.a].n} – ${CITIES[s.b].n}. Je mehr Verkehr, desto mehr Gäste.</p><div class="lst">${RAST.map(r=>{const h=s.rast&&s.rast[r.id];return row(r.e,r.n,`+${r.inc} € je Gast`,h?'<span class="good">✅</span>':S.lv<r.lv?`<button class="tiny" disabled>🔒 Lv ${r.lv}</button>`:`<button class="tiny primary" data-b="${r.id}">${fmtE(r.p)}</button>`,h?'done':'');}).join('')}</div>`,b=>b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>doOp({a:'rast',id:s.id,b:x.dataset.b},()=>openRast(S.seg.find(q=>q.id===s.id)))));}
+function openCity(ci){const C=CITIES[ci];const d=degree(ci);const segs=S.seg.filter(s=>s.a===ci||s.b===ci);
+ sheet('🏙️ '+C.n,`<div class="kv"><span>👥 Einwohner</span><b>${fmt(C.pop*1000)}</b><span>🗺️ Land</span><b>${REG[C.reg].e} ${REG[C.reg].n}</b><span>🛣️ Anschlüsse</span><b>${d}</b></div>
+ ${d>=3?(S.kreuz[ci]?'<p class="good">✣ Autobahnkreuz vorhanden – Verkehr fließt ohne Umweg durch die Stadt.</p>':row('✣','Autobahnkreuz bauen','Ohne Kreuz müssen Autos durch die Stadt – das kostet Zeit',`<button class="tiny primary" id="cK">${fmtE(KREUZ_P)}</button>`)):'<p class="note">Ab 3 Anschlüssen kannst du hier ein Autobahnkreuz bauen.</p>'}
+ <div class="lbl">Straßen</div><div class="lst">${segs.map(s=>row('🛣️',segName(s),`${s.km} km · ${fmt(FLOW[s.id]||0)} Fahrzeuge/Tag`,`<button class="tiny" data-s="${s.id}">Öffnen</button>`)).join('')||'<p class="note">Noch keine Straße. Tippe die Stadt auf der Karte an und dann eine zweite.</p>'}</div>`,b=>{const k=b.querySelector('#cK');if(k)k.onclick=()=>doOp({a:'kreuz',c:ci},()=>openCity(ci));b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openSeg(S.seg.find(s=>s.id===+x.dataset.s)));});}
+/* Aktionen (auch online) */
+function doOp(op,after){if(ONL.coopGuest){NET.emit({k:'op',op});toast('📨 An den Gastgeber gesendet …','',1200);if(after)setTimeout(after,1500);return;}const r=applyOp(op,true);if(r&&after)after();}
+function applyOp(op,pay){const sg=id=>S.seg.find(s=>s.id===id);const money=p=>{if(S.money<p){toast(`💰 Dir fehlen ${fmtE(p-S.money)}`,'bad');try{tone(200,.12);}catch(e){}return false;}S.money-=p;S.spent+=p;addXP(Math.max(3,Math.round(Math.sqrt(p)*.08)));try{tone(520,.06);tone(780,.08,.06);}catch(e){}return true;};let r=true;
+ if(op.a==='build'){const res=buildSeg(op.x,op.y,op.an,pay);if(res.err){toast(res.err,'bad',3500);r=false;}else{const s=res.ok;toast(`🛣️ ${s.an} ${CITIES[s.a].n} – ${CITIES[s.b].n} gebaut!${res.pl.bridges.length?' 🌉':''}${res.pl.tunnel?' ⛰️':''}`,'good');const A=CITIES[s.a],B=CITIES[s.b];fly((A.x+B.x)/2,(A.y+B.y)/2,'🛣️ '+s.km+' km');try{tone(400,.1);tone(600,.12,.1);}catch(e){}}}
+ else if(op.a==='lanes'){const ls=op.ids.map(sg).filter(s=>s&&s.ln<op.n);const p=ls.reduce((a,s)=>a+laneCost(s,op.n),0);if(!ls.length||!money(p))return false;for(const s of ls)s.ln=op.n;FLOWDIRTY=true;toast(`⬆️ ${ls.length} Teilstück${ls.length>1?'e':''} jetzt ${LANES[op.n-1].n}!`,'good');}
+ else if(op.a==='maut'){const s=sg(op.id);if(!s)return false;const n=(s.m||0)+1;if(!MAUT[n]||!money(mautCost(s,n)))return false;s.m=n;toast(`${MAUT[n].e} ${MAUT[n].n} auf der ${s.an}!`,'good');}
+ else if(op.a==='up'){const s=sg(op.id);if(!s||(s[op.u]||0)>=UB[op.u].max||!money(upCost(s,op.u)))return false;s[op.u]=(s[op.u]||0)+1;FLOWDIRTY=true;}
+ else if(op.a==='rastnew'){const s=sg(op.id);if(!s||s.rast||!money(500000))return false;s.rast={park:1};toast('☕ Rastplatz gebaut! Baue Tankstelle, Café & mehr dazu.','good');}
+ else if(op.a==='rast'){const s=sg(op.id);const R0=RB[op.b];if(!s||!s.rast||s.rast[op.b]||!money(R0.p))return false;s.rast[op.b]=1;}
+ else if(op.a==='rep'){const s=sg(op.id);if(!s||!money(s.km*8000))return false;s.cs=0;s.cond=100;}
+ else if(op.a==='kreuz'){if(S.kreuz[op.c]||degree(op.c)<3||!money(KREUZ_P))return false;S.kreuz[op.c]=1;FLOWDIRTY=true;toast('✣ Autobahnkreuz '+CITIES[op.c].n+' fertig!','good');}
+ else if(op.a==='del'){S.seg=S.seg.filter(s=>s.id!==op.id);FLOWDIRTY=true;}
+ else if(op.a==='rename'){for(const id of op.ids){const s=sg(id);if(s)s.an=op.an;}}
+ else if(op.a==='reg'){const R0=REG[op.r];if(owned(op.r)||!money(R0.p))return false;S.regs.push(op.r);toast(`${R0.e} ${R0.n} gehört jetzt zu deinem Gebiet!`,'good');try{confetti();}catch(e){}}
+ else if(op.a==='staff'){const st=STAFF[op.id];if(staffN(op.id)>=st.max||!money(st.p))return false;S.st[op.id]=staffN(op.id)+1;FLOWDIRTY=true;}
+ afterOp();return r;}
+function afterOp(){checkQuests();save();if(PUB)PUB.t=Math.min(PUB.t,5);if(ONL.on&&NET.isHost&&NET.isHost())ONL.dirty=true;}
+/* Reiter */
+function tMaut(){const ls=S.seg.slice().sort((a,b)=>(b.rev||0)-(a.rev||0));const dem=Math.max(.15,Math.min(1.25,1.38-.38*S.toll));
+ sheet('💰 Maut',`<div class="lbl">Mautpreis</div><input type="range" id="tl" min=".5" max="3" step=".1" value="${S.toll}" style="width:100%"><p class="note" id="tlI">Preis ×${S.toll.toFixed(1)} · Verkehr ${Math.round(dem*100)} % – teurer = mehr Geld pro Auto, aber weniger Autos.</p>
+ <p class="note">Nur Strecken mit Mautstation bringen Mautgeld. Tippe eine Straße an, um eine Mautstation zu bauen oder zu verbessern.</p><div class="lst">${ls.map(s=>row(MAUT[s.m||0].e,segName(s),`${MAUT[s.m||0].n} · ${fmtE(s.rev||0)} verdient`,`<button class="tiny" data-s="${s.id}">Öffnen</button>`)).join('')||'<p class="note">Noch keine Straßen.</p>'}</div>`,b=>{
+ b.querySelector('#tl').oninput=e=>{S.toll=+e.target.value;const d=Math.max(.15,Math.min(1.25,1.38-.38*S.toll));b.querySelector('#tlI').textContent=`Preis ×${S.toll.toFixed(1)} · Verkehr ${Math.round(d*100)} % – teurer = mehr Geld pro Auto, aber weniger Autos.`;FLOWDIRTY=true;ONL.dirty=true;};b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openSeg(S.seg.find(s=>s.id===+x.dataset.s)));});}
+function tRast(){const ls=S.seg.filter(s=>s.rast);sheet('☕ Raststätten',`<p class="note">Rastplätze baust du an Strecken ab 25 km (Straße antippen).</p><div class="lst">${ls.map(s=>row('☕',segName(s),Object.keys(s.rast).map(k=>RB[k].e).join(' '),`<button class="tiny primary" data-s="${s.id}">Öffnen</button>`)).join('')||'<p class="note">Noch keine Raststätten.</p>'}</div>`,b=>b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openRast(S.seg.find(s=>s.id===+x.dataset.s))));}
+function tLand(){sheet('🗺️ Länder',`<p class="note">Du kannst nur zwischen Städten bauen, die in deinen Ländern liegen. Ab höherem Level geht es ins Ausland!</p><div class="lst">${Object.entries(REG).map(([k,r])=>{const o=owned(k);const lk=r.lv&&S.lv<r.lv;const n=CITIES.filter(c=>c.reg===k).length;return row(r.e,r.n,`${n} Städte${r.ab?' · Ausland':''}`,o?'<span class="good">✅</span>':lk?`<button class="tiny" disabled>🔒 Lv ${r.lv}</button>`:`<button class="tiny primary" data-r="${k}">${fmtE(r.p)}</button>`,o?'done':'');}).join('')}</div>`,b=>b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>doOp({a:'reg',r:x.dataset.r},tLand)));}
+function rpm(){const now=performance.now();while(RATE.length&&now-RATE[0][0]>60000)RATE.shift();return RATE.reduce((a,b)=>a+b[1],0)*(RATE.length&&now-RATE[0][0]>5000?60000/(now-RATE[0][0]):12);}
+function tAdmin(){const hist=S.hist.slice(-30);const mx=Math.max(1,...hist.map(Math.abs));
+ sheet('🏢 Verwaltung',`<div class="kv"><span>📅 Heute</span><b>${WDAYS[S.day%7]}, ${dayOfMonth()}. ${MONTHS[monthOf()]}</b><span>💶 Pro Minute</span><b>${fmtE(rpm())}</b><span>😊 Zufriedenheit</span><b>${Math.round(S.sat)} %</b><span>🚗 Fahrzeuge/Tag</span><b>${fmt(Object.values(FLOW).reduce((a,b)=>a+b,0))}</b><span>🔴 Staus</span><b>${LIVE.stau||0}</b><span>💰 Insgesamt verdient</span><b>${fmtE(S.earned)}</b></div>
+ <div class="lbl">📈 Gewinn pro Tag</div><div class="chart">${hist.map(v=>`<i style="height:${Math.max(2,Math.abs(v)/mx*100)}%;background:${v<0?'#e0453a':'#2fbf71'}"></i>`).join('')}</div>
+ <div class="lbl">👷 Mitarbeiter</div><div class="lst">${Object.entries(STAFF).map(([k,s])=>{const n=staffN(k);return row(s.e,`${s.n} <small style="display:inline">${n}/${s.max}</small>`,s.d+` · ${fmtE(s.pay)}/Tag`,n>=s.max?'<span class="good">✅</span>':S.lv<(s.lv||1)?`<button class="tiny" disabled>🔒 Lv ${s.lv}</button>`:`<button class="tiny primary" data-st="${k}">${fmtE(s.p)}</button>`);}).join('')}</div>
+ <div class="row" style="margin-top:8px"><button class="tiny" id="repAll">🔧 Alle Baustellen und alten Straßen reparieren (${fmtE(S.seg.filter(s=>s.cs||(s.cond??100)<80).reduce((a,s)=>a+s.km*8000,0))})</button></div>`,b=>{b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>doOp({a:'staff',id:x.dataset.st},tAdmin));b.querySelector('#repAll').onclick=()=>{for(const s of S.seg.filter(s=>s.cs||(s.cond??100)<80))doOp({a:'rep',id:s.id});tAdmin();};});}
+function tVerkehr(){const ls=S.seg.slice().sort((a,b)=>(b.util||0)-(a.util||0));sheet('🚦 Verkehr',`<button class="${TRAFV?'primary':''}" id="vT">🚦 Verkehrslage auf der Karte ${TRAFV?'aus':'an'}</button><p class="note">Rot = Stau. Baue mehr Spuren, Verkehrsbeeinflussung oder Autobahnkreuze. Unfälle räumt der Abschleppdienst, Schnee der Winterdienst.</p>
+ <div class="lst">${ls.map(s=>row(s.util>1?'🔴':s.util>.8?'🟠':'🟢',segName(s),`${Math.round((s.util||0)*100)} % ausgelastet · ${fmt(FLOW[s.id]||0)}/Tag${s.acc>0?' · 💥':''}${s.cs?' · 🚧':''}${s.snow>0?' · ❄️':''}`,`<button class="tiny" data-s="${s.id}">Öffnen</button>`)).join('')||'<p class="note">Noch keine Straßen.</p>'}</div>`,b=>{b.querySelector('#vT').onclick=()=>{toggleTraf();tVerkehr();};b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>openSeg(S.seg.find(s=>s.id===+x.dataset.s)));});}
 /* Aufgaben */
-function qVal(q){switch(q[0]){case 'cars':return S.cars;case 'cells':return Object.keys(ME.d.c).length;case 'ana':return Object.values(ME.d.o).filter(o=>o.t==='ana').length;case 'maut':return Object.values(ME.d.c).filter(c=>c.m).length;case 'lanes':return Math.max(1,...Object.values(ME.d.c).map(c=>c.ln||1));case 'rast':return Object.values(ME.d.o).filter(o=>o.t==='rast').length;case 'rastb':return Object.values(ME.d.o).filter(o=>o.t==='rast').reduce((a,o)=>a+Object.keys(o.b||{}).length,0);case 'regs':return S.regs.length;case 'hq':return Object.values(ME.d.o).some(o=>o.t==='hq')?1:0;case 'bridge':return S.bridge||0;case 'tunnel':return S.tunnel||0;case 'tow':return S.tow||0;case 'fix':return S.fix||0;case 'kreuz':return S.kreuzN||0;case 'km':return netKm();case 'earn':return S.earned;}return 0;}
-const qDone=i=>qVal(QL[i])>=QL[i][1];
-function activeQ(){const out=[];for(let i=0;i<QL.length&&out.length<3;i++)if(!S.qd[i])out.push(i);return out;}
-const qRew=i=>Math.round(500*Math.pow(1.5,i));
-function checkQuests(){if(ONL.coopGuest)return;let any=false;for(const i of activeQ())if(qDone(i)){S.qd[i]=1;S.money+=qRew(i);S.earned+=qRew(i);addXP(20+i*8);toast(`⭐ Aufgabe geschafft: ${QL[i][2]} <b>+${fmtE(qRew(i))}</b>`,'good',3500);any=true;}if(any)drawTabs();}
-function tQuest(){const a=activeQ();const n=Object.keys(S.qd).length;sheet('⭐ Aufgaben',`<p>Geschafft: <b>${n} / ${QL.length}</b> ⭐</p><div class="pbar"><i style="width:${n/QL.length*100}%"></i></div><div class="lst">${a.map(i=>{const q=QL[i];const v=Math.min(qVal(q),q[1]);return row('🎯',q[2],`${q[1]>1?(q[0]==='km'?v.toFixed(1):fmt(v))+' / '+fmt(q[1])+' · ':''}Belohnung ${fmtE(qRew(i))}`);}).join('')||'<p>👑 Alle Aufgaben geschafft – du hast das größte Autobahnnetz!</p>'}</div>`);}
+function qVal(q){const net=netCities();switch(q[0]){case 'seg':return S.seg.length;case 'maut':return S.seg.filter(s=>s.m).length;case 'cities':return net.size;case 'lanes':return Math.max(0,...S.seg.map(s=>s.ln));case 'rast':return S.seg.filter(s=>s.rast).length;case 'km':return netKm();case 'regs':return S.regs.length;case 'earn':return S.earned;case 'staff':return Object.values(S.st).reduce((a,b)=>a+b,0);case 'kreuz':return Object.keys(S.kreuz).length;case 'bridge':return S.stat.bridge;case 'tunnel':return S.stat.tunnel;
+ case 'big4':{computeComps();const ids=['München','Berlin','Hamburg','Köln'].map(n=>CBYN[n].i);return ids.every(i=>COMP[i]!=null&&COMP[i]===COMP[ids[0]])?1:0;}case 'abroad':return S.seg.some(s=>REG[CITIES[s.a].reg].ab||REG[CITIES[s.b].reg].ab)?1:0;}return 0;}
+let COMP={};function computeComps(){COMP={};let c=0;const adj={};for(const s of S.seg){(adj[s.a]=adj[s.a]||[]).push(s.b);(adj[s.b]=adj[s.b]||[]).push(s.a);}for(const k in adj){if(COMP[k]!=null)continue;const q=[+k];COMP[k]=c;while(q.length){const u=q.pop();for(const v of adj[u])if(COMP[v]==null){COMP[v]=c;q.push(v);}}c++;}}
+const qRew=i=>Math.round(400000*Math.pow(1.55,i)/1000)*1000;
+function activeQ(){const o=[];for(let i=0;i<QL.length&&o.length<3;i++)if(!S.qd[i])o.push(i);return o;}
+function checkQuests(){if(ONL.coopGuest)return;for(const i of activeQ())if(qVal(QL[i])>=QL[i][1]){S.qd[i]=1;S.money+=qRew(i);S.earned+=qRew(i);addXP(40+i*20);toast(`⭐ Aufgabe geschafft: ${QL[i][2]} <b>+${fmtE(qRew(i))}</b>`,'good',4000);try{sWin();}catch(e){}}}
+function tQuest(){const n=Object.keys(S.qd).length;sheet('⭐ Aufgaben',`<p>Geschafft: <b>${n}/${QL.length}</b></p><div class="pbar"><i style="width:${n/QL.length*100}%"></i></div><div class="lst">${activeQ().map(i=>{const q=QL[i];const v=Math.min(qVal(q),q[1]);return row('🎯',q[2],`${q[1]>1?fmt(v)+' / '+fmt(q[1])+' · ':''}Belohnung ${fmtE(qRew(i))}`);}).join('')||'<p>👑 Alles geschafft – du hast das größte Autobahnnetz!</p>'}</div>`);}
 /* Ranglisten & Präsentieren */
-const PKEY='autobahn-netze';let PUB={t:5};
-function packNet(d){return {c:Object.entries(d.c).map(([k,c])=>[+k,c.ln||1,c.m||0,c.licht?1:0,c.kreuz?1:0,c.schild?1:0].join(':')).join(','),o:Object.entries(d.o).map(([k,o])=>[+k,o.t,o.r,o.town??'',Object.keys(o.b||{}).join('+')].join(':')).join(','),regs:d.regs.join(',')};}
-function unpackNet(p){const c={},o={};(p.c||'').split(',').filter(Boolean).forEach(s=>{const [k,ln,m,l,kr,sg]=s.split(':').map(Number);c[k]={ln,m,licht:l,kreuz:kr,schild:sg,cond:100};});(p.o||'').split(',').filter(Boolean).forEach(s=>{const [k,t,r,town,b]=s.split(':');const ob={t,r:+r};if(town!=='')ob.town=+town;if(t==='rast'){ob.b={};(b||'').split('+').filter(Boolean).forEach(x=>ob.b[x]=1);}o[+k]=ob;});return {c,o,regs:String(p.regs||'').split(',').filter(Boolean).map(Number)};}
-async function publishNet(){if(ONL.coopGuest||!(window.ONLINE&&ONLINE.me&&ONLINE.B))return;try{await ONLINE.B.set(`scores/${PKEY}/${ONLINE.me.uid}`,{n:String(ONLINE.me.name||'?').slice(0,24),s:Math.round(netKm()*10),name:S.name||'',earn:Math.round(S.earned),lv:S.lv,t:Date.now(),...packNet(ME.d)});}catch(e){}}
-async function tRank(k){k=k||'netz';const tabs=`<div class="chips">${[['netz','📏 Größte Netze'],['umsatz','💰 Umsatz']].map(([i,n])=>`<button data-rk="${i}" class="${k===i?'on':''}">${n}</button>`).join('')}</div>`;const bind=b=>b.querySelectorAll('[data-rk]').forEach(x=>x.onclick=()=>tRank(x.dataset.rk));
- if(k==='umsatz'){sheet('🏆 Ranglisten',tabs+'<button class="primary" id="rkB">🏆 Umsatz-Rangliste öffnen</button>',b=>{bind(b);b.querySelector('#rkB').onclick=()=>KIT.board();});return;}
- if(!(window.ONLINE&&ONLINE.B)){sheet('🏆 Ranglisten',tabs+'<p>Für die Ranglisten musst du angemeldet sein (oben 👤).</p>',bind);return;}sheet('🏆 Ranglisten',tabs+'<p>⏳ Lade …</p>',bind);let d={};try{d=await ONLINE.B.get('scores/'+PKEY)||{};}catch(e){}
- const L=Object.entries(d).map(([u,v])=>({u,...v})).filter(x=>typeof x.s==='number').sort((a,b)=>b.s-a.s).slice(0,30);if(curTab!=='rank')return;
- sheet('🏆 Ranglisten',tabs+`<p class="note">Alle angemeldeten Spieler zeigen hier ihre Autobahn. Tippe auf „Ansehen“, um sie zu besuchen und darauf zu fahren.</p><div class="lst">${L.map((x,i)=>row(i<3?['🥇','🥈','🥉'][i]:'#'+(i+1),esc2(x.name||'Autobahn von '+x.n)+(ONLINE.me&&x.u===ONLINE.me.uid?' (du)':''),`${(x.s/10).toFixed(1)} km · ⭐ Lv ${x.lv||1} · von ${esc2(x.n)}`,ONLINE.me&&x.u===ONLINE.me.uid?'':`<button class="tiny primary" data-v="${x.u}">Ansehen</button>`)).join('')||'<p>Noch keine Einträge.</p>'}</div>`,b=>{bind(b);b.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>visitPublic(d[x.dataset.v]));});}
-let VISIT=null;
-function visitPublic(p){if(ONL.on){toast('Erst die Online-Runde verlassen.');return;}leaveVisit();const W2=new World(-3200,unpackNet(p),false);WORLDS.push(W2);VISIT=W2;PLAYER.w=W2;const k=Object.keys(W2.d.c)[0];PLAYER.x=W2.px+cx(+k)*CELL+20;PLAYER.z=cy(+k)*CELL+20;PLAYER.v=0;setTool(null);closeSheet();toast(`🛣️ Du besuchst „${esc2(p.name||'Autobahn von '+p.n)}“ – fahr herum! Mit 🏠 kommst du zurück.`,'good',4500);$('#bHome').classList.remove('hidden');}
-function leaveVisit(){if(!VISIT)return;SC.remove(VISIT.g);disposeTree(VISIT.g);WORLDS=WORLDS.filter(w=>w!==VISIT);VISIT=null;PLAYER.w=WD;$('#bHome').classList.add('hidden');const k=Object.keys(WD.d.c)[0];PLAYER.x=WD.px+cx(+k)*CELL+20;PLAYER.z=cy(+k)*CELL+20;PLAYER.v=0;}
-/* Optionen */
-function tSet(){sheet('⚙️ Optionen',`<div class="lbl">🛣️ Name deiner Autobahn</div><div class="row"><input id="nmI" maxlength="24" value="${esc2(S.name||'')}" placeholder="z. B. A 99 Bayazit" style="flex:1"><button class="primary tiny" id="nmS">OK</button></div>
- <div class="lbl">Grafik</div><div class="chips"><button data-g="1" class="${(S.gfx??1)?'on':''}">✨ Schön</button><button data-g="0" class="${(S.gfx??1)?'':'on'}">⚡ Schnell (weniger Autos)</button></div>
- <div class="lbl">Kamera-Empfindlichkeit</div><input type="range" min=".4" max="2" step=".1" value="${S.sens||1}" id="sensI" style="width:100%">
- <div class="col" style="margin-top:10px"><button id="hlpB">📖 So geht's</button><button id="mnuB">🏠 Hauptmenü</button></div>`,b=>{b.querySelector('#nmS').onclick=()=>{S.name=b.querySelector('#nmI').value.trim().slice(0,24);afterBuild();toast('✅ Gespeichert','good');};b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{S.gfx=+x.dataset.g;save();tSet();});b.querySelector('#sensI').oninput=e=>{S.sens=+e.target.value;save();};b.querySelector('#hlpB').onclick=()=>showHelp();b.querySelector('#mnuB').onclick=()=>menu();});}
-/* HUD */
-function hud(){$('#hMoney').textContent=fmtE(S.money);const now=performance.now();while(RATE.length&&now-RATE[0][0]>60000)RATE.shift();$('#hRate').innerHTML=fmt(RATE.reduce((a,b)=>a+b[1],0))+'<small>€/Min</small>';$('#hCars').textContent='🚗 '+(WD?WD.veh.length:0);$('#hLv').innerHTML=`Lv ${S.lv}<i style="width:${S.xp/needXP(S.lv)*100}%"></i>`;
- const w=WLIST.find(x=>x[0]===WEA.id);$('#hDay').textContent=WDAYS[dayIdx()].slice(0,2)+' '+(w?w[1].split(' ')[0]:'')+(DAY.light<.5?'🌙':'');
- $('#spd').innerHTML=`<b>${Math.round(Math.abs(PLAYER.v)*3.6)}</b><small>km/h</small>`;
- let h='';if(BUILD.on)h=BUILD.tool==='road'?'✍️ Mit einem Finger Straße ziehen · zwei Finger = verschieben & zoomen · ✓ = fertig':'👆 Tippe auf die Stelle zum Bauen · ziehen = Kamera verschieben';else if(VISIT)h='👀 Du besuchst eine fremde Autobahn – 🏠 bringt dich zurück.';else{const br=WD.veh.find(v=>v.broken&&!v.gone);if(br&&!staffN('abschlepp'))h='⚠️ Panne! Bei 🚗 Fahren: „Zur Panne fahren“ und mit dem Abschleppwagen E drücken.';else if(!Object.values(WD.d.c).some(c=>c.m))h='💡 Baue eine 🚧 Mautstation auf ein gerades Stück – dann verdienst du an jedem Fahrzeug! (🔨 Bauen)';}$('#hint').innerHTML=h;$('#hint').classList.toggle('hidden',!h);
- if(EVT>0){EVT-=.3;if(EVT<=0)$('#evt').classList.add('hidden');}}
+const PKEY='autobahn-karten';let PUB={t:8};let OVER=null;
+async function publishNet(){if(ONL.coopGuest||!(window.ONLINE&&ONLINE.me&&ONLINE.B))return;try{await ONLINE.B.set(`scores/${PKEY}/${ONLINE.me.uid}`,{n:String(ONLINE.me.name||'?').slice(0,24),s:Math.round(netKm()),name:S.name||'',lv:S.lv,earn:Math.round(S.earned),t:Date.now(),net:S.seg.map(s=>[s.a,s.b,s.ln,s.an].join(':')).join(',')});}catch(e){}}
+async function tRank(){if(!(window.ONLINE&&ONLINE.B)){sheet('🏆 Ranglisten','<p>Für die Ranglisten musst du angemeldet sein (oben 👤).</p><button class="primary" id="kb">🏆 Umsatz-Rangliste</button>',b=>b.querySelector('#kb').onclick=()=>KIT.board());return;}
+ sheet('🏆 Ranglisten','<p>⏳ Lade …</p>');let d={};try{d=await ONLINE.B.get('scores/'+PKEY)||{};}catch(e){}if(curTab!=='rank')return;const L=Object.entries(d).map(([u,v])=>({u,...v})).filter(x=>typeof x.s==='number').sort((a,b)=>b.s-a.s).slice(0,30);
+ sheet('🏆 Ranglisten',`<p class="note">Die größten Autobahnnetze aller Spieler. „Ansehen“ zeigt das Netz auf deiner Karte.</p>${OVER?'<button class="tiny" id="ovX">✕ Fremdes Netz ausblenden</button>':''}<div class="lst">${L.map((x,i)=>row(i<3?['🥇','🥈','🥉'][i]:'#'+(i+1),esc2(x.name||'Netz von '+x.n)+(ONLINE.me&&x.u===ONLINE.me.uid?' (du)':''),`${fmt(x.s)} km · ⭐ Lv ${x.lv||1} · ${esc2(x.n)}`,ONLINE.me&&x.u===ONLINE.me.uid?'':`<button class="tiny primary" data-v="${x.u}">Ansehen</button>`)).join('')||'<p>Noch keine Einträge.</p>'}</div><button class="tiny" id="kb">🏆 Umsatz-Rangliste</button>`,b=>{
+  b.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{const v=d[x.dataset.v];OVER={n:v.name||'Netz von '+v.n,seg:String(v.net||'').split(',').filter(Boolean).map(q=>{const [a,b2,ln,an]=q.split(':');return {a:+a,b:+b2,ln:+ln,an};})};closeSheet();toast(`👀 Du siehst das Netz von ${esc2(v.n)} (lila). Mit ✕ in den Ranglisten wieder aus.`,'good',4000);});
+  const ox=b.querySelector('#ovX');if(ox)ox.onclick=()=>{OVER=null;tRank();};b.querySelector('#kb').onclick=()=>KIT.board();});}
+function tSet(){sheet('⚙️ Optionen',`<div class="lbl">Name deines Unternehmens</div><div class="row"><input id="nm" maxlength="24" value="${esc2(S.name||'')}" placeholder="z. B. Bayazit Autobahn AG" style="flex:1"><button class="tiny primary" id="nmS">OK</button></div>
+ <div class="col" style="margin-top:10px"><button id="hl">📖 So geht's</button><button id="mn">🏠 Hauptmenü</button></div>`,b=>{b.querySelector('#nmS').onclick=()=>{S.name=b.querySelector('#nm').value.trim().slice(0,24);save();toast('✅ Gespeichert','good');};b.querySelector('#hl').onclick=()=>showHelp();b.querySelector('#mn').onclick=()=>menu();});}
+function hud(){$('#hMoney').textContent=fmtE(S.money);$('#hMoney').classList.toggle('neg',S.money<0);$('#hRate').innerHTML=fmtE(rpm())+'<small>/Min</small>';$('#hLv').innerHTML=`⭐ ${S.lv}<i style="width:${S.xp/needXP(S.lv)*100}%"></i>`;
+ $('#hTime').textContent=`${WDAYS[S.day%7].slice(0,2)} ${String(Math.floor(S.hour)).padStart(2,'0')}:${String(Math.floor((S.hour%1)*60)).padStart(2,'0')} · ${dayOfMonth()}. ${MONTHS[monthOf()].slice(0,3)}`;$('#hSat').textContent='😊 '+Math.round(S.sat)+' %';
+ document.querySelectorAll('.spd button').forEach((b,i)=>b.classList.toggle('on',S.speed===i));if(EVT>0){EVT-=.3;if(EVT<=0)$('#evt').classList.add('hidden');}
+ const q=activeQ()[0];const m=$('#mis');if(q!=null&&!SEL){m.innerHTML=`🎯 ${QL[q][2]} <small>(${fmtE(qRew(q))})</small>`;m.classList.remove('hidden');}else m.classList.add('hidden');}
+
 /* =================== ONLINE =================== */
-const ONL={on:false,seat:0,mode:'visit',worlds:{},av:{},coopGuest:false};const OFF=2600;let S0=null;
-function sendOp(op){NET.emit({k:'op',op});}
-function startOnline(seat,mode){ONL.on=true;ONL.seat=seat||0;ONL.mode=mode||'visit';netDirty=true;
- if(ONL.mode==='coop'&&!NET.isHost()){ONL.coopGuest=true;S0={money:S.money};WD.g.visible=false;const H=new World(0,{c:{},o:{},regs:[START_REG]},false);H.coop=true;WORLDS.push(H);WD=H;PLAYER.w=H;toast('🤝 Ihr baut jetzt zusammen an der Autobahn des Gastgebers – mit gemeinsamem Geld!','good',5000);}
- else if(ONL.mode==='coop')toast('🤝 Deine Freunde bauen jetzt an deiner Autobahn mit (gemeinsames Geld).','good',4500);else toast('🌐 Online! Jeder hat seine eigene Autobahn – besucht euch über 🌐.','good',4000);drawTabs();}
-function stopOnline(){if(!ONL.on)return;ONL.on=false;for(const k in ONL.worlds){const w=ONL.worlds[k];SC.remove(w.g);WORLDS=WORLDS.filter(x=>x!==w);}ONL.worlds={};for(const k in ONL.av){SC.remove(ONL.av[k].m);}ONL.av={};
- if(ONL.coopGuest){ONL.coopGuest=false;SC.remove(WD.g);WORLDS=WORLDS.filter(x=>x!==WD);WD=ME;ME.g.visible=true;if(S0)S.money=S0.money;S0=null;}PLAYER.w=WD;const k=Object.keys(WD.d.c)[0];PLAYER.x=WD.px+cx(+k)*CELL+20;PLAYER.z=cy(+k)*CELL+20;drawTabs();}
-function netTick(dt){if(!ONL.on||!NET.roomId)return;netT-=dt;const base=ONL.coopGuest?0:ONL.seat*OFF;NET.live({x:+(PLAYER.x+base).toFixed(1),z:+PLAYER.z.toFixed(1),h:+PLAYER.h.toFixed(2),v:S.veh,c:S.col});
- for(const g of NET.others()){let o=ONL.av[g.uid];const k=(g.v||'pkw')+(g.c||'');if(!o||o.k!==k){if(o)SC.remove(o.m);const P=PV[g.v||'pkw'];const m=new T.Mesh(vgeo(P.t==='abschlepp'||P.t==='meister'||P.t==='schnee'?'liefer':P.t),new T.MeshStandardMaterial({vertexColors:true,color:new T.Color(g.v==='pkw'?g.c||'#2f7bff':P.col)}));const s=textSprite([{t:(g.av||'')+' '+g.name,fs:44}],{sx:5});s.position.y=5;m.add(s);SC.add(m);o=ONL.av[g.uid]={m,k};}
-  const gb=ONL.mode==='coop'?0:ONL.seat*OFF;o.m.position.x+=((g.x-gb)-o.m.position.x)*.3;o.m.position.z+=(g.z-o.m.position.z)*.3;o.m.rotation.y=g.h||0;}
- NET.evPump(ev=>{if(ev.k==='op'&&ONL.mode==='coop'&&NET.isHost()){applyOp(ME,ev.op,true);netDirty=true;}});
- if(netT<=0){netT=2;const d=(NET.room&&NET.room.data)||{};
-  if(ONL.mode==='coop'){if(NET.isHost()){if(netDirty){netDirty=false;NET.put('sw',{...packNet(ME.d),money:Math.round(S.money),toll:S.toll,cond:Object.entries(ME.d.c).filter(([k,c])=>c.cs||c.bt).map(([k,c])=>k+':'+(c.cs?1:0)+':'+(c.bt?Math.round(c.bt):0)+':'+(c.pln||0)).join(',')});}}
-   else if(d.sw){const sig=JSON.stringify(d.sw);if(sig!==ONL.sig){ONL.sig=sig;const n=unpackNet(d.sw);(d.sw.cond||'').split(',').filter(Boolean).forEach(s=>{const [k,cs,bt,pln]=s.split(':').map(Number);if(n.c[k]){n.c[k].cs=cs;n.c[k].bt=bt;n.c[k].pln=pln;}});WD.d.c=n.c;WD.d.o=n.o;WD.d.regs=n.regs;WD.refreshGround();WD.rebuildAll();WD.veh.length=0;S.money=d.sw.money;S.toll=d.sw.toll||1;MAPBG=null;}}}
-  else{const F=d.f||{};for(const p of NET.players()){if(p.uid===NET.myUid())continue;const f=F[p.uid];if(!f)continue;let w=ONL.worlds[p.uid];const sig=f.c+'|'+f.o+'|'+f.regs;if(!w||w.sig2!==sig){if(w){SC.remove(w.g);WORLDS=WORLDS.filter(x=>x!==w);}w=new World(((f.seat||0)-ONL.seat)*OFF,unpackNet(f),false);w.sig2=sig;w.owner=p.name;ONL.worlds[p.uid]=w;WORLDS.push(w);}}
-   const mine={...packNet(ME.d),seat:ONL.seat,nm:S.name||''};const k=JSON.stringify(mine);if(k!==ONL.lastK){ONL.lastK=k;NET.put('f/'+NET.myUid(),mine);}}}}
-function tCoop(){if(!ONL.on){sheet('🌐 Online',`<p>Spiele mit bis zu 8 Freunden!</p><div class="col"><button class="primary" id="onV">🛣️ Jeder seine eigene Autobahn<br><small>Besucht euch gegenseitig und fahrt zusammen.</small></button><button class="primary" id="onC">🤝 Gemeinsam eine große Autobahn bauen<br><small>Alle bauen an deiner Autobahn und betreiben die Raststätten mit gemeinsamem Geld.</small></button></div><p class="note">🏆 Bei Ranglisten kannst du außerdem die Autobahnen aller Spieler ansehen und befahren.</p>`,b=>{const go=m=>{ONL.want=m;if(window.NET&&NET.create)NET.create();else toast('Online ist gerade nicht erreichbar.','bad');};b.querySelector('#onV').onclick=()=>go('visit');b.querySelector('#onC').onclick=()=>go('coop');});return;}
- const ps=NET.players();sheet('🌐 Online',`<p>${ONL.mode==='coop'?'🤝 Ihr baut gemeinsam an einer Autobahn.':'🛣️ Jeder hat seine eigene Autobahn – tippe auf „Besuchen“.'}</p><div class="lst">${ps.map(p=>{const me=p.uid===NET.myUid();return row(esc2(p.av||'🙂'),esc2(p.name)+(me?' (du)':''),'',ONL.mode==='coop'?'':`<button class="tiny primary" data-v="${p.uid}">${me?'🏠 Heim':'Besuchen'}</button>`);}).join('')}</div><button class="tiny" id="lvB" style="margin-top:10px">🚪 Online verlassen</button>`,b=>{
-  b.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{const uid=x.dataset.v;const w=uid===NET.myUid()?ME:ONL.worlds[uid];if(!w){toast('Lädt noch …');return;}PLAYER.w=w;const k=Object.keys(w.d.c)[0];PLAYER.x=w.px+cx(+k)*CELL+20;PLAYER.z=cy(+k)*CELL+20;PLAYER.v=0;closeSheet();toast(w===ME?'🏠 Zurück auf deiner Autobahn!':`👋 Du fährst auf der Autobahn von ${esc2(w.owner)}!`,'good');});b.querySelector('#lvB').onclick=()=>{NET.leave();stopOnline();closeSheet();};});}
-window.NET&&NET.coop&&NET.coop({title:'Autobahn Tycoon online',label:'Online Autobahn bauen',note:'Bis zu 8 Spieler – eigene Autobahnen besuchen oder gemeinsam eine bauen.',min:1,max:8,
- start:(room,seat)=>{if(!S)S=loadS()||newState();bootThen(()=>{enter();if(NET.isHost()){const m=ONL.want||'visit';NET.put('mode',m);startOnline(seat,m);}else{let n=0;const iv=setInterval(()=>{const m=NET.room&&NET.room.data&&NET.room.data.mode;if(m||++n>40){clearInterval(iv);startOnline(seat,m||'visit');}},250);}});},stop:()=>stopOnline()});
+const ONL={on:false,coopGuest:false,dirty:false,sig:''};let S0=null,netT=0;
+function tCoop(){if(!ONL.on){sheet('🌐 Online',`<p>Baut zu zweit oder mit bis zu 8 Leuten <b>ein gemeinsames Autobahnnetz</b> – mit gemeinsamem Geld. Alle sehen dieselbe Karte und können bauen.</p><button class="primary" id="oc">🤝 Gemeinsam bauen</button><p class="note">Der Gastgeber bringt sein Netz mit. Dein eigenes Netz bleibt gespeichert. In 🏆 Ranglisten kannst du außerdem die Netze aller Spieler ansehen.</p>`,b=>b.querySelector('#oc').onclick=()=>{if(window.NET&&NET.create)NET.create();else toast('Online ist gerade nicht erreichbar.','bad');});return;}
+ sheet('🌐 Online',`<p>🤝 Ihr baut gemeinsam. ${ONL.coopGuest?'Du bist Gast – gebaut wird mit dem Geld des Gastgebers.':'Du bist Gastgeber – alle bauen mit deinem Geld.'}</p><div class="lst">${NET.players().map(p=>row(esc2(p.av||'🙂'),esc2(p.name)+(p.uid===NET.myUid()?' (du)':''),p.uid===NET.hostUid()?'Gastgeber':'')).join('')}</div><button class="tiny" id="ol">🚪 Online verlassen</button>`,b=>b.querySelector('#ol').onclick=()=>{NET.leave();stopOnline();closeSheet();});}
+function packState(){return {seg:S.seg.map(s=>[s.id,s.a,s.b,s.km,s.ln,s.m||0,s.an,Math.round(s.cond??100),s.cs?1:0,s.acc>0?1:0,s.snow>0?1:0,s.rast?Object.keys(s.rast).join('+'):'',UPG.map(u=>s[u.id]||0).join(''),s.br||0,s.tun||0].join('|')).join(';'),regs:S.regs.join(','),kreuz:Object.keys(S.kreuz).join(','),st:JSON.stringify(S.st),money:Math.round(S.money),toll:S.toll,day:S.day,hour:+S.hour.toFixed(2),sid:S.sid};}
+function applyState(d){S.seg=String(d.seg||'').split(';').filter(Boolean).map(q=>{const a=q.split('|');const s={id:+a[0],a:+a[1],b:+a[2],km:+a[3],ln:+a[4],m:+a[5],an:a[6],cond:+a[7],cs:+a[8]?10:0,acc:+a[9]?1:0,snow:+a[10]?1:0,br:+a[13],tun:+a[14]};if(a[11]){s.rast={};a[11].split('+').forEach(k=>s.rast[k]=1);}UPG.forEach((u,i)=>{const v=+(a[12]||'')[i]||0;if(v)s[u.id]=v;});return s;});
+ S.regs=String(d.regs||'BY').split(',');S.kreuz={};String(d.kreuz||'').split(',').filter(Boolean).forEach(k=>S.kreuz[k]=1);try{S.st=JSON.parse(d.st||'{}');}catch(e){}S.money=d.money;S.toll=d.toll;S.day=d.day;S.hour=d.hour;S.sid=d.sid;FLOWDIRTY=true;}
+function startOnline(){ONL.on=true;if(!NET.isHost()){ONL.coopGuest=true;S0=S;S=Object.assign(newState(),{lv:S0.lv,xp:S0.xp,qd:S0.qd});toast('🤝 Du baust jetzt im Netz des Gastgebers mit – gemeinsames Geld!','good',5000);}else{ONL.dirty=true;toast('🤝 Deine Freunde bauen jetzt in deinem Netz mit.','good',4000);}drawTabs();}
+function stopOnline(){if(!ONL.on)return;ONL.on=false;if(ONL.coopGuest){ONL.coopGuest=false;if(S0){S=S0;S0=null;}FLOWDIRTY=true;}drawTabs();}
+function netTick(dt){if(!ONL.on||!window.NET||!NET.roomId)return;netT-=dt;NET.evPump(ev=>{if(ev.k==='op'&&NET.isHost()){applyOp(ev.op,true);ONL.dirty=true;}});
+ if(netT<=0){netT=2;if(NET.isHost()){if(ONL.dirty||Math.random()<.2){ONL.dirty=false;NET.put('ab',packState());}}else{const d=NET.room&&NET.room.data&&NET.room.data.ab;if(d){const sig=JSON.stringify(d);if(sig!==ONL.sig){ONL.sig=sig;applyState(d);}}}}}
+window.NET&&NET.coop&&NET.coop({title:'Autobahn Tycoon online',label:'Gemeinsam Autobahnen bauen',note:'Bis zu 8 Spieler bauen zusammen ein Autobahnnetz auf der Deutschlandkarte.',min:1,max:8,
+ start:()=>{if(!S)S=loadS()||newState();enter();startOnline();},stop:()=>stopOnline()});
 /* =================== SCHLEIFE & START =================== */
-let histT=60,mapT=0;
+const SPEEDS=[0,1,2,4];let histAcc=0,saveT=15,uiT=0,mapT=0;
 function loop(t){requestAnimationFrame(loop);if(!running)return;const dt=Math.min(.05,(t-(lastT||t))/1000)||.016;lastT=t;frame(dt);}
-function frame(dt,norender){W.t+=dt;readInput();stepPlayer(dt);PLAYER.idle=Math.abs(PLAYER.v)<.5?(PLAYER.idle||0)+dt:0;for(const w of WORLDS){if(w===ME||w===WD||w===PLAYER.w)trafficStep(w,dt,w===WD);}stepWeather(dt);stepDay(dt);stepBurst(dt);netTick(dt);
- histT-=dt;if(histT<=0){histT=60;S.hist=S.hist||[];const now=performance.now();S.hist.push(Math.round(RATE.filter(r=>now-r[0]<60000).reduce((a,b)=>a+b[1],0)));if(S.hist.length>30)S.hist.shift();S.autoRate=(S.hist[S.hist.length-1]||0)/60;}
- if(PUB.t!=null){PUB.t-=dt;if(PUB.t<=0){PUB.t=90;publishNet();}}
- if(norender)return;drawVehicles();updCam(dt);R.render(SC,CAM);mapT-=dt;if(mapT<=0){mapT=.25;drawMap();}uiT-=dt;if(uiT<=0){uiT=.3;hud();checkQuests();}saveT-=dt;if(saveT<=0){saveT=15;if(!ONL.coopGuest)save();}}
-function setupScene(){const cv=$('#cv');const q=S.gfx??1;R=new T.WebGLRenderer({canvas:cv,antialias:q>=1,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,q>=1?1.5:1));R.outputColorSpace=T.SRGBColorSpace;
- SC=new T.Scene();SC.fog=new T.Fog('#9fd8f5',300,2200);CAM=new T.PerspectiveCamera(60,1,.5,6000);HEMI=new T.HemisphereLight('#ffffff','#6a5a4a',1.1);SC.add(HEMI);SUN=new T.DirectionalLight('#fff4e0',2);SC.add(SUN,SUN.target);
- const gt=new T.Mesh(new T.PlaneGeometry(20000,20000),new T.MeshStandardMaterial({color:'#6aa84f',roughness:1}));gt.rotation.x=-Math.PI/2;gt.position.y=-.2;SC.add(gt);resize3d();addEventListener('resize',resize3d);}
-function resize3d(){if(!R)return;const w=innerWidth,h=innerHeight;R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();resizeMap();}
-function bootThen(fn){if(booted)fn();else{bootQ.push(fn);if(!bootQ.started){bootQ.started=1;boot();}}}
-async function boot(){$('#loading').classList.remove('hidden');document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');try{T=await import('/lib/three.module.min.js');}catch(e){$('#loadTxt').innerHTML='😕 Die 3D-Grafik konnte nicht geladen werden.';return;}setupScene();setupInput();initVIM();booted=true;$('#loading').classList.add('hidden');bootQ.splice(0).forEach(f=>{try{f()}catch(e){console.error(e)}});}
-function initWorld(){if(!Object.keys(S.c).length){for(let x=0;x<=6;x++)S.c[idx(x,27)]={ln:1,cond:100};S.o[idx(6,28)]={t:'ana',r:idx(6,27),town:0};S.o[idx(3,26)]={t:'ana',r:idx(3,27),town:1};}}
-function enter(){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize3d();initWorld();
- if(ME){SC.remove(ME.g);WORLDS=WORLDS.filter(w=>w!==ME);}ME=new World(0,{c:S.c,o:S.o,regs:S.regs},true);WORLDS.push(ME);WD=ME;PLAYER.w=ME;PLAYER.x=2*CELL;PLAYER.z=27*CELL+20+9;PLAYER.h=Math.PI/2;PLAYER.v=0;PLAYER.mk='';CAMS.mode=0;
- const away=Math.min(8*3600,(Date.now()-(S.t||Date.now()))/1000);if(away>120&&(S.autoRate||0)>0){const g=Math.round(S.autoRate*away*.35);if(g>0){S.money+=g;S.earned+=g;setTimeout(()=>infoBox(`<div class="big">🌙</div><h2 style="text-align:center">Willkommen zurück!</h2><p style="text-align:center">Während du weg warst, sind weiter Autos über deine Autobahn gefahren:<br><b style="font-size:22px;color:#2fbf71">+${fmtE(g)}</b></p>`),500);}}
- drawTabs();if(!running){running=true;lastT=0;requestAnimationFrame(loop);}if(!KIT.get('help-seen-ab',false)){KIT.set('help-seen-ab',true);setTimeout(showHelp,500);}setTimeout(()=>$('#cv').focus(),100);}
-function menu(){if(running){if(!ONL.coopGuest)save();running=false;}if(ONL.on&&window.NET&&NET.roomId){NET.leave();stopOnline();}leaveVisit();$('#sheet').classList.add('hidden');curTab=null;setTool&&BUILD.on&&setTool(null);document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');
- const s=loadS();const hs=s&&s.cars>0;$('#mBtns').innerHTML=(hs?`<button class="mbtn2 primary" id="mCont"><span class="e">▶️</span><span><b>Weiterbauen</b><small>${fmt(s.money)} € · 🚗 ${fmt(s.cars)} Mautzahler · Level ${s.lv}</small></span></button>`:`<button class="mbtn2 primary" id="mCont"><span class="e">🛣️</span><span><b>Spiel starten</b><small>Deine erste Straße wartet – stell eine Mautstation auf!</small></span></button>`)+(hs?`<button class="mbtn2" id="mNew"><span class="e">🆕</span><span><b>Neue Autobahn</b><small>Ganz von vorne mit einer kleinen Straße</small></span></button>`:'');
- $('#mCont').onclick=()=>{S=loadS()||newState();bootThen(()=>enter());};const n=$('#mNew');if(n)n.onclick=async()=>{if(await confirmBox('Wirklich neu anfangen? Dein alter Spielstand wird gelöscht.','🆕 Neu anfangen')){const k=loadS()||{};S=Object.assign(newState(),{name:k.name||'',gfx:k.gfx});save();bootThen(()=>enter());}};}
-$('#gHome').onclick=()=>menu();$('#gCam').onclick=()=>toggleCam();$('#gMap').onclick=()=>toggleMap();$('#shClose').onclick=()=>closeSheet();$('#map').onclick=()=>toggleMap();$('#bHome').onclick=()=>leaveVisit();
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!ONL.coopGuest)save();});addEventListener('pagehide',()=>{if(S&&!ONL.coopGuest)save();});KIT.noFit=true;
+function frame(dt,norender){tAnim+=dt;if(FLOWDIRTY)computeFlows();const gh=dt/2.5*SPEEDS[S.speed];
+ if(gh>0&&!ONL.coopGuest){const before=S.money;S.hour+=gh;econStep(gh);rollEvents(gh);histAcc+=S.money-before;if(S.hour>=24){S.hour-=24;S.day++;S.hist.push(Math.round(histAcc));histAcc=0;if(S.hist.length>40)S.hist.shift();S.autoRate=Math.max(0,(S.hist[S.hist.length-1]||0)/60);checkQuests();}}
+ else if(gh>0&&ONL.coopGuest){S.hour+=gh;if(S.hour>=24)S.hour-=24;econStep(0);}
+ netTick(dt);PUB.t-=dt;if(PUB.t<=0){PUB.t=90;publishNet();}
+ if(norender)return;draw(dt);if(OVER)drawOver();uiT-=dt;if(uiT<=0){uiT=.3;hud();}saveT-=dt;if(saveT<=0){saveT=15;save();}}
+function drawOver(){const c=ctx;c.setTransform(DPR*CAM.z,0,0,DPR*CAM.z,DPR*(VW/2-CAM.x*CAM.z),DPR*(VH/2-CAM.y*CAM.z));c.strokeStyle='rgba(155,89,255,.75)';c.lineCap='round';for(const s of OVER.seg){const A=CITIES[s.a],B=CITIES[s.b];if(!A||!B)continue;c.lineWidth=(2+s.ln*1.4)/CAM.z;c.beginPath();c.moveTo(A.x,A.y);c.lineTo(B.x,B.y);c.stroke();}c.setTransform(DPR,0,0,DPR,0,0);}
+function centerOn(name,z){const c=CBYN[name];CAM.x=c.x;CAM.y=c.y;CAM.z=z||CAM.z;}
+function enter(){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');resize();FLOWDIRTY=true;
+ if(S.view&&S.view.z){CAM.x=S.view.x;CAM.y=S.view.y;CAM.z=S.view.z;}else centerOn('Landshut',3.2);
+ const away=Math.min(8*3600,(Date.now()-(S.t||Date.now()))/1000);if(away>120&&(S.autoRate||0)>0){const g=Math.round(S.autoRate*away*.3);if(g>0){S.money+=g;S.earned+=g;setTimeout(()=>infoBox(`<div class="big">🌙</div><h2 style="text-align:center">Willkommen zurück!</h2><p style="text-align:center">Während du weg warst, ist weiter Verkehr über deine Straßen gerollt:<br><b style="font-size:22px;color:#2fbf71">+${fmtE(g)}</b></p>`),400);}}
+ drawTabs();if(!running){running=true;lastT=0;requestAnimationFrame(loop);}if(!KIT.get('help-seen-ab2',false)){KIT.set('help-seen-ab2',true);setTimeout(showHelp,400);}}
+function menu(){if(running){S.view={x:CAM.x,y:CAM.y,z:CAM.z};save();running=false;}if(ONL.on&&window.NET&&NET.roomId){NET.leave();stopOnline();}closeSheet();document.body.classList.remove('ingame');$('#menuScr').classList.remove('hidden');$('#gameScr').classList.add('hidden');
+ const s=loadS();const has=s&&s.seg&&s.seg.length;$('#mBtns').innerHTML=(has?`<button class="mbtn2 primary" id="mC"><span class="e">▶️</span><span><b>Weiterbauen</b><small>${fmtE(s.money)} · ${fmt(s.seg.reduce((a,q)=>a+q.km,0))} km · Level ${s.lv}</small></span></button><button class="mbtn2" id="mN"><span class="e">🆕</span><span><b>Neues Spiel</b><small>Von vorne in Niederbayern</small></span></button>`:`<button class="mbtn2 primary" id="mN"><span class="e">🗺️</span><span><b>Spiel starten</b><small>Verbinde echte Städte – los geht’s in Niederbayern</small></span></button>`);
+ const c=$('#mC');if(c)c.onclick=()=>{S=loadS()||newState();enter();};$('#mN').onclick=async()=>{if(has&&!await confirmBox('Wirklich neu anfangen? Dein Netz wird gelöscht.','🆕 Neu'))return;const nm=s?s.name:'';S=newState();S.name=nm;save();enter();};}
+$('#gHome').onclick=()=>menu();$('#shClose').onclick=()=>closeSheet();$('#gTraf').onclick=()=>toggleTraf();$('#zIn').onclick=()=>zoomBy(1.3);$('#zOut').onclick=()=>zoomBy(1/1.3);$('#gCtr').onclick=()=>{const n=[...netCities()];if(n.length){let x=0,y=0;for(const i of n){x+=CITIES[i].x;y+=CITIES[i].y;}CAM.x=x/n.length;CAM.y=y/n.length;}else centerOn('Landshut');};
+document.querySelectorAll('.spd button').forEach((b,i)=>b.onclick=()=>{S.speed=i;hud();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){S.view={x:CAM.x,y:CAM.y,z:CAM.z};save();}});KIT.noFit=true;setupInput();
 window.HELP=`<img src="titel.jpg" alt="" style="width:100%;border-radius:12px;margin-bottom:8px"><h2>🛣️ Autobahn Tycoon – Anleitung</h2><p>💡 <b>Ausgesucht von Tekin</b></p>
-<p>Du startest mit einem kleinen Stück Land und einer einfachen Straße. Autos, LKWs und Busse fahren von selbst darüber. <b>Stell eine 🚧 Mautstation auf ein gerades Stück</b> – jedes Fahrzeug zahlt dann Maut.</p>
-<p><b>🔨 Bauen:</b> Wähle „Straße ziehen“ und zieh mit dem Finger oder der Maus über die Karte. Kurven, Kreuzungen, Brücken (über Flüsse) und Tunnel (durch Berge) entstehen automatisch. Anschlussstellen verbinden Städte mit deiner Autobahn – das bringt neuen Verkehr. Straßen bis an den Kartenrand bringen Fernverkehr.</p>
-<p><b>Ausbau:</b> Tippe in der Bau-Ansicht auf ein Straßenstück: 2, 3 oder 4 Spuren je Richtung (wird als Baustelle gebaut), Belag, Beleuchtung, Schilder, Geschwindigkeitsanzeigen, Verkehrsüberwachung, bessere Mautsysteme. Ein Autobahnkreuz macht Kreuzungen schneller.</p>
-<p><b>☕ Raststätten:</b> Neben die Autobahn bauen, dann Parkplätze, Toiletten, Tankstelle, Café, Restaurant, Ladestationen, Supermarkt, Werkstatt und Hotel. Autofahrer halten an und bezahlen.</p>
-<p><b>Verkehr:</b> Fahrzeuge überholen auf mehrspurigen Autobahnen. Am Wochenende und in den Ferien gibt es mehr Verkehr – und Staus. Es gibt Pannen, Baustellen, Wetter und Schnee.</p>
-<p><b>🏢 Verwaltung & Fuhrpark:</b> Einnahmen, Statistiken, Bauprojekte und Mitarbeiter: Straßenmeisterei, Abschleppdienst, Winterdienst, Verkehrsleitung, Mautpersonal.</p>
-<p><b>🚗 Selbst fahren:</b> PKW, Sportwagen, LKW, Bus, Abschleppwagen (Pannen wegräumen mit E), Straßenmeisterei-Fahrzeug (Baustellen reparieren mit E) und Schneeräumer. Steuerung: <kbd>W</kbd>/<kbd>S</kbd> Gas & Bremse, <kbd>A</kbd><kbd>D</kbd> lenken, <kbd>Leertaste</kbd> Handbremse, <kbd>E</kbd> Aktion, <kbd>B</kbd> Bauen, <kbd>C</kbd> Kamera, <kbd>M</kbd> Karte. Am Handy Lenkrad und Pedale.</p>
-<p><b>🗺️ 7 Landschaften:</b> Felder, Städte, Wälder, Berge, Schnee, Küste, Wüste – kauf neues Land dazu.</p>
-<p>🌐 <b>Online (bis 8):</b> Eigene Autobahnen besuchen oder gemeinsam eine große Autobahn bauen und Raststätten betreiben. In den Ranglisten siehst du die größten Netze und kannst sie befahren.</p>`;
+<p>Du baust auf der <b>Deutschlandkarte</b> Straßen zwischen echten Städten. Los geht es in <b>Bayern</b> – rund um Landshut, Ergoldsbach, Essenbach und Vilsbiburg.</p>
+<p><b>🛣️ Bauen:</b> Tippe eine Stadt an, dann eine zweite. Du siehst Länge, Brücken, Gebirge und Kosten. Jede neue Verbindung ist erst eine Landstraße.</p>
+<p><b>🚗 Verkehr:</b> Je größer die Städte und je kürzer der Weg, desto mehr Autos fahren. Der Verkehr sucht sich den schnellsten Weg durch dein ganzes Netz. Ist eine Straße voll, gibt es Stau (🚦 zeigt die Verkehrslage).</p>
+<p><b>⬆️ Ausbau:</b> Tippe eine Straße an: 2, 3 oder 4 Spuren je Richtung, Flüsterasphalt, Beleuchtung, Verkehrsbeeinflussung, Lärmschutz. Unter 🛣️ Bauen kannst du eine ganze Autobahn (z. B. A9) auf einmal ausbauen.</p>
+<p><b>💰 Maut:</b> Nur Straßen mit Mautstation bringen Geld. Den Mautpreis stellst du unter 💰 ein.</p>
+<p><b>☕ Raststätten</b> an langen Strecken, <b>✣ Autobahnkreuze</b> in Städten mit 3 Anschlüssen, <b>🏢 Mitarbeiter</b> gegen Baustellen, Unfälle und Schnee.</p>
+<p><b>🗺️ Länder:</b> Kaufe weitere Bundesländer – und später Österreich, Schweiz, Tschechien und mehr.</p>
+<p>⏩ Oben kannst du die Zeit schneller laufen lassen. 🌐 Online baut ihr zusammen ein Netz.</p>`;
 menu();
 
 
