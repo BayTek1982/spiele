@@ -1024,7 +1024,7 @@ function wireInput(){const cv=$('#cv');
  /* Touch */
  const joy=$('#joy'),jk=joy.querySelector('i');
  const area=$('#gameScr');
- area.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;USE_TOUCH=true;document.body.classList.add('touch');ac();if(e.target.closest('.tb,.hb,#emoBar'))return;if(e.clientX<innerWidth*.5&&!TOUCH.joy){TOUCH.joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};joy.style.display='block';joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px';jk.style.transform='translate(0,0)';}});
+ addEventListener('pointerdown',e=>{if(!INGAME||e.pointerType==='mouse')return;if(e.target.closest('#modal,.modal,button'))return;USE_TOUCH=true;document.body.classList.add('touch');ac();if(e.target.closest('.tb,.hb,#emoBar'))return;if(e.clientX<innerWidth*.5&&!TOUCH.joy){TOUCH.joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};joy.style.display='block';joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px';jk.style.transform='translate(0,0)';}});
  addEventListener('pointermove',e=>{const J=TOUCH.joy;if(J&&J.id===e.pointerId){let dx=e.clientX-J.x,dy=e.clientY-J.y;const l=Math.hypot(dx,dy),mx=48;if(l>mx){dx*=mx/l;dy*=mx/l;}J.dx=dx/mx;J.dy=dy/mx;jk.style.transform=`translate(${dx}px,${dy}px)`;}
   for(const k of ['atk','sup']){const S=TOUCH[k];if(S&&S.id===e.pointerId){S.dx=e.clientX-S.x;S.dy=e.clientY-S.y;S.moved=S.moved||Math.hypot(S.dx,S.dy)>14;}}});
  const up=e=>{const J=TOUCH.joy;if(J&&J.id===e.pointerId){TOUCH.joy=null;joy.style.display='none';}for(const k of ['atk','sup']){const S=TOUCH[k];if(S&&S.id===e.pointerId){TOUCH[k]=null;$('#b'+(k==='atk'?'Atk':'Sup')).classList.remove('on');if(S.cancel)continue;PEND[k]={touch:1,moved:S.moved,dx:S.dx,dy:S.dy};}}};
