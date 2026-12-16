@@ -5,10 +5,13 @@ const w2s=(x,y)=>[(x-CAM.x)*CAM.z+VW/2,(y-CAM.y)*CAM.z+VH/2];const s2w=(sx,sy)=>
 const LBL={AT:[47.6,14.2,'ÖSTERREICH'],CH:[47.05,8.3,'SCHWEIZ'],FR:[48.6,6.3,'FRANKREICH'],NL:[52.6,5.6,'NIEDERLANDE'],BL:[50.4,4.9,'BELGIEN'],CZ:[49.9,14.6,'TSCHECHIEN'],PL:[52.6,16.0,'POLEN'],DK:[55.3,9.3,'DÄNEMARK']};
 const BL_LBL=[['BY',48.95,11.4],['BW',48.5,9.0],['HE',50.6,9.0],['TH',50.85,11.0],['SN',51.0,13.3],['NW',51.5,7.6],['RP',49.95,7.3],['SL',49.38,6.85],['NI',52.6,9.4],['HB',53.15,8.65],['HH',53.6,10.05],['SH',54.2,9.7],['MV',53.75,12.5],['BB',52.3,13.8],['BE',52.52,13.4],['ST',52.0,11.7]];
 function roadCol(s){if(TRAFV){const u=s.util||0;return u>=1?'#e0453a':u>.8?'#f39c12':'#2fbf71';}if(isB(s))return '#ffd84a';return s.ln>1?'#f08a24':'#f5c842';}
-function popMin(z){return z<.06?4000:z<.1?2000:z<.18?900:z<.32?400:z<.6?150:z<1?60:z<1.8?20:0;}
+function popMin(z){return z<.06?4000:z<.1?2000:z<.18?900:z<.32?400:z<.6?150:z<1?60:z<1.8?20:z<3?6:z<5?2:0;}
+function visCities(z,x0,y0,x1,y1){const m=popMin(z);const out=[];if(z<.6){for(const c of CORD){if(c.pop<m)break;if(c.x<x0||c.x>x1||c.y<y0||c.y>y1)continue;out.push(c);}}
+ else{const gx0=Math.floor(x0/100),gx1=Math.floor(x1/100),gy0=Math.floor(y0/100),gy1=Math.floor(y1/100);for(let gx=gx0;gx<=gx1;gx++)for(let gy=gy0;gy<=gy1;gy++){const L=CGRID.get(gx+','+gy);if(!L)continue;for(const c of L){if(c.pop<m)break;if(c.x<x0||c.x>x1||c.y<y0||c.y>y1)continue;out.push(c);}}out.sort((a,b)=>b.pop-a.pop);}
+ const net=netCities();const seen=new Set(out);for(const i of net){const c=CITIES[i];if(!seen.has(c)&&c.x>=x0&&c.x<=x1&&c.y>=y0&&c.y<=y1){out.push(c);seen.add(c);}}if(SEL!=null&&!seen.has(CITIES[SEL]))out.push(CITIES[SEL]);return out;}
 function cityVis(ci,z,net){return ci.pop>=popMin(z)||net.has(ci.i)||SEL===ci.i;}
 function cityLbl(ci,z,net){const m=popMin(z);return ci.pop>=Math.max(m*2.2,z<1.4?300:z<2.6?60:z<4.5?12:0)||SEL===ci.i||net.has(ci.i)&&z>.9;}
-let CORD=null;const LBOX=[];function lblFree(x,y,w,h){for(const b of LBOX)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;LBOX.push([x,y,w,h]);return true;}
+const LBOX=[];function lblFree(x,y,w,h){for(const b of LBOX)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;LBOX.push([x,y,w,h]);return true;}
 function draw(dt){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);const night=S.hour<6||S.hour>=21;
  c.fillStyle='#a9d3e6';c.fillRect(0,0,VW,VH);
  c.setTransform(DPR*CAM.z,0,0,DPR*CAM.z,DPR*(VW/2-CAM.x*CAM.z),DPR*(VH/2-CAM.y*CAM.z));const z=CAM.z;
@@ -44,18 +47,18 @@ function draw(dt){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);const night=S.hour
   c.font=`${12/z}px sans-serif`;if(s.m&&z>1.1)c.fillText(MAUT[s.m].e,A.x+(B.x-A.x)*.3,A.y+(B.y-A.y)*.3-8/z);if(s.rast&&z>1.1)c.fillText('☕',A.x+(B.x-A.x)*.7,A.y+(B.y-A.y)*.7-8/z);
   if(s.acc>0)c.fillText('💥',mx+10/z,my-12/z);else if(s.cs)c.fillText('🚧',mx+10/z,my-12/z);else if(s.snow>0)c.fillText('❄️',mx+10/z,my-12/z);else if(s.util>1&&z>.8)c.fillText('🚗',mx+10/z,my-12/z);}
  // Städte
- const net=netCities();if(!CORD)CORD=[...CITIES].sort((a,b)=>b.pop-a.pop);LBOX.length=0;for(const ci of CORD){if(!cityVis(ci,z,net))continue;if(ci.x<vx0-50||ci.x>vx1+50||ci.y<vy0-50||ci.y>vy1+50)continue;const own=owned(ci.reg);const r=(3+Math.sqrt(Math.min(ci.pop,4000))/5.5)/z*Math.min(1.5,Math.max(.35,.35+z*.8));const sel=SEL===ci.i;
+ const net=netCities();LBOX.length=0;let nl=0;for(const ci of visCities(z,vx0-30,vy0-30,vx1+30,vy1+30)){const own=owned(ci.reg);const r=(1.6+Math.sqrt(Math.min(ci.pop,4000))/4.8)/z*Math.min(1.5,Math.max(.35,.35+z*.8));const sel=SEL===ci.i;
   c.fillStyle=own?(net.has(ci.i)?'#ffffff':'#e9e4da'):'#d9d4ca';c.strokeStyle=sel?'#2f6fd6':own?'#3b3428':'#9a9284';c.lineWidth=(sel?3:1.5)/z;c.beginPath();c.arc(ci.x,ci.y,r,0,7);c.fill();c.stroke();
   if(S.kreuz[ci.i]){c.fillStyle='#1f5fbf';c.font=`${11/z}px sans-serif`;c.fillText('✣',ci.x,ci.y+.5/z);}
   if(sel){c.strokeStyle='rgba(47,111,214,.5)';c.lineWidth=2/z;c.beginPath();c.arc(ci.x,ci.y,r+(4+Math.sin(tAnim*5)*2)/z,0,7);c.stroke();}
-  const show=cityLbl(ci,z,net);if(show){c.font=`${ci.pop>=500?900:800} ${(ci.pop>=500?12:10.5)/z}px Nunito,sans-serif`;c.lineWidth=3/z;c.strokeStyle='rgba(246,243,236,.9)';const ty=ci.y-r-7/z;const tw=c.measureText((own?'':'🔒')+ci.n).width;if(!lblFree(ci.x-tw/2,ty-6/z,tw,12/z)&&!sel&&!net.has(ci.i))continue;c.strokeText((own?'':'🔒')+ci.n,ci.x,ty);c.fillStyle=own?'#2b2418':'#8a8273';c.fillText((own?'':'🔒')+ci.n,ci.x,ty);}}
+  const show=nl<260&&cityLbl(ci,z,net);if(show){c.font=`${ci.pop>=500?900:800} ${(ci.pop>=500?12:10.5)/z}px Nunito,sans-serif`;c.lineWidth=3/z;c.strokeStyle='rgba(246,243,236,.9)';const ty=ci.y-r-7/z;const tw=c.measureText((own?'':'🔒')+ci.n).width;if(!lblFree(ci.x-tw/2,ty-6/z,tw,12/z)&&!sel&&!net.has(ci.i))continue;nl++;c.strokeText((own?'':'🔒')+ci.n,ci.x,ty);c.fillStyle=own?'#2b2418':'#8a8273';c.fillText((own?'':'🔒')+ci.n,ci.x,ty);}}
  // Geld-Flug
  for(const f of FLIES){f.l-=dt;const [x,y]=[f.x,f.y-(1.5-f.l)*20/z];c.globalAlpha=Math.min(1,f.l*2);c.font=`900 ${11/z}px Nunito,sans-serif`;c.lineWidth=3/z;c.strokeStyle='#0008';c.strokeText(f.t,x,y);c.fillStyle='#2fbf71';c.fillText(f.t,x,y);c.globalAlpha=1;}for(let i=FLIES.length-1;i>=0;i--)if(FLIES[i].l<=0)FLIES.splice(i,1);
  c.setTransform(DPR,0,0,DPR,0,0);if(night){c.fillStyle='rgba(10,20,60,.18)';c.fillRect(0,0,VW,VH);}}
 const FLIES=[];function fly(x,y,t){if(FLIES.length<20)FLIES.push({x,y,t,l:1.5});}
 /* Bedienung */
 let HOVER=null;const PTR=new Map();let G=null,moved=0;
-function cityAt(sx,sy){let best=null,bd=22;const net=netCities();for(const ci of CITIES){if(!cityVis(ci,CAM.z,net))continue;const [x,y]=w2s(ci.x,ci.y);const d=Math.hypot(x-sx,y-sy);if(d>40)continue;const show=cityLbl(ci,CAM.z,net);if(d<(show?bd:12)&&d<bd){bd=d;best=ci.i;}}return best;}
+function cityAt(sx,sy){let best=null,bd=22;const net=netCities();const [ax,ay]=s2w(sx-45,sy-45),[bx,by]=s2w(sx+45,sy+45);for(const ci of visCities(CAM.z,ax,ay,bx,by)){const [x,y]=w2s(ci.x,ci.y);const d=Math.hypot(x-sx,y-sy);if(d>40)continue;const show=cityLbl(ci,CAM.z,net);if(d<(show?bd:12)&&d<bd){bd=d;best=ci.i;}}return best;}
 function segAt(sx,sy){let best=null,bd=14;for(const s of S.seg){const [x1,y1]=w2s(CITIES[s.a].x,CITIES[s.a].y),[x2,y2]=w2s(CITIES[s.b].x,CITIES[s.b].y);const dx=x2-x1,dy=y2-y1;const L2=dx*dx+dy*dy||1;let q=((sx-x1)*dx+(sy-y1)*dy)/L2;q=Math.max(0,Math.min(1,q));const d=Math.hypot(x1+q*dx-sx,y1+q*dy-sy);if(d<bd){bd=d;best=s;}}return best;}
 function setupInput(){
  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(PTR.size===2){const [a,b]=[...PTR.values()];G={t:'p',d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:CAM.z,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,w:s2w((a.x+b.x)/2,(a.y+b.y)/2)};}else G={t:'m',x:e.clientX,y:e.clientY,cx:CAM.x,cy:CAM.y};});

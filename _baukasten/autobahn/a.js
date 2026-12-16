@@ -1319,8 +1319,12 @@ Singapur|1.295|103.854|3290|SGP
 Calais|50.95|1.86|73|FR
 Dover|51.13|1.31|31|GBR`;
 for(const k in REG2)if(!REG[k])REG[k]=REG2[k];['RUS','KAZ','UKR','SWE','NOR','FIN'].forEach(k=>{if(REG[k])REG[k].big=1;});for(const k of ['AT','CH','FR','NL','BL','CZ','PL'])if(REG2[k]){REG[k].e=REG2[k].e;}
-const CITIES=CITY_RAW.split('\n').map((r,i)=>{const [n,la,lo,pop,reg]=r.split('|');const [x,y]=P(+la,+lo);return {i,n,la:+la,lo:+lo,pop:+pop,reg,x,y};});
+const CITIES=(CITY_RAW+'\n'+CITY_RAW2).split('\n').map((r,i)=>{const [n,la,lo,pop,reg]=r.split('|');const [x,y]=P(+la,+lo);return {i,n,la:+la,lo:+lo,pop:+pop,reg,x,y};});
 const CBYN={};CITIES.forEach(c=>CBYN[c.n]=c);
+/* Raster (100 km) für schnelles Zeichnen und Antippen */
+const CGRID=new Map(),REGN={};const gkey=(x,y)=>Math.floor(x/100)+','+Math.floor(y/100);
+for(const c of CITIES){const k=gkey(c.x,c.y);let L=CGRID.get(k);if(!L)CGRID.set(k,L=[]);L.push(c);REGN[c.reg]=(REGN[c.reg]||0)+1;}for(const L of CGRID.values())L.sort((a,b)=>b.pop-a.pop);
+const CORD=[...CITIES].sort((a,b)=>b.pop-a.pop);
 /* Umriss Deutschland (Breite, Länge) */
 const DE_RAW=[[54.9,8.6],[54.8,9.4],[54.5,10.1],[54.35,10.85],[54.0,10.85],[54.05,11.6],[54.2,12.1],[54.45,12.6],[54.6,13.1],[54.55,13.65],[54.15,13.8],[53.95,14.25],[53.4,14.4],[52.85,14.15],[52.35,14.55],[51.85,14.75],[51.35,15.0],[50.85,14.8],[50.9,14.3],[50.75,13.9],[50.6,13.4],[50.4,12.9],[50.25,12.2],[50.1,12.1],[49.75,12.5],[49.35,12.85],[49.0,13.4],[48.75,13.8],[48.55,13.45],[48.25,13.0],[47.95,12.95],[47.65,13.05],[47.6,12.4],[47.45,11.3],[47.4,10.95],[47.3,10.4],[47.55,9.75],[47.65,9.5],[47.68,9.17],[47.6,8.6],[47.6,7.6],[48.0,7.55],[48.6,7.8],[48.95,8.2],[49.1,7.6],[49.1,7.0],[49.4,6.4],[49.6,6.4],[49.8,6.5],[50.1,6.1],[50.5,6.2],[50.75,6.0],[51.05,5.9],[51.45,6.15],[51.85,5.95],[52.1,6.75],[52.45,7.0],[52.65,6.7],[53.2,7.2],[53.6,7.2],[53.7,7.9],[53.55,8.1],[53.85,8.7],[54.0,8.85],[54.3,8.6],[54.6,8.8]];
 const DE_POLY=DE_RAW.map(([a,b])=>P(a,b));
