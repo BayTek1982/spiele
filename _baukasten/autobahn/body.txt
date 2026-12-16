@@ -1,0 +1,16 @@
+
+  <div class="idea">💡 <b>Ausgesucht von Tekin</b> · Verbinde echte Städte auf der Deutschlandkarte</div>
+  <section id="menuScr">
+    <img class="cover" src="titel.jpg" alt="Autobahn Tycoon">
+    <div class="shero"><div class="big2">🗺️🛣️🚗💰</div><h2>Autobahn Tycoon</h2><p>Baue das größte Autobahnnetz Deutschlands – von Landshut bis Hamburg!</p></div>
+    <div id="mBtns"></div>
+    <div class="feat"><div>🗺️ Echte Deutschlandkarte</div><div>🏙️ Über 110 echte Städte</div><div>🌉 Brücken über Rhein, Donau & Co.</div><div>⛰️ Tunnel durch Gebirge</div><div>🛣️ Bis 4 Spuren je Richtung</div><div>🚦 Echter Verkehr mit Stau</div><div>💰 5 Mautsysteme</div><div>☕ Raststätten</div><div>✣ Autobahnkreuze</div><div>🇦🇹 Später ins Ausland</div><div>🌐 Online zusammen bauen</div></div>
+  </section>
+  <section id="gameScr" class="hidden">
+    <canvas id="cv"></canvas>
+    <div class="hud"><button class="hb" id="gHome" title="Hauptmenü">🏠</button><div class="hc money" id="hMoney">0 €</div><div class="hc" id="hRate">0</div><div class="hc lvbox" id="hLv">⭐ 1<i></i></div><div class="hc" id="hTime"></div><div class="hc" id="hSat"></div>
+      <span class="hsp"></span><div class="spd"><button>❚❚</button><button>▶</button><button>▶▶</button><button>▶▶▶</button></div><button class="hb" id="gTraf" title="Verkehrslage (V)">🚦</button><button class="hb" id="zOut">－</button><button class="hb" id="zIn">＋</button><button class="hb" id="gCtr" title="Mein Netz">🎯</button></div>
+    <div id="evt" class="hidden"></div><div class="hint hidden" id="hint"></div><div class="toasts" id="toasts"></div><div id="mis" class="hidden"></div>
+    <div class="sheet hidden" id="sheet"><div class="shh"><b id="shTitle"></b><button class="tiny" id="shClose">✕</button></div><div id="shBody"></div></div>
+    <div class="tabs" id="tabs"></div>
+  </section>

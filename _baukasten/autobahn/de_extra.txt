@@ -1,0 +1,437 @@
+Erlangen|49.60|11.00|113|BY
+Fürth|49.48|10.99|129|BY
+Neu-Ulm|48.39|10.01|60|BY
+Ansbach|49.30|10.57|42|BY
+Coburg|50.26|10.96|41|BY
+Kaufbeuren|47.88|10.62|44|BY
+Neumarkt i.d.OPf.|49.28|11.46|41|BY
+Schwabach|49.33|11.02|41|BY
+Forchheim|49.72|11.06|32|BY
+Fürstenfeldbruck|48.18|11.25|37|BY
+Dachau|48.26|11.43|48|BY
+Germering|48.13|11.37|40|BY
+Starnberg|48.00|11.34|23|BY
+Weilheim|47.84|11.14|23|BY
+Bad Tölz|47.76|11.56|19|BY
+Traunstein|47.87|12.64|21|BY
+Burghausen|48.17|12.83|19|BY
+Altötting|48.23|12.68|13|BY
+Mühldorf am Inn|48.25|12.52|21|BY
+Neuburg an der Donau|48.73|11.18|30|BY
+Eichstätt|48.89|11.18|13|BY
+Kelheim|48.92|11.88|17|BY
+Abensberg|48.82|11.85|14|BY
+Mainburg|48.64|11.78|15|BY
+Pfaffenhofen|48.53|11.51|27|BY
+Schrobenhausen|48.56|11.26|17|BY
+Neustadt an der Donau|48.80|11.77|15|BY
+Mallersdorf-Pfaffenberg|48.77|12.23|7|BY
+Geiselhöring|48.83|12.40|7|BY
+Bogen|48.91|12.69|10|BY
+Plattling|48.78|12.87|13|BY
+Landau an der Isar|48.67|12.69|14|BY
+Eggenfelden|48.40|12.76|14|BY
+Pfarrkirchen|48.43|12.94|13|BY
+Vilshofen|48.63|13.19|17|BY
+Regen|48.97|13.13|11|BY
+Zwiesel|49.02|13.24|9|BY
+Freyung|48.81|13.55|7|BY
+Cham|49.22|12.66|17|BY
+Furth im Wald|49.31|12.84|9|BY
+Schwandorf|49.33|12.11|29|BY
+Tirschenreuth|49.88|12.33|9|BY
+Marktredwitz|50.00|12.08|17|BY
+Selb|50.17|12.13|15|BY
+Kulmbach|50.10|11.45|26|BY
+Lichtenfels|50.14|11.06|20|BY
+Kronach|50.24|11.33|17|BY
+Bad Kissingen|50.20|10.08|22|BY
+Kitzingen|49.74|10.16|22|BY
+Bad Neustadt an der Saale|50.32|10.21|15|BY
+Haßfurt|50.03|10.51|13|BY
+Lohr am Main|49.99|9.58|15|BY
+Miltenberg|49.70|9.26|9|BY
+Rothenburg ob der Tauber|49.38|10.18|11|BY
+Dinkelsbühl|49.07|10.32|12|BY
+Weißenburg|49.03|10.97|18|BY
+Gunzenhausen|49.11|10.75|17|BY
+Nördlingen|48.85|10.49|20|BY
+Donauwörth|48.72|10.78|20|BY
+Dillingen an der Donau|48.58|10.49|19|BY
+Günzburg|48.45|10.28|21|BY
+Krumbach|48.24|10.36|13|BY
+Mindelheim|48.05|10.49|15|BY
+Landsberg am Lech|48.05|10.87|29|BY
+Füssen|47.57|10.70|15|BY
+Lindau|47.55|9.68|25|BY
+Sonthofen|47.52|10.28|21|BY
+Immenstadt|47.56|10.22|14|BY
+Bad Reichenhall|47.72|12.88|18|BY
+Berchtesgaden|47.63|13.00|8|BY
+Wasserburg am Inn|48.06|12.23|13|BY
+Ebersberg|48.08|11.97|12|BY
+Freilassing|47.84|12.98|17|BY
+Herzogenaurach|49.57|10.88|24|BY
+Lauf an der Pegnitz|49.51|11.28|26|BY
+Zirndorf|49.44|10.95|26|BY
+Roth|49.25|11.09|25|BY
+Hersbruck|49.51|11.43|12|BY
+Sulzbach-Rosenberg|49.50|11.75|20|BY
+Burglengenfeld|49.21|12.04|14|BY
+Neutraubling|48.99|12.20|14|BY
+Unterschleißheim|48.28|11.58|29|BY
+Garching|48.25|11.65|18|BY
+Ottobrunn|48.06|11.66|21|BY
+Unterhaching|48.06|11.62|26|BY
+Puchheim|48.17|11.35|21|BY
+Olching|48.21|11.33|28|BY
+Gauting|48.07|11.38|21|BY
+Wolfratshausen|47.91|11.42|19|BY
+Geretsried|47.86|11.48|25|BY
+Penzberg|47.75|11.38|17|BY
+Murnau|47.68|11.20|12|BY
+Pocking|48.40|13.31|16|BY
+Waldkraiburg|48.21|12.40|23|BY
+Simbach am Inn|48.27|13.02|10|BY
+Ergolding|48.58|12.20|13|BY
+Altdorf bei Landshut|48.56|12.11|11|BY
+Geisenhausen|48.47|12.26|7|BY
+Neufahrn in Niederbayern|48.73|12.19|4|BY
+Pfeffenhausen|48.66|11.97|5|BY
+Reutlingen|48.49|9.21|116|BW
+Esslingen|48.74|9.31|93|BW
+Ludwigsburg|48.89|9.19|94|BW
+Tübingen|48.52|9.06|91|BW
+Villingen-Schwenningen|48.06|8.46|86|BW
+Göppingen|48.70|9.65|58|BW
+Sindelfingen|48.71|9.00|65|BW
+Böblingen|48.68|9.01|50|BW
+Aalen|48.84|10.09|68|BW
+Schwäbisch Gmünd|48.80|9.80|61|BW
+Friedrichshafen|47.65|9.48|61|BW
+Offenburg|48.47|7.94|60|BW
+Waiblingen|48.83|9.32|56|BW
+Baden-Baden|48.76|8.24|55|BW
+Ravensburg|47.78|9.61|50|BW
+Rastatt|48.86|8.20|50|BW
+Heidenheim|48.68|10.15|50|BW
+Lörrach|47.61|7.66|49|BW
+Leonberg|48.80|9.01|48|BW
+Bruchsal|49.12|8.60|45|BW
+Schwäbisch Hall|49.11|9.74|41|BW
+Nürtingen|48.63|9.34|41|BW
+Kirchheim unter Teck|48.65|9.45|41|BW
+Weinheim|49.55|8.67|45|BW
+Sinsheim|49.25|8.88|35|BW
+Biberach an der Riß|48.10|9.79|33|BW
+Singen|47.76|8.84|48|BW
+Rottweil|48.17|8.63|25|BW
+Tuttlingen|47.98|8.82|36|BW
+Balingen|48.27|8.85|35|BW
+Albstadt|48.21|9.02|45|BW
+Ettlingen|48.94|8.41|39|BW
+Bietigheim-Bissingen|48.96|9.13|43|BW
+Fellbach|48.81|9.28|45|BW
+Lahr|48.34|7.87|47|BW
+Kehl|48.57|7.81|37|BW
+Emmendingen|48.12|7.85|28|BW
+Mosbach|49.35|9.15|23|BW
+Crailsheim|49.13|10.07|35|BW
+Ellwangen|48.96|10.13|25|BW
+Wertheim|49.76|9.52|23|BW
+Bad Mergentheim|49.49|9.77|24|BW
+Freudenstadt|48.46|8.41|24|BW
+Calw|48.71|8.74|24|BW
+Überlingen|47.77|9.16|23|BW
+Sigmaringen|48.09|9.22|17|BW
+Waldshut-Tiengen|47.62|8.21|24|BW
+Rheinfelden (Baden)|47.56|7.79|33|BW
+Schorndorf|48.80|9.53|40|BW
+Backnang|48.95|9.43|38|BW
+Ehingen|48.28|9.72|26|BW
+Wangen im Allgäu|47.69|9.83|27|BW
+Offenbach|50.10|8.77|130|HE
+Hanau|50.13|8.92|97|HE
+Marburg|50.81|8.77|77|HE
+Rüsselsheim|49.99|8.42|66|HE
+Wetzlar|50.56|8.50|53|HE
+Bad Homburg|50.23|8.62|54|HE
+Oberursel|50.20|8.58|46|HE
+Rodgau|50.02|8.88|45|HE
+Dreieich|50.02|8.69|42|HE
+Bensheim|49.68|8.62|41|HE
+Hofheim am Taunus|50.09|8.45|40|HE
+Maintal|50.15|8.84|39|HE
+Limburg an der Lahn|50.39|8.06|36|HE
+Bad Hersfeld|50.87|9.71|30|HE
+Friedberg (Hessen)|50.34|8.75|29|HE
+Viernheim|49.54|8.58|34|HE
+Langen|49.99|8.67|38|HE
+Neu-Isenburg|50.05|8.70|38|HE
+Mörfelden-Walldorf|49.99|8.58|35|HE
+Dietzenbach|50.01|8.79|34|HE
+Lampertheim|49.60|8.47|32|HE
+Baunatal|51.25|9.42|28|HE
+Eschwege|51.19|10.05|20|HE
+Korbach|51.28|8.87|24|HE
+Alsfeld|50.75|9.27|16|HE
+Bad Nauheim|50.36|8.75|33|HE
+Heppenheim|49.64|8.64|26|HE
+Idstein|50.22|8.27|25|HE
+Gelsenkirchen|51.51|7.10|260|NW
+Mönchengladbach|51.19|6.44|261|NW
+Krefeld|51.33|6.56|227|NW
+Oberhausen|51.47|6.85|210|NW
+Hagen|51.36|7.47|189|NW
+Hamm|51.68|7.82|180|NW
+Mülheim an der Ruhr|51.43|6.88|170|NW
+Leverkusen|51.03|6.98|163|NW
+Solingen|51.17|7.08|159|NW
+Herne|51.54|7.22|156|NW
+Neuss|51.20|6.69|152|NW
+Bottrop|51.52|6.92|117|NW
+Recklinghausen|51.61|7.20|111|NW
+Remscheid|51.18|7.19|111|NW
+Bergisch Gladbach|50.99|7.13|111|NW
+Moers|51.45|6.63|104|NW
+Gütersloh|51.91|8.38|101|NW
+Witten|51.44|7.33|96|NW
+Iserlohn|51.38|7.70|92|NW
+Düren|50.80|6.48|91|NW
+Ratingen|51.30|6.85|87|NW
+Marl|51.66|7.09|84|NW
+Lünen|51.62|7.52|86|NW
+Velbert|51.34|7.04|81|NW
+Minden|52.29|8.92|82|NW
+Viersen|51.26|6.39|77|NW
+Gladbeck|51.57|6.99|75|NW
+Rheine|52.28|7.44|76|NW
+Dorsten|51.66|6.96|75|NW
+Troisdorf|50.82|7.15|75|NW
+Detmold|51.94|8.88|74|NW
+Arnsberg|51.40|8.06|73|NW
+Castrop-Rauxel|51.55|7.31|73|NW
+Bocholt|51.84|6.62|71|NW
+Lüdenscheid|51.22|7.63|72|NW
+Dinslaken|51.56|6.74|67|NW
+Herford|52.11|8.67|66|NW
+Kerpen|50.87|6.70|66|NW
+Grevenbroich|51.09|6.59|64|NW
+Unna|51.54|7.69|59|NW
+Wesel|51.66|6.62|60|NW
+Euskirchen|50.66|6.79|58|NW
+Bergheim|50.95|6.64|62|NW
+Hürth|50.88|6.86|59|NW
+Lippstadt|51.67|8.35|67|NW
+Soest|51.57|8.11|47|NW
+Ahlen|51.76|7.89|53|NW
+Meschede|51.35|8.28|30|NW
+Kleve|51.79|6.14|52|NW
+Coesfeld|51.95|7.17|36|NW
+Borken|51.84|6.86|42|NW
+Olpe|51.03|7.85|25|NW
+Gummersbach|51.03|7.56|51|NW
+Bad Salzuflen|52.09|8.75|54|NW
+Höxter|51.77|9.38|29|NW
+Brilon|51.40|8.57|25|NW
+Hilden|51.17|6.94|55|NW
+Langenfeld|51.11|6.95|59|NW
+Siegburg|50.80|7.21|41|NW
+Bad Oeynhausen|52.20|8.80|49|NW
+Lemgo|52.03|8.90|41|NW
+Salzgitter|52.15|10.33|104|NI
+Hildesheim|52.15|9.95|101|NI
+Delmenhorst|53.05|8.63|77|NI
+Wilhelmshaven|53.53|8.11|76|NI
+Celle|52.62|10.08|69|NI
+Garbsen|52.42|9.60|61|NI
+Hameln|52.10|9.36|57|NI
+Lingen|52.52|7.32|55|NI
+Langenhagen|52.45|9.74|54|NI
+Nordhorn|52.43|7.07|54|NI
+Wolfenbüttel|52.16|10.54|52|NI
+Goslar|51.91|10.43|50|NI
+Peine|52.32|10.23|50|NI
+Emden|53.37|7.21|50|NI
+Cuxhaven|53.87|8.69|48|NI
+Stade|53.60|9.48|47|NI
+Gifhorn|52.48|10.55|42|NI
+Lehrte|52.37|9.98|44|NI
+Melle|52.20|8.34|46|NI
+Wunstorf|52.43|9.43|41|NI
+Aurich|53.47|7.48|42|NI
+Leer|53.23|7.45|35|NI
+Papenburg|53.08|7.40|37|NI
+Cloppenburg|52.85|8.05|36|NI
+Vechta|52.73|8.29|33|NI
+Meppen|52.69|7.29|35|NI
+Nienburg|52.64|9.21|32|NI
+Uelzen|52.97|10.56|34|NI
+Buxtehude|53.48|9.70|40|NI
+Winsen (Luhe)|53.36|10.21|35|NI
+Osterode am Harz|51.73|10.25|21|NI
+Northeim|51.71|10.00|29|NI
+Einbeck|51.82|9.87|31|NI
+Holzminden|51.83|9.45|20|NI
+Soltau|52.99|9.84|22|NI
+Verden|52.92|9.23|28|NI
+Rotenburg (Wümme)|53.11|9.40|22|NI
+Nordenham|53.49|8.48|26|NI
+Varel|53.40|8.14|24|NI
+Jever|53.57|7.90|14|NI
+Norden|53.60|7.21|25|NI
+Helmstedt|52.23|11.01|25|NI
+Neumünster|54.07|9.98|80|SH
+Norderstedt|53.71|10.00|80|SH
+Elmshorn|53.75|9.65|50|SH
+Pinneberg|53.66|9.80|44|SH
+Wedel|53.58|9.70|34|SH
+Ahrensburg|53.67|10.24|34|SH
+Itzehoe|53.93|9.51|32|SH
+Rendsburg|54.30|9.66|28|SH
+Schleswig|54.52|9.56|25|SH
+Heide|54.20|9.10|22|SH
+Husum|54.48|9.05|23|SH
+Bad Oldesloe|53.81|10.38|25|SH
+Eckernförde|54.47|9.84|22|SH
+Geesthacht|53.44|10.37|31|SH
+Ratzeburg|53.70|10.76|15|SH
+Neustadt in Holstein|54.10|10.81|15|SH
+Plön|54.16|10.42|9|SH
+Bad Segeberg|53.94|10.31|18|SH
+Kaltenkirchen|53.83|9.96|22|SH
+Mölln|53.63|10.69|19|SH
+Greifswald|54.09|13.38|59|MV
+Wismar|53.89|11.46|43|MV
+Güstrow|53.79|12.18|29|MV
+Waren (Müritz)|53.52|12.68|21|MV
+Neustrelitz|53.36|13.07|20|MV
+Parchim|53.43|11.85|18|MV
+Ludwigslust|53.33|11.50|12|MV
+Anklam|53.86|13.69|12|MV
+Pasewalk|53.51|13.99|10|MV
+Bergen auf Rügen|54.42|13.43|14|MV
+Ribnitz-Damgarten|54.24|12.43|15|MV
+Wolgast|54.05|13.77|12|MV
+Demmin|53.91|13.04|10|MV
+Hagenow|53.43|11.19|12|MV
+Brandenburg an der Havel|52.41|12.56|72|BB
+Oranienburg|52.75|13.24|47|BB
+Eberswalde|52.83|13.82|39|BB
+Falkensee|52.56|13.09|44|BB
+Bernau bei Berlin|52.68|13.59|40|BB
+Königs Wusterhausen|52.30|13.63|38|BB
+Fürstenwalde|52.36|14.06|32|BB
+Neuruppin|52.93|12.80|31|BB
+Schwedt/Oder|53.06|14.28|30|BB
+Senftenberg|51.53|14.00|24|BB
+Prenzlau|53.32|13.86|19|BB
+Spremberg|51.57|14.37|22|BB
+Eisenhüttenstadt|52.15|14.64|24|BB
+Luckenwalde|52.09|13.17|21|BB
+Rathenow|52.60|12.34|24|BB
+Wittenberge|53.00|11.75|17|BB
+Guben|51.95|14.72|17|BB
+Finsterwalde|51.63|13.71|16|BB
+Lübben|51.94|13.89|14|BB
+Templin|53.12|13.50|16|BB
+Strausberg|52.58|13.88|27|BB
+Zossen|52.22|13.45|20|BB
+Ludwigsfelde|52.30|13.26|27|BB
+Jüterbog|51.99|13.08|12|BB
+Lutherstadt Wittenberg|51.87|12.65|45|ST
+Halberstadt|51.90|11.05|40|ST
+Stendal|52.60|11.86|39|ST
+Bitterfeld-Wolfen|51.62|12.32|37|ST
+Weißenfels|51.20|11.97|40|ST
+Merseburg|51.36|11.99|33|ST
+Bernburg|51.79|11.74|32|ST
+Naumburg|51.15|11.81|32|ST
+Wernigerode|51.84|10.79|32|ST
+Schönebeck|52.02|11.73|30|ST
+Zeitz|51.05|12.14|27|ST
+Sangerhausen|51.47|11.30|26|ST
+Aschersleben|51.75|11.46|26|ST
+Quedlinburg|51.79|11.15|24|ST
+Köthen|51.75|11.97|25|ST
+Burg|52.27|11.86|22|ST
+Salzwedel|52.85|11.15|23|ST
+Lutherstadt Eisleben|51.53|11.55|23|ST
+Genthin|52.41|12.16|14|ST
+Haldensleben|52.29|11.41|19|ST
+Bautzen|51.18|14.42|38|SN
+Freiberg|50.91|13.34|40|SN
+Pirna|50.96|13.94|38|SN
+Hoyerswerda|51.44|14.24|31|SN
+Radebeul|51.11|13.66|34|SN
+Riesa|51.31|13.29|30|SN
+Meißen|51.16|13.47|28|SN
+Freital|51.00|13.65|39|SN
+Grimma|51.24|12.73|28|SN
+Zittau|50.90|14.81|25|SN
+Delitzsch|51.53|12.34|25|SN
+Döbeln|51.12|13.12|24|SN
+Markkleeberg|51.28|12.37|25|SN
+Annaberg-Buchholz|50.58|13.00|20|SN
+Aue-Bad Schlema|50.59|12.70|20|SN
+Glauchau|50.82|12.54|22|SN
+Reichenbach im Vogtland|50.62|12.30|20|SN
+Torgau|51.56|13.01|20|SN
+Oschatz|51.30|13.11|14|SN
+Kamenz|51.27|14.10|14|SN
+Weißwasser|51.50|14.64|16|SN
+Mittweida|50.99|12.98|15|SN
+Borna|51.12|12.50|19|SN
+Crimmitschau|50.82|12.38|18|SN
+Werdau|50.73|12.38|21|SN
+Auerbach im Vogtland|50.51|12.40|18|SN
+Suhl|50.61|10.69|36|TH
+Nordhausen|51.50|10.79|41|TH
+Gotha|50.95|10.70|45|TH
+Mühlhausen|51.21|10.45|36|TH
+Altenburg|50.99|12.43|31|TH
+Ilmenau|50.68|10.92|38|TH
+Saalfeld|50.65|11.36|29|TH
+Arnstadt|50.83|10.95|28|TH
+Sonneberg|50.36|11.17|24|TH
+Meiningen|50.57|10.41|25|TH
+Sömmerda|51.16|11.12|19|TH
+Rudolstadt|50.72|11.33|25|TH
+Apolda|51.03|11.51|21|TH
+Greiz|50.66|12.20|20|TH
+Bad Salzungen|50.81|10.23|25|TH
+Schmalkalden|50.72|10.45|19|TH
+Pößneck|50.69|11.60|12|TH
+Bad Langensalza|51.11|10.65|17|TH
+Hildburghausen|50.43|10.73|12|TH
+Leinefelde-Worbis|51.39|10.32|19|TH
+Heilbad Heiligenstadt|51.38|10.14|17|TH
+Neuwied|50.43|7.46|65|RP
+Worms|49.63|8.36|83|RP
+Speyer|49.32|8.43|51|RP
+Frankenthal|49.53|8.35|49|RP
+Landau in der Pfalz|49.20|8.12|47|RP
+Pirmasens|49.20|7.60|40|RP
+Zweibrücken|49.25|7.36|34|RP
+Bad Kreuznach|49.84|7.87|51|RP
+Idar-Oberstein|49.71|7.31|28|RP
+Neustadt an der Weinstraße|49.35|8.14|53|RP
+Ingelheim|49.97|8.06|35|RP
+Andernach|50.44|7.40|30|RP
+Bingen am Rhein|49.97|7.90|25|RP
+Mayen|50.33|7.22|19|RP
+Bitburg|49.97|6.53|15|RP
+Wittlich|49.99|6.89|19|RP
+Bad Neuenahr-Ahrweiler|50.54|7.11|28|RP
+Montabaur|50.44|7.83|14|RP
+Haßloch|49.36|8.26|21|RP
+Germersheim|49.22|8.37|21|RP
+Alzey|49.75|8.12|19|RP
+Neunkirchen|49.35|7.18|46|SL
+Homburg|49.33|7.34|42|SL
+Völklingen|49.25|6.86|39|SL
+St. Ingbert|49.28|7.12|35|SL
+Saarlouis|49.31|6.75|34|SL
+Merzig|49.44|6.64|30|SL
+St. Wendel|49.47|7.17|26|SL
+Dillingen/Saar|49.36|6.73|20|SL
