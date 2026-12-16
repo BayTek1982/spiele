@@ -108,17 +108,18 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .big3 small{display:block;font-size:min(calc(4.2vw / var(--vz,1)),22px);text-shadow:0 3px 0 #0008;white-space:normal;max-width:calc(90vw / var(--vz,1));margin:4px auto 0}
 .big3.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:translate(-50%,-50%) scale(.2)}100%{transform:translate(-50%,-50%) scale(1)}}
 #dead{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(10,10,24,.82);color:#fff;font-weight:900;font-size:22px;border-radius:16px;padding:12px 20px;text-align:center;pointer-events:none!important}#dead small{display:block;font-size:14px;color:#c9c2ff}
-#joy{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);display:none;pointer-events:none!important}#joy i{position:absolute;left:30px;top:30px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.55)}
+#joy{position:absolute;left:96px;top:calc(100% - 110px);width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);display:none;opacity:.55;pointer-events:none!important}#joy i{position:absolute;left:30px;top:30px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.55)}
 #supBar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:220px;height:22px;border-radius:12px;background:rgba(10,10,24,.7);overflow:hidden;pointer-events:none!important;border:2px solid rgba(255,255,255,.2)}
 #supBar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ffb000,#ffe23f)}#supBar b{position:relative;z-index:1;display:block;text-align:center;color:#fff;font-size:12px;line-height:18px;text-shadow:0 1px 2px #000}
 #supBar.ready{border-color:#ffe23f;box-shadow:0 0 18px #ffd23f}#supBar.ready b::after{content:' – Rechtsklick!'}
 body.touch #supBar{display:none}
 .tb{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.45);background:rgba(10,10,24,.55);color:#fff;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
-#bAtk{right:24px;bottom:34px;width:96px;height:96px;font-size:40px;background:rgba(255,90,26,.6)}#bSup{right:132px;bottom:30px;width:72px;height:72px;font-size:30px;background:conic-gradient(rgba(255,210,63,.85) var(--f,0%),rgba(10,10,24,.55) 0)}
+#bAtk{right:18px;bottom:26px;width:96px;height:96px;font-size:40px;background:rgba(255,90,26,.6)}#bSup{right:30px;bottom:136px;width:72px;height:72px;font-size:30px;background:conic-gradient(rgba(255,210,63,.85) var(--f,0%),rgba(10,10,24,.55) 0)}
 #bSup.ready{border-color:#ffe23f;box-shadow:0 0 22px #ffd23f;animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.08)}}
-#bDash{right:44px;bottom:146px;width:58px;height:58px;font-size:24px;background:conic-gradient(rgba(62,224,255,.6) var(--f,100%),rgba(10,10,24,.55) 0)}
+#bDash{right:126px;bottom:30px;width:58px;height:58px;font-size:24px;background:conic-gradient(rgba(62,224,255,.6) var(--f,100%),rgba(10,10,24,.55) 0)}
 .tb.on{border-color:#fff;background:rgba(255,255,255,.35)}
 body:not(.touch) .tb{display:none}
+body.touch #joy{display:block}#joy.act{opacity:1}
 #emoBar{position:absolute;right:8px;top:58px;display:flex;flex-direction:column;gap:6px;background:rgba(10,10,24,.8);border-radius:14px;padding:6px}#emoBar button{font-size:28px;border:none;background:none;width:46px;height:46px}
 .toasts{position:absolute;top:60px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none!important;z-index:5}
 .tst{background:rgba(10,10,24,.9);color:#fff;padding:8px 14px;border-radius:12px;font-weight:800;font-size:14px;text-align:center}.tst.good{border:1px solid #2fbf71}
@@ -1200,10 +1201,10 @@ function wireInput(){const cv=$('#cv');
  /* Touch */
  const joy=$('#joy'),jk=joy.querySelector('i');
  const area=$('#gameScr');
- addEventListener('pointerdown',e=>{if(!INGAME||e.pointerType==='mouse')return;if(e.target.closest('#modal,.modal,button'))return;USE_TOUCH=true;document.body.classList.add('touch');ac();if(e.target.closest('.tb,.hb,#emoBar'))return;if(e.clientX<innerWidth*.5&&!TOUCH.joy){TOUCH.joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};joy.style.display='block';joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px';jk.style.transform='translate(0,0)';}});
+ addEventListener('pointerdown',e=>{if(!INGAME||e.pointerType==='mouse')return;if(e.target.closest('#modal,.modal,button'))return;USE_TOUCH=true;document.body.classList.add('touch');ac();if(e.target.closest('.tb,.hb,#emoBar'))return;const zone=Math.min(innerWidth*.45,innerWidth-250);if(e.clientX<zone&&!TOUCH.joy){const cx=clamp(e.clientX,64,Math.max(64,zone-60)),cy=clamp(e.clientY,150,innerHeight-64);TOUCH.joy={id:e.pointerId,x:cx,y:cy,dx:0,dy:0};joy.classList.add('act');joy.style.left=cx+'px';joy.style.top=cy+'px';jk.style.transform='translate(0,0)';}});
  addEventListener('pointermove',e=>{const J=TOUCH.joy;if(J&&J.id===e.pointerId){let dx=e.clientX-J.x,dy=e.clientY-J.y;const l=Math.hypot(dx,dy),mx=48;if(l>mx){dx*=mx/l;dy*=mx/l;}J.dx=dx/mx;J.dy=dy/mx;jk.style.transform=`translate(${dx}px,${dy}px)`;}
   for(const k of ['atk','sup']){const S=TOUCH[k];if(S&&S.id===e.pointerId){S.dx=e.clientX-S.x;S.dy=e.clientY-S.y;S.moved=S.moved||Math.hypot(S.dx,S.dy)>14;}}});
- const up=e=>{const J=TOUCH.joy;if(J&&J.id===e.pointerId){TOUCH.joy=null;joy.style.display='none';}for(const k of ['atk','sup']){const S=TOUCH[k];if(S&&S.id===e.pointerId){TOUCH[k]=null;$('#b'+(k==='atk'?'Atk':'Sup')).classList.remove('on');if(S.cancel)continue;PEND[k]={touch:1,moved:S.moved,dx:S.dx,dy:S.dy};}}};
+ const up=e=>{const J=TOUCH.joy;if(J&&J.id===e.pointerId){TOUCH.joy=null;joy.classList.remove('act');joy.style.left='';joy.style.top='';jk.style.transform='translate(0,0)';}for(const k of ['atk','sup']){const S=TOUCH[k];if(S&&S.id===e.pointerId){TOUCH[k]=null;$('#b'+(k==='atk'?'Atk':'Sup')).classList.remove('on');if(S.cancel)continue;PEND[k]={touch:1,moved:S.moved,dx:S.dx,dy:S.dy};}}};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  for(const [k,id] of [['atk','bAtk'],['sup','bSup']]){const b=$('#'+id);b.addEventListener('pointerdown',e=>{e.preventDefault();ac();USE_TOUCH=true;document.body.classList.add('touch');TOUCH[k]={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,moved:false};b.classList.add('on');try{b.releasePointerCapture&&b.releasePointerCapture(e.pointerId);}catch(_){}});}
  $('#bDash').addEventListener('pointerdown',e=>{e.preventDefault();PEND.dash=true;});
