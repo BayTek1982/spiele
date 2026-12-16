@@ -60,10 +60,15 @@ function rollEvents(dh){if(!S.seg.length)return;const p=dh/24;
  FLOWDIRTY=FLOWDIRTY||Math.random()<p*.2;}
 let EVT=0;function evMsg(t){const e=$('#evt');e.innerHTML=t;e.classList.remove('hidden');EVT=8;}
 /* Bauen */
-function buildSeg(a,b,an,pay){const A=CITIES[a],B=CITIES[b];if(segBetween(a,b))return {err:'Diese Strecke gibt es schon.'};const bs=/^B/.test(an||'');const pl=planSeg(A,B,1,bs);const mk=maxKm(A,B,bs);
+function buildSeg(a,b,an,pay){const A=CITIES[a],B=CITIES[b];if(segBetween(a,b))return {err:'Diese Strecke gibt es schon.'};const bs=/^B/.test(an||'');const pl=planSeg(A,B,1,bs);const mk=maxKm(A,B,bs);const o=an?rStd(an):null;const ex=stdCost({km:pl.km,ln:1,m:0,br:pl.bridges.length,tun:pl.tunnel?1:0,an},o);const tot=pl.cost+ex;
  if(!owned(A.reg)||!owned(B.reg))return {err:'🔒 Beide Städte müssen in deinen Ländern liegen (🗺️ Länder kaufen).'};if(pl.km>mk)return {err:`📏 Zu weit! Höchstens ${mk} km pro Teilstück${bs?' bei Bundesstraßen':''} – baue über eine Stadt dazwischen.`};if(pl.sea)return {err:'🌊 Da ist das Meer im Weg.'};
- if(pay&&!S.sandbox){if(S.money<pl.cost)return {err:`💰 Dir fehlen ${fmtE(pl.cost-S.money)}`};S.money-=pl.cost;S.spent+=pl.cost;addXP(Math.round(pl.km*2));}
- const s={id:S.sid++,a,b,km:pl.km,ln:1,m:0,cond:100,an:an||nextA(),br:pl.bridges.length,tun:pl.tunnel?1:0};S.seg.push(s);S.stat.bridge+=s.br;S.stat.tunnel+=s.tun;FLOWDIRTY=true;return {ok:s,pl};}
+ if(pay&&!S.sandbox){if(S.money<tot)return {err:`💰 Dir fehlen ${fmtE(tot-S.money)}`+(ex?' (inkl. Ausbau wie die ganze '+an+')':'')};S.money-=tot;S.spent+=tot;addXP(Math.round(pl.km*2));}
+ const s={id:S.sid++,a,b,km:pl.km,ln:1,m:0,cond:100,an:an||nextA(),br:pl.bridges.length,tun:pl.tunnel?1:0};applyStd(s,o);S.seg.push(s);S.stat.bridge+=s.br;S.stat.tunnel+=s.tun;FLOWDIRTY=true;return {ok:s,pl,ex};}
 function laneCost(s,n){const L=isB(s)?BLANES:LANES;return Math.round((s.km*(L[Math.min(L.length,n)-1].kmc-L[Math.min(L.length,s.ln)-1].kmc*.5)*(1+(s.tun?1.5:0))+s.br*1.2e6*(n-s.ln))/1000)*1000;}
+function rSegs(an){return S.seg.filter(s=>s.an===an);}
+function rStd(an){const ls=rSegs(an);if(!ls.length)return null;const o={ln:Math.min(...ls.map(s=>s.ln)),m:Math.min(...ls.map(s=>s.m||0)),u:{}};UPG.forEach(u=>o.u[u.id]=Math.min(...ls.map(s=>s[u.id]||0)));return o;}
+/* Kosten, um ein neues Teilstück auf den Stand der ganzen Autobahn zu bringen */
+function stdCost(s,o){if(!o)return 0;let c=0;const t=Object.assign({},s);const tl=Math.min(o.ln,maxLn(s));for(let n=s.ln+1;n<=tl;n++){c+=laneCost(t,n);t.ln=n;}for(let l=(s.m||0)+1;l<=o.m;l++)c+=mautCost(s,l);UPG.forEach(u=>{for(let l=s[u.id]||0;l<o.u[u.id];l++){t[u.id]=l;c+=upCost(t,u.id);}});return c;}
+function applyStd(s,o){if(!o)return;s.ln=Math.min(o.ln,maxLn(s));s.m=o.m;UPG.forEach(u=>{if(o.u[u.id])s[u.id]=o.u[u.id];});}
 function upCost(s,u){return Math.round(s.km*UB[u].kmc*((s[u]||0)+1));}
 function mautCost(s,l){return Math.round(MAUT[l].p*(1+s.km/80)/1000)*1000;}
