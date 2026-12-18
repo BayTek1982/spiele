@@ -22,7 +22,7 @@ function setupFlInput(){addEventListener('keydown',e=>{if(!FL||!flRunning)return
   if(k==='z')toggleAP();if(k==='r')toggleAutoTaxi();if(k==='l')toast('💡 Lichter schalten sich automatisch.');if(k==='p'||k==='escape')pauseFlight();if(k==='h')flHelp();if(k==='k')skipToApproach();});
  addEventListener('keyup',e=>{KEYS[e.key.toLowerCase()]=false;});addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=false;});
  /* Joystick links */const stick=$('#stick'),knob=$('#stick i');let sid=null,sx=0,sy=0;
- $('#flyScr').addEventListener('pointerdown',e=>{if(!FL||e.target.closest('button,.thr,.sheet,#nd,#pfd'))return;const left=e.clientX<innerWidth*.45;
+ addEventListener('pointerdown',e=>{if(e.pointerType==='touch')document.body.classList.add('touch');if(!FL||!flRunning||e.target.closest('button,.thr,.sheet,#nd,#pfd,#modal,#prevPanel,.toasts'))return;const left=e.clientX<innerWidth*.45;
   if(left&&document.body.classList.contains('touch')&&sid==null){sid=e.pointerId;sx=e.clientX;sy=e.clientY;stick.style.left=(sx-65)+'px';stick.style.top=(sy-65)+'px';stick.classList.add('act');}
   else if(FL.cam!==1||true){FL.drag={id:e.pointerId,x:e.clientX,y:e.clientY};}});
  addEventListener('pointermove',e=>{if(sid===e.pointerId){const dx=clamp((e.clientX-sx)/55,-1,1),dy=clamp((e.clientY-sy)/55,-1,1);STK.x=dx;STK.y=-dy*(S&&S.inv?-1:1);knob.style.transform=`translate(${dx*36}px,${dy*36}px)`;}
