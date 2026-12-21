@@ -73,6 +73,9 @@ button,canvas{touch-action:manipulation;-webkit-user-select:none;user-select:non
 body.ingame #app{zoom:1;--vz:1}
 
 
+.mbx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbx button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;border-radius:14px}.mbx button b{font-size:16px}.mbx button small{color:var(--mut);font-weight:600;margin-top:2px}.mbx button.primary small{color:#3a1800}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}.lvgrid button{padding:8px 4px;border-radius:11px;font-weight:900;min-height:0;display:flex;flex-direction:column;align-items:center}.lvgrid button small{font-size:10px;font-weight:700;opacity:.8}.lvgrid button:disabled{opacity:.35}
+.wl{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
 
 </style>
 </head>
@@ -82,7 +85,9 @@ body.ingame #app{zoom:1;--vz:1}
   <header><span class="logo">🧱</span><h1>Mauer<b>brecher</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
 
   <div class="idea">💡 Idee von <b>Tekin</b> – nach einem Spielhallen-Klassiker von 1976</div>
-  <section id="menuScr"><div class="card"><h2>🧱 Schlag die Mauer kaputt!</h2><p>Lenke deinen Schläger nach links und rechts und lass den Ball gegen die bunte Mauer prallen. Manche Steine brauchen mehrere Treffer, graue Stahlsteine halten alles aus. Sammle Extras und räume Level für Level ab!</p><div class="stats" id="recs"></div><div class="row" style="margin-top:10px"><button class="primary" id="bPlay">▶ Start</button></div></div></section>
+  <section id="menuScr"><div class="card"><h2>🧱 Schlag die Mauer kaputt!</h2><p>Lenke deinen Schläger und lass den Ball gegen die Mauer prallen. Reise durch 6 Welten mit 30 Leveln, besiege die Bosse, sammle Extras und knack Combo-Rekorde!</p>
+   <div class="stats" id="recs"></div>
+   <div class="mbx"><button class="primary" id="bPlay"><b>▶ Abenteuer</b><small id="advSub">Level 1 – 30, danach endlos</small></button><button id="bLv"><b>🗺️ Level wählen</b><small>Freigeschaltete Level nochmal spielen</small></button><button id="bKl"><b>🕹️ Klassisch 1976</b><small>Wie am Automaten: 2 Mauern, keine Extras</small></button><button id="bEx"><b>📖 Steine & Extras</b><small>Was macht was?</small></button></div></div></section>
   <section id="gameScr" class="hidden"></section>
 
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
@@ -242,60 +247,174 @@ A.over=function(o){if(A.ended)return;A.ended=true;
 A.duel=function(o){if(!(window.NET&&NET.supported()))return;NET.coop({title:o.title,label:o.label||'Online-Wettkampf',note:o.note,min:2,max:o.max||8,start(){NET.evReset();A.online=true;A.ended=false;NET.live({s:0,o:0});o.start(NET.seed());},onData(){},stop(){if(A.online){A.online=false;A.exit();cfg&&cfg.menu&&cfg.menu();}}});};
 return A;})();
 
-window.HELP=`<h2>🧱 Mauerbrecher</h2><p><b>Steuern:</b> ◀ ▶ gedrückt halten – oder mit dem Finger irgendwo wischen. <b>🚀 LOS</b> schießt den Ball ab (und später den Laser).</p><p><b>Steine:</b> Bunte Steine gehen nach 1–3 Treffern kaputt. Graue Stahlsteine sind unzerstörbar.</p><p><b>Extras:</b> ↔️ breiter Schläger, ⚽ drei Bälle, 🐢 langsamer Ball, 🔫 Laser, ❤️ Extra-Leben.</p><p>Wenn der Ball unten herausfällt, verlierst du ein Leben. Wo der Ball den Schläger trifft, bestimmt die Richtung!</p>`;
-const W=400,H=700,PY=640,COLS=['#e0453a','#ff8a3d','#ffd23f','#2fbf71','#3ee0ff','#2f80ed','#a855f7','#ff6ad5'];
-let G=null,drag=null;
-const PAT=[
- ['........','XXXXXXXX','XXXXXXXX','XXXXXXXX','XXXXXXXX'],
- ['X.X.X.X.','.X.X.X.X','X.X.X.X.','.X.X.X.X','X.X.X.X.','.X.X.X.X'],
- ['...XX...','..XXXX..','.XXXXXX.','XXX22XXX','.XXXXXX.','..XXXX..','...XX...'],
- ['22222222','X......X','X.XXXX.X','X.X33X.X','X.XXXX.X','X......X','XXXXXXXX'],
- ['XXXXXXXX','S.S..S.S','XXXXXXXX','22222222','........','XXXXXXXX'],
- ['X......X','XX....XX','X2X..X2X','X.XXXX.X','X..33..X','XXXXXXXX'],
- ['33333333','2SSSSSS2','2XXXXXX2','2XXXXXX2','22222222'],
- ['.X.XX.X.','XXXXXXXX','X3X33X3X','XXXXXXXX','.S.SS.S.','XXXXXXXX']];
-function newGame(seed){G={rnd:ARC.rng(seed),lvl:0,score:0,lives:3,balls:[],bricks:[],pu:[],shots:[],parts:[],px:W/2,pw:80,wide:0,slow:0,laser:0,lcd:0,stuck:true};nextLevel();}
-function nextLevel(){G.lvl++;G.bricks=[];const L=G.lvl;let pat=PAT[(L-1)%PAT.length];if(L>PAT.length){pat=[];const rows=5+Math.min(4,Math.floor(L/4));for(let r=0;r<rows;r++){let s='';for(let c=0;c<8;c++){const v=G.rnd();s+=v<.12?'.':v<.2&&L>9?'S':v<.4?'2':v<.5?'3':'X';}pat.push(s);}}
-  pat.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='.')return;const hp=ch==='S'?99:ch==='2'?2:ch==='3'?3:1;G.bricks.push({x:8+c*48,y:90+r*24,w:44,h:20,hp,steel:ch==='S',col:COLS[(r+L)%COLS.length]});}));
-  resetBall();ARC.big(`Level ${L}`,'Tippe auf 🚀 LOS');}
-function resetBall(){G.balls=[{x:G.px,y:PY-12,vx:0,vy:0}];G.stuck=true;}
-function speed(){return (300+Math.min(160,G.lvl*12))*(G.slow>0?.7:1);}
-function launch(){if(!G.stuck)return;G.stuck=false;const a=-Math.PI/2+(G.rnd()-.5)*.6;const b=G.balls[0];b.vx=Math.cos(a)*speed();b.vy=Math.sin(a)*speed();tone(500,.06);}
-function update(dt){if(!G||G.dead)return;const K=ARC.k;G.pw=G.wide>0?124:80;
-  if(K.l)G.px-=420*dt;if(K.r)G.px+=420*dt;G.px=Math.max(G.pw/2,Math.min(W-G.pw/2,G.px));
-  if(ARC.kp.go){if(G.stuck)launch();else if(G.laser>0&&G.lcd<=0){G.lcd=.25;G.shots.push({x:G.px-G.pw/2+6,y:PY-8},{x:G.px+G.pw/2-6,y:PY-8});tone(1200,.04,0,'square',.04);}}
-  G.wide-=dt;G.slow-=dt;G.laser-=dt;G.lcd-=dt;
-  if(G.stuck&&G.balls[0]){G.balls[0].x=G.px;G.balls[0].y=PY-12;}
-  for(const b of G.balls){if(G.stuck)break;const steps=3;for(let s=0;s<steps;s++){b.x+=b.vx*dt/steps;b.y+=b.vy*dt/steps;
-      if(b.x<7){b.x=7;b.vx=Math.abs(b.vx);}if(b.x>W-7){b.x=W-7;b.vx=-Math.abs(b.vx);}if(b.y<7){b.y=7;b.vy=Math.abs(b.vy);}
-      if(b.vy>0&&b.y>PY-8&&b.y<PY+8&&Math.abs(b.x-G.px)<G.pw/2+7){const off=(b.x-G.px)/(G.pw/2);const a=-Math.PI/2+off*1.05;const sp=speed();b.vx=Math.cos(a)*sp;b.vy=Math.sin(a)*sp;b.y=PY-8;tone(330,.04,0,'triangle',.06);}
-      for(const k of G.bricks){if(k.dead)continue;if(b.x+6>k.x&&b.x-6<k.x+k.w&&b.y+6>k.y&&b.y-6<k.y+k.h){const ox=Math.min(b.x+6-k.x,k.x+k.w-(b.x-6)),oy=Math.min(b.y+6-k.y,k.y+k.h-(b.y-6));if(ox<oy)b.vx*=-1;else b.vy*=-1;b.x+=b.vx*.01;b.y+=b.vy*.01;hit(k);break;}}}
-    const sp=Math.hypot(b.vx,b.vy),want=speed();if(Math.abs(sp-want)>5){b.vx*=want/sp;b.vy*=want/sp;}if(Math.abs(b.vy)<want*.25){b.vy=Math.sign(b.vy||-1)*want*.3;}}
-  G.balls=G.balls.filter(b=>b.y<H+20);
-  if(!G.balls.length){G.lives--;tone(150,.4,0,'sawtooth',.1);G.wide=G.laser=0;if(G.lives<=0){ARC.over({score:G.score,rec:'mauer-rec',text:`Du hast Level ${G.lvl} erreicht.`,again:()=>play(),title:'Game Over'});G.balls=[];G.dead=1;return;}resetBall();ARC.big('Ball verloren!',`Noch ${G.lives} ${G.lives===1?'Leben':'Leben'}`);}
-  for(const s of G.shots){s.y-=600*dt;for(const k of G.bricks)if(!k.dead&&s.x>k.x&&s.x<k.x+k.w&&s.y>k.y&&s.y<k.y+k.h){s.y=-99;hit(k);break;}}G.shots=G.shots.filter(s=>s.y>-10);
-  for(const u of G.pu){u.y+=130*dt;if(u.y>PY-10&&u.y<PY+14&&Math.abs(u.x-G.px)<G.pw/2+12){u.got=1;power(u.k);}}G.pu=G.pu.filter(u=>!u.got&&u.y<H+20);
-  for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt;}G.parts=G.parts.filter(p=>p.life>0);
-  G.bricks=G.bricks.filter(k=>!k.dead);if(!G.bricks.some(k=>!k.steel)&&!G.dead){G.score+=100*G.lvl;sWin();nextLevel();}}
-function hit(k){if(k.steel){tone(900,.03,0,'square',.03);return;}k.hp--;if(k.hp>0){tone(600,.04);return;}k.dead=1;G.score+=10*G.lvl;tone(700+Math.random()*300,.05,0,'square',.05);for(let i=0;i<8;i++)G.parts.push({x:k.x+k.w/2,y:k.y+k.h/2,vx:(Math.random()-.5)*200,vy:-Math.random()*150,life:.6,c:k.col});
-  if(G.rnd()<.13)G.pu.push({x:k.x+k.w/2,y:k.y+k.h/2,k:['wide','multi','slow','laser','wide','multi','life'][Math.floor(G.rnd()*7)]});}
-function power(k){tone(660,.06);tone(990,.1,.07);if(k==='wide')G.wide=15;if(k==='slow')G.slow=12;if(k==='laser')G.laser=12;if(k==='life')G.lives=Math.min(6,G.lives+1);
-  if(k==='multi'&&!G.stuck){const b=G.balls[0];if(b)for(const d of [-.4,.4]){const a=Math.atan2(b.vy,b.vx)+d;G.balls.push({x:b.x,y:b.y,vx:Math.cos(a)*speed(),vy:Math.sin(a)*speed()});}}
-  ARC.big({wide:'↔️ Breiter Schläger!',multi:'⚽ Drei Bälle!',slow:'🐢 Langsamer Ball!',laser:'🔫 Laser! Drück 🚀',life:'❤️ Extra-Leben!'}[k],'',1200);}
-function draw(c){c.fillStyle='#0c1022';c.fillRect(0,0,W,H);
-  for(const k of G.bricks){c.fillStyle=k.steel?'#8a93a6':k.col;c.globalAlpha=k.steel?1:k.hp>=3?1:k.hp===2?.85:.75;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,4);c.fill();c.globalAlpha=1;c.fillStyle='#ffffff40';c.fillRect(k.x+3,k.y+3,k.w-6,4);if(k.hp>1&&!k.steel){c.fillStyle='#0006';c.font='900 12px Nunito,sans-serif';c.textAlign='center';c.fillText(k.hp,k.x+k.w/2,k.y+15);}if(k.steel){c.fillStyle='#ffffff60';c.fillRect(k.x+4,k.y+8,4,4);c.fillRect(k.x+k.w-8,k.y+8,4,4);}}
-  for(const u of G.pu){c.fillStyle='#ffffff30';c.beginPath();c.arc(u.x,u.y,14,0,7);c.fill();ARC.emoji(c,{wide:'↔️',multi:'⚽',slow:'🐢',laser:'🔫',life:'❤️'}[u.k],u.x,u.y,18);}
-  c.fillStyle='#ff5a5a';for(const s of G.shots)c.fillRect(s.x-2,s.y-8,4,12);
-  const g=c.createLinearGradient(0,PY-7,0,PY+7);g.addColorStop(0,'#ffd8b0');g.addColorStop(1,'#ff8a3d');c.fillStyle=g;c.beginPath();c.roundRect(G.px-G.pw/2,PY-7,G.pw,14,7);c.fill();if(G.laser>0){c.fillStyle='#e0453a';c.fillRect(G.px-G.pw/2+3,PY-12,6,6);c.fillRect(G.px+G.pw/2-9,PY-12,6,6);}
-  c.fillStyle='#fff';for(const b of G.balls){c.beginPath();c.arc(b.x,b.y,7,0,7);c.fill();}
-  for(const p of G.parts){c.globalAlpha=Math.min(1,p.life*2);c.fillStyle=p.c;c.fillRect(p.x-3,p.y-3,6,6);}c.globalAlpha=1;
-  ARC.text(c,`${G.score}`,10,26,18);ARC.text(c,`Level ${G.lvl}`,W/2,26,14,'#ff8a3d','center');c.font='14px sans-serif';c.textAlign='right';c.fillText('❤️'.repeat(Math.max(0,G.lives)),W-96,24);}
-function play(seed){newGame(seed||Math.floor(Math.random()*1e9));ARC.start();}
-function showMenu(){$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Rekord</div><div class="v">${KIT.get('mauer-rec',0)}</div></div>`;}
+window.HELP=`<h2>🧱 Mauerbrecher</h2><p><b>Steuern:</b> ◀ ▶ gedrückt halten – oder mit dem Finger irgendwo wischen. <b>🚀 LOS</b> schießt den Ball ab, feuert den Laser und lässt den Magnet-Ball los. Wo der Ball den Schläger trifft, bestimmt die Richtung!</p>
+<p><b>Abenteuer:</b> 30 Level in 6 Welten (Weltall, Unterwasser, Vulkan, Eis, Dschungel, Neon-Stadt). Jedes 5. Level ist ein <b>Boss</b>: Triff ihn mit dem Ball und weiche seinen Schüssen aus. Danach geht es endlos weiter.</p>
+<p><b>Combo:</b> Triffst du mehrere Steine hintereinander, ohne dass der Ball den Schläger berührt, gibt es mehr Punkte (×2 ab 5, ×3 ab 10 …).</p>
+<p><b>Klassisch 1976:</b> 8 Reihen in 4 Farben, gelb 1 / grün 3 / orange 5 / rot 7 Punkte. Der Ball wird schneller, der Schläger halbiert sich, wenn der Ball oben anstößt. Zwei Mauern, keine Extras.</p>`;
+const W=400,H=700,PY=640,BR=7,NC=10,CW=38,BX=10,BY=96,RH=22;
+const COLS=['#e0453a','#ff8a3d','#ffd23f','#2fbf71','#3ee0ff','#2f80ed','#a855f7','#ff6ad5'];
+const WORLDS=[
+ {n:'Weltall',e:'🌌',bg:['#05061a','#16123a'],p:'star',pad:['#ffd8b0','#ff8a3d']},
+ {n:'Unterwasser',e:'🌊',bg:['#012a3d','#04506e'],p:'bub',pad:['#b8fff4','#14b8a6']},
+ {n:'Vulkan',e:'🌋',bg:['#1a0503','#4a1206'],p:'ember',pad:['#ffe0a0','#ff5a1f']},
+ {n:'Eisland',e:'❄️',bg:['#0c2033','#3b6a8f'],p:'snow',pad:['#ffffff','#8fd3ff']},
+ {n:'Dschungel',e:'🌴',bg:['#04180c','#0f3d1e'],p:'leaf',pad:['#e6ffb0','#4caf50']},
+ {n:'Neon-Stadt',e:'🌃',bg:['#0a0016','#2a0a4a'],p:'grid',pad:['#ffb3f5','#ff3ed1']}];
+/* Steine: . leer, X normal, 2/3 mehrere Treffer, S Stahl, B Bombe, G Gold, I unsichtbar, P Extra-Stein */
+const LV=[
+ ['..........','XXXXXXXXXX','XXXXXXXXXX','XXXXXXXXXX','XXXXXXXXXX'],
+ ['X.X.X.X.X.','.X.X.X.X.X','X.X.X.X.X.','.X.X.X.X.X','XPXXXXXXPX'],
+ ['....XX....','...XXXX...','..XXXXXX..','.XXX22XXX.','..XXXXXX..','...XXXX...','....XX....'],
+ ['.XX....XX.','XXXX..XXXX','XXXXXXXXXX','XXXXGGXXXX','.XXXXXXXX.','..XXXXXX..','...XXXX...','....XX....'],
+ [],/* Boss */
+ ['2222222222','X........X','X.XXXXXX.X','X.X3BB3X.X','X.XXXXXX.X','X........X','XXXXXXXXXX'],
+ ['XXXXXXXXXX','S.S.SS.S.S','XXXXXXXXXX','2222222222','..........','XPXXGGXXPX'],
+ ['B.X.B.X.B.','XXXXXXXXXX','.X.X.X.X.X','XXXXXXXXXX','B.X.B.X.B.'],
+ ['....33....','...3223...','..322223..','.32222223.','3222BB2223','SSSS..SSSS'],
+ [],
+ ['IIIIIIIIII','XXXXXXXXXX','I.I.I.I.I.','XXXXXXXXXX','IIIIGGIIII'],
+ ['X..XXXX..X','XX..XX..XX','XXX....XXX','XX..XX..XX','X..XXXX..X','PPPPPPPPPP'],
+ ['3333333333','2SSSSSSSS2','2XXXXXXXX2','2XBXGGXBX2','2222222222'],
+ ['.XXXXXXXX.','X.XXXXXX.X','XX.XXXX.XX','XXX.GG.XXX','XXXX..XXXX','SSS....SSS'],
+ [],
+ ['GXGXGXGXGX','XGXGXGXGXG','..........','BBBBBBBBBB','XXXXXXXXXX','XXXXXXXXXX'],
+ ['S........S','SX......XS','SXX....XXS','SXXX33XXXS','SXXXXXXXXS','S..PXXP..S'],
+ ['..X....X..','...X..X...','..XXXXXX..','.XX3XX3XX.','XXXXXXXXXX','X.XXXXXX.X','X.X....X.X','...XX.XX..'],
+ ['IXIXIXIXIX','XIXIXIXIXI','2222BB2222','SS.SSSS.SS','XXXXXXXXXX'],
+ [],
+ ['....GG....','...XXXX...','..XXXXXX..','.XXXXXXXX.','XXXXXXXXXX','..SS..SS..','..XX..XX..','.XXX..XXX.'],
+ ['B2B2B2B2B2','2X2X2X2X2X','X3X3X3X3X3','3X3X3X3X3X','PPPPPPPPPP'],
+ ['SSSSSSSSSS','3........3','3.GGGGGG.3','3.XXXXXX.3','3........3','SSSS..SSSS'],
+ ['X.X.X.X.X.','IXIXIXIXIX','X.X.X.X.X.','BXBXBXBXBX','3333333333','2222222222'],
+ [],
+ ['XX.XXXX.XX','X3X.33.X3X','XX.XXXX.XX','..B....B..','SXXXGGXXXS','XXXXXXXXXX','2222222222'],
+ ['....SS....','...S33S...','..S3GG3S..','.S3BXXB3S.','S333XX333S','..........','PXXXXXXXXP'],
+ ['3I3I3I3I3I','I2I2I2I2I2','BXBXBXBXBX','2S2S22S2S2','XXXXXXXXXX','GGGGGGGGGG'],
+ ['3333333333','3SSSSSSSS3','3SBBBBBBS3','3SGGGGGGS3','3SSSS.SSS3','3333..3333','XXXXXXXXXX'],
+ []];
+const BOSSN=['Sternenkrake','Tiefsee-Hai','Lava-Golem','Frost-Drache','Dschungel-Gorilla','Neon-Roboter'];
+const PUS={wide:{e:'↔️',n:'Breiter Schläger!',g:1},multi:{e:'⚽',n:'Drei Bälle!',g:1},slow:{e:'🐢',n:'Langsamer Ball!',g:1},laser:{e:'🔫',n:'Laser! Drück 🚀',g:1},life:{e:'❤️',n:'Extra-Leben!',g:1},
+ magnet:{e:'🧲',n:'Magnet! Ball bleibt kleben',g:1},fire:{e:'🔥',n:'Feuerball! Geht durch alles',g:1},shield:{e:'🛡️',n:'Schutzwand unten!',g:1},x2:{e:'✖️',n:'Doppelte Punkte!',g:1},
+ small:{e:'🤏',n:'Mini-Schläger …',g:0},fast:{e:'⚡',n:'Turbo-Ball …',g:0}};
+const PUL=['wide','multi','slow','laser','magnet','fire','shield','x2','wide','multi','life','small','fast'];
+let G=null,drag=null,FX=[];
+const wOf=L=>WORLDS[Math.floor((L-1)/5)%WORLDS.length];
+function newGame(seed,o){o=o||{};G={rnd:ARC.rng(seed),mode:o.mode||'adv',lvl:(o.start||1)-1,score:0,lives:3,balls:[],bricks:[],pu:[],shots:[],parts:[],pops:[],px:W/2,pw:80,wide:0,slow:0,laser:0,lcd:0,magnet:0,fire:0,shield:0,x2:0,small:0,fast:0,stuck:true,combo:0,best:0,boss:null,bshots:[],shake:0,stun:0,hits:0,top:false,wall:0,t:0};
+ if(G.mode==='kl'){G.lives=3;klWall();}else nextLevel();}
+function klWall(){G.wall++;G.bricks=[];G.lvl=G.wall;const cs=['#e0453a','#e0453a','#ff8a3d','#ff8a3d','#2fbf71','#2fbf71','#ffd23f','#ffd23f'],pt=[7,7,5,5,3,3,1,1];
+ for(let r=0;r<8;r++)for(let c=0;c<14;c++)G.bricks.push({x:4+c*28.3,y:110+r*16,w:26,h:12,hp:1,col:cs[r],pts:pt[r],row:r});G.hits=0;G.top=false;G.pw=80;resetBall();ARC.big(G.wall===1?'Klassisch 1976':'Mauer 2!','Tippe auf 🚀 LOS');}
+function brick(ch,r,c,L){const hp=ch==='S'?99:ch==='2'?2:ch==='3'?3:ch==='I'?2:1;return {x:BX+c*CW,y:BY+r*RH,w:CW-2,h:RH-4,hp,max:hp,t:ch,steel:ch==='S',inv:ch==='I',col:ch==='G'?'#ffd23f':ch==='B'?'#ff3b30':ch==='P'?'#ffffff':COLS[(r+L)%COLS.length],fl:0};}
+function nextLevel(){G.lvl++;G.bricks=[];G.boss=null;G.bshots=[];const L=G.lvl;let pat=LV[(L-1)%LV.length];const endless=L>LV.length;
+ if(L%5===0){mkBoss(L);}else{if(endless){pat=[];const rows=6+Math.min(4,Math.floor((L-30)/5));for(let r=0;r<rows;r++){let s='';for(let c=0;c<NC;c++){const v=G.rnd();s+=v<.1?'.':v<.18?'S':v<.36?'2':v<.48?'3':v<.53?'B':v<.57?'G':v<.62?'I':v<.66?'P':'X';}pat.push(s);}}
+  pat.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch!=='.')G.bricks.push(brick(ch,r,c,L));}));}
+ if(L>1&&!(L>LV.length)){const mx=KIT.get('mauer-max',1);if(L>mx)KIT.set('mauer-max',L);}
+ resetBall();const w=wOf(L);ARC.big(L%5===0?`👾 BOSS: ${BOSSN[(L/5-1)%BOSSN.length]}`:`${w.e} Level ${L}`,L%5===0?'Triff ihn mit dem Ball!':w.n+' · Tippe auf 🚀 LOS',2200);}
+function mkBoss(L){const k=(L/5-1)%BOSSN.length,lap=Math.floor((L-1)/30);const hp=Math.round((18+k*6)*(1+lap*.6));G.boss={k,x:W/2-70,y:110,w:140,h:72,hp,max:hp,vx:60+k*10,st:2,fl:0,ph:0};
+ for(let c=0;c<NC;c++)if(c%3!==1)G.bricks.push(brick(k>=3?'S':'2',7,c,L));}
+function resetBall(){G.balls=[{x:G.px,y:PY-12,vx:0,vy:0}];G.stuck=true;G.combo=0;}
+function speed(){if(G.mode==='kl'){let s=270;if(G.hits>=4)s+=40;if(G.hits>=12)s+=40;if(G.hitO)s+=40;if(G.hitR)s+=40;return s;}return (300+Math.min(170,G.lvl*7))*(G.slow>0?.7:1)*(G.fast>0?1.3:1);}
+function launch(){if(!G.stuck)return;G.stuck=false;const a=-Math.PI/2+(G.rnd()-.5)*.6;for(const b of G.balls){const sp=speed();b.vx=Math.cos(a)*sp;b.vy=Math.sin(a)*sp;b.stick=0;}tone(500,.06);}
+function padW(){if(G.mode==='kl')return G.top?40:80;let w=80;if(G.wide>0)w=124;if(G.small>0)w=52;return w;}
+function update(dt){if(!G||G.dead)return;G.t+=dt;const K=ARC.k;G.pw=padW();const pspd=G.stun>0?0:440;
+ if(K.l)G.px-=pspd*dt;if(K.r)G.px+=pspd*dt;G.px=Math.max(G.pw/2,Math.min(W-G.pw/2,G.px));
+ if(ARC.kp.go){const st=G.balls.filter(b=>b.stick);if(G.stuck)launch();else if(st.length){for(const b of st){b.stick=0;const sp=speed();const off=(b.x-G.px)/(G.pw/2);const a=-Math.PI/2+off*1.05;b.vx=Math.cos(a)*sp;b.vy=Math.sin(a)*sp;}tone(520,.05);}
+  else if(G.laser>0&&G.lcd<=0){G.lcd=.22;G.shots.push({x:G.px-G.pw/2+6,y:PY-8},{x:G.px+G.pw/2-6,y:PY-8});tone(1200,.04,0,'square',.04);}}
+ for(const k of ['wide','slow','laser','lcd','magnet','fire','x2','small','fast','stun'])G[k]-=dt;G.shake=Math.max(0,G.shake-dt*3);
+ if(G.stuck&&G.balls[0]){G.balls[0].x=G.px;G.balls[0].y=PY-12;}
+ for(const b of G.balls){if(b.stick){b.x=G.px+b.sx;b.y=PY-12;continue;}if(G.stuck)break;(b.tr||(b.tr=[])).unshift([b.x,b.y]);if(b.tr.length>8)b.tr.pop();
+  const steps=4;for(let s=0;s<steps;s++){b.x+=b.vx*dt/steps;b.y+=b.vy*dt/steps;
+   if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx);}if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx);}if(b.y<BR+40){b.y=BR+40;b.vy=Math.abs(b.vy);if(G.mode==='kl'&&!G.top&&G.bricks.length<112*.98){G.top=true;}}
+   if(b.vy>0&&b.y>PY-8&&b.y<PY+8&&Math.abs(b.x-G.px)<G.pw/2+BR){if(G.magnet>0){b.stick=1;b.sx=b.x-G.px;b.vx=b.vy=0;tone(260,.04);G.combo=0;break;}
+    const off=(b.x-G.px)/(G.pw/2);const a=-Math.PI/2+off*1.05;const sp=speed();b.vx=Math.cos(a)*sp;b.vy=Math.sin(a)*sp;b.y=PY-8;G.combo=0;tone(330,.04,0,'triangle',.06);}
+   if(G.shield>0&&b.vy>0&&b.y>H-22){b.vy=-Math.abs(b.vy);G.shield=0;tone(800,.1);boom(b.x,H-20,'#3ee0ff',12);}
+   if(G.boss&&hitRect(b,G.boss)){bossHit(G.fire>0?3:1);}
+   for(const k of G.bricks){if(k.dead)continue;if(b.x+BR>k.x&&b.x-BR<k.x+k.w&&b.y+BR>k.y&&b.y-BR<k.y+k.h){if(!(G.fire>0&&!k.steel)){const ox=Math.min(b.x+BR-k.x,k.x+k.w-(b.x-BR)),oy=Math.min(b.y+BR-k.y,k.y+k.h-(b.y-BR));if(ox<oy)b.vx*=-1;else b.vy*=-1;b.x+=b.vx*.012;b.y+=b.vy*.012;}hit(k,G.fire>0);if(!(G.fire>0&&!k.steel))break;}}}
+  const sp=Math.hypot(b.vx,b.vy),want=speed();if(sp>0){if(Math.abs(sp-want)>5){b.vx*=want/sp;b.vy*=want/sp;}if(Math.abs(b.vy)<want*.25){b.vy=Math.sign(b.vy||-1)*want*.3;}}}
+ G.balls=G.balls.filter(b=>b.y<H+20);
+ if(!G.balls.length){G.lives--;G.shake=1;tone(150,.4,0,'sawtooth',.1);G.wide=G.laser=G.magnet=G.fire=G.small=G.fast=0;if(G.lives<=0){gameOver();return;}resetBall();ARC.big('Ball verloren!',`Noch ${G.lives} Leben`);}
+ for(const s of G.shots){s.y-=600*dt;if(G.boss&&s.x>G.boss.x&&s.x<G.boss.x+G.boss.w&&s.y<G.boss.y+G.boss.h&&s.y>G.boss.y){s.y=-99;bossHit(1);continue;}for(const k of G.bricks)if(!k.dead&&s.x>k.x&&s.x<k.x+k.w&&s.y>k.y&&s.y<k.y+k.h){s.y=-99;hit(k);break;}}G.shots=G.shots.filter(s=>s.y>-10);
+ for(const u of G.pu){u.y+=140*dt;u.r=(u.r||0)+dt*3;if(u.y>PY-10&&u.y<PY+14&&Math.abs(u.x-G.px)<G.pw/2+12){u.got=1;power(u.k);}}G.pu=G.pu.filter(u=>!u.got&&u.y<H+20);
+ for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt;}G.parts=G.parts.filter(p=>p.life>0);
+ for(const p of G.pops){p.y-=40*dt;p.life-=dt;}G.pops=G.pops.filter(p=>p.life>0);
+ for(const k of G.bricks)k.fl=Math.max(0,k.fl-dt*4);
+ if(G.boss)bossStep(dt);
+ G.bricks=G.bricks.filter(k=>!k.dead);
+ if(G.mode==='kl'){if(!G.bricks.length){if(G.wall>=2){G.score+=500;win();return;}sWin();klWall();}return;}
+ const done=G.boss?G.boss.hp<=0:!G.bricks.some(k=>!k.steel);if(done&&!G.dead){G.score+=100*G.lvl+(G.boss?1000:0);sWin();if(G.lvl===30){ARC.big('🏆 Alle 30 Level geschafft!','Jetzt geht es endlos weiter …',3000);confetti();}nextLevel();}}
+function hitRect(b,R){if(b.x+BR>R.x&&b.x-BR<R.x+R.w&&b.y+BR>R.y&&b.y-BR<R.y+R.h){const ox=Math.min(b.x+BR-R.x,R.x+R.w-(b.x-BR)),oy=Math.min(b.y+BR-R.y,R.y+R.h-(b.y-BR));if(ox<oy){b.vx=b.x<R.x+R.w/2?-Math.abs(b.vx):Math.abs(b.vx);}else{b.vy=b.y<R.y+R.h/2?-Math.abs(b.vy):Math.abs(b.vy);}return true;}return false;}
+function addPts(n,x,y){const m=1+Math.floor(G.combo/5);const v=n*m*(G.x2>0?2:1);G.score+=v;if(m>1||G.x2>0)G.pops.push({x,y,t:`+${v}${m>1?' ×'+m:''}`,life:.8});}
+function hit(k,fire){if(k.steel){k.fl=1;tone(900,.03,0,'square',.03);return;}if(G.mode==='kl'){k.dead=1;G.hits++;if(k.row<=1)G.hitR=1;if(k.row<=3&&k.row>=2)G.hitO=1;G.score+=k.pts;tone(400+k.pts*60,.05,0,'square',.05);boom(k.x+k.w/2,k.y+k.h/2,k.col,5);return;}
+ k.hp-=fire?99:1;k.fl=1;k.inv=false;G.combo++;G.best=Math.max(G.best,G.combo);if(k.hp>0){tone(600,.04);return;}kill(k);}
+function kill(k){if(k.dead)return;k.dead=1;addPts(10*Math.max(1,Math.ceil(G.lvl/2))*(k.t==='G'?5:1),k.x+k.w/2,k.y);tone(700+Math.random()*300,.05,0,'square',.05);boom(k.x+k.w/2,k.y+k.h/2,k.col,k.t==='G'?16:9);
+ if(k.t==='B'){G.shake=.6;tone(90,.3,0,'sawtooth',.12);for(const o of G.bricks)if(!o.dead&&!o.steel&&Math.abs(o.x-k.x)<CW*1.6&&Math.abs(o.y-k.y)<RH*1.6){o.hp=0;setTimeout(()=>kill(o),60);}boom(k.x+k.w/2,k.y+k.h/2,'#ffb020',26);}
+ if(k.t==='P'||G.rnd()<.12)G.pu.push({x:k.x+k.w/2,y:k.y+k.h/2,k:PUL[Math.floor(G.rnd()*PUL.length)]});}
+function boom(x,y,c,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:(Math.random()-.5)*260,vy:-Math.random()*200,life:.5+Math.random()*.4,c});}
+function power(k){const P=PUS[k];if(P.g){tone(660,.06);tone(990,.1,.07);}else tone(220,.2,0,'sawtooth',.06);
+ if(k==='wide'){G.wide=15;G.small=0;}if(k==='small'){G.small=10;G.wide=0;}if(k==='slow'){G.slow=12;G.fast=0;}if(k==='fast'){G.fast=8;G.slow=0;}if(k==='laser')G.laser=12;if(k==='life')G.lives=Math.min(6,G.lives+1);
+ if(k==='magnet')G.magnet=15;if(k==='fire')G.fire=10;if(k==='shield')G.shield=1;if(k==='x2')G.x2=15;
+ if(k==='multi'&&!G.stuck){const b=G.balls.find(b=>!b.stick)||G.balls[0];if(b){if(b.stick){b.stick=0;b.vx=0;b.vy=-speed();}for(const d of [-.4,.4]){const a=Math.atan2(b.vy,b.vx)+d;G.balls.push({x:b.x,y:b.y,vx:Math.cos(a)*speed(),vy:Math.sin(a)*speed()});}}}
+ ARC.big(P.e+' '+P.n,'',1200);}
+function bossHit(n){const B=G.boss;if(B.fl>0)return;B.hp-=n;B.fl=.25;G.combo++;addPts(25*n,B.x+B.w/2,B.y);tone(240,.08,0,'square',.08);G.shake=.3;boom(B.x+B.w/2,B.y+B.h,'#ffffff',8);
+ if(B.hp<=0){G.shake=1.2;for(let i=0;i<5;i++)boom(B.x+Math.random()*B.w,B.y+Math.random()*B.h,COLS[i],18);tone(150,.5,0,'sawtooth',.12);ARC.big('💥 Boss besiegt!','+1000 Punkte',1800);}
+ else if(B.ph===0&&B.hp<B.max/2){B.ph=1;B.vx*=1.4;ARC.big('😡 Der Boss wird wütend!','',1200);}}
+function bossStep(dt){const B=G.boss;if(B.hp<=0)return;B.fl-=dt;B.x+=B.vx*dt;if(B.x<6){B.x=6;B.vx=Math.abs(B.vx);}if(B.x+B.w>W-6){B.x=W-6-B.w;B.vx=-Math.abs(B.vx);}B.y=110+Math.sin(G.t*1.3)*14;
+ B.st-=dt;if(B.st<=0){B.st=(B.ph?1.1:1.8)-Math.min(.5,G.lvl/100);const n=B.ph?3:1;for(let i=0;i<n;i++){const a=Math.PI/2+(i-(n-1)/2)*.35;G.bshots.push({x:B.x+B.w/2,y:B.y+B.h,vx:Math.cos(a)*190,vy:Math.sin(a)*190});}tone(180,.08,0,'square',.05);}
+ for(const s of G.bshots){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y>PY-8&&s.y<PY+8&&Math.abs(s.x-G.px)<G.pw/2+5){s.y=H+99;G.stun=1;G.shake=.5;G.score=Math.max(0,G.score-100);tone(120,.25,0,'sawtooth',.1);ARC.big('⚡ Getroffen!','Schläger kurz gelähmt',900);}}
+ G.bshots=G.bshots.filter(s=>s.y<H+10);}
+function gameOver(){G.dead=1;G.balls=[];const rk=G.mode==='kl'?'mauer-klassik-rec':'mauer-rec';ARC.over({score:G.score,rec:rk,text:G.mode==='kl'?`Mauer ${G.wall} · ${G.score} Punkte`:`Du hast Level ${G.lvl} erreicht. Beste Combo: ${G.best}`,again:()=>play(null,{mode:G.mode,start:G.mode==='adv'&&G.startL||1}),title:'Game Over'});}
+function win(){G.dead=1;confetti();ARC.over({score:G.score,rec:'mauer-klassik-rec',text:'Beide Mauern abgeräumt – wie ein echter Profi von 1976!',again:()=>play(null,{mode:'kl'}),title:'🏆 Geschafft!'});}
+/* --- Zeichnen --- */
+function bgDraw(c){if(G.mode==='kl'){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#9aa0a6';c.fillRect(0,40,4,H);c.fillRect(W-4,40,4,H);c.fillRect(0,40,W,4);return;}
+ const w=wOf(G.lvl);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,w.bg[0]);g.addColorStop(1,w.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);const t=G.t;
+ if(w.p==='grid'){c.strokeStyle='#ff3ed130';c.lineWidth=1;for(let i=0;i<14;i++){const y=420+i*i*2.2+((t*30)%20);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(W/2+i*20,420);c.lineTo(W/2+i*120,H);c.stroke();}}
+ for(let i=0;i<40;i++){const sx=(i*97.3)%W,sp=(i%5+1);let x=sx,y;
+  if(w.p==='star'){y=((i*53.1)+t*sp*8)%H;c.fillStyle='#ffffff'+(i%3?'60':'b0');c.fillRect(x,y,i%4?1.5:2.5,i%4?1.5:2.5);}
+  else if(w.p==='bub'){y=H-((i*61.7+t*sp*14)%H);x+=Math.sin(t+i)*6;c.strokeStyle='#bff6ff40';c.beginPath();c.arc(x,y,2+i%4,0,7);c.stroke();}
+  else if(w.p==='ember'){y=H-((i*61.7+t*sp*20)%H);x+=Math.sin(t*2+i)*8;c.fillStyle=i%2?'#ff7a1a90':'#ffd23f80';c.fillRect(x,y,2,2);}
+  else if(w.p==='snow'){y=(i*53.1+t*sp*10)%H;x+=Math.sin(t+i)*10;c.fillStyle='#ffffffa0';c.beginPath();c.arc(x,y,1.5+i%3*.6,0,7);c.fill();}
+  else if(w.p==='leaf'){y=(i*53.1+t*sp*9)%H;x+=Math.sin(t*1.5+i)*14;c.fillStyle=i%2?'#4caf5060':'#9ccc6550';c.beginPath();c.ellipse(x,y,4,2,t+i,0,7);c.fill();}
+  else {y=(i*41)%H;c.fillStyle='#ff3ed140';c.fillRect(x,y,1,1);}}}
+function draw(c){c.save();if(G.shake>0)c.translate((Math.random()-.5)*G.shake*10,(Math.random()-.5)*G.shake*10);bgDraw(c);const kl=G.mode==='kl';
+ for(const k of G.bricks){if(k.inv){c.strokeStyle='#ffffff18';c.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);continue;}
+  if(kl){c.fillStyle=k.col;c.fillRect(k.x,k.y,k.w,k.h);continue;}
+  c.fillStyle=k.steel?'#8a93a6':k.col;c.globalAlpha=k.steel?1:k.hp>=3?1:k.hp===2?.88:.8;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,4);c.fill();c.globalAlpha=1;c.fillStyle='#ffffff45';c.fillRect(k.x+3,k.y+2,k.w-6,3);
+  if(k.fl>0){c.fillStyle=`rgba(255,255,255,${k.fl*.7})`;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,4);c.fill();}
+  if(k.hp>1&&!k.steel){c.fillStyle='#0007';c.font='900 11px Nunito,sans-serif';c.textAlign='center';c.fillText(k.hp,k.x+k.w/2,k.y+13);}
+  if(k.steel){c.fillStyle='#ffffff60';c.fillRect(k.x+4,k.y+7,3,3);c.fillRect(k.x+k.w-7,k.y+7,3,3);}
+  if(k.t==='B')ARC.emoji(c,'💣',k.x+k.w/2,k.y+k.h/2+1,12);if(k.t==='G'){c.fillStyle='#fff8';c.fillRect(k.x+k.w/2-6+Math.sin(G.t*4)*8,k.y+2,4,k.h-4);}if(k.t==='P')ARC.emoji(c,'🎁',k.x+k.w/2,k.y+k.h/2+1,12);}
+ if(G.boss&&G.boss.hp>0)drawBoss(c,G.boss);
+ c.fillStyle='#ff4dff';for(const s of G.bshots){c.beginPath();c.arc(s.x,s.y,6,0,7);c.fill();}
+ for(const u of G.pu){c.fillStyle=PUS[u.k].g?'#ffffff35':'#ff5a5a50';c.beginPath();c.arc(u.x,u.y,14,0,7);c.fill();ARC.emoji(c,PUS[u.k].e,u.x,u.y,18);}
+ c.fillStyle='#ff5a5a';for(const s of G.shots)c.fillRect(s.x-2,s.y-8,4,12);
+ if(G.shield>0){c.fillStyle='#3ee0ff';c.globalAlpha=.6+Math.sin(G.t*6)*.2;c.fillRect(0,H-22,W,4);c.globalAlpha=1;}
+ /* Schläger */const pw=G.pw;if(kl){c.fillStyle='#e8e8e8';c.fillRect(G.px-pw/2,PY-6,pw,10);}else{const w=wOf(G.lvl);const g=c.createLinearGradient(0,PY-7,0,PY+7);g.addColorStop(0,w.pad[0]);g.addColorStop(1,w.pad[1]);c.fillStyle=G.stun>0&&Math.floor(G.t*12)%2?'#666':g;
+  c.beginPath();c.roundRect(G.px-pw/2,PY-7,pw,14,7);c.fill();if(G.laser>0){c.fillStyle='#e0453a';c.fillRect(G.px-pw/2+3,PY-12,6,6);c.fillRect(G.px+pw/2-9,PY-12,6,6);}if(G.magnet>0){c.fillStyle='#3ee0ff';c.fillRect(G.px-pw/2+8,PY-8,pw-16,2);}}
+ /* Bälle */for(const b of G.balls){const fire=G.fire>0&&!kl;if(b.tr&&!kl)b.tr.forEach((p,i)=>{c.globalAlpha=(1-i/8)*.35;c.fillStyle=fire?'#ff7a1a':'#ffffff';c.beginPath();c.arc(p[0],p[1],BR*(1-i/10),0,7);c.fill();});c.globalAlpha=1;
+  c.fillStyle=kl?'#fff':fire?'#ffb020':'#fff';if(kl)c.fillRect(b.x-5,b.y-5,10,10);else{c.beginPath();c.arc(b.x,b.y,BR,0,7);c.fill();if(fire){c.fillStyle='#ff4a1a';c.beginPath();c.arc(b.x,b.y,BR*.55,0,7);c.fill();}}}
+ for(const p of G.parts){c.globalAlpha=Math.min(1,p.life*2);c.fillStyle=p.c;c.fillRect(p.x-3,p.y-3,6,6);}c.globalAlpha=1;
+ for(const p of G.pops){c.globalAlpha=Math.min(1,p.life*2);ARC.text(c,p.t,p.x,p.y,14,'#ffd23f','center');}c.globalAlpha=1;c.restore();
+ /* Anzeige */if(kl){c.font='900 26px monospace';c.fillStyle='#e8e8e8';c.textAlign='left';c.fillText(String(G.score).padStart(3,'0'),12,32);c.textAlign='center';c.fillText(G.wall,W/2,32);c.textAlign='right';c.fillText(String(G.lives),W-100,32);return;}
+ ARC.text(c,`${G.score}`,10,26,18);ARC.text(c,`${wOf(G.lvl).e} Level ${G.lvl}`,W/2,24,14,'#ff8a3d','center');c.font='14px sans-serif';c.textAlign='right';c.fillText('❤️'.repeat(Math.max(0,G.lives)),W-96,24);
+ if(G.combo>=3)ARC.text(c,`Combo ${G.combo}${G.combo>=5?' ×'+(1+Math.floor(G.combo/5)):''}`,W/2,44,12,'#ffd23f','center');
+ const act=[['wide','↔️'],['small','🤏'],['slow','🐢'],['fast','⚡'],['laser','🔫'],['magnet','🧲'],['fire','🔥'],['x2','✖️']].filter(a=>G[a[0]]>0);act.forEach((a,i)=>{ARC.emoji(c,a[1],14+i*24,H-36,16);c.fillStyle='#fff';c.font='700 9px sans-serif';c.textAlign='center';c.fillText(Math.ceil(G[a[0]]),14+i*24,H-20);});
+ if(G.boss&&G.boss.hp>0){c.fillStyle='#0008';c.fillRect(60,52,W-120,10);c.fillStyle='#ff4d4d';c.fillRect(60,52,(W-120)*G.boss.hp/G.boss.max,10);c.font='800 10px Nunito,sans-serif';c.fillStyle='#fff';c.textAlign='center';c.fillText(BOSSN[G.boss.k],W/2,50);}}
+function drawBoss(c,B){const cx=B.x+B.w/2,cy=B.y+B.h/2,t=G.t;const col=['#a855f7','#5f7a8a','#c2410c','#8fd3ff','#5d4037','#ff3ed1'][B.k];c.save();if(B.fl>0)c.globalAlpha=.6;
+ c.fillStyle=col;if(B.k===0){for(let i=0;i<6;i++){c.strokeStyle=col;c.lineWidth=8;c.beginPath();c.moveTo(B.x+15+i*22,B.y+B.h-10);c.quadraticCurveTo(B.x+15+i*22+Math.sin(t*3+i)*14,B.y+B.h+20,B.x+10+i*22,B.y+B.h+34);c.stroke();}c.beginPath();c.ellipse(cx,cy,B.w/2,B.h/2,0,0,7);c.fill();}
+ else if(B.k===1){c.beginPath();c.moveTo(B.x,cy);c.quadraticCurveTo(cx,B.y-20,B.x+B.w,cy);c.quadraticCurveTo(cx,B.y+B.h+10,B.x,cy);c.fill();c.fillStyle='#fff';for(let i=0;i<8;i++){c.beginPath();c.moveTo(cx-40+i*10,cy+10);c.lineTo(cx-35+i*10,cy+20);c.lineTo(cx-30+i*10,cy+10);c.fill();}}
+ else if(B.k===3){c.beginPath();c.moveTo(B.x,B.y+10);c.lineTo(cx,B.y-10);c.lineTo(B.x+B.w,B.y+10);c.lineTo(B.x+B.w-20,B.y+B.h);c.lineTo(B.x+20,B.y+B.h);c.closePath();c.fill();c.fillStyle='#ffffff90';c.fillRect(B.x+10,B.y+8,8,30);c.fillRect(B.x+B.w-18,B.y+8,8,30);}
+ else{c.beginPath();c.roundRect(B.x,B.y,B.w,B.h,B.k===5?6:20);c.fill();if(B.k===2){c.fillStyle='#ffb020';for(let i=0;i<5;i++)c.fillRect(B.x+10+i*28,B.y+B.h-14+Math.sin(t*5+i)*3,16,6);}if(B.k===5){c.fillStyle='#00f0ff';c.fillRect(B.x+8,B.y+B.h-16,B.w-16,6);}}
+ const ang=B.ph?'#ff2a2a':'#ffffff';for(const sd of [-1,1]){c.fillStyle='#fff';c.beginPath();c.arc(cx+sd*28,cy-6,12,0,7);c.fill();c.fillStyle=ang==='#ffffff'?'#111':'#c00';c.beginPath();c.arc(cx+sd*28+(G.px-cx)*.02,cy-4,6,0,7);c.fill();}
+ if(B.ph){c.strokeStyle='#111';c.lineWidth=4;c.beginPath();c.moveTo(cx-42,cy-22);c.lineTo(cx-16,cy-14);c.moveTo(cx+42,cy-22);c.lineTo(cx+16,cy-14);c.stroke();}c.restore();}
+function play(seed,o){o=o||{mode:'adv'};newGame(seed||Math.floor(Math.random()*1e9),o);if(G.mode==='adv')G.startL=o.start||1;ARC.start();}
+function showMenu(){const mx=KIT.get('mauer-max',1);$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Abenteuer</div><div class="v">${KIT.get('mauer-rec',0)}</div></div><div class="stat"><div class="k">🕹️ Klassisch</div><div class="v">${KIT.get('mauer-klassik-rec',0)}</div></div><div class="stat"><div class="k">🗺️ Bestes Level</div><div class="v">${mx}</div></div>`;}
+function levelMenu(){const mx=KIT.get('mauer-max',1);let h='<h2>🗺️ Level wählen</h2>';for(let w=0;w<6;w++){h+=`<div class="wl">${WORLDS[w].e} ${WORLDS[w].n}</div><div class="lvgrid">`;for(let i=1;i<=5;i++){const L=w*5+i;h+=`<button data-v="${L}" ${L>mx?'disabled':''} class="${L%5===0?'primary':''}">${L%5===0?'👾':L}<small>${L%5===0?'Boss':L<=mx?'frei':'🔒'}</small></button>`;}h+='</div>';}
+ modal(h+'<p class="note">Neue Level schaltest du im Abenteuer frei. Gestartet wird mit 3 Leben.</p>').then(v=>{if(v&&+v>0)play(null,{mode:'adv',start:+v});});}
+function exMenu(){infoBox(`<h2>📖 Steine & Extras</h2><p><b>Steine:</b> bunt = 1 Treffer · Zahl = so viele Treffer · ⬜ Stahl hält alles aus – sogar den Feuerball · 💣 Bombe sprengt die Nachbarn · 🟨 Gold = 5-fache Punkte · 👻 unsichtbare Steine siehst du erst nach dem ersten Treffer · 🎁 Geschenk-Stein lässt immer ein Extra fallen.</p>
+ <p><b>Gute Extras:</b> ${['wide','multi','slow','laser','magnet','fire','shield','x2','life'].map(k=>PUS[k].e+' '+PUS[k].n.replace(/!.*$/,'')).join(' · ')}</p><p><b>Vorsicht (rot):</b> 🤏 Mini-Schläger · ⚡ Turbo-Ball</p><p><b>Bosse:</b> Jedes 5. Level. Triff den Boss mit Ball oder Laser, weiche seinen lila Kugeln aus – sonst ist dein Schläger kurz gelähmt.</p>`);}
 ARC.setup({W,H,ctl:'lr',act:[{id:'go',t:'🚀',sub:'LOS',keys:[' ','ArrowUp']}],update,draw,menu:showMenu,score:()=>G?G.score:0,
-  down(x,y,id){drag={id,sx:x,px:G.px};},move(x,y,id){if(drag&&drag.id===id)G.px=Math.max(G.pw/2,Math.min(W-G.pw/2,drag.px+(x-drag.sx)*1.3));},up(x,y,id,p){if(drag&&drag.id===id){if(Math.abs(x-p.sx)<6&&G.stuck)launch();drag=null;}}});
-ARC.duel({title:'Mauerbrecher',note:'2 bis 8 Spieler bekommen die gleichen Mauern. Wer hat am Ende die meisten Punkte?',start(seed){play(seed);}});
-$('#bPlay').onclick=()=>play();applyTheme();showMenu();
+ down(x,y,id){drag={id,sx:x,px:G.px};},move(x,y,id){if(drag&&drag.id===id&&G.stun<=0)G.px=Math.max(G.pw/2,Math.min(W-G.pw/2,drag.px+(x-drag.sx)*1.3));},up(x,y,id,p){if(drag&&drag.id===id){if(Math.abs(x-p.sx)<6){if(G.stuck)launch();else ARC.kp.go=true;}drag=null;}}});
+ARC.duel({title:'Mauerbrecher',note:'2 bis 8 Spieler bekommen die gleichen Mauern. Wer hat am Ende die meisten Punkte?',start(seed){play(seed,{mode:'adv'});}});
+$('#bPlay').onclick=()=>play(null,{mode:'adv'});$('#bLv').onclick=levelMenu;$('#bKl').onclick=()=>play(null,{mode:'kl'});$('#bEx').onclick=exMenu;applyTheme();showMenu();
 
 initHelp('mauerbrecher');
 </script>
