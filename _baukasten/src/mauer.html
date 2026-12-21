@@ -7,12 +7,13 @@
 <!--css-->
 .mbx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mbx button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;border-radius:14px}.mbx button b{font-size:16px}.mbx button small{color:var(--mut);font-weight:600;margin-top:2px}.mbx button.primary small{color:#3a1800}
 .lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px}.lvgrid button{padding:8px 4px;border-radius:11px;font-weight:900;min-height:0;display:flex;flex-direction:column;align-items:center}.lvgrid button small{font-size:10px;font-weight:700;opacity:.8}.lvgrid button:disabled{opacity:.35}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:8px;border-radius:11px;font-weight:800;min-height:0}.seg button.on{background:var(--acc);color:var(--acc-ink)}.lbl{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .wl{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 2px}
 <!--/css-->
 <!--body-->
   <div class="idea">💡 Idee von <b>Tekin</b> – nach einem Spielhallen-Klassiker von 1976</div>
   <section id="menuScr"><div class="card"><h2>🧱 Schlag die Mauer kaputt!</h2><p>Lenke deinen Schläger und lass den Ball gegen die Mauer prallen. Reise durch 6 Welten mit 30 Leveln, besiege die Bosse, sammle Extras und knack Combo-Rekorde!</p>
-   <div class="stats" id="recs"></div>
+   <div class="stats" id="recs"></div><div class="lbl" style="margin-top:10px">Aussehen</div><div class="seg" id="lookSeg"><button data-l="modern">✨ Modern</button><button data-l="klassisch">🕹️ Klassisch</button></div>
    <div class="mbx"><button class="primary" id="bPlay"><b>▶ Abenteuer</b><small id="advSub">Level 1 – 30, danach endlos</small></button><button id="bLv"><b>🗺️ Level wählen</b><small>Freigeschaltete Level nochmal spielen</small></button><button id="bKl"><b>🕹️ Klassisch 1976</b><small>Wie am Automaten: 2 Mauern, keine Extras</small></button><button id="bEx"><b>📖 Steine & Extras</b><small>Was macht was?</small></button></div></div></section>
   <section id="gameScr" class="hidden"></section>
 <!--/body-->
@@ -21,7 +22,7 @@
 window.HELP=`<h2>🧱 Mauerbrecher</h2><p><b>Steuern:</b> ◀ ▶ gedrückt halten – oder mit dem Finger irgendwo wischen. <b>🚀 LOS</b> schießt den Ball ab, feuert den Laser und lässt den Magnet-Ball los. Wo der Ball den Schläger trifft, bestimmt die Richtung!</p>
 <p><b>Abenteuer:</b> 30 Level in 6 Welten (Weltall, Unterwasser, Vulkan, Eis, Dschungel, Neon-Stadt). Jedes 5. Level ist ein <b>Boss</b>: Triff ihn mit dem Ball und weiche seinen Schüssen aus. Danach geht es endlos weiter.</p>
 <p><b>Combo:</b> Triffst du mehrere Steine hintereinander, ohne dass der Ball den Schläger berührt, gibt es mehr Punkte (×2 ab 5, ×3 ab 10 …).</p>
-<p><b>Klassisch 1976:</b> 8 Reihen in 4 Farben, gelb 1 / grün 3 / orange 5 / rot 7 Punkte. Der Ball wird schneller, der Schläger halbiert sich, wenn der Ball oben anstößt. Zwei Mauern, keine Extras.</p>`;
+<p><b>Aussehen:</b> Im Menü oder im Spiel oben mit ✨/🕹️ zwischen <b>Modern</b> (Farben, Effekte, Welten) und <b>Klassisch</b> (schwarzer Hintergrund, eckiger Ball, schlichte Steine wie am alten Automaten) umschalten. Die Extras heißen im klassischen Aussehen W M S L + C F D 2 und die roten − !.</p><p><b>Klassisch 1976:</b> 8 Reihen in 4 Farben, gelb 1 / grün 3 / orange 5 / rot 7 Punkte. Der Ball wird schneller, der Schläger halbiert sich, wenn der Ball oben anstößt. Zwei Mauern, keine Extras.</p>`;
 const W=400,H=700,PY=640,BR=7,NC=10,CW=38,BX=10,BY=96,RH=22;
 const COLS=['#e0453a','#ff8a3d','#ffd23f','#2fbf71','#3ee0ff','#2f80ed','#a855f7','#ff6ad5'];
 const WORLDS=[
@@ -68,7 +69,9 @@ const PUS={wide:{e:'↔️',n:'Breiter Schläger!',g:1},multi:{e:'⚽',n:'Drei B
  magnet:{e:'🧲',n:'Magnet! Ball bleibt kleben',g:1},fire:{e:'🔥',n:'Feuerball! Geht durch alles',g:1},shield:{e:'🛡️',n:'Schutzwand unten!',g:1},x2:{e:'✖️',n:'Doppelte Punkte!',g:1},
  small:{e:'🤏',n:'Mini-Schläger …',g:0},fast:{e:'⚡',n:'Turbo-Ball …',g:0}};
 const PUL=['wide','multi','slow','laser','magnet','fire','shield','x2','wide','multi','life','small','fast'];
-let G=null,drag=null,FX=[];
+let G=null,drag=null,FX=[],LOOK=KIT.get('mauer-look','modern');
+const RETRO=()=>G&&(G.mode==='kl'||LOOK==='klassisch');
+function setLook(v){LOOK=v;KIT.set('mauer-look',v);const b=$('#aLook');if(b)b.textContent=v==='klassisch'?'🕹️':'✨';showMenu();}
 const wOf=L=>WORLDS[Math.floor((L-1)/5)%WORLDS.length];
 function newGame(seed,o){o=o||{};G={rnd:ARC.rng(seed),mode:o.mode||'adv',lvl:(o.start||1)-1,score:0,lives:3,balls:[],bricks:[],pu:[],shots:[],parts:[],pops:[],px:W/2,pw:80,wide:0,slow:0,laser:0,lcd:0,magnet:0,fire:0,shield:0,x2:0,small:0,fast:0,stuck:true,combo:0,best:0,boss:null,bshots:[],shake:0,stun:0,hits:0,top:false,wall:0,t:0};
  if(G.mode==='kl'){G.lives=3;klWall();}else nextLevel();}
@@ -135,7 +138,7 @@ function bossStep(dt){const B=G.boss;if(B.hp<=0)return;B.fl-=dt;B.x+=B.vx*dt;if(
 function gameOver(){G.dead=1;G.balls=[];const rk=G.mode==='kl'?'mauer-klassik-rec':'mauer-rec';ARC.over({score:G.score,rec:rk,text:G.mode==='kl'?`Mauer ${G.wall} · ${G.score} Punkte`:`Du hast Level ${G.lvl} erreicht. Beste Combo: ${G.best}`,again:()=>play(null,{mode:G.mode,start:G.mode==='adv'&&G.startL||1}),title:'Game Over'});}
 function win(){G.dead=1;confetti();ARC.over({score:G.score,rec:'mauer-klassik-rec',text:'Beide Mauern abgeräumt – wie ein echter Profi von 1976!',again:()=>play(null,{mode:'kl'}),title:'🏆 Geschafft!'});}
 /* --- Zeichnen --- */
-function bgDraw(c){if(G.mode==='kl'){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#9aa0a6';c.fillRect(0,40,4,H);c.fillRect(W-4,40,4,H);c.fillRect(0,40,W,4);return;}
+function bgDraw(c){if(RETRO()){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fillStyle='#9aa0a6';c.fillRect(0,40,4,H);c.fillRect(W-4,40,4,H);c.fillRect(0,40,W,4);return;}
  const w=wOf(G.lvl);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,w.bg[0]);g.addColorStop(1,w.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);const t=G.t;
  if(w.p==='grid'){c.strokeStyle='#ff3ed130';c.lineWidth=1;for(let i=0;i<14;i++){const y=420+i*i*2.2+((t*30)%20);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(W/2+i*20,420);c.lineTo(W/2+i*120,H);c.stroke();}}
  for(let i=0;i<40;i++){const sx=(i*97.3)%W,sp=(i%5+1);let x=sx,y;
@@ -145,26 +148,26 @@ function bgDraw(c){if(G.mode==='kl'){c.fillStyle='#000';c.fillRect(0,0,W,H);c.fi
   else if(w.p==='snow'){y=(i*53.1+t*sp*10)%H;x+=Math.sin(t+i)*10;c.fillStyle='#ffffffa0';c.beginPath();c.arc(x,y,1.5+i%3*.6,0,7);c.fill();}
   else if(w.p==='leaf'){y=(i*53.1+t*sp*9)%H;x+=Math.sin(t*1.5+i)*14;c.fillStyle=i%2?'#4caf5060':'#9ccc6550';c.beginPath();c.ellipse(x,y,4,2,t+i,0,7);c.fill();}
   else {y=(i*41)%H;c.fillStyle='#ff3ed140';c.fillRect(x,y,1,1);}}}
-function draw(c){c.save();if(G.shake>0)c.translate((Math.random()-.5)*G.shake*10,(Math.random()-.5)*G.shake*10);bgDraw(c);const kl=G.mode==='kl';
+function draw(c){c.save();const kl=RETRO();if(G.shake>0&&!kl)c.translate((Math.random()-.5)*G.shake*10,(Math.random()-.5)*G.shake*10);bgDraw(c);
  for(const k of G.bricks){if(k.inv){c.strokeStyle='#ffffff18';c.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);continue;}
-  if(kl){c.fillStyle=k.col;c.fillRect(k.x,k.y,k.w,k.h);continue;}
+  if(kl){const rc=['#e0453a','#ff8a3d','#2fbf71','#ffd23f'];c.fillStyle=k.steel?'#9aa0a6':k.t==='G'?'#ffd23f':k.col&&G.mode==='kl'?k.col:rc[Math.floor((k.y-BY)/RH/2)%4]||rc[0];c.fillRect(k.x,k.y,k.w,k.h);if(G.mode!=='kl'){c.fillStyle='#000';c.font='900 11px monospace';c.textAlign='center';const lb=k.t==='B'?'*':k.t==='P'?'?':k.hp>1&&!k.steel?String(k.hp):'';if(lb)c.fillText(lb,k.x+k.w/2,k.y+13);}continue;}
   c.fillStyle=k.steel?'#8a93a6':k.col;c.globalAlpha=k.steel?1:k.hp>=3?1:k.hp===2?.88:.8;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,4);c.fill();c.globalAlpha=1;c.fillStyle='#ffffff45';c.fillRect(k.x+3,k.y+2,k.w-6,3);
   if(k.fl>0){c.fillStyle=`rgba(255,255,255,${k.fl*.7})`;c.beginPath();c.roundRect(k.x,k.y,k.w,k.h,4);c.fill();}
   if(k.hp>1&&!k.steel){c.fillStyle='#0007';c.font='900 11px Nunito,sans-serif';c.textAlign='center';c.fillText(k.hp,k.x+k.w/2,k.y+13);}
   if(k.steel){c.fillStyle='#ffffff60';c.fillRect(k.x+4,k.y+7,3,3);c.fillRect(k.x+k.w-7,k.y+7,3,3);}
   if(k.t==='B')ARC.emoji(c,'💣',k.x+k.w/2,k.y+k.h/2+1,12);if(k.t==='G'){c.fillStyle='#fff8';c.fillRect(k.x+k.w/2-6+Math.sin(G.t*4)*8,k.y+2,4,k.h-4);}if(k.t==='P')ARC.emoji(c,'🎁',k.x+k.w/2,k.y+k.h/2+1,12);}
- if(G.boss&&G.boss.hp>0)drawBoss(c,G.boss);
- c.fillStyle='#ff4dff';for(const s of G.bshots){c.beginPath();c.arc(s.x,s.y,6,0,7);c.fill();}
- for(const u of G.pu){c.fillStyle=PUS[u.k].g?'#ffffff35':'#ff5a5a50';c.beginPath();c.arc(u.x,u.y,14,0,7);c.fill();ARC.emoji(c,PUS[u.k].e,u.x,u.y,18);}
+ if(G.boss&&G.boss.hp>0){if(kl){const B=G.boss;c.fillStyle=B.fl>0?'#888':'#e8e8e8';c.fillRect(B.x,B.y,B.w,B.h);c.fillStyle='#000';c.fillRect(B.x+30,B.y+18,16,16);c.fillRect(B.x+B.w-46,B.y+18,16,16);c.fillRect(B.x+40,B.y+50,B.w-80,8);}else drawBoss(c,G.boss);}
+ c.fillStyle=kl?'#fff':'#ff4dff';for(const s of G.bshots){if(kl)c.fillRect(s.x-4,s.y-4,8,8);else{c.beginPath();c.arc(s.x,s.y,6,0,7);c.fill();}}
+ const PL={wide:'W',multi:'M',slow:'S',laser:'L',life:'+',magnet:'C',fire:'F',shield:'D',x2:'2',small:'-',fast:'!'};for(const u of G.pu){if(kl){c.fillStyle=PUS[u.k].g?'#2fbf71':'#e0453a';c.fillRect(u.x-14,u.y-8,28,16);c.fillStyle='#000';c.font='900 13px monospace';c.textAlign='center';c.fillText(PL[u.k],u.x,u.y+5);continue;}c.fillStyle=PUS[u.k].g?'#ffffff35':'#ff5a5a50';c.beginPath();c.arc(u.x,u.y,14,0,7);c.fill();ARC.emoji(c,PUS[u.k].e,u.x,u.y,18);}
  c.fillStyle='#ff5a5a';for(const s of G.shots)c.fillRect(s.x-2,s.y-8,4,12);
- if(G.shield>0){c.fillStyle='#3ee0ff';c.globalAlpha=.6+Math.sin(G.t*6)*.2;c.fillRect(0,H-22,W,4);c.globalAlpha=1;}
- /* Schläger */const pw=G.pw;if(kl){c.fillStyle='#e8e8e8';c.fillRect(G.px-pw/2,PY-6,pw,10);}else{const w=wOf(G.lvl);const g=c.createLinearGradient(0,PY-7,0,PY+7);g.addColorStop(0,w.pad[0]);g.addColorStop(1,w.pad[1]);c.fillStyle=G.stun>0&&Math.floor(G.t*12)%2?'#666':g;
+ if(G.shield>0){c.fillStyle=kl?'#e8e8e8':'#3ee0ff';c.globalAlpha=.6+Math.sin(G.t*6)*.2;c.fillRect(0,H-22,W,4);c.globalAlpha=1;}
+ /* Schläger */const pw=G.pw;if(kl){c.fillStyle=G.stun>0&&Math.floor(G.t*12)%2?'#555':'#e8e8e8';c.fillRect(G.px-pw/2,PY-6,pw,10);if(G.laser>0){c.fillRect(G.px-pw/2,PY-12,5,6);c.fillRect(G.px+pw/2-5,PY-12,5,6);}}else{const w=wOf(G.lvl);const g=c.createLinearGradient(0,PY-7,0,PY+7);g.addColorStop(0,w.pad[0]);g.addColorStop(1,w.pad[1]);c.fillStyle=G.stun>0&&Math.floor(G.t*12)%2?'#666':g;
   c.beginPath();c.roundRect(G.px-pw/2,PY-7,pw,14,7);c.fill();if(G.laser>0){c.fillStyle='#e0453a';c.fillRect(G.px-pw/2+3,PY-12,6,6);c.fillRect(G.px+pw/2-9,PY-12,6,6);}if(G.magnet>0){c.fillStyle='#3ee0ff';c.fillRect(G.px-pw/2+8,PY-8,pw-16,2);}}
  /* Bälle */for(const b of G.balls){const fire=G.fire>0&&!kl;if(b.tr&&!kl)b.tr.forEach((p,i)=>{c.globalAlpha=(1-i/8)*.35;c.fillStyle=fire?'#ff7a1a':'#ffffff';c.beginPath();c.arc(p[0],p[1],BR*(1-i/10),0,7);c.fill();});c.globalAlpha=1;
   c.fillStyle=kl?'#fff':fire?'#ffb020':'#fff';if(kl)c.fillRect(b.x-5,b.y-5,10,10);else{c.beginPath();c.arc(b.x,b.y,BR,0,7);c.fill();if(fire){c.fillStyle='#ff4a1a';c.beginPath();c.arc(b.x,b.y,BR*.55,0,7);c.fill();}}}
- for(const p of G.parts){c.globalAlpha=Math.min(1,p.life*2);c.fillStyle=p.c;c.fillRect(p.x-3,p.y-3,6,6);}c.globalAlpha=1;
- for(const p of G.pops){c.globalAlpha=Math.min(1,p.life*2);ARC.text(c,p.t,p.x,p.y,14,'#ffd23f','center');}c.globalAlpha=1;c.restore();
- /* Anzeige */if(kl){c.font='900 26px monospace';c.fillStyle='#e8e8e8';c.textAlign='left';c.fillText(String(G.score).padStart(3,'0'),12,32);c.textAlign='center';c.fillText(G.wall,W/2,32);c.textAlign='right';c.fillText(String(G.lives),W-100,32);return;}
+ if(!kl)for(const p of G.parts){c.globalAlpha=Math.min(1,p.life*2);c.fillStyle=p.c;c.fillRect(p.x-3,p.y-3,6,6);}c.globalAlpha=1;
+ for(const p of G.pops){c.globalAlpha=Math.min(1,p.life*2);if(kl){c.fillStyle='#fff';c.font='900 12px monospace';c.textAlign='center';c.fillText(p.t,p.x,p.y);}else ARC.text(c,p.t,p.x,p.y,14,'#ffd23f','center');}c.globalAlpha=1;c.restore();
+ /* Anzeige */if(kl){c.font='900 26px monospace';c.fillStyle='#e8e8e8';c.textAlign='left';c.fillText(String(G.score).padStart(3,'0'),12,32);c.textAlign='center';c.fillText(G.mode==='kl'?G.wall:G.lvl,W/2,32);c.textAlign='right';c.fillText(String(G.lives),W-100,32);if(G.mode!=='kl'){c.font='700 10px monospace';c.textAlign='left';const act=['wide','small','slow','fast','laser','magnet','fire','x2'].filter(k=>G[k]>0);act.forEach((k,i)=>c.fillText(PL[k]+Math.ceil(G[k]),12+i*30,H-24));if(G.boss&&G.boss.hp>0){c.fillStyle='#333';c.fillRect(60,52,W-120,8);c.fillStyle='#e8e8e8';c.fillRect(60,52,(W-120)*G.boss.hp/G.boss.max,8);}}return;}
  ARC.text(c,`${G.score}`,10,26,18);ARC.text(c,`${wOf(G.lvl).e} Level ${G.lvl}`,W/2,24,14,'#ff8a3d','center');c.font='14px sans-serif';c.textAlign='right';c.fillText('❤️'.repeat(Math.max(0,G.lives)),W-96,24);
  if(G.combo>=3)ARC.text(c,`Combo ${G.combo}${G.combo>=5?' ×'+(1+Math.floor(G.combo/5)):''}`,W/2,44,12,'#ffd23f','center');
  const act=[['wide','↔️'],['small','🤏'],['slow','🐢'],['fast','⚡'],['laser','🔫'],['magnet','🧲'],['fire','🔥'],['x2','✖️']].filter(a=>G[a[0]]>0);act.forEach((a,i)=>{ARC.emoji(c,a[1],14+i*24,H-36,16);c.fillStyle='#fff';c.font='700 9px sans-serif';c.textAlign='center';c.fillText(Math.ceil(G[a[0]]),14+i*24,H-20);});
@@ -177,7 +180,7 @@ function drawBoss(c,B){const cx=B.x+B.w/2,cy=B.y+B.h/2,t=G.t;const col=['#a855f7
  const ang=B.ph?'#ff2a2a':'#ffffff';for(const sd of [-1,1]){c.fillStyle='#fff';c.beginPath();c.arc(cx+sd*28,cy-6,12,0,7);c.fill();c.fillStyle=ang==='#ffffff'?'#111':'#c00';c.beginPath();c.arc(cx+sd*28+(G.px-cx)*.02,cy-4,6,0,7);c.fill();}
  if(B.ph){c.strokeStyle='#111';c.lineWidth=4;c.beginPath();c.moveTo(cx-42,cy-22);c.lineTo(cx-16,cy-14);c.moveTo(cx+42,cy-22);c.lineTo(cx+16,cy-14);c.stroke();}c.restore();}
 function play(seed,o){o=o||{mode:'adv'};newGame(seed||Math.floor(Math.random()*1e9),o);if(G.mode==='adv')G.startL=o.start||1;ARC.start();}
-function showMenu(){const mx=KIT.get('mauer-max',1);$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Abenteuer</div><div class="v">${KIT.get('mauer-rec',0)}</div></div><div class="stat"><div class="k">🕹️ Klassisch</div><div class="v">${KIT.get('mauer-klassik-rec',0)}</div></div><div class="stat"><div class="k">🗺️ Bestes Level</div><div class="v">${mx}</div></div>`;}
+function showMenu(){$$('#lookSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===LOOK));const mx=KIT.get('mauer-max',1);$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Abenteuer</div><div class="v">${KIT.get('mauer-rec',0)}</div></div><div class="stat"><div class="k">🕹️ Klassisch</div><div class="v">${KIT.get('mauer-klassik-rec',0)}</div></div><div class="stat"><div class="k">🗺️ Bestes Level</div><div class="v">${mx}</div></div>`;}
 function levelMenu(){const mx=KIT.get('mauer-max',1);let h='<h2>🗺️ Level wählen</h2>';for(let w=0;w<6;w++){h+=`<div class="wl">${WORLDS[w].e} ${WORLDS[w].n}</div><div class="lvgrid">`;for(let i=1;i<=5;i++){const L=w*5+i;h+=`<button data-v="${L}" ${L>mx?'disabled':''} class="${L%5===0?'primary':''}">${L%5===0?'👾':L}<small>${L%5===0?'Boss':L<=mx?'frei':'🔒'}</small></button>`;}h+='</div>';}
  modal(h+'<p class="note">Neue Level schaltest du im Abenteuer frei. Gestartet wird mit 3 Leben.</p>').then(v=>{if(v&&+v>0)play(null,{mode:'adv',start:+v});});}
 function exMenu(){infoBox(`<h2>📖 Steine & Extras</h2><p><b>Steine:</b> bunt = 1 Treffer · Zahl = so viele Treffer · ⬜ Stahl hält alles aus – sogar den Feuerball · 💣 Bombe sprengt die Nachbarn · 🟨 Gold = 5-fache Punkte · 👻 unsichtbare Steine siehst du erst nach dem ersten Treffer · 🎁 Geschenk-Stein lässt immer ein Extra fallen.</p>
@@ -185,5 +188,6 @@ function exMenu(){infoBox(`<h2>📖 Steine & Extras</h2><p><b>Steine:</b> bunt =
 ARC.setup({W,H,ctl:'lr',act:[{id:'go',t:'🚀',sub:'LOS',keys:[' ','ArrowUp']}],update,draw,menu:showMenu,score:()=>G?G.score:0,
  down(x,y,id){drag={id,sx:x,px:G.px};},move(x,y,id){if(drag&&drag.id===id&&G.stun<=0)G.px=Math.max(G.pw/2,Math.min(W-G.pw/2,drag.px+(x-drag.sx)*1.3));},up(x,y,id,p){if(drag&&drag.id===id){if(Math.abs(x-p.sx)<6){if(G.stuck)launch();else ARC.kp.go=true;}drag=null;}}});
 ARC.duel({title:'Mauerbrecher',note:'2 bis 8 Spieler bekommen die gleichen Mauern. Wer hat am Ende die meisten Punkte?',start(seed){play(seed,{mode:'adv'});}});
+$$('#lookSeg button').forEach(b=>b.onclick=()=>setLook(b.dataset.l));$('#gameScr').insertAdjacentHTML('beforeend',`<button class="ahb" id="aLook" style="right:96px" title="Aussehen umschalten">${LOOK==='klassisch'?'🕹️':'✨'}</button>`);$('#aLook').onclick=e=>{e.stopPropagation();if(G&&G.mode==='kl'){ARC.big('Klassisch 1976 bleibt immer klassisch','',1200);return;}setLook(LOOK==='klassisch'?'modern':'klassisch');ARC.big(LOOK==='klassisch'?'🕹️ Klassisch':'✨ Modern','',900);};
 $('#bPlay').onclick=()=>play(null,{mode:'adv'});$('#bLv').onclick=levelMenu;$('#bKl').onclick=()=>play(null,{mode:'kl'});$('#bEx').onclick=exMenu;applyTheme();showMenu();
 <!--/js-->
