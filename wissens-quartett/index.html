@@ -113,7 +113,7 @@ body.ingame #app{zoom:1;--vz:1}
     <button class="mbtn" id="mQuiz"><span class="e">❓</span><div><b>Wissens-Quiz</b><small>10 Fragen aus dem Thema – wie viel weißt du schon?</small></div></button>
     <div class="opt"><div class="lbl">Gegner</div><div class="chips" id="oN"></div></div><div class="opt"><div class="lbl">Schwierigkeit</div><div class="chips" id="oD"></div></div><div class="opt"><div class="lbl">Spiellänge</div><div class="chips" id="oL"></div></div>
     <p id="stats" style="font-size:13px;color:var(--mut)"></p></div></section>
-  <section id="game" class="hidden"><div class="score" id="score"></div><div class="msg" id="msg"></div><div class="arena" id="arena"></div><div class="row" style="justify-content:center"><button class="small" id="gNext" class="hidden">▶ Weiter</button><button class="small" id="back">🏠 Menü</button></div></section>
+  <section id="game" class="hidden"><div class="score" id="score"></div><div class="msg" id="msg"></div><div class="arena" id="arena"></div><div class="row" style="justify-content:center"><button id="gNext" class="hidden" style="font-size:17px;padding:10px 22px">▶ Weiter</button><button class="small" id="back">🏠 Menü</button></div></section>
   <section id="bookScr" class="hidden"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="bkT"></h2><button class="small" id="bkBack">🏠 Menü</button></div><p id="bkP" style="font-size:13px;color:var(--mut)"></p><div class="book" id="book"></div></div></section>
   <section id="quizScr" class="hidden"><div class="card quiz"><div class="qbar"><span id="qN"></span><span id="qS"></span></div><div id="qBody"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="small" id="qBack">🏠 Menü</button></div></div></section>
 
@@ -1321,10 +1321,11 @@ function apply(k){G.phase='show';G.sel=k;G.round++;const pl=alive(),tops=pl.map(
   else{G.pot.push(...pool);msg(`🤝 Gleichstand! Die Karten kommen in die Mitte (${G.pot.length}).`);tone(500,.1);}
   pool.forEach(c=>{if(G.P[myIdx].pile.includes(c)||true)S.seen[c.th+':'+c.i]=1;});saveS();
   render(true);const end=alive().length<=1||(G.len&&G.round>=G.len);
-  if(end){setTimeout(gameOver,1800);return;}
+  G.end=end;$('#gNext').textContent=end?'🏁 Zum Ergebnis':'▶ Weiter';$('#gNext').classList.remove('hidden');
+  if(end)return;
   if(G.P[G.cur].pile.length===0)G.cur=G.P.indexOf(alive()[0]);
-  clearTimeout(G.to);G.to=setTimeout(()=>{if(G&&G.phase==='show')turn();},G.P[myIdx].bot?1500:2600);$('#gNext').classList.remove('hidden');}
-$('#gNext').onclick=()=>{if(G&&G.phase==='show'){clearTimeout(G.to);turn();}};
+  clearTimeout(G.to);}
+$('#gNext').onclick=()=>{if(G&&G.phase==='show'){clearTimeout(G.to);if(G.end){$('#gNext').classList.add('hidden');gameOver();}else turn();}};
 function msg(t){$('#msg').innerHTML=t;}
 function gameOver(){G.over=true;const best=Math.max(...G.P.map(p=>p.pile.length));const w=G.P.filter(p=>p.pile.length===best);const iWon=w.length===1&&w[0]===G.P[myIdx];S.games++;if(iWon){S.wins++;KIT.win(1,'Siege');}saveS();if(iWon){sWin();confetti();}
   modal(`<div style="font-size:54px;text-align:center">${iWon?'🏆':'🃏'}</div><h2 style="text-align:center">${w.length>1?'Unentschieden!':esc(w[0].name)+' gewinnt!'}</h2>${G.P.map(p=>`<p style="text-align:center;font-weight:800">${p.e} ${esc(p.name)}: ${p.pile.length} Karten</p>`).join('')}<div class="row"><button data-v="m">🏠 Menü</button><button class="primary" data-v="a">🔁 Nochmal</button></div>`,null,false).then(v=>{
