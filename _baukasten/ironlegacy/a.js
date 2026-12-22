@@ -1,5 +1,5 @@
 /* =================== IRON LEGACY – DATEN =================== */
-const SAVEK='il-save';
+const SAVEK='il-save';KIT.cloudHas(['!il-save']);
 const NB=14,PITCH=100,STREET=22,BLK=PITCH-STREET,HALF=NB*PITCH/2;
 /* Orte außerhalb der Stadt */
 const RIG={x:-HALF-1250,z:650};          // Bohrinsel „Station Kessel“ (Gefangenschaft)

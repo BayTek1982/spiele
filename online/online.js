@@ -59,10 +59,12 @@ const O=window.ONLINE={available:!!(CFG||MOCK),me:null,friends:{},presence:{},re
 const emit=(ev,d)=>(O.listeners[ev]||[]).forEach(f=>{try{f(d)}catch(e){console.error(e)}});
 O.on=(ev,f)=>{(O.listeners[ev]=O.listeners[ev]||[]).push(f);};
 let unsub=[];const presUnsub={};
+/* Nur Name/Bild (und auf Wunsch das Profil) lesen – unter users/<uid>/saves liegen die Spielstände */
+const userLite=async(uid,prof)=>{const [name,av,profile]=await Promise.all([O.B.get('users/'+uid+'/name'),O.B.get('users/'+uid+'/av'),prof?O.B.get('users/'+uid+'/profile'):null]);return name==null&&av==null&&!profile?null:{name,av,profile};};
 O.ready=(async()=>{if(!O.available)return false;try{O.B=MOCK?mockBackend():await firebaseBackend();}catch(e){console.warn('Online nicht verfügbar',e);O.available=false;return false;}
   O.B.onAuth(async uid=>{unsub.forEach(f=>f());unsub=[];Object.values(presUnsub).forEach(f=>f());for(const k in presUnsub)delete presUnsub[k];
     if(!uid){O.me=null;O.friends={};O.requests={};O.invites={};emit('change');return;}
-    const prof=await O.B.get('users/'+uid);O.me={uid,name:prof?.name||'?',av:prof?.av||'🦊'};
+    const prof=await userLite(uid);O.me={uid,name:prof?.name||'?',av:prof?.av||'🦊'};
     O.B.presence(uid,{name:O.me.name,av:O.me.av,game:GAME.id||null,title:GAME.title||null,room:null});
     unsub.push(O.B.on('friends/'+uid,v=>{O.friends=v||{};watchPresence();emit('change');}));
     unsub.push(O.B.on('requests/'+uid,v=>{O.requests=v||{};emit('change');}));
@@ -81,9 +83,9 @@ O.signIn=async(name,pw)=>{try{await O.B.signIn(name.trim(),pw);}catch(e){throw n
 O.signOut=async()=>{if(O.me)await O.B.update('presence/'+O.me.uid,{online:false});await O.B.signOut();};
 O.setAvatar=async av=>{O.me.av=av;await O.B.update('users/'+O.me.uid,{av});await O.B.update('presence/'+O.me.uid,{av});emit('change');};
 /* ---------- Freunde ---------- */
-O.search=async q=>{q=low(q.trim());if(q.length<1)return [];const r=await O.B.prefix('usernames',q);const out=[];for(const [n,uid] of Object.entries(r)){if(uid===O.me.uid)continue;const u=await O.B.get('users/'+uid);out.push({uid,name:u?.name||n,av:u?.av||'🙂'});}return out;};
+O.search=async q=>{q=low(q.trim());if(q.length<1)return [];const r=await O.B.prefix('usernames',q);const out=[];for(const [n,uid] of Object.entries(r)){if(uid===O.me.uid)continue;const u=await userLite(uid);out.push({uid,name:u?.name||n,av:u?.av||'🙂'});}return out;};
 O.request=async(uid)=>{if(O.friends[uid])return;const theirs=O.requests[uid];if(theirs)return O.accept(uid);await O.B.set(`requests/${uid}/${O.me.uid}`,{name:O.me.name,av:O.me.av,ts:now()});await O.B.set(`sent/${O.me.uid}/${uid}`,true);};
-O.accept=async(uid)=>{const r=O.requests[uid];const u=await O.B.get('users/'+uid);await O.B.set(`friends/${O.me.uid}/${uid}`,{name:u?.name||r?.name,av:u?.av||r?.av||'🙂',since:now()});await O.B.set(`friends/${uid}/${O.me.uid}`,{name:O.me.name,av:O.me.av,since:now()});await O.B.remove(`requests/${O.me.uid}/${uid}`);await O.B.remove(`sent/${uid}/${O.me.uid}`);};
+O.accept=async(uid)=>{const r=O.requests[uid];const u=await userLite(uid);await O.B.set(`friends/${O.me.uid}/${uid}`,{name:u?.name||r?.name,av:u?.av||r?.av||'🙂',since:now()});await O.B.set(`friends/${uid}/${O.me.uid}`,{name:O.me.name,av:O.me.av,since:now()});await O.B.remove(`requests/${O.me.uid}/${uid}`);await O.B.remove(`sent/${uid}/${O.me.uid}`);};
 O.decline=async uid=>{await O.B.remove(`requests/${O.me.uid}/${uid}`);};
 O.unfriend=async uid=>{await O.B.remove(`friends/${O.me.uid}/${uid}`);await O.B.remove(`friends/${uid}/${O.me.uid}`);};
 O.block=async uid=>{await O.unfriend(uid);await O.B.remove(`requests/${O.me.uid}/${uid}`);await O.B.set(`blocks/${O.me.uid}/${uid}`,true);};
@@ -320,7 +322,7 @@ O.profileData=function(){const played=LSg('bs-played',{}),hs=LSg('bs-hs',{}),fav
 let profPub=0;O.publishProfile=function(){if(!O.me||!O.B)return;if(Date.now()-profPub<20000)return;profPub=Date.now();const d=O.profileData();O.B.set('users/'+O.me.uid+'/profile',d).catch(()=>{});};
 let GNAMES=null;function gameNames(){if(GNAMES)return Promise.resolve(GNAMES);return fetch('/index.html').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html');GNAMES={};d.querySelectorAll('#pool a.tile').forEach(a=>{const id=(a.getAttribute('href')||'').replace(/\/$/,'');GNAMES[id]={n:a.querySelector('h2').textContent,e:(a.querySelector('.ico')||{}).textContent||'🎮'};});return GNAMES;}).catch(()=>({}));}
 O.showProfile=async function(uid){injectCss();const mine=!uid||(O.me&&uid===O.me.uid);let name=O.me?O.me.name:'Du',av=O.me?O.me.av:'🙂',P=null;
-  if(mine){P=O.profileData();O.publishProfile();}else{try{const u=await O.B.get('users/'+uid);name=(u&&u.name)||(O.friends[uid]||{}).name||'?';av=(u&&u.av)||(O.friends[uid]||{}).av||'🙂';P=u&&u.profile;}catch(e){}}
+  if(mine){P=O.profileData();O.publishProfile();}else{try{const u=await userLite(uid,1);name=(u&&u.name)||(O.friends[uid]||{}).name||'?';av=(u&&u.av)||(O.friends[uid]||{}).av||'🙂';P=u&&u.profile;}catch(e){}}
   const G=await gameNames();const gn=id=>G[id]?`${G[id].e} ${esc(G[id].n)}`:esc(id);
   if(!P){openSheet(`<div style="text-align:center"><div class="on-av" style="width:84px;height:84px;font-size:48px;margin:0 auto 6px">${esc(av)}</div><h2>${esc(name)}</h2><p class="on-note">Dieser Spieler hat sein Profil noch nicht geteilt. Es erscheint, sobald er angemeldet die Spieleseite öffnet.</p></div>`);return;}
   const pct=Math.max(0,Math.min(100,(P.xp-P.lo)/Math.max(1,P.hi-P.lo)*100));const fav=(P.fav||[]),played=Object.entries(P.played||{}),recs=Object.entries(P.recs||{}),badges=P.badges||[];

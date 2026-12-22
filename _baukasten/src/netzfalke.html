@@ -166,6 +166,7 @@ body.photo .tb,body.photo #joy,body.photo .hud,body.photo #hpbox,body.photo #map
   </section>
 <!--/body-->
 <!--js-->
+KIT.cloudHas(['!nf-save']);
 /* =================== DATEN =================== */
 const SAVEK='nf-save';
 /* Stadt: Raster aus Blöcken */
@@ -242,7 +243,7 @@ const KEYNAME={vor:'Vorwärts',zurueck:'Rückwärts',links:'Links',rechts:'Recht
 function newState(){return {v:1,lv:1,xp:0,sp:0,sk:{},suit:'klassik',suits:{klassik:1},custom:[],story:0,ch:{},crimes:0,caps:{},photos:{},race:{},arena:0,chall:0,day:.35,wea:'klar',keys:{...DEFKEYS},sens:1,gfx:1,music:.5,sfx:.8,pos:null,tricks:0,best:{},played:0,t:Date.now()};}
 let S=null;
 function loadS(){try{const s=JSON.parse(localStorage.getItem(SAVEK));if(s&&s.v)return Object.assign(newState(),s);}catch(e){}return null;}
-function save(){if(!S)return;S.t=Date.now();if(PL)S.pos=[+PL.p.x.toFixed(1),+PL.p.y.toFixed(1),+PL.p.z.toFixed(1)];try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}}
+function save(){if(!S||KIT._frozen)return;S.t=Date.now();if(PL)S.pos=[+PL.p.x.toFixed(1),+PL.p.y.toFixed(1),+PL.p.z.toFixed(1)];try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}if(KIT._cloudTouch)KIT._cloudTouch('!'+SAVEK);}
 const has=id=>!!(S&&S.sk[id]);
 function fmt(n){return Math.round(n).toLocaleString('de-DE');}
 function esc2(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}

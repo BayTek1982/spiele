@@ -91,6 +91,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .bar button.on{border-color:#ffd23f;background:#3a3010e0}.bar button.go{background:#2fbf71;color:#002a14;border-color:#2fbf71}
 .queue{position:absolute;left:8px;right:8px;z-index:5;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;pointer-events:none}.queue span{width:22px;height:22px;border-radius:7px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}.queue span.done{opacity:.35}
 .big2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;pointer-events:none;color:#fff;font-weight:900;font-size:36px;text-shadow:0 4px 16px #000;text-align:center}.big2 small{font-size:17px}
+.more{display:grid;gap:7px}.more button{text-align:left;padding:12px 14px;font-size:15px}.cl b{min-width:0;overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -102,7 +103,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
   <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
   <section id="menuScr">
     <div class="card"><h2>🚂 Baue die Strecke!</h2><p>Zieh mit dem Finger Gleise vom <b>Depot</b> zu den <b>Bahnhöfen</b>. Jeder Zug muss in den Bahnhof mit <b>seiner Farbe</b>. Mit <b>Weichen</b> lenkst du die Züge um – antippen schaltet sie um, auch während der Fahrt!</p><div class="lv" id="lv"></div></div>
-    <div class="card"><h2>🛠️ Baukasten</h2><p>Erfinde eigene Strecken mit Depots, Bahnhöfen und Felsen.</p><div id="custom"></div><div class="row" style="margin-top:8px"><button id="bNew">➕ Neue Strecke</button></div></div>
+    <div class="card"><h2>🛠️ Baukasten</h2><p>Erfinde eigene Strecken mit Depots, Bahnhöfen und Felsen. Du kannst sie <b>veröffentlichen</b>, als <b>Code</b> verschicken oder <b>online zusammen</b> mit Freunden lösen.</p><div id="custom"></div><div class="row" style="margin-top:8px"><button class="primary" id="bNew">➕ Neue Strecke</button><button id="bWorld">🌍 Strecken von anderen</button><button id="bImp">📥 Code einfügen</button></div></div>
   </section>
   <section id="gameScr" class="hidden">
     <canvas id="cv"></canvas>
@@ -112,12 +113,12 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
 </div>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=12"></script>
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}if(!KIT.noAuto&&/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
+const KIT={get(k,d){try{const r=localStorage.getItem('bs-'+k);if(r!=null&&KIT._cloudSeen)KIT._cloudSeen(k);const v=JSON.parse(r);return v??d;}catch(e){return d;}},set(k,v){if(KIT._frozen)return;let ch=true;try{const j=JSON.stringify(v);ch=localStorage.getItem('bs-'+k)!==j;localStorage.setItem('bs-'+k,j);}catch(e){}if(ch&&KIT._cloudTouch)KIT._cloudTouch(k);if(!KIT.noAuto&&/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
 /* ---------- PC: alles etwas größer zeigen (Handy bleibt gleich) ---------- */
 (function(){function pz(){let z=Math.min(1.6,innerWidth/1000,innerHeight/780);z=z<1.1?1:Math.round(z*20)/20;if(KIT.noZoom)z=1;KIT.z=z;document.documentElement.style.setProperty('--pcz',z);}pz();addEventListener('resize',pz);KIT.zoomRefresh=pz;})();
 KIT.gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
@@ -147,6 +148,51 @@ KIT.board=async function(id){id=id||KIT.gid();const O=window.ONLINE;const mine=K
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
   const hook=()=>{const O=window.ONLINE;if(!O||!O.on||O._kitHook)return;O._kitHook=1;let last=null;O.on('change',()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;KIT.sync();}});if(O.ready)O.ready.then(()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;KIT.sync();}});};
   addEventListener('load',hook);setTimeout(hook,2000);})();
+/* ---------- Eigene Level veröffentlichen und Level von anderen holen (scores/<art>/<uid>: {n,a,s,t,l:{id:{n,c,t}}}) ---------- */
+KIT.lv={max:8,
+  async pub(kind,id,name,code){const O=window.ONLINE;if(!O||!O.available){infoBox('<p>Online ist gerade nicht erreichbar.</p>');return false;}await O.ready;if(!O.me){O.openPanel('login','Melde dich an – dann können andere deine Level spielen.');return false;}
+    if(code.length>12000){infoBox('<p>Das ist leider zu groß zum Veröffentlichen.</p>');return false;}
+    try{const p='scores/'+kind+'/'+O.me.uid,cur=await O.B.get(p)||{},l=cur.l||{};l[id]={n:String(name||'Level').slice(0,30),c:code,t:Date.now()};Object.keys(l).sort((a,b)=>l[b].t-l[a].t).slice(KIT.lv.max).forEach(k=>delete l[k]);
+      await O.B.set(p,{n:O.me.name,a:O.me.av||'🦊',s:Object.keys(l).length,t:Date.now(),l});return true;}catch(e){infoBox('<p>Das hat leider nicht geklappt. Bitte versuche es später noch einmal.</p>');return false;}},
+  async unpub(kind,id){const O=window.ONLINE;if(!O||!O.available||!O.me)return false;try{const p='scores/'+kind+'/'+O.me.uid,cur=await O.B.get(p);if(!cur||!cur.l||!cur.l[id])return true;delete cur.l[id];const n=Object.keys(cur.l).length;if(n)await O.B.set(p,{...cur,s:n,t:Date.now()});else await O.B.remove(p);return true;}catch(e){return false;}},
+  async list(kind){const O=window.ONLINE;if(!O||!O.available)return null;await O.ready;try{const d=await O.B.get('scores/'+kind)||{},out=[];for(const [uid,r] of Object.entries(d))for(const [id,v] of Object.entries((r&&r.l)||{}))if(v&&v.c)out.push({uid,id,by:r.n||'?',av:r.a||'🙂',n:v.n||'Level',c:v.c,t:v.t||0});return out.sort((a,b)=>b.t-a.t);}catch(e){return null;}},
+  browse(kind,title,cb){return modal(`<h2>${title}</h2><div id="lvG"><p class="note">Lade …</p></div><div class="row"><button class="primary" data-v="x">Schließen</button></div>`,(box,close)=>{KIT.lv.list(kind).then(L=>{const el=box.querySelector('#lvG');if(!el)return;if(!L){el.innerHTML='<p class="note">Online ist gerade nicht erreichbar.</p>';return;}if(!L.length){el.innerHTML='<p class="note">Noch hat niemand etwas veröffentlicht – sei der Erste! 🚀</p>';return;}
+      const me=window.ONLINE&&ONLINE.me&&ONLINE.me.uid;el.innerHTML='<div class="kbl">'+L.slice(0,80).map((x,i)=>`<div class="kbr"><span>${esc(x.av)}</span><span class="kn"><b>${esc(x.n)}</b><br><small style="opacity:.75">von ${esc(x.by)}${x.uid===me?' (du)':''}</small></span><button class="small" data-g="${i}" data-a="play" title="Spielen">▶</button><button class="small" data-g="${i}" data-a="save" title="Bei mir speichern">➕</button></div>`).join('')+'</div><p class="note">▶ spielen · ➕ bei mir speichern</p>';
+      el.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const it=L[+b.dataset.g];if(b.dataset.a==='play')close('x');else{b.textContent='✅';b.disabled=true;}cb(it,b.dataset.a);};});});}};
+/* ---------- Spielstand im Konto sichern (users/<uid>/saves/<spiel>: {t,dev,d}) – so geht es auf Handy und PC gleich weiter ----------
+   Schlüssel werden automatisch gemerkt (KIT.get/KIT.set). Regeln beim Öffnen eines Spiels:
+   kein Stand im Konto → hochladen · gleicher Stand → Änderungen hochladen · neuerer Stand im Konto und hier nichts Eigenes/nichts geändert → laden · beides geändert → fragen. */
+(function(){const GLOB=/^(theme|sound|music|season|help-seen-|cloud|keys-|dev$|hs$|fav$|recent$|played$|days$|night$|early$|badges$|hub$|daily$|open$|mock|nudge|wins-|turnier)/;
+  const cid=()=>KIT.cloudAs||KIT.gid(),lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d;}catch(e){return d;}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  let DEV=lsG('bs-dev',null);if(!DEV){DEV=Math.random().toString(36).slice(2,12);lsS('bs-dev',DEV);}
+  let keys=null,dirty=false,pre=false,ready=false,had=false,busy=false,lastUp=0,tm=0,asked=false;
+  const skip=k=>GLOB.test(k)||(KIT.cloudSkip||[]).includes(k),reg=()=>keys||(keys=lsG('bs-keys-'+cid(),[])),st=()=>lsG('bs-cloud-'+cid(),{u:'',t:0,d:0}),raw=k=>k[0]==='!'?k.slice(1):'bs-'+k;
+  const add=k=>{const r=reg();if(!r.includes(k)){r.push(k);lsS('bs-keys-'+cid(),r);}};
+  const plan=()=>{if(!tm)tm=setTimeout(()=>{tm=0;sync();},Math.max(20000,120000-(Date.now()-lastUp)));};
+  /* ein gespeicherter Wert wurde gelesen: Auf diesem Gerät gab es schon einen Spielstand */
+  KIT._cloudSeen=function(k){try{if(KIT.noCloud||skip(k))return;add(k);if(!pre&&!dirty)had=true;}catch(e){}};
+  KIT.cloudHas=function(list){try{for(const k of list)if(localStorage.getItem(raw(k))!=null){add(k);had=true;}}catch(e){}};
+  KIT._cloudTouch=function(k){try{if(KIT.noCloud||KIT._frozen||skip(k))return;add(k);if(!ready){pre=true;return;}if(!dirty){dirty=true;const s=st();if(!s.d){s.d=1;lsS('bs-cloud-'+cid(),s);}}plan();}catch(e){}};
+  function blob(){const o={};let n=0;for(const k of reg()){const v=localStorage.getItem(raw(k));if(v!=null){o[k]=v;n+=v.length;}}return n?{o,n}:null;}
+  function note(html,btns,ms){document.querySelectorAll('.cloudbar').forEach(e=>e.remove());const d=document.createElement('div');d.className='hsnudge cloudbar';d.innerHTML=`<span>${html}</span>`+(btns||[]).map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('');document.body.appendChild(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.remove();const f=btns[+b.dataset.i][1];if(f)f();});if(ms)setTimeout(()=>d.remove(),ms);return d;}
+  async function push(O,p,keep){const b=blob();if(!b||b.n>900000)return;if(keep)try{const old=await O.B.get(p);if(old&&old.d)await O.B.set(p+'~alt',old);}catch(e){}
+    const t=Date.now();await O.B.set(p,{t,dev:DEV,d:JSON.stringify(b.o)});lsS('bs-cloud-'+cid(),{u:O.me.uid,t,d:0});dirty=false;pre=false;lastUp=t;}
+  async function pull(O,p,ct){const o=JSON.parse(await O.B.get(p+'/d')||'{}');const ks=Object.keys(o);if(!ks.length)return;KIT._frozen=true;try{const b=blob();if(b&&b.n<400000)lsS('bs-cloudbak-'+cid(),b.o);}catch(e){}
+    for(const k of ks)try{localStorage.setItem(raw(k),o[k]);}catch(e){}lsS('bs-keys-'+cid(),[...new Set([...reg(),...ks])]);lsS('bs-cloud-'+cid(),{u:O.me.uid,t:ct,d:0});try{sessionStorage.setItem('bs-cloudmsg','1');}catch(e){}location.reload();}
+  async function sync(){const O=window.ONLINE;if(busy||KIT.noCloud||KIT._frozen||!O||!O.available||!O.B||!O.me)return;busy=true;
+    try{const p='users/'+O.me.uid+'/saves/'+cid(),s=st(),mine=s.u===O.me.uid,ct=(await O.B.get(p+'/t'))||0,local=blob(),changed=dirty||!!s.d;
+      if(!ct){if(local)await push(O,p);}
+      else if(mine&&ct===s.t){if(changed||pre)await push(O,p);}
+      else if(window.NET&&NET.roomId){/* mitten im Online-Spiel nichts austauschen */}
+      else if(!local||(!had&&!s.u&&!changed)||(mine&&!changed))await pull(O,p,ct);
+      else if(!asked){asked=true;const when=new Date(ct).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+        note(`☁️ In deinem Konto liegt ein anderer Spielstand von diesem Spiel (gespeichert am ${when} Uhr). Welchen möchtest du behalten?`,[['☁️ Den aus dem Konto',()=>{busy=true;pull(O,p,ct).catch(()=>{busy=false;});}],['📱 Den von diesem Gerät',()=>{busy=true;push(O,p,true).catch(()=>{}).then(()=>{busy=false;});}]]);}
+    }catch(e){}busy=false;if(!ready){ready=true;if(pre&&!KIT._frozen){dirty=true;plan();}}}
+  KIT.cloudSync=sync;setTimeout(()=>{if(!ready){ready=true;}},9000);
+  try{if(sessionStorage.getItem('bs-cloudmsg')){sessionStorage.removeItem('bs-cloudmsg');setTimeout(()=>note('☁️ Dein Spielstand aus dem Konto wurde geladen.',[['OK']],6000),600);}}catch(e){}
+  const hook=()=>{const O=window.ONLINE;if(!O||!O.ready||!O.ready.then||O._cloudHook)return;O._cloudHook=1;let last=null;const go=()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;asked=false;sync();}else if(!O.me)last=null;};O.ready.then(go);if(O.on)O.on('change',go);};
+  addEventListener('load',hook);setTimeout(hook,2500);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)sync();});})();
 try{const id=KIT.gid();const P=JSON.parse(localStorage.getItem('bs-played'))||{};P[id]=(P[id]||0)+1;localStorage.setItem('bs-played',JSON.stringify(P));const d=new Date(),ds=d.toISOString().slice(0,10);const D=JSON.parse(localStorage.getItem('bs-days'))||[];if(!D.includes(ds)){D.push(ds);localStorage.setItem('bs-days',JSON.stringify(D.slice(-60)));}const h=d.getHours();if(h>=21)localStorage.setItem('bs-night','1');if(h<8&&h>=4)localStorage.setItem('bs-early','1');}catch(e){}
 try{const id=KIT.gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
 let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
@@ -228,7 +274,9 @@ const LEVELS=[
  {n:'Labyrinth',r:['D......','#####..','.......','..#####','.......','#####..','.......','..#####','.....ab'],t:[[0,0],[0,1]],g:5},
  {n:'Vier Farben',r:['...D...','.......','.#.#.#.','.......','.......','.......','.#.#.#.','.......','a.b.c.d'],t:[[0,0],[0,1],[0,2],[0,3]],g:4.5},
  {n:'Großes Finale',r:['D.....D','.#...#.','.#.#.#.','...#...','##...##','...#...','.#.#.#.','.#...#.','b.d.c.a'],t:[[0,0],[1,1],[0,3],[1,2],[0,1]],g:5}];
-let PROG=KIT.get('bahn-prog',{});let CUSTOM=KIT.get('bahn-eigen',[]);
+let PROG=KIT.get('bahn-prog',{});let CUSTOM=KIT.get('bahn-eigen',[]);const lid=()=>Math.random().toString(36).slice(2,10);CUSTOM.forEach(c=>{if(!c.id)c.id=lid();});
+const encDef=d=>'EB1:'+btoa(unescape(encodeURIComponent(JSON.stringify({n:d.n,r:d.r,t:d.t,g:d.g||4.5}))));
+function decDef(code){const d=JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/^EB1:/,'')))));if(!Array.isArray(d.r)||d.r.length!==Ht||d.r.some(x=>typeof x!=='string'||x.length!==Wd)||!Array.isArray(d.t)||d.t.length>12)throw 0;return {n:String(d.n||'Strecke').slice(0,24),r:d.r,t:d.t.map(x=>[+x[0]||0,Math.max(0,Math.min(COLS.length-1,+x[1]||0))]),g:+d.g||4.5};}
 /* ---------- Zustand ---------- */
 let G=null,online=false,MY='me';const cv=$('#cv');let ctx=cv.getContext('2d');let VW=0,VH=0,DPR=1,raf=0,last=0,S=40,BX=0,BY=0;const Wd=7,Ht=9;
 function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;S=Math.floor(Math.min((VW-12)/Wd,(VH-170)/Ht));BX=Math.round((VW-S*Wd)/2);BY=Math.round(84+Math.max(0,(VH-170-S*Ht)/2));$('#queue').style.top=(BY-30)+'px';}addEventListener('resize',resize);
@@ -295,7 +343,7 @@ function ui(){const total=G.def.t.length;$('#hN').textContent=G.edit?'🛠️ Ba
   else b=`<button data-z="stop">⏹ Stopp</button><button data-z="sp" class="${G.speed>1?'on':''}">⏩ Schnell</button>`;
   if(ui.b!==b){ui.b=b;$('#bar').innerHTML=b;}}
 function phaseFx(){if(G.phase==='crash'){const m=G.msg;setTimeout(()=>{if(!G||G.phase!=='crash')return;if(online&&!NET.isHost()){big('💥 Unfall!',m);return;}modal(`<div class="big">💥</div><h2 style="text-align:center">Unfall!</h2><p style="text-align:center">${esc(m)}</p><div class="row"><button class="primary" data-v="ok">🔧 Weiterbauen</button></div>`,null,false).then(()=>op({a:'stop'}));},700);}
-  if(G.phase==='win'){KIT.win(1,'Strecken');sWin();confetti();if(G.custom||G.edit){setTimeout(()=>infoBox(`<div class="big">🏆</div><p style="text-align:center">Alle Züge sind angekommen! Deine Strecke funktioniert.</p>`).then(()=>{if(G&&!online){G.phase='build';G.trains=[];}}),600);return;}
+  if(G.phase==='win'){KIT.win(1,'Strecken');sWin();confetti();if(G.custom||G.edit){setTimeout(()=>infoBox(`<div class="big">🏆</div><p style="text-align:center">Alle Züge sind angekommen! ${G.slot===-2?'Strecke geschafft!':'Deine Strecke funktioniert.'}</p>`).then(()=>{if(!G)return;if(!online){G.phase='build';G.trains=[];}else if(NET.isHost()){G.phase='build';G.trains=[];G.crash=-1;G.msg='';}}),600);return;}
     const st=G.tries<=1?3:G.tries<=2?2:1;if(!online){PROG[G.idx]=Math.max(PROG[G.idx]||0,st);KIT.set('bahn-prog',PROG);}
     setTimeout(()=>{if(online&&!NET.isHost()){big('🏆 Geschafft!','Alle Züge sind angekommen');return;}const nx=G.idx+1<LEVELS.length;modal(`<div class="big">🏆</div><h2 style="text-align:center">Alle Züge angekommen!</h2><p style="text-align:center;font-size:30px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</p><p style="text-align:center">${st===3?'Beim ersten Versuch – super!':'Versuch es beim ersten Mal für 3 Sterne!'}</p><div class="row">${online?'':'<button data-v="menu">Levels</button>'}${nx?'<button class="primary" data-v="next">Weiter ▶</button>':online?'<button data-v="leave">Verlassen</button>':''}</div>`,null,false).then(v=>{if(v==='next'){if(online){G=newGame(LEVELS[G.idx+1],G.idx+1,false);}else play(G.idx+1);}else if(v==='leave'){NET.leave();showMenu();}else showMenu();});},700);}}
 function big(a,b){const e=$('#big');e.innerHTML=a+(b?`<small>${b}</small>`:'');e.classList.remove('hidden');clearTimeout(big.t);big.t=setTimeout(()=>e.classList.add('hidden'),2500);}
@@ -322,12 +370,12 @@ function editCell(i){const t=G.etool||'dep';const r=Math.floor(i/Wd),c=i%Wd;cons
   if(ch==='D'&&G.dep.length>=4&&old!=='D'){infoBox('Höchstens 4 Depots.');return;}row[c]=ch;G.def.r[r]=row.join('');erase(i);const P=parse(G.def);G.kind=P.kind;G.col=P.col;G.dep=P.dep;tone(500,.03);}
 function editTrains(){const draw=()=>`<h2>🚂 Züge</h2><p style="color:var(--mut);font-size:13px">Die Züge fahren in dieser Reihenfolge los. Bei mehreren Depots startet Zug 1 aus Depot 1, Zug 2 aus Depot 2 und so weiter.</p><div class="queue" style="position:static;margin:10px 0;min-height:26px">${G.def.t.map(([d,c])=>`<span style="background:${COLS[c]}">${G.dep.length>1?(d%G.dep.length)+1:''}</span>`).join('')||'<i style="color:var(--mut)">noch keine</i>'}</div><div class="row">${COLS.map((c,k)=>`<button data-tc="${k}" style="background:${c};color:#fff;font-weight:900">+</button>`).join('')}<button data-tc="del">⌫</button></div><div class="row" style="margin-top:8px"><button class="primary" data-v="ok">Fertig</button></div>`;
   modal(draw(),(box,close)=>{box.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;if(b.dataset.tc==='del')G.def.t.pop();else if(G.def.t.length<12)G.def.t.push([G.def.t.length,+b.dataset.tc]);box.innerHTML=draw();box.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>close(x.dataset.v));});});}
-function saveCustom(){const name=prompt('Name deiner Strecke:',G.def.n||'Meine Strecke');if(name===null)return;G.def.n=name.trim().slice(0,24)||'Meine Strecke';const d={n:G.def.n,r:G.def.r.slice(),t:G.def.t.map(x=>x.slice()),g:4.5};if(G.slot>=0&&CUSTOM[G.slot])CUSTOM[G.slot]=d;else{if(CUSTOM.length>=8){infoBox('Du hast schon 8 Strecken. Lösche erst eine.');return;}CUSTOM.push(d);G.slot=CUSTOM.length-1;}KIT.set('bahn-eigen',CUSTOM);toastMsg('💾 Gespeichert!');}
+function saveCustom(){const name=prompt('Name deiner Strecke:',G.def.n||'Meine Strecke');if(name===null)return;G.def.n=name.trim().slice(0,24)||'Meine Strecke';const d={n:G.def.n,r:G.def.r.slice(),t:G.def.t.map(x=>x.slice()),g:4.5,id:lid()};if(G.slot>=0&&CUSTOM[G.slot]){const o=CUSTOM[G.slot];d.id=o.id||d.id;d.pub=o.pub;CUSTOM[G.slot]=d;if(d.pub)KIT.lv.pub('bahn-strecken',d.id,d.n,encDef(d));}else{if(CUSTOM.length>=8){infoBox('Du hast schon 8 Strecken. Lösche erst eine.');return;}CUSTOM.push(d);G.slot=CUSTOM.length-1;}KIT.set('bahn-eigen',CUSTOM);toastMsg('💾 Gespeichert!');}
 function toastMsg(t){big(t);}
 /* ---------- Online ---------- */
 let netT=0;
 function sync(dt){netT-=dt;if(netT>0)return;netT=.1;NET.live({st:{idx:G.idx,cn:G.cn.map(v=>v.toString(16)).join(''),sw:G.sw.join(''),ph:G.phase,tr:G.trains.map(t=>[t.c,t.i,t.f,t.to,+t.p.toFixed(3)]),nx:G.next,dn:G.done,cr:G.crash,m:G.msg,sp:G.speed,tries:G.tries}});}
-function clientSync(){const h=NET.liveOf(NET.hostUid());if(!h||!h.st)return;const s=h.st;if(s.idx!==G.idx){G=newGame(LEVELS[s.idx],s.idx,false);}const ph=G.phase;
+function clientSync(){const h=NET.liveOf(NET.hostUid());if(!h||!h.st)return;const s=h.st;if(s.idx!==G.idx&&s.idx>=0&&LEVELS[s.idx]){G=newGame(LEVELS[s.idx],s.idx,false);}const ph=G.phase;
   G.cn=s.cn.split('').map(x=>parseInt(x,16));G.sw=s.sw.split('').map(Number);G.phase=s.ph;G.trains=(s.tr?Object.values(s.tr):[]).map(t=>({c:t[0],i:t[1],f:t[2],to:t[3],p:t[4]}));if(s.dn>G.done&&G.done>=0)tone(988,.08);G.next=s.nx;G.done=s.dn;G.crash=s.cr;G.msg=s.m;G.speed=s.sp;G.tries=s.tries;if(ph!==G.phase)phaseFx();}
 /* ---------- Menü ---------- */
 function enter(){document.body.classList.add('ingame');$('#menuScr').classList.add('hidden');$('#gameScr').classList.remove('hidden');ui.b=null;ui.q=null;resize();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
@@ -335,13 +383,25 @@ function play(idx){online=false;G=newGame(LEVELS[idx],idx,false);enter();big(`Le
 function playCustom(k,edit){online=false;const d=k>=0?JSON.parse(JSON.stringify(CUSTOM[k])):{n:'',r:Array(Ht).fill('.'.repeat(Wd)),t:[],g:4.5};G=newGame(d,0,true);G.slot=k;G.edit=edit;G.etool='dep';enter();}
 function showMenu(){cancelAnimationFrame(raf);G=null;document.body.classList.remove('ingame');$('#gameScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');let open=0;while(PROG[open])open++;
   $('#lv').innerHTML=LEVELS.map((L,i)=>{const st=PROG[i]||0;const lock=i>open;return `<button class="lb ${lock?'lock':''} ${i===open?'cur':''}" data-i="${i}"><b>${i+1}</b><small>${st?'⭐'.repeat(st):lock?'🔒':''}</small></button>`;}).join('');
-  $('#custom').innerHTML=CUSTOM.length?CUSTOM.map((c,k)=>`<div class="cl"><b>🚂 ${esc(c.n)}</b><button data-cp="${k}">▶</button><button data-ce="${k}">✏️</button><button data-cd="${k}">🗑️</button></div>`).join(''):'<p style="color:var(--mut);font-size:13px">Noch keine eigenen Strecken.</p>';}
+  $('#custom').innerHTML=CUSTOM.length?CUSTOM.map((c,k)=>`<div class="cl"><b>🚂 ${esc(c.n)}${c.pub?' 🌍':''}</b><button data-cp="${k}">▶ Spielen</button><button data-cm="${k}">⋯ Mehr</button></div>`).join(''):'<p style="color:var(--mut);font-size:13px">Noch keine eigenen Strecken.</p>';}
 $('#lv').onclick=e=>{const b=e.target.closest('.lb');if(!b||b.classList.contains('lock'))return;play(+b.dataset.i);};
-$('#custom').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cp)playCustom(+b.dataset.cp,false);else if(b.dataset.ce)playCustom(+b.dataset.ce,true);else if(b.dataset.cd&&await confirmBox(`„${CUSTOM[+b.dataset.cd].n}“ löschen?`,'Löschen','Behalten')){CUSTOM.splice(+b.dataset.cd,1);KIT.set('bahn-eigen',CUSTOM);showMenu();}};
+$('#custom').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cp){playCustom(+b.dataset.cp,false);return;}const k=+b.dataset.cm,c=CUSTOM[k];if(!c)return;
+  const v=await modal(`<h2>🚂 ${esc(c.n)}</h2><div class="more"><button data-v="ed">✏️ Bearbeiten</button><button data-v="co">👥 Online zusammen lösen</button><button data-v="pub">${c.pub?'🚫 Nicht mehr veröffentlichen':'🌍 Veröffentlichen – alle können sie spielen'}</button><button data-v="sh">📤 Strecken-Code verschicken</button><button data-v="dl">🗑️ Löschen</button></div><div class="row"><button class="primary" data-v="x">Schließen</button></div>`);
+  if(v==='ed')playCustom(k,true);
+  else if(v==='co'){if(!(window.NET&&NET.supported())){infoBox('<p>Online ist gerade nicht erreichbar.</p>');return;}if(!c.t.length){infoBox('<p>Diese Strecke hat noch keine Züge. Füge im Baukasten erst Züge hinzu.</p>');return;}const id=await NET.create();if(id)NET.put('lv',{c:encDef(c)});}
+  else if(v==='pub'){if(c.pub){await KIT.lv.unpub('bahn-strecken',c.id);c.pub=0;KIT.set('bahn-eigen',CUSTOM);showMenu();}else{if(!c.t.length){infoBox('<p>Diese Strecke hat noch keine Züge. Füge im Baukasten erst Züge hinzu.</p>');return;}if(await KIT.lv.pub('bahn-strecken',c.id,c.n,encDef(c))){c.pub=1;KIT.set('bahn-eigen',CUSTOM);sWin();showMenu();infoBox(`<div class="big">🌍</div><p style="text-align:center">„${esc(c.n)}“ ist jetzt veröffentlicht! Andere finden sie unter <b>🌍 Strecken von anderen</b>.</p>`);}}}
+  else if(v==='sh'){const code=encDef(c);try{await navigator.clipboard.writeText(code);}catch(_){}modal(`<h2>📤 Strecken-Code</h2><p>Schick diesen Code an Freunde – sie fügen ihn mit <b>📥 Code einfügen</b> ein:</p><textarea readonly style="width:100%;height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:10px;padding:8px;background:var(--bg2);color:var(--txt);border:1px solid var(--line)">${esc(code)}</textarea><p class="note">✅ Der Code ist schon kopiert.</p><div class="row"><button class="primary" data-v="x">OK</button></div>`);}
+  else if(v==='dl'&&await confirmBox(`„${esc(c.n)}“ löschen?`,'Löschen','Behalten')){if(c.pub)KIT.lv.unpub('bahn-strecken',c.id);CUSTOM.splice(k,1);KIT.set('bahn-eigen',CUSTOM);showMenu();}};
+function addCustom(d){if(CUSTOM.length>=8){infoBox('<p>Du hast schon 8 Strecken. Lösche erst eine.</p>');return false;}CUSTOM.push({...d,id:lid()});KIT.set('bahn-eigen',CUSTOM);showMenu();return true;}
+function playDef(d,by){online=false;G=newGame(JSON.parse(JSON.stringify(d)),0,true);G.slot=-2;G.edit=false;enter();big('🚂 '+esc(d.n),by?'von '+esc(by):'');}
+$('#bWorld').onclick=()=>KIT.lv.browse('bahn-strecken','🌍 Strecken von anderen',(it,a)=>{let d;try{d=decDef(it.c);}catch(_){infoBox('<p>😕 Diese Strecke lässt sich leider nicht laden.</p>');return;}d.n=String(it.n).slice(0,24);if(a==='save')addCustom(d);else playDef(d,it.by);});
+$('#bImp').onclick=async()=>{let code=null;await modal(`<h2>📥 Strecken-Code einfügen</h2><textarea id="imp" style="width:100%;height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:10px;padding:8px;background:var(--bg2);color:var(--txt);border:1px solid var(--line)" placeholder="EB1:…"></textarea><div class="row"><button data-v="x">Abbrechen</button><button class="primary" id="impOk">Hinzufügen</button></div>`,(box,close)=>{box.querySelector('#impOk').onclick=()=>{code=box.querySelector('#imp').value;close();};});
+  if(!code)return;try{if(addCustom(decDef(code)))sWin();}catch(_){infoBox('<p>😕 Dieser Code funktioniert leider nicht.</p>');}};
 $('#bNew').onclick=()=>playCustom(-1,true);
 $('#gHelp2').onclick=()=>infoBox(window.HELP);
 $('#gMenu').onclick=async()=>{if(!(await confirmBox('Zurück zum Menü?','Ja','Weiterspielen')))return;if(online){NET.leave();online=false;}showMenu();};
-if(window.NET&&NET.supported()){NET.coop({title:'Eisenbahn-Bauer',label:'Gemeinsam bauen',note:'2 bis 8 Spieler bauen zusammen an derselben Strecke und stellen gemeinsam die Weichen. Ihr spielt die Level der Reihe nach.',min:2,max:8,start(){NET.evReset();online=true;MY=NET.myUid();G=newGame(LEVELS[0],0,false);enter();big('🚂 Gemeinsam bauen!','Alle können Gleise legen und Weichen stellen');},onData(){},stop(){if(online){online=false;showMenu();}}});}
+if(window.NET&&NET.supported()){NET.coop({title:'Eisenbahn-Bauer',label:'Gemeinsam bauen',note:'2 bis 8 Spieler bauen zusammen an derselben Strecke und stellen gemeinsam die Weichen. Ihr spielt die Level der Reihe nach.',min:2,max:8,start(){NET.evReset();online=true;MY=NET.myUid();let cd=null;try{const d=NET.room.data&&NET.room.data.lv;if(d&&d.c)cd=decDef(d.c);}catch(_){cd=null;}
+  if(cd){G=newGame(cd,-1,true);G.slot=-2;G.edit=false;}else G=newGame(LEVELS[0],0,false);enter();big('🚂 Gemeinsam bauen!',cd?esc(cd.n):'Alle können Gleise legen und Weichen stellen');},onData(){},stop(){if(online){online=false;showMenu();}}});}
 applyTheme();showMenu();
 
 initHelp('eisenbahn-bauer');

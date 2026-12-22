@@ -1,5 +1,5 @@
 /* =================== DATEN: KARTE DEUTSCHLAND =================== */
-let SAVEK='ab2-save';
+let SAVEK='ab2-save';KIT.cloudHas(['!ab2-save','!ab2-sand']);
 const LAT0=51.2,LON0=10.4,KX=Math.cos(51*Math.PI/180)*111.3,KY=111.2;
 /* Mercator-Projektion (Norden immer oben, wie bei Kartendiensten) – um Deutschland maßstabsgleich */
 const KM0=6371*Math.cos(51*Math.PI/180),Y0=Math.log(Math.tan(Math.PI/4+LAT0*Math.PI/360));
@@ -1356,7 +1356,7 @@ let S=null;
 let MIGR=null;function migCity(i){const B=CITY_RAW.split('\n').length+MIG_DE2;if(i<B)return i;const o=i-B;if(o>=MIG_N)return -1;if(!MIGR){const b=atob(MIG_BITS);MIGR=new Int32Array(MIG_N);let r=0;for(let k=0;k<MIG_N;k++){if(b.charCodeAt(k>>3)>>(k&7)&1)MIGR[k]=B+r++;else MIGR[k]=-1;}}return MIGR[o];}
 function migState(s){if(!s||s.cv===2)return s;s.seg=(s.seg||[]).map(q=>{q.a=migCity(q.a);q.b=migCity(q.b);return q;}).filter(q=>q.a>=0&&q.b>=0);const k={};Object.keys(s.kreuz||{}).forEach(c=>{const n=migCity(+c);if(n>=0)k[n]=1;});s.kreuz=k;s.cv=2;return s;}
 function loadS(){try{const s=JSON.parse(localStorage.getItem(SAVEK));if(s&&s.v===2)return Object.assign(newState(),migState(s));}catch(e){}return null;}
-function save(){if(!S||ONL.coopGuest)return;S.t=Date.now();try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}}
+function save(){if(!S||ONL.coopGuest||KIT._frozen)return;S.t=Date.now();try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}if(KIT._cloudTouch)KIT._cloudTouch('!'+SAVEK);}
 const fmt=n=>Math.round(n).toLocaleString('de-DE');
 const fmtE=n=>{const a=Math.abs(n);return (n<0?'−':'')+(a>=1e9?(a/1e9).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mrd. €':a>=1e6?(a/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mio. €':fmt(a)+' €');};
 const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

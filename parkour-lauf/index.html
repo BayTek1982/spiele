@@ -99,6 +99,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .pal{display:flex;gap:5px;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:#0b1018;overflow-x:auto}
 .pal button{flex:0 0 auto;width:62px;padding:4px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.pal button canvas{width:30px;height:30px}.pal button.on{background:var(--acc);color:#2a1200;border-color:var(--acc)}
 .scr{display:flex;gap:5px;align-items:center;padding:0 6px 4px;background:#0b1018;color:#fff;font-size:12px}.scr input{flex:1}
+.more{display:grid;gap:7px}.more button{text-align:left;padding:12px 14px;font-size:15px}.my .r b{min-width:0;overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -110,7 +111,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
   <div class="idea">💡 Ausgesucht von <b>Tekin</b></div>
   <section id="menuScr">
     <div class="card"><h2>🏃 Level</h2><p>Laufen, springen, an Wänden hochspringen, unter Hindernissen durchrutschen – schaffst du alle Level? Sammle die Münzen 🪙 und sei schnell für ⭐⭐⭐!</p><div class="lvls" id="lvls"></div></div>
-    <div class="card"><h2>🧱 Baukasten – eigene Level</h2><p>Bau dein eigenes Level und schick den <b>Level-Code</b> an Freunde und Familie!</p><div class="my" id="myl"></div><div class="row" style="margin-top:8px"><button class="primary" id="btnNewL">➕ Neues Level bauen</button><button id="btnImp">📥 Code einfügen</button></div></div>
+    <div class="card"><h2>🧱 Baukasten – eigene Level</h2><p>Bau dein eigenes Level. Du kannst es <b>veröffentlichen</b>, den <b>Level-Code</b> verschicken oder gleich ein <b>Online-Rennen</b> darin starten!</p><div class="my" id="myl"></div><div class="row" style="margin-top:8px"><button class="primary" id="btnNewL">➕ Neues Level bauen</button><button id="btnWorld">🌍 Level von anderen</button><button id="btnImp">📥 Code einfügen</button></div></div>
   </section>
   <section id="gameScr" class="hidden">
     <canvas id="cv"></canvas>
@@ -128,12 +129,12 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
 </div>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=12"></script>
 <script>
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const KIT={get(k,d){try{const v=JSON.parse(localStorage.getItem('bs-'+k));return v??d;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bs-'+k,JSON.stringify(v));}catch(e){}if(!KIT.noAuto&&/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
+const KIT={get(k,d){try{const r=localStorage.getItem('bs-'+k);if(r!=null&&KIT._cloudSeen)KIT._cloudSeen(k);const v=JSON.parse(r);return v??d;}catch(e){return d;}},set(k,v){if(KIT._frozen)return;let ch=true;try{const j=JSON.stringify(v);ch=localStorage.getItem('bs-'+k)!==j;localStorage.setItem('bs-'+k,j);}catch(e){}if(ch&&KIT._cloudTouch)KIT._cloudTouch(k);if(!KIT.noAuto&&/(^|-)(rec|best|hi)(-|$)/.test(k)){const n=typeof v==='number'?v:(v&&typeof v==='object'&&typeof v.s==='number')?v.s:null;if(n!=null&&n>0)KIT.hs(n);}}};
 /* ---------- PC: alles etwas größer zeigen (Handy bleibt gleich) ---------- */
 (function(){function pz(){let z=Math.min(1.6,innerWidth/1000,innerHeight/780);z=z<1.1?1:Math.round(z*20)/20;if(KIT.noZoom)z=1;KIT.z=z;document.documentElement.style.setProperty('--pcz',z);}pz();addEventListener('resize',pz);KIT.zoomRefresh=pz;})();
 KIT.gid=()=>(location.pathname.split('/').filter(Boolean)[0]||'start').toLowerCase();
@@ -163,6 +164,51 @@ KIT.board=async function(id){id=id||KIT.gid();const O=window.ONLINE;const mine=K
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
   const hook=()=>{const O=window.ONLINE;if(!O||!O.on||O._kitHook)return;O._kitHook=1;let last=null;O.on('change',()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;KIT.sync();}});if(O.ready)O.ready.then(()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;KIT.sync();}});};
   addEventListener('load',hook);setTimeout(hook,2000);})();
+/* ---------- Eigene Level veröffentlichen und Level von anderen holen (scores/<art>/<uid>: {n,a,s,t,l:{id:{n,c,t}}}) ---------- */
+KIT.lv={max:8,
+  async pub(kind,id,name,code){const O=window.ONLINE;if(!O||!O.available){infoBox('<p>Online ist gerade nicht erreichbar.</p>');return false;}await O.ready;if(!O.me){O.openPanel('login','Melde dich an – dann können andere deine Level spielen.');return false;}
+    if(code.length>12000){infoBox('<p>Das ist leider zu groß zum Veröffentlichen.</p>');return false;}
+    try{const p='scores/'+kind+'/'+O.me.uid,cur=await O.B.get(p)||{},l=cur.l||{};l[id]={n:String(name||'Level').slice(0,30),c:code,t:Date.now()};Object.keys(l).sort((a,b)=>l[b].t-l[a].t).slice(KIT.lv.max).forEach(k=>delete l[k]);
+      await O.B.set(p,{n:O.me.name,a:O.me.av||'🦊',s:Object.keys(l).length,t:Date.now(),l});return true;}catch(e){infoBox('<p>Das hat leider nicht geklappt. Bitte versuche es später noch einmal.</p>');return false;}},
+  async unpub(kind,id){const O=window.ONLINE;if(!O||!O.available||!O.me)return false;try{const p='scores/'+kind+'/'+O.me.uid,cur=await O.B.get(p);if(!cur||!cur.l||!cur.l[id])return true;delete cur.l[id];const n=Object.keys(cur.l).length;if(n)await O.B.set(p,{...cur,s:n,t:Date.now()});else await O.B.remove(p);return true;}catch(e){return false;}},
+  async list(kind){const O=window.ONLINE;if(!O||!O.available)return null;await O.ready;try{const d=await O.B.get('scores/'+kind)||{},out=[];for(const [uid,r] of Object.entries(d))for(const [id,v] of Object.entries((r&&r.l)||{}))if(v&&v.c)out.push({uid,id,by:r.n||'?',av:r.a||'🙂',n:v.n||'Level',c:v.c,t:v.t||0});return out.sort((a,b)=>b.t-a.t);}catch(e){return null;}},
+  browse(kind,title,cb){return modal(`<h2>${title}</h2><div id="lvG"><p class="note">Lade …</p></div><div class="row"><button class="primary" data-v="x">Schließen</button></div>`,(box,close)=>{KIT.lv.list(kind).then(L=>{const el=box.querySelector('#lvG');if(!el)return;if(!L){el.innerHTML='<p class="note">Online ist gerade nicht erreichbar.</p>';return;}if(!L.length){el.innerHTML='<p class="note">Noch hat niemand etwas veröffentlicht – sei der Erste! 🚀</p>';return;}
+      const me=window.ONLINE&&ONLINE.me&&ONLINE.me.uid;el.innerHTML='<div class="kbl">'+L.slice(0,80).map((x,i)=>`<div class="kbr"><span>${esc(x.av)}</span><span class="kn"><b>${esc(x.n)}</b><br><small style="opacity:.75">von ${esc(x.by)}${x.uid===me?' (du)':''}</small></span><button class="small" data-g="${i}" data-a="play" title="Spielen">▶</button><button class="small" data-g="${i}" data-a="save" title="Bei mir speichern">➕</button></div>`).join('')+'</div><p class="note">▶ spielen · ➕ bei mir speichern</p>';
+      el.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const it=L[+b.dataset.g];if(b.dataset.a==='play')close('x');else{b.textContent='✅';b.disabled=true;}cb(it,b.dataset.a);};});});}};
+/* ---------- Spielstand im Konto sichern (users/<uid>/saves/<spiel>: {t,dev,d}) – so geht es auf Handy und PC gleich weiter ----------
+   Schlüssel werden automatisch gemerkt (KIT.get/KIT.set). Regeln beim Öffnen eines Spiels:
+   kein Stand im Konto → hochladen · gleicher Stand → Änderungen hochladen · neuerer Stand im Konto und hier nichts Eigenes/nichts geändert → laden · beides geändert → fragen. */
+(function(){const GLOB=/^(theme|sound|music|season|help-seen-|cloud|keys-|dev$|hs$|fav$|recent$|played$|days$|night$|early$|badges$|hub$|daily$|open$|mock|nudge|wins-|turnier)/;
+  const cid=()=>KIT.cloudAs||KIT.gid(),lsG=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d;}catch(e){return d;}},lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  let DEV=lsG('bs-dev',null);if(!DEV){DEV=Math.random().toString(36).slice(2,12);lsS('bs-dev',DEV);}
+  let keys=null,dirty=false,pre=false,ready=false,had=false,busy=false,lastUp=0,tm=0,asked=false;
+  const skip=k=>GLOB.test(k)||(KIT.cloudSkip||[]).includes(k),reg=()=>keys||(keys=lsG('bs-keys-'+cid(),[])),st=()=>lsG('bs-cloud-'+cid(),{u:'',t:0,d:0}),raw=k=>k[0]==='!'?k.slice(1):'bs-'+k;
+  const add=k=>{const r=reg();if(!r.includes(k)){r.push(k);lsS('bs-keys-'+cid(),r);}};
+  const plan=()=>{if(!tm)tm=setTimeout(()=>{tm=0;sync();},Math.max(20000,120000-(Date.now()-lastUp)));};
+  /* ein gespeicherter Wert wurde gelesen: Auf diesem Gerät gab es schon einen Spielstand */
+  KIT._cloudSeen=function(k){try{if(KIT.noCloud||skip(k))return;add(k);if(!pre&&!dirty)had=true;}catch(e){}};
+  KIT.cloudHas=function(list){try{for(const k of list)if(localStorage.getItem(raw(k))!=null){add(k);had=true;}}catch(e){}};
+  KIT._cloudTouch=function(k){try{if(KIT.noCloud||KIT._frozen||skip(k))return;add(k);if(!ready){pre=true;return;}if(!dirty){dirty=true;const s=st();if(!s.d){s.d=1;lsS('bs-cloud-'+cid(),s);}}plan();}catch(e){}};
+  function blob(){const o={};let n=0;for(const k of reg()){const v=localStorage.getItem(raw(k));if(v!=null){o[k]=v;n+=v.length;}}return n?{o,n}:null;}
+  function note(html,btns,ms){document.querySelectorAll('.cloudbar').forEach(e=>e.remove());const d=document.createElement('div');d.className='hsnudge cloudbar';d.innerHTML=`<span>${html}</span>`+(btns||[]).map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('');document.body.appendChild(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.remove();const f=btns[+b.dataset.i][1];if(f)f();});if(ms)setTimeout(()=>d.remove(),ms);return d;}
+  async function push(O,p,keep){const b=blob();if(!b||b.n>900000)return;if(keep)try{const old=await O.B.get(p);if(old&&old.d)await O.B.set(p+'~alt',old);}catch(e){}
+    const t=Date.now();await O.B.set(p,{t,dev:DEV,d:JSON.stringify(b.o)});lsS('bs-cloud-'+cid(),{u:O.me.uid,t,d:0});dirty=false;pre=false;lastUp=t;}
+  async function pull(O,p,ct){const o=JSON.parse(await O.B.get(p+'/d')||'{}');const ks=Object.keys(o);if(!ks.length)return;KIT._frozen=true;try{const b=blob();if(b&&b.n<400000)lsS('bs-cloudbak-'+cid(),b.o);}catch(e){}
+    for(const k of ks)try{localStorage.setItem(raw(k),o[k]);}catch(e){}lsS('bs-keys-'+cid(),[...new Set([...reg(),...ks])]);lsS('bs-cloud-'+cid(),{u:O.me.uid,t:ct,d:0});try{sessionStorage.setItem('bs-cloudmsg','1');}catch(e){}location.reload();}
+  async function sync(){const O=window.ONLINE;if(busy||KIT.noCloud||KIT._frozen||!O||!O.available||!O.B||!O.me)return;busy=true;
+    try{const p='users/'+O.me.uid+'/saves/'+cid(),s=st(),mine=s.u===O.me.uid,ct=(await O.B.get(p+'/t'))||0,local=blob(),changed=dirty||!!s.d;
+      if(!ct){if(local)await push(O,p);}
+      else if(mine&&ct===s.t){if(changed||pre)await push(O,p);}
+      else if(window.NET&&NET.roomId){/* mitten im Online-Spiel nichts austauschen */}
+      else if(!local||(!had&&!s.u&&!changed)||(mine&&!changed))await pull(O,p,ct);
+      else if(!asked){asked=true;const when=new Date(ct).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+        note(`☁️ In deinem Konto liegt ein anderer Spielstand von diesem Spiel (gespeichert am ${when} Uhr). Welchen möchtest du behalten?`,[['☁️ Den aus dem Konto',()=>{busy=true;pull(O,p,ct).catch(()=>{busy=false;});}],['📱 Den von diesem Gerät',()=>{busy=true;push(O,p,true).catch(()=>{}).then(()=>{busy=false;});}]]);}
+    }catch(e){}busy=false;if(!ready){ready=true;if(pre&&!KIT._frozen){dirty=true;plan();}}}
+  KIT.cloudSync=sync;setTimeout(()=>{if(!ready){ready=true;}},9000);
+  try{if(sessionStorage.getItem('bs-cloudmsg')){sessionStorage.removeItem('bs-cloudmsg');setTimeout(()=>note('☁️ Dein Spielstand aus dem Konto wurde geladen.',[['OK']],6000),600);}}catch(e){}
+  const hook=()=>{const O=window.ONLINE;if(!O||!O.ready||!O.ready.then||O._cloudHook)return;O._cloudHook=1;let last=null;const go=()=>{if(O.me&&O.me.uid!==last){last=O.me.uid;asked=false;sync();}else if(!O.me)last=null;};O.ready.then(go);if(O.on)O.on('change',go);};
+  addEventListener('load',hook);setTimeout(hook,2500);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)sync();});})();
 try{const id=KIT.gid();const P=JSON.parse(localStorage.getItem('bs-played'))||{};P[id]=(P[id]||0)+1;localStorage.setItem('bs-played',JSON.stringify(P));const d=new Date(),ds=d.toISOString().slice(0,10);const D=JSON.parse(localStorage.getItem('bs-days'))||[];if(!D.includes(ds)){D.push(ds);localStorage.setItem('bs-days',JSON.stringify(D.slice(-60)));}const h=d.getHours();if(h>=21)localStorage.setItem('bs-night','1');if(h<8&&h>=4)localStorage.setItem('bs-early','1');}catch(e){}
 try{const id=KIT.gid();let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}
 let theme=KIT.get('theme','dark'),soundOn=KIT.get('sound',true);
@@ -350,7 +396,7 @@ const LV=[
  "######..........#.........B..BBB..T..................CCCCCCCCCC.......................#######.......#...........BBB......##",
  "######LLLLLLLLLL#LLLLLLLLLB^^BBB^^#LLLLLLLLLLLLLLLLLL####^^^^##LLLLLLLLLLLLLLLLLLLLLLLL#######LLLLLLL#LLLLLLLLLLLBBBLLLLLL##"]}];
 const TILES=[['.','Luft'],['#','Boden'],['B','Ziegel'],['I','Eis'],['-','Planke'],['T','Trampolin'],['^','Stacheln'],['L','Lava'],['C','Münze'],['K','Checkpoint'],['M','Bewegl. Plattform']];
-let PROG=KIT.get('pk-prog',{});let MY=KIT.get('pk-my',[]);
+let PROG=KIT.get('pk-prog',{});(()=>{/* Zahlen in „pk-prog“ gehören zum Pinguin-Kellner (früher gleicher Schlüssel) */const kp={};for(const k in PROG)if(typeof PROG[k]==='number'){kp[k]=PROG[k];delete PROG[k];}if(Object.keys(kp).length){if(!KIT.get('kellner-prog',null))KIT.set('kellner-prog',kp);KIT.set('pk-prog',PROG);}})();let MY=KIT.get('pk-my',[]);const lid=()=>Math.random().toString(36).slice(2,10);MY.forEach(m=>{if(!m.id)m.id=lid();});let ONLV=null;
 function toast(t){const d=document.createElement('div');d.className='tst';d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),2800);while($('#toasts').children.length>2)$('#toasts').firstChild.remove();}
 /* ======================= Level aufbereiten ======================= */
 function normRows(rows){const w=Math.max(...rows.map(r=>r.length),20);const R=rows.map(r=>r+r.slice(-1).repeat(w-r.length)).map(r=>r.replace(/./g,c=>c));while(R.length<ROWS)R.unshift('.'.repeat(w));return R.slice(-ROWS);}
@@ -452,16 +498,22 @@ function exitGame(){cancelAnimationFrame(raf);G=null;$('#gameScr').classList.add
 function startLevel(i,rows){if(rows){G=newGame(rows,'Eigenes Level',{par:60,custom:1});G.customRows=rows;}else{const L=LV[i];G=newGame(L.r,`${i+1}. ${L.n}`,{par:L.par,idx:i});}enterGame();}
 function showMenu(){exitGame();$('#edScr').classList.add('hidden');$('#menuScr').classList.remove('hidden');let open=0;for(let i=0;i<LV.length;i++)if(PROG[i])open=i+1;
   $('#lvls').innerHTML=LV.map((L,i)=>{const lock=i>open;const pg=PROG[i];return `<div class="lv ${lock?'lock':''}" data-i="${i}"><b>${lock?'🔒':i+1}</b><small>${L.n}</small><span class="st">${pg?'⭐'.repeat(pg.st)+'☆'.repeat(3-pg.st):'☆☆☆'}</span></div>`;}).join('');
-  $('#myl').innerHTML=MY.length?MY.map((m,i)=>`<div class="r"><span>🧱</span><b>${esc(m.n)}</b><button data-pl="${i}">▶</button><button data-ed="${i}">✏️</button><button data-sh="${i}">📤 Code</button><button data-dl="${i}">🗑</button></div>`).join(''):'<p class="note">Noch keine eigenen Level.</p>';}
+  $('#myl').innerHTML=MY.length?MY.map((m,i)=>`<div class="r"><span>🧱</span><b>${esc(m.n)}</b>${m.pub?'<span title="Veröffentlicht">🌍</span>':''}<button data-pl="${i}">▶ Spielen</button><button data-mo="${i}">⋯ Mehr</button></div>`).join(''):'<p class="note">Noch keine eigenen Level.</p>';}
 $('#lvls').onclick=e=>{const el=e.target.closest('.lv');if(!el||el.classList.contains('lock'))return;startLevel(+el.dataset.i);};
-$('#myl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.pl??b.dataset.ed??b.dataset.sh??b.dataset.dl);const m=MY[i];
-  if(b.dataset.pl!=null){G=newGame(m.r,m.n,{par:60,custom:1});G.customRows=m.r;enterGame();}else if(b.dataset.ed!=null)openEditor(i);
-  else if(b.dataset.sh!=null){const code=encodeLvl(m);try{await navigator.clipboard.writeText(code);}catch(_){}modal(`<h2>📤 Level-Code</h2><p>Schick diesen Code an Freunde – sie fügen ihn mit <b>📥 Code einfügen</b> ein:</p><textarea readonly style="width:100%;height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:10px;padding:8px;background:var(--bg2);color:var(--txt);border:1px solid var(--line)">${esc(code)}</textarea><p class="note">✅ Der Code ist schon kopiert.</p><div class="row"><button class="primary" data-v="x">OK</button></div>`);}
-  else if(b.dataset.dl!=null){if(await confirmBox(`Level „${esc(m.n)}“ löschen?`,'Löschen','Abbrechen')){MY.splice(i,1);KIT.set('pk-my',MY);showMenu();}}};
+$('#myl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+(b.dataset.pl??b.dataset.mo);const m=MY[i];if(!m)return;
+  if(b.dataset.pl!=null){G=newGame(m.r,m.n,{par:60,custom:1});G.customRows=m.r;enterGame();return;}
+  const v=await modal(`<h2>🧱 ${esc(m.n)}</h2><div class="more"><button data-v="ed">✏️ Bearbeiten</button><button data-v="race">🏁 Online-Rennen in diesem Level</button><button data-v="pub">${m.pub?'🚫 Nicht mehr veröffentlichen':'🌍 Veröffentlichen – alle können es spielen'}</button><button data-v="sh">📤 Level-Code verschicken</button><button data-v="dl">🗑 Löschen</button></div><div class="row"><button class="primary" data-v="x">Schließen</button></div>`);
+  if(v==='ed')openEditor(i);
+  else if(v==='race'){if(!(window.NET&&NET.supported())){infoBox('<p>Online ist gerade nicht erreichbar.</p>');return;}ONLV=m;const id=await NET.create();if(id)NET.put('lv',{c:encodeLvl(m)});else ONLV=null;}
+  else if(v==='pub'){if(m.pub){await KIT.lv.unpub('parkour-level',m.id);m.pub=0;KIT.set('pk-my',MY);showMenu();}else if(await KIT.lv.pub('parkour-level',m.id,m.n,encodeLvl(m))){m.pub=1;KIT.set('pk-my',MY);sWin();showMenu();infoBox(`<div class="big">🌍</div><p style="text-align:center">„${esc(m.n)}“ ist jetzt veröffentlicht! Andere finden es unter <b>🌍 Level von anderen</b>.</p>`);}}
+  else if(v==='sh'){const code=encodeLvl(m);try{await navigator.clipboard.writeText(code);}catch(_){}modal(`<h2>📤 Level-Code</h2><p>Schick diesen Code an Freunde – sie fügen ihn mit <b>📥 Code einfügen</b> ein:</p><textarea readonly style="width:100%;height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:10px;padding:8px;background:var(--bg2);color:var(--txt);border:1px solid var(--line)">${esc(code)}</textarea><p class="note">✅ Der Code ist schon kopiert.</p><div class="row"><button class="primary" data-v="x">OK</button></div>`);}
+  else if(v==='dl'){if(await confirmBox(`Level „${esc(m.n)}“ löschen?`,'Löschen','Abbrechen')){if(m.pub)KIT.lv.unpub('parkour-level',m.id);MY.splice(i,1);KIT.set('pk-my',MY);showMenu();}}};
+$('#btnWorld').onclick=()=>KIT.lv.browse('parkour-level','🌍 Level von anderen',(it,a)=>{let m;try{m=decodeLvl(it.c);if(!m.r||m.r.length<3)throw 0;}catch(_){infoBox('<p>😕 Dieses Level lässt sich leider nicht laden.</p>');return;}m.n=it.n;
+  if(a==='save'){MY.push({n:m.n,r:m.r,id:lid()});KIT.set('pk-my',MY);showMenu();}else{G=newGame(m.r,`${m.n} – von ${it.by}`,{par:60,custom:1});G.customRows=m.r;enterGame();}});
 function encodeLvl(m){const s=m.n+'|'+m.r.join('/');let out='',i=0;while(i<s.length){let j=i;while(j<s.length&&s[j]===s[i]&&j-i<60)j++;const n=j-i;out+=n>3?'~'+String.fromCharCode(64+n)+s[i]:s.slice(i,j);i=j;}return 'PK1:'+btoa(unescape(encodeURIComponent(out)));}
 function decodeLvl(code){const raw=decodeURIComponent(escape(atob(code.trim().replace(/^PK1:/,''))));let s='';for(let i=0;i<raw.length;i++){if(raw[i]==='~'){const n=raw.charCodeAt(i+1)-64;s+=raw[i+2].repeat(n);i+=2;}else s+=raw[i];}const [n,rest]=s.split('|');return {n,r:rest.split('/')};}
 $('#btnImp').onclick=async()=>{let code=null;await modal(`<h2>📥 Level-Code einfügen</h2><textarea id="imp" style="width:100%;height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:10px;padding:8px;background:var(--bg2);color:var(--txt);border:1px solid var(--line)" placeholder="PK1:…"></textarea><div class="row"><button data-v="x">Abbrechen</button><button class="primary" id="impOk">Hinzufügen</button></div>`,(box,close)=>{box.querySelector('#impOk').onclick=()=>{code=box.querySelector('#imp').value;close();};});
-  if(!code)return;try{const m=decodeLvl(code);if(!m.r||m.r.length<3)throw 0;MY.push(m);KIT.set('pk-my',MY);sWin();showMenu();}catch(_){infoBox('😕 Dieser Code funktioniert leider nicht.');}};
+  if(!code)return;try{const m=decodeLvl(code);if(!m.r||m.r.length<3)throw 0;m.id=lid();MY.push(m);KIT.set('pk-my',MY);sWin();showMenu();}catch(_){infoBox('😕 Dieser Code funktioniert leider nicht.');}};
 $('#gMenu').onclick=async()=>{if(G&&G.test){exitGame();openEditor(ED.cur);return;}if(!(await confirmBox('Level verlassen?','Verlassen','Weiterspielen')))return;if(G&&G.online)NET.leave();showMenu();};
 /* ======================= Baukasten ======================= */
 const ED={cur:null,rows:null,tool:'#',scroll:0,name:''};
@@ -482,7 +534,7 @@ $('#pal').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;ED.tool=
 $('#edScroll').oninput=e=>{ED.scroll=+e.target.value;edDraw();};
 $('#edW').onclick=async()=>{const v=await modal(`<h2>↔️ Level-Breite</h2><p>Jetzt: ${ED.rows[0].length} Kästchen</p><div class="row"><button data-v="-20">−20</button><button data-v="20">+20</button><button data-v="40">+40</button></div><div class="row"><button data-v="x">Fertig</button></div>`);const n=+v;if(!n)return;for(let y=0;y<ROWS;y++){if(n>0){const ch=y>=ROWS-2?'#':'.';ED.rows[y].push(...ch.repeat(n).split(''));}else if(ED.rows[y].length>40)ED.rows[y].splice(n);}edResize();edDraw();};
 function edRows(){return ED.rows.map(r=>r.join(''));}
-function edSave(){const m={n:($('#edName').value.trim()||'Mein Level').slice(0,20),r:edRows()};if(ED.cur==null){MY.push(m);ED.cur=MY.length-1;}else MY[ED.cur]=m;KIT.set('pk-my',MY);}
+function edSave(){const m={n:($('#edName').value.trim()||'Mein Level').slice(0,20),r:edRows()};if(ED.cur==null){m.id=lid();MY.push(m);ED.cur=MY.length-1;}else{const o=MY[ED.cur];MY[ED.cur]=Object.assign({},o,m);if(o.pub&&(o.n!==m.n||o.r.join()!==m.r.join()))KIT.lv.pub('parkour-level',o.id,m.n,encodeLvl(m));}KIT.set('pk-my',MY);}
 $('#edSave').onclick=()=>{edSave();sWin();toastEd('💾 Gespeichert!');};
 function toastEd(t){if(window.ONLINE&&ONLINE.toast)ONLINE.toast(t);}
 $('#edPlay').onclick=()=>{edSave();$('#edScr').classList.add('hidden');G=newGame(edRows(),'🧱 Test',{par:60,custom:1,test:1});G.t=-1;enterGame();};
@@ -491,7 +543,9 @@ addEventListener('resize',()=>{if(!$('#edScr').classList.contains('hidden')){edR
 $('#btnNewL').onclick=()=>openEditor(null);
 /* ======================= Online ======================= */
 if(window.NET&&NET.supported()){NET.coop({title:'Parkour-Lauf',label:'Online-Wettrennen',note:'Bis zu 8 Läufer rennen gleichzeitig durch dasselbe Level – wer ist zuerst im Ziel?',min:2,max:8,
-  start(){NET.evReset();const i=3+NET.seed()%(LV.length-3);const L=LV[i];G=newGame(L.r,`${i+1}. ${L.n}`,{par:L.par,online:1});G.remote={};enterGame();toast(`🏁 Rennen: ${L.n}`);},onData(){},stop(){if(G&&G.online)showMenu();}});}
+  start(){NET.evReset();let cm=null;try{const d=NET.room.data&&NET.room.data.lv;if(d&&d.c){cm=decodeLvl(d.c);if(!cm.r||cm.r.length<3)cm=null;}}catch(_){cm=null;}
+    if(cm){G=newGame(cm.r,cm.n,{par:60,online:1,custom:1});G.remote={};enterGame();toast(`🏁 Rennen: ${esc(cm.n)}`);return;}
+    const i=3+NET.seed()%(LV.length-3);const L=LV[i];G=newGame(L.r,`${i+1}. ${L.n}`,{par:L.par,online:1});G.remote={};enterGame();toast(`🏁 Rennen: ${L.n}`);},onData(){},stop(){if(G&&G.online)showMenu();}});}
 applyTheme();showMenu();
 
 initHelp('parkour-lauf');

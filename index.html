@@ -498,7 +498,7 @@ button,.gc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout
     <a class="tile" href="eisenbahn-bauer/" data-cat="knobel" data-n="65" data-new="1">
       <div class="ico" style="background:linear-gradient(135deg,#003a1a,#2fbf71)">🚂</div>
       <h2>Eisenbahn-Bauer</h2>
-      <p>Lege Gleise, Kurven, Kreuzungen und Weichen und bring jeden Zug in den Bahnhof seiner Farbe. 12 Level plus Baukasten für eigene Strecken!</p>
+      <p>Lege Gleise, Kurven, Kreuzungen und Weichen und bring jeden Zug in den Bahnhof seiner Farbe. 12 Level plus Baukasten: eigene Strecken veröffentlichen, als Code verschicken oder online zusammen lösen!</p>
       <div class="tags"><span class="tag">12 Level + Baukasten</span><span class="tag">Bis 8 Spieler online</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Ausgesucht von Tekin</span></div>
     </a>
     <a class="tile" href="pizza-baeckerei/" data-cat="pflege" data-n="64" data-new="1">
@@ -780,7 +780,7 @@ button,.gc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout
     <a class="tile" href="parkour-lauf/" data-cat="action" data-n="55" data-new="1">
       <div class="ico" style="background:linear-gradient(135deg,#5a2400,#ff8a3d)">🏃</div>
       <h2>Parkour-Lauf</h2>
-      <p>Laufen, Doppelsprung, Wandsprung und Rutschen durch 12 immer schwerere Level – und im Baukasten eigene Level bauen und per Code an Freunde schicken!</p>
+      <p>Laufen, Doppelsprung, Wandsprung und Rutschen durch 12 immer schwerere Level – und im Baukasten eigene Level bauen, veröffentlichen und online mit Freunden darin um die Wette laufen!</p>
       <div class="tags"><span class="tag">Online-Wettrennen</span><span class="tag">Level-Baukasten</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Ausgesucht von Tekin</span></div>
     </a>
     <a class="tile" href="weltraum-abenteuer/" data-cat="action" data-n="54" data-new="1">
@@ -1048,14 +1048,14 @@ document.addEventListener('visibilitychange',()=>{if(!MUS.ctx||!MUS.on)return;if
 /* ---------- Spielerprofil ---------- */
 function drawProfile(){const O=window.ONLINE;const el=document.getElementById('pcard');if(!O||!O.profileData){el.innerHTML='';return;}const P=O.profileData();const pct=Math.max(0,Math.min(100,(P.xp-P.lo)/Math.max(1,P.hi-P.lo)*100));const me=O.me;
   const fr=me?Object.entries(O.friends||{}).slice(0,10):[];
-  el.innerHTML=`<div class="pav">${esc(me?me.av||'🙂':'🙂')}</div><div class="pi"><b>${esc(me?me.name:'Mein Profil')}</b> <small>· ⭐ Level ${P.lv}</small><div class="pbar"><i style="width:${pct}%"></i></div><small>${P.games} Spiele · ${P.badges.length} Abzeichen · ${Object.keys(P.recs).length} Rekorde${me?'':' · 🔑 anmelden, damit Freunde dein Profil sehen'}</small></div>${fr.length?`<div class="fr"><span>👥 Freunde</span>${fr.map(([id,f])=>`<div class="fa" data-prof="${id}" title="${esc(f.name)}">${esc(((O.presence||{})[id]||{}).av||f.av||'🙂')}${O.status&&O.status(id).on?'<i></i>':''}</div>`).join('')}</div>`:''}`;
-  el.onclick=e=>{if(e.target.closest('[data-prof]'))return;if(!me){O.openPanel('login','Melde dich an – dann können deine Freunde dein Profil sehen.');return;}O.showProfile();};}
+  el.innerHTML=`<div class="pav">${esc(me?me.av||'🙂':'🙂')}</div><div class="pi"><b>${esc(me?me.name:'Mein Profil')}</b> <small>· ⭐ Level ${P.lv}</small><div class="pbar"><i style="width:${pct}%"></i></div><small>${P.games} Spiele · ${P.badges.length} Abzeichen · ${Object.keys(P.recs).length} Rekorde${me?' · ☁️ Spielstände werden in deinem Konto gesichert':' · 🔑 anmelden: Dann sehen Freunde dein Profil, und deine Spielstände gehen auf Handy und PC gleich weiter'}</small></div>${fr.length?`<div class="fr"><span>👥 Freunde</span>${fr.map(([id,f])=>`<div class="fa" data-prof="${id}" title="${esc(f.name)}">${esc(((O.presence||{})[id]||{}).av||f.av||'🙂')}${O.status&&O.status(id).on?'<i></i>':''}</div>`).join('')}</div>`:''}`;
+  el.onclick=e=>{if(e.target.closest('[data-prof]'))return;if(!me){O.openPanel('login','Melde dich an – dann sehen Freunde dein Profil, und deine Spielstände werden in deinem Konto gesichert.');return;}O.showProfile();};}
 addEventListener('load',()=>{const t=()=>{const O=window.ONLINE;if(!O){setTimeout(t,300);return;}drawProfile();O.ready&&O.ready.then(drawProfile);O.on&&O.on('change',drawProfile);};t();});
 /* Online: Beliebtheit + Platz 1 */
 function onlineBoot(){const O=window.ONLINE;if(!O){setTimeout(onlineBoot,400);return;}if(!O.available)return;O.ready.then(async()=>{ONL.me=O.me;try{const sc=await O.B.get('scores')||{};const pop={};let first=0;for(const [g,v] of Object.entries(sc)){const rows=Object.entries(v||{}).filter(([u,r])=>r&&r.s>0);pop[g]=rows.length;if(O.me&&rows.length){rows.sort((a,b)=>a[1].l==1?a[1].s-b[1].s:b[1].s-a[1].s);if(rows[0][0]===O.me.uid)first=1;}}ONL.first=first;if(Object.values(pop).some(n=>n>=2))drawHero(pop);}catch(e){}drawBadges();});if(O.on)O.on('change',()=>{ONL.me=O.me;drawBadges();});}
 addEventListener('load',onlineBoot);
 </script>
-<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=12"></script>
 <script src="/season.js" defer></script><script src="kompass-start.js" data-ziel=".topline"></script>
 </body>
 </html>

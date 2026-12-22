@@ -1,7 +1,7 @@
 /* =================== OBERFLÄCHE, GARAGE, SPEICHERN, SCHLEIFE =================== */
 let S=null;
 function loadS(){try{const s=JSON.parse(localStorage.getItem(SAVEK));if(s&&s.v===1)return Object.assign(newState(),s);}catch(e){}return null;}
-function save(){if(!S)return;if(PL&&!MISSION&&!CUT&&PL.dead<=0)S.pos=[Math.round(PL.p.x),Math.round(PL.p.y),Math.round(PL.p.z)];try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}}
+function save(){if(!S||KIT._frozen)return;if(PL&&!MISSION&&!CUT&&PL.dead<=0)S.pos=[Math.round(PL.p.x),Math.round(PL.p.y),Math.round(PL.p.z)];try{localStorage.setItem(SAVEK,JSON.stringify(S));}catch(e){}if(KIT._cloudTouch)KIT._cloudTouch('!'+SAVEK);}
 function heroScore(){return S.chap*1000+S.stats.side*60+Object.values(S.stats.races).filter(r=>r.m==='gold').length*250+Object.keys(S.stats.caps).length*20+S.lv*30;}
 function toast(t,cls,ms){const d=document.createElement('div');d.className='tst '+(cls||'');d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),ms||2600);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();}
 /* ---------- Ton-Ergänzungen ---------- */
