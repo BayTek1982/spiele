@@ -1,5 +1,9 @@
 /* Infinity Games – saisonale Designs (Weihnachten, Silvester, Winter, Fasching, Ostern, Frühling, Sommer, Herbst, Halloween)
    Wahl: localStorage 'bs-season' = 'auto' | 'aus' | <id>; zum Testen ?saison=<id> */
+/* Familien-Turnier: Knopf zurück zum Turnier im ausgelosten Spiel */
+(function(){try{var T=JSON.parse(localStorage.getItem('bs-turnier'));if(!T||!T.g||location.pathname.split('/').filter(Boolean)[0]!==T.g)return;
+  var a=document.createElement('a');a.href='/familien-turnier/';a.id='turnierBtn';a.textContent='🎉 Zum Turnier';a.style.cssText='position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:#ffcf4a;color:#14181e;font:900 15px Nunito,system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px #0008';
+  var st=document.createElement('style');st.textContent='body.ingame #turnierBtn{display:none}#app{padding-bottom:70px}';document.head.appendChild(st);document.body.appendChild(a);}catch(e){}})();
 (function(){
 'use strict';
 var SEASONS={
@@ -28,7 +32,7 @@ var startPage=!!document.getElementById('pcard');
 /* ---------- Stil ---------- */
 var css='#seasonFx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}'+
  'body>#app,body>main{position:relative;z-index:1}body.ingame #seasonFx,body.noSeason #seasonFx{display:none}'+
- '#seasonGarland{position:fixed;left:0;right:0;top:0;height:22px;pointer-events:none;z-index:3;overflow:hidden}body.ingame #seasonGarland{display:none}'+
+ '#seasonGarland{position:fixed;left:0;right:0;top:0;height:22px;pointer-events:none;z-index:3;overflow:hidden}body.ingame #seasonGarland{display:none}@media(max-width:700px){body.seasonLights:not(.ingame)>#app{padding-top:27px}}'+
  '#seasonGarland i{position:absolute;top:6px;width:10px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:sgBlink 1.6s infinite}'+
  '#seasonGarland:before{content:"";position:absolute;left:0;right:0;top:-12px;height:20px;border-bottom:2px solid #1d6b33;border-radius:0 0 50% 50%/0 0 100% 100%}'+
  '@keyframes sgBlink{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.35;filter:none}}'+
@@ -37,7 +41,7 @@ var css='#seasonFx{position:fixed;inset:0;width:100vw;height:100vh;pointer-event
  '.seasonBar select{margin-left:auto;border-radius:10px;padding:6px 8px;font-weight:800;background:var(--card2,#222);color:var(--txt,#fff);border:1px solid var(--line,#444);font-size:13px}'+
  '@keyframes sgBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}'+
  '.sgDeco{display:inline-block;margin-left:6px;animation:sgBob 2.4s ease-in-out infinite;font-size:.85em}'+
- 'body.seasonOn{background-image:radial-gradient(60vw 40vh at 0% 0%,color-mix(in srgb,var(--sg1) 16%,transparent),transparent 70%),radial-gradient(60vw 40vh at 100% 0%,color-mix(in srgb,var(--sg2) 14%,transparent),transparent 70%)!important;background-attachment:fixed!important}'+
+ 'html{background:var(--bg2,#141920)}body.seasonOn{background-image:radial-gradient(60vw 40vh at 0% 0%,color-mix(in srgb,var(--sg1) 16%,transparent),transparent 70%),radial-gradient(60vw 40vh at 100% 0%,color-mix(in srgb,var(--sg2) 14%,transparent),transparent 70%),linear-gradient(180deg,var(--bg1,#1f2630),var(--bg2,#141920))!important;background-attachment:fixed!important}'+
  '#seasonWeb{position:fixed;top:0;right:0;width:150px;height:150px;pointer-events:none;z-index:0;opacity:.55}body.ingame #seasonWeb{display:none}'+
  '@media (prefers-reduced-motion:reduce){#seasonFx{display:none}.seasonBar .sgE,.sgDeco,#seasonGarland i{animation:none}}';
 function addStyle(){var st=document.createElement('style');st.id='seasonCss';st.textContent=css;document.head.appendChild(st);}
@@ -54,7 +58,7 @@ function buildBar(){var main=document.querySelector('main');var pc=document.getE
   else{bar.innerHTML='<span>🎨 Jahreszeit-Design ist aus</span><select aria-label="Jahreszeit-Design">'+opts+'</select>';bar.style.setProperty('--sg1','#888');bar.style.setProperty('--sg2','#888');}
   main.insertBefore(bar,pc);bar.querySelector('select').onchange=function(){window.SEASON.set(this.value);};}
 function decoHeader(){if(startPage||!S)return;var h=document.querySelector('#app > header h1, header h1');if(h&&!h.querySelector('.sgDeco')){var s=document.createElement('span');s.className='sgDeco';s.textContent=S.deco;s.title=S.n;h.appendChild(s);}}
-function garland(){var g=document.createElement('div');g.id='seasonGarland';var cols=['#ff3b3b','#ffd23f','#3ea0ff','#2fbf55','#ff4fd8'];var n=Math.ceil(innerWidth/34);var h='';for(var i=0;i<n;i++){var c=cols[i%5];h+='<i style="left:'+(i*34+10)+'px;background:'+c+';color:'+c+';animation-delay:'+(i%5*.3)+'s;top:'+(5+Math.sin(i*.9)*3)+'px"></i>';}g.innerHTML=h;document.body.appendChild(g);}
+function garland(){var g=document.createElement('div');g.id='seasonGarland';var cols=['#ff3b3b','#ffd23f','#3ea0ff','#2fbf55','#ff4fd8'];var n=Math.ceil(innerWidth/34);var h='';for(var i=0;i<n;i++){var c=cols[i%5];h+='<i style="left:'+(i*34+10)+'px;background:'+c+';color:'+c+';animation-delay:'+(i%5*.3)+'s;top:'+(5+Math.sin(i*.9)*3)+'px"></i>';}g.innerHTML=h;document.body.appendChild(g);document.body.classList.add('seasonLights');}
 function web(){var s='<svg id="seasonWeb" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg"><g stroke="#cfcfcf" stroke-width="1" fill="none">';var A=[];for(var a=0;a<=6;a++)A.push(a*Math.PI/12);
   A.forEach(function(an){s+='<line x1="150" y1="0" x2="'+(150-Math.cos(an)*170).toFixed(1)+'" y2="'+(Math.sin(an)*170).toFixed(1)+'"/>';});
   for(var r=25;r<=150;r+=25){var p='';A.forEach(function(an,i){var rr=r*(i%2?.92:1);p+=(i?'L':'M')+(150-Math.cos(an)*rr).toFixed(1)+' '+(Math.sin(an)*rr).toFixed(1)+' ';});s+='<path d="'+p+'"/>';}

@@ -51,7 +51,7 @@ function confetti(){try{
   const ps=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.4,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.028-H*.008,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:(6+Math.random()*7)*dpr,c:cols[Math.random()*cols.length|0]}));
   let t=0;(function f(){t++;ctx.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0008;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}if(t<170)requestAnimationFrame(f);else c.remove();})();
 }catch(e){}}
-function modal(html,setup,dismiss=true){return new Promise(res=>{const m=$('#modal'),box=$('#modalBox');box.innerHTML=html;m.classList.remove('hidden');
+function modal(html,setup,dismiss=true){return new Promise(res=>{const m=$('#modal'),old=$('#modalBox'),box=old.cloneNode(false);/* frische Box: sonst sammeln sich Klick-Handler früherer Fenster an */old.replaceWith(box);box.innerHTML=html;m.classList.remove('hidden');
   const close=v=>{m.classList.add('hidden');box.innerHTML='';m.onclick=null;res(v);};
   box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>close(b.dataset.v));if(setup)setup(box,close);
   m.onclick=e=>{if(e.target===m&&dismiss)close(null);};});}

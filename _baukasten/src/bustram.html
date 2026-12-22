@@ -608,7 +608,7 @@ function bbar(){const b=$('#bbar');if(rbuild&&mode==='region'){const n=rbuild.st
     b.classList.remove('hidden');$('#bUndo').onclick=()=>{build.st.pop();build.prev=lineGeom(build.t,build.st,false);bbar();};$('#bX').onclick=()=>{build=null;bbar();};$('#bOk').onclick=finishBuild;}
   else if(placing){b.innerHTML=`<span class="t">${TY[placing.t].e} Tippe auf die Karte, wo die neue ${TY[placing.t].n}-${placing.t==='u'?'Station':'Haltestelle'} hin soll (${fmtE(TY[placing.t].own)})</span><button class="small" id="bX">✕ Fertig</button>`;b.classList.remove('hidden');$('#bX').onclick=()=>{placing=null;bbar();};}
   else b.classList.add('hidden');}
-function modelPick(t,cur){return `<div class="mgrid">${MODELS.filter(m=>m.t===t).map(m=>{const lock=m.lv>lvl();return `<div class="mcard ${m.id===cur?'on':''} ${lock?'lock':''}" data-m="${m.id}"><span class="me">${TY[t].e}</span><b>${m.n}</b><br>
+function modelPick(t,cur){return `<div class="mgrid">${MODELS.filter(m=>m.t===t).map(m=>{const lock=m.lv>lvl();return `<div class="mcard ${m.id===cur?'on':''} ${lock?'lock':''}" data-m="${m.id}"><span class="me">${(TY[t]||TR[t]).e}</span><b>${m.n}</b><br>
   📅 ${m.y} ${m.y<2000?'(alt)':m.y>=2020?'(neu)':''} · ${m.ac?'❄️ Klima':'🥵 ohne Klima'}<br>
   <div class="sb">🏎️<i><u style="width:${m.sp/2*100}%"></u></i></div><div class="sb">🧍<i><u style="width:${Math.min(100,m.cap/(t==='flug'?300:t==='u'?720:t==='tram'?270:105)*100)}%"></u></i></div>
   👥 ${m.cap} Plätze · ⛽ ${(t==='flug'?m.fuel*1.3:m.fuel*1.34*(t==='u'?1.6:1)).toFixed(2).replace('.',',')} €/km<br><b>${fmtE(m.pr)}</b>${lock?` · 🔒 ab Level ${m.lv}`:''}</div>`;}).join('')}</div>`;}

@@ -60,7 +60,7 @@ function draw(c){c.fillStyle='#05060c';c.fillRect(0,0,W,H);
   for(const b of G.barrels){c.save();c.translate(b.x,b.y-9);c.rotate(b.st==='lad'?0:b.rot);c.fillStyle='#b5753a';c.beginPath();c.ellipse(0,0,10,9,0,0,7);c.fill();c.strokeStyle='#5a3a1a';c.lineWidth=2;c.beginPath();c.moveTo(-10,0);c.lineTo(10,0);c.moveTo(0,-9);c.lineTo(0,9);c.stroke();c.restore();}
   const p=G.p;c.save();c.translate(p.x,p.y-14);if(p.face<0)c.scale(-1,1);if(p.dead)c.rotate(ARC.t*10);ARC.emoji(c,'🧑‍🔧',0,0,26);if(p.ham>0){c.rotate(Math.sin(ARC.t*14)*.8);ARC.emoji(c,'🔨',16,-8,20);}c.restore();
   for(const q of G.parts){c.globalAlpha=Math.min(1,q.life*2);if(q.t)ARC.text(c,q.t,q.x,q.y,14,'#ffd23f','center');else{c.fillStyle=q.c;c.fillRect(q.x-3,q.y-3,6,6);}}c.globalAlpha=1;
-  ARC.text(c,`${G.score}`,10,24,18);ARC.text(c,`Bonus ${Math.floor(G.bonus/100)*100}`,10,44,13,'#ffd23f');ARC.text(c,`Level ${G.lvl}`,290,24,13,'#e0453a','center');c.font='13px sans-serif';c.textAlign='left';c.fillStyle='#000';c.fillText('🧑‍🔧'.repeat(Math.max(0,G.lives)),8,H-6);}
+  ARC.text(c,`${G.score}`,10,24,18);ARC.text(c,`Bonus ${Math.floor(G.bonus/100)*100}`,10,44,13,'#ffd23f');ARC.text(c,`Level ${G.lvl}`,200,24,13,'#e0453a','center');c.font='13px sans-serif';c.textAlign='left';c.fillStyle='#000';c.fillText('🧑‍🔧'.repeat(Math.max(0,G.lives)),8,H-6);}
 function play(){newGame();ARC.start();}
 function showMenu(){$('#recs').innerHTML=`<div class="stat"><div class="k">🏆 Rekord</div><div class="v">${KIT.get('fass-rec',0)}</div></div>`;}
 ARC.setup({W,H,ctl:'dpad',act:[{id:'go',t:'⤴️',sub:'SPRUNG',keys:[' ']}],update,draw,menu:showMenu,score:()=>G?G.score:0});

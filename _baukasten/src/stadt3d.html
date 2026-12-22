@@ -276,7 +276,7 @@ $('#btnNew').onclick=()=>{let mid='kueste',mode='normal';const seeds={};MAPS.for
     box.querySelector('#nMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.o;box.querySelectorAll('#nMode button').forEach(x=>x.classList.toggle('on',x===b));};
     box.querySelector('#nGo').onclick=()=>{const name=box.querySelector('#nName').value.trim()||'Neustadt';const s=newCityState(name,mid,mode);s.seed=seeds[mid];close();
       TERR=genTerrain(s.map,s.seed);S=s;initHighway();openCity(s,true);saveCity(true);};
-    setTimeout(()=>box.querySelector('#nName').focus(),60);});};
+    setTimeout(()=>{const n=box.querySelector('#nName');if(n)n.focus();},60);});};
 /* ======================= Speichern ======================= */
 function packArr(a){const out=[];let prev=null,n=0;for(const v of a){if(v===prev){n++;continue;}if(n)out.push(prev.toString(36)+(n>1?'*'+n.toString(36):''));prev=v;n=1;}if(n)out.push(prev.toString(36)+(n>1?'*'+n.toString(36):''));return out.join(',');}
 function unpackArr(s){const a=[];if(!s)return a;for(const p of s.split(',')){if(!p)continue;const [v,n]=p.split('*');const vv=parseInt(v,36);for(let i=0;i<(n?parseInt(n,36):1);i++)a.push(vv);}return a;}
