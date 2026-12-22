@@ -229,7 +229,7 @@ const FW=600,FH=900,GW=170,PR=13,BR=7;
 const TEAMS=[['SV Blitz','#2f80ed'],['FC Adler','#333333'],['Kicker 05','#2fbf71'],['TSV Tornado','#ffd23f'],['Rot-Weiß Rakete','#ff7ab8'],['SC Sterne','#a855f7'],['FC Löwen','#ff8a1a']];
 const COLS=['#e0453a','#2f80ed','#2fbf71','#ffd23f','#a855f7','#ff7ab8','#ff8a1a','#22d3ee','#ffffff','#333333'];
 const POS=[['TW',300,860],['ABW',170,690],['ABW',430,690],['MIT',300,520],['STU',300,360]];
-const HALF=90;
+const HALF=90;const KI={pow:520,spr:170,tw:1.3,rng:200,lag:.07};
 function defTeam(){return {name:'FC Bayazit',col:'#e0453a',coins:100,pl:['Max','Tom','Leo','Ben','Finn'].map((n,i)=>({n,spd:4,sch:i===4?5:3,pas:4,zwe:i===1||i===2?5:3}))};}
 let ME=KIT.get('kick-team',null)||defTeam();let LG=KIT.get('kick-liga',null);
 function saveAll(){KIT.set('kick-team',ME);KIT.set('kick-liga',LG);}
@@ -252,18 +252,18 @@ const sp=p=>(150+p.spd*12)*(p.boost>0?1.35:1);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const goalY=side=>side===0?0:FH;// Tor, auf das die Mannschaft schießt
 function kick(p,tx,ty,power,lob){const b=G.ball;const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1;b.vx=dx/d*power;b.vy=dy/d*power;b.x=p.x+dx/d*(PR+BR+2);b.y=p.y+dy/d*(PR+BR+2);G.owner=null;G.ownT=.35;G.lastKick=p;tone(lob?300:200,.06,0,'triangle',.08);}
-function shoot(p,aimX){const gy=goalY(p.team);const tx=FW/2+(aimX!=null?aimX:(Math.random()-.5))*GW*.42;const power=520+p.sch*30;kick(p,tx+(Math.random()-.5)*((p.ctl?70:120)-p.sch*6),gy,power);}
+function shoot(p,aimX){const gy=goalY(p.team);const tx=FW/2+(aimX!=null?aimX:(Math.random()-.5))*GW*.42;const kiS=!p.ctl;G.twLag=kiS?0:KI.lag;/* Computer-Spieler schießen schwächer und ungenauer – sonst fallen viel zu viele Tore */const power=kiS?KI.pow+p.sch*16:520+p.sch*30;kick(p,tx+(Math.random()-.5)*(kiS?KI.spr-p.sch*4:70-p.sch*6),gy,power);}
 function pass(p,dirx,diry){const mates=G.T[p.team].pl.filter(q=>q!==p);let best=null,bs=-1e9;for(const q of mates){const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<40)continue;const fw=(p.team===0?-dy:dy);let s=-d*.3+fw*.5;if(dirx||diry){const dot=(dx*dirx+dy*diry)/d;s+=dot*300;}const opp=G.T[1-p.team].pl.some(o=>segDist(o,p,q)<26);if(opp)s-=180;if(q.r==='TW')s-=200;if(s>bs){bs=s;best=q;}}
   if(!best)return false;const lead=.25;const tx=best.x+best.vx*lead,ty=best.y+best.vy*lead;const d=Math.hypot(tx-p.x,ty-p.y);kick(p,tx,ty,Math.min(640,260+d*.9)*(0.85+p.pas*.02));G.passTo=best;if(p.team===0&&!G.online&&G.me===p)G.me=best;return true;}
 function segDist(o,a,b){const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1;let t=((o.x-a.x)*vx+(o.y-a.y)*vy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(a.x+vx*t-o.x,a.y+vy*t-o.y);}
 /* ======================= KI ======================= */
 function ai(p,dt){const b=G.ball;const T=G.T[p.team];const own=G.owner;const ourBall=own&&own.team===p.team;const gy=goalY(p.team),myGoalY=goalY(1-p.team);
   let tx=p.x,ty=p.y;
-  if(p.r==='TW'){ty=myGoalY+(p.team===0?-26:26);let px=b.x;const toward=(p.team===0?b.vy>0:b.vy<0)&&!G.owner;if(toward&&Math.abs(b.vy)>50){const tt=(ty-b.y)/b.vy;if(tt>0)px=b.x+b.vx*tt;}tx=Math.max(FW/2-GW/2+6,Math.min(FW/2+GW/2-6,px));if(toward){moveTo(p,tx,ty,dt,true);return;}if(dist(p,b)<120&&!ourBall&&Math.abs(b.y-myGoalY)<170){tx=b.x;ty=b.y;}
+  if(p.r==='TW'){ty=myGoalY+(p.team===0?-26:26);let px=b.x;const toward=(p.team===0?b.vy>0:b.vy<0)&&!G.owner;if(toward&&Math.abs(b.vy)>50){const tt=(ty-b.y)/b.vy;if(tt>0)px=b.x+b.vx*tt;}tx=Math.max(FW/2-GW/2+6,Math.min(FW/2+GW/2-6,px));if(toward){const hum=G.lastKick&&G.lastKick.ctl;/* gegen Schüsse von Menschen reagiert der Torwart einen Moment später – wer in die Ecke zielt, trifft */if(hum&&G.twLag>0){G.twLag-=dt;p.vx*=.6;p.vy*=.6;return;}moveTo(p,tx,ty,dt,true);if(!hum)p.vx*=KI.tw;return;}if(dist(p,b)<120&&!ourBall&&Math.abs(b.y-myGoalY)<170){tx=b.x;ty=b.y;}
     if(own===p){const ok=pass(p,0,0);if(!ok)kick(p,FW/2+(Math.random()-.5)*200,FH/2,520);}moveTo(p,tx,ty,dt);return;}
   if(own===p){// mit Ball
     const dg=Math.abs(p.y-gy);const press=G.T[1-p.team].pl.some(o=>dist(o,p)<50);p.decT=(p.decT||0)-dt;
-    if(dg<(p.team===1&&!G.online?210:250)&&p.decT<=0){shoot(p);return;}
+    if(dg<(p.team===1&&!G.online?KI.rng:KI.rng+40)&&p.decT<=0&&G.t>=(T.kiShot||0)){/* nach einem Schuss wartet die Computer-Mannschaft kurz; wer hoch führt, spielt ruhiger */const lead=T.goals-G.T[1-p.team].goals;T.kiShot=G.t+(lead>=3?9:lead>=1?4:1.5);shoot(p);return;}
     if(press&&p.decT<=0&&Math.random()<dt*4){p.decT=.6;if(pass(p,0,0))return;}
     tx=p.x+(FW/2-p.x)*.3+(Math.random()-.5)*20;ty=gy;moveTo(p,tx,ty,dt);return;}
   // ohne Ball
@@ -290,7 +290,7 @@ function step(dt){const b=G.ball;
     if(b.x<BR){b.x=BR;b.vx*=-.7;}if(b.x>FW-BR){b.x=FW-BR;b.vx*=-.7;}
     const inMouth=b.x>FW/2-GW/2&&b.x<FW/2+GW/2;
     if(b.y<0){if(inMouth){goal(0);return;}b.y=0;b.vy*=-.6;}if(b.y>FH){if(inMouth){goal(1);return;}b.y=FH;b.vy*=-.6;}
-    if(G.ownT<=0){const bs=Math.hypot(b.vx,b.vy);let best=null,bd=PR+BR+4;for(const p of all){const d=dist(p,b);const reach=p.r==='TW'&&Math.abs(b.y-goalY(1-p.team))<120?PR+BR+20:PR+BR+4;if(d<reach&&d<bd&&(bs<480||p.r==='TW'||Math.random()<.25)){bd=d;best=p;}}if(best){G.owner=best;G.ownT=.15;G.passTo=null;if(best.team===0&&!G.online&&best.r!=='TW')G.me=best;}}}}
+    {const bs=Math.hypot(b.vx,b.vy);let best=null,bd=PR+BR+4;for(const p of all){/* nur der Schütze selbst darf den Ball kurz nicht wieder nehmen – der Torwart konnte vorher 0,35 s lang nichts halten */if(G.ownT>0&&(p===G.lastKick||p.r!=='TW'))continue;const d=dist(p,b);const reach=p.r==='TW'&&Math.abs(b.y-goalY(1-p.team))<120?PR+BR+(G.lastKick&&G.lastKick.ctl?15:20):PR+BR+4;if(d<reach&&d<bd&&(bs<480||p.r==='TW'||Math.random()<.25)){bd=d;best=p;}}if(best){G.owner=best;G.ownT=.15;G.passTo=null;if(best.team===0&&!G.online&&best.r!=='TW')G.me=best;}}}}
 function ctlMove(p,dt){const inp=p.ctl;let mx=inp.x||0,my=inp.y||0;if(p.team===1&&G.online){}const s=sp(p);p.vx=mx*s;p.vy=my*s;if(Math.hypot(mx,my)<.1){p.vx*=.5;p.vy*=.5;}
   if(inp.shoot!==inp.lastShoot){inp.lastShoot=inp.shoot;if(G.owner===p)shoot(p,Math.max(-1,Math.min(1,mx)));else p.boost=.6;}
   if(inp.pass!==inp.lastPass){inp.lastPass=inp.pass;if(G.owner===p)pass(p,mx,my);}}
