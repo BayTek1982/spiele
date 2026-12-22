@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Infinity Games</title>
+<meta name="description" content="Mensch ärgere dich nicht, Schach und mehr.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Infinity Games">
+<meta property="og:description" content="Mensch ärgere dich nicht, Schach und mehr.">
+<meta property="og:url" content="https://spiele.kompassapps.de/">
+<meta property="og:image" content="https://spiele.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json?v=4">
 <link rel="apple-touch-icon" href="app-icon-180.png">
 <link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="app-icon-192.png">
@@ -1046,5 +1056,6 @@ function onlineBoot(){const O=window.ONLINE;if(!O){setTimeout(onlineBoot,400);re
 addEventListener('load',onlineBoot);
 </script>
 <script src="/online/config.js?v=3"></script><script src="/online/online.js?v=11"></script>
-<script src="/season.js" defer></script></body>
+<script src="/season.js" defer></script><script src="kompass-start.js" data-ziel=".topline"></script>
+</body>
 </html>
