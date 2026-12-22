@@ -128,7 +128,7 @@ function onEv(ev){if(!G)return;if(auth()){if(ev.t==='ha')hitAst(ev.id,ev.d);else
 /* ======================= Station ======================= */
 function missionFor(pi){const r=Math.random();const others=PLAN.map((p,i)=>i).filter(i=>i!==pi);if(r<.45){const t=others[Math.floor(Math.random()*others.length)];const d=dist(PLAN[pi]||PLAN[0],PLAN[t]);return {k:'liefer',to:t,cr:Math.round(60+d/12),txt:`📦 Bringe ein Paket nach <b>${PLAN[t].n}</b>`};}
   if(r<.75){const n=2+Math.floor(Math.random()*3);return {k:'jagd',n,have:0,cr:n*60,txt:`🏴‍☠️ Besiege ${n} Piraten`};}const ks=Object.keys(ORE);const k=ks[Math.min(3,Math.floor(Math.random()*(1+P.up.lager)))];const n=3+Math.floor(Math.random()*4);return {k:'erz',ore:k,n,at:pi,cr:Math.round(n*ORE[k].p*2.2),txt:`${ORE[k].e} Bringe ${n}× ${ORE[k].n} nach <b>${PLAN[pi].n}</b>`};}
-function land(){const pi=G.near;if(pi<0)return;const pl=PLAN[pi];P.lastP=pi;const s=G.ship;s.vx=s.vy=0;let tab='markt';const offers=[missionFor(pi),missionFor(pi)];
+function land(){if(!PLAN[G.near])return;const pi=G.near;if(pi<0)return;const pl=PLAN[pi];P.lastP=pi;const s=G.ship;s.vx=s.vy=0;let tab='markt';const offers=[missionFor(pi),missionFor(pi)];
   // Auftrag abschließen
   if(P.mis){const m=P.mis;let done=false;if(m.k==='liefer'&&m.to===pi)done=true;if(m.k==='jagd'&&m.have>=m.n)done=true;if(m.k==='erz'&&m.at===pi&&P.cargo[m.ore]>=m.n){P.cargo[m.ore]-=m.n;done=true;}if(done){P.cr+=m.cr;P.mis=null;sWin();toast(`✅ Auftrag erledigt! +${m.cr} 💰`);}}
   if(!G.online)G.paused=true;
