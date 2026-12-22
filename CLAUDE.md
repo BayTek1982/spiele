@@ -83,6 +83,13 @@ Alle Online-Spiele sind echtes Zusammen- bzw. Gegeneinanderspielen (bis 8 Spiele
 - Jedes Spiel hat oben einen 🏆-Knopf (`KIT.board()`), Rekorde gehen automatisch online (`KIT.hs`, Brett-/Knobelspiele zählen Siege mit `KIT.win(n,einheit)`). Nicht angemeldet → Hinweis „Anmelden“ (`KIT.nudge`), nach dem Anmelden lädt `KIT.sync()` alle Rekorde hoch. Zeit-/Zug-Rekorde (Sudoku, Paare, Wortsuche) nutzen `KIT.noAuto=true`. Schach, Ärgere dich nicht, Tic-Tac-Toe: `online/hs-lite.js` (`HSL.win()`).
 - `/bestenliste/` zeigt alle Spiele mit Top 3 (aufklappbar bis 50), Suche, Filter, `?spiel=<ordner>` öffnet ein Spiel. Firebase-Regeln dafür stehen in `online/firebase-regeln.json` (Abschnitt `scores`).
 
+- **Seit 22.12.2026:** Leiste `#today` auf der Startseite: 🎰 „Überrasch mich!“ (`luck()`, Glücksrad), 🎉 Familien-Turnier, 📅 drei Tages-Spiele (`daily()` aus dem Datum; zählt, wenn das Spiel ≥ 45 s offen war – `bs-open` beim Antippen, Auswertung `checkDaily()`; Sterne/Serie in `bs-daily`). Filter „🧊 3D-Spiele“ und „🌐 Online zusammen“ (aus den Tags). „NEU“ bekommen automatisch nur die 12 Spiele mit der höchsten `data-n`.
+- Echte Spielbilder auf den Kacheln: `vorschau/<ordner>.jpg` (560×350) + Ordnername in `PIC` (index.html). Ohne Bild bleibt das Emoji.
+- Familien-Turnier (`src/turnier.html` → `/familien-turnier/`, keine Kachel, keine Rangliste): 2–8 Spieler, ausgeloste Spiele aus `POOL` (Ordner, Art act/kopf, höchstens Spieler, Regel), Punkte 5/3/2/1, letztes Spiel doppelt; Speicher `bs-turnier` (laufend), `bs-turnier-cfg`, `bs-turnier-hof`. Der gelbe Knopf „🎉 Zum Turnier“ im ausgelosten Spiel kommt aus `season.js`. Neue kurze Spiele in `POOL` eintragen.
+- `modal()` erzeugt bei jedem Öffnen eine frische `#modalBox` (sonst sammelten sich `box.addEventListener`-Klicks an → doppelte Käufe).
+- Schmale Handys (≤ 520 px, auch zugeklapptes Klapphandy): Kopfzeile als Raster, Knöpfe neben „‹ Alle Spiele“, Titel darunter. Neue Spiele immer auch bei **360×780** testen.
+- `season.js` muss im `body.seasonOn`-Hintergrund den Verlauf `--bg1/--bg2` behalten, sonst wird der Dunkelmodus weiß.
+
 ## Spielerprofil
 - `online/online.js`: `ONLINE.profileData()` (aus localStorage: Level/EP, Lieblingsspiele, gespielte Spiele, Abzeichen, Rekorde), `ONLINE.publishProfile()` schreibt nach `users/<uid>/profile` (vorhandene Regeln reichen), `ONLINE.showProfile(uid)` zeigt es. Jedes Element mit `data-prof="<uid>"` öffnet das Profil (Freundeskarte, Bestenliste, 🏆-Liste im Spiel, Profilkarte auf der Startseite).
 

@@ -27,7 +27,7 @@ header h1{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
 /* Schmale Handys: Knöpfe neben „Alle Spiele“, damit der Spielname eine eigene Zeile hat */
 @media(max-width:520px){#app>header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}#app>header .hbtns{grid-column:1/-1;grid-row:1;justify-self:end}#app>header h1{font-size:20px;overflow-wrap:break-word;hyphens:manual}a.back{position:relative;z-index:2}a.back:not(.hidden)+header{margin-top:-32px}}
-img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:min-content;max-width:100%}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
 .ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
 button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
 button:hover:not(:disabled){filter:brightness(1.06)}
@@ -129,6 +129,8 @@ kbd{display:inline-block;background:#c9a8ff;color:#1a0a3a;border-radius:6px;padd
 .rq{font-size:18px;text-align:center;line-height:1.6}.ropts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.ropts button{padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--txt);font-size:24px;font-weight:900}
 .simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.simon button{height:80px;border-radius:18px;border:3px solid #0004;background:var(--c);color:#fff;font-weight:900;font-size:16px;opacity:.55;text-shadow:0 2px 3px #0008;transition:opacity .1s,transform .1s}.simon button.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 24px var(--c)}.simon button:disabled{cursor:default}
 .sq{text-align:center;font-weight:900}
+body:not(.ingame) header h1,body:not(.ingame) a.back{color:#fff;text-shadow:0 2px 8px #000c}
+#raceBtn .on-note,#coopBtn .on-note,.on-card .on-note{color:#c3cedd}
 
 </style>
 </head>

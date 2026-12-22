@@ -27,7 +27,7 @@ header h1{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
 /* Schmale Handys: Knöpfe neben „Alle Spiele“, damit der Spielname eine eigene Zeile hat */
 @media(max-width:520px){#app>header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}#app>header .hbtns{grid-column:1/-1;grid-row:1;justify-self:end}#app>header h1{font-size:20px;overflow-wrap:break-word;hyphens:manual}a.back{position:relative;z-index:2}a.back:not(.hidden)+header{margin-top:-32px}}
-img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:min-content;max-width:100%}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
 .ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
 button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
 button:hover:not(:disabled){filter:brightness(1.06)}
@@ -129,6 +129,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .rr.no{opacity:.55}
 .need b.ok{color:#2fbf71}.need b.no{color:#e0453a}
 .rh{font-weight:900;font-size:13px;margin:6px 2px 0;color:var(--acc)}
+@media(max-width:430px){.ctrl{padding-left:6px;padding-right:6px}.pad .grp{gap:5px}.cb{width:52px;height:52px;font-size:22px}.cb.big{width:62px;height:62px;font-size:27px}.cb.sm{width:42px;height:42px;font-size:19px}}
 
 </style>
 </head>
@@ -538,7 +539,7 @@ $('#bInv').onclick=()=>openInv();$('#bCraft').onclick=()=>openCraft();
 function openInv(){let sel=null;const draw=box=>{const g=box.querySelector('#ig');g.innerHTML=G.inv.map((s,i)=>(i===0?'<div class="hr">Schnellleiste (unten im Spiel)</div>':i===8?'<div class="hr">Rucksack</div>':'')+`<div class="slot ${i===sel?'sel':''}" data-i="${i}">${s?iconHTML(s.k)+(s.n>1?`<i>${s.n}</i>`:''):''}</div>`).join('');
     const s=sel!=null&&G.inv[sel];box.querySelector('#iInfo').innerHTML=s?`<b>${IT[s.k].n}</b> (${s.n})${IT[s.k].d?'<br><small>'+IT[s.k].d+'</small>':''}${IT[s.k].food?`<br><small>🍗 macht ${IT[s.k].food/2} satt</small>`:''}${IT[s.k].dmg?`<br><small>⚔️ Schaden ${IT[s.k].dmg}</small>`:''}${IT[s.k].tier?`<br><small>⛏️ Stufe ${IT[s.k].tier}</small>`:''}`:'Tippe auf ein Fach und dann auf ein anderes, um sie zu tauschen.';box.querySelector('#iDrop').disabled=!s;};
   modal(`<h2>🎒 Inventar</h2><div class="invg" id="ig"></div><p class="note" id="iInfo"></p><div class="row"><button id="iDrop">🗑 Wegwerfen</button><button class="primary" data-v="x">Fertig</button></div>`,(box)=>{draw(box);
-    box.querySelector('#ig').onclick=e=>{const el=e.target.closest('[data-i]');if(!el)return;const i=+el.dataset.i;if(sel==null){if(G.inv[i])sel=i;}else if(sel===i)sel=null;else{const t=G.inv[i];G.inv[i]=G.inv[sel];G.inv[sel]=t;sel=null;tone(500,.03);}draw(box);};
+    box.querySelector('#ig').onclick=e=>{const el=e.target.closest('[data-i]');if(!el)return;const i=+el.dataset.i;if(!G)return;if(sel==null){if(G.inv[i])sel=i;}else if(sel===i)sel=null;else{const t=G.inv[i];G.inv[i]=G.inv[sel];G.inv[sel]=t;sel=null;tone(500,.03);}draw(box);};
     box.querySelector('#iDrop').onclick=async()=>{if(sel==null||!G.inv[sel])return;G.inv[sel]=null;sel=null;draw(box);};}).then(()=>renderHot());}
 function openCraft(){const draw=box=>{const st={bench:nearStation('bench'),heat:nearStation('heat'),ofen:nearStation('ofen')};let h='';let cat='';
     for(let i=0;i<RECIPES.length;i++){const r=RECIPES[i];if(r.cat!==cat){cat=r.cat;h+=`<div class="rh">${cat}</div>`;}const it=IT[r.out];const haveSt=!r.st||st[r.st];const canN=Math.min(...Object.entries(r.need).map(([k,n])=>Math.floor(count(k)/n)));const ok=haveSt&&canN>0;

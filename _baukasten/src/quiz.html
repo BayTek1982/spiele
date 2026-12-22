@@ -1,8 +1,8 @@
-@title=Alea's Quiz
+@title=Aleas Quiz
 @folder=quiz
 @acc=#22c3a6
 @emoji=🧠
-@h1=Alea's <b>Quiz</b>
+@h1=Aleas <b>Quiz</b>
 <!--css-->
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font-weight:800;font-size:13.5px;cursor:pointer;user-select:none}
@@ -75,7 +75,7 @@
   </section>
 <!--/body-->
 <!--js-->
-window.HELP=`<h2>🧠 So spielst du Alea's Quiz</h2>
+window.HELP=`<h2>🧠 So spielst du Aleas Quiz</h2>
 <h3>Ziel</h3><p>Beantworte möglichst viele Fragen richtig. Für jede richtige Antwort gibt es Punkte – je schneller, desto mehr.</p>
 <h3>Vor dem Start</h3><ul><li><b>Themen:</b> Tippe die Themen an, die du willst (grün = an). „Alle“ wählt alles aus.</li><li><b>Schwierigkeit:</b><br>🙂 <b>Leicht:</b> nur 3 Antworten, keine Zeitbegrenzung, 2 Joker.<br>😎 <b>Normal:</b> 4 Antworten, 25 Sekunden, 1 Joker.<br>🔥 <b>Profi:</b> 4 Antworten, nur 12 Sekunden, kein Joker – dafür doppelte Punkte.</li><li><b>Spieler:</b> Allein oder als Familie (2–4 Spieler wechseln sich reihum ab).</li></ul>
 <h3>Punkte</h3><ul><li>Richtig: 100 Punkte + Zeitbonus (bis zu 50).</li><li>🔥 <b>Serie:</b> Ab 3 richtigen Antworten hintereinander gibt es Extrapunkte.</li><li>🃏 <b>50:50-Joker:</b> entfernt zwei falsche Antworten.</li><li>Falsch oder Zeit abgelaufen: 0 Punkte – die richtige Antwort wird grün angezeigt.</li></ul>
@@ -5206,5 +5206,5 @@ document.addEventListener('keydown',e=>{if($('#play').classList.contains('hidden
   else if(e.key==='Enter'&&G.answered){e.preventDefault();$('#btnNext').click();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.answered&&G.lv.t){/* Zeit läuft weiter – fair für alle */}});
 window.onTheme=()=>{};applyTheme();renderSetup();
-if(window.NET&&NET.supported()){NET.race({title:"Alea's Quiz",unit:'Punkte',start:()=>start(),score:()=>G&&G.players[0]?G.players[0].pts:0,ends:{finish:()=>G.players[0].pts}});}
+if(window.NET&&NET.supported()){NET.race({title:"Aleas Quiz",unit:'Punkte',start:()=>start(),score:()=>G&&G.players[0]?G.players[0].pts:0,ends:{finish:()=>G.players[0].pts}});}
 <!--/js-->

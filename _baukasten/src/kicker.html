@@ -22,7 +22,7 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 #gameScr{position:fixed;inset:0;z-index:2;pointer-events:none}#gameScr>*{pointer-events:auto}
 #hud{position:absolute;top:8px;left:50%;transform:translateX(-50%);pointer-events:none;color:#fff;text-align:center;max-width:calc(100vw - 120px)}
 .sb{display:inline-flex;align-items:center;gap:12px;background:rgba(10,14,26,.88);border-radius:14px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:900;box-shadow:0 4px 18px #0007}
-.sb b{font-size:26px;color:#ffd23f;min-width:76px}.tc{display:flex;align-items:center;gap:6px}.tc i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff6}
+@media(max-width:480px){.sb{font-size:12px!important;gap:7px!important;padding:5px 9px!important;max-width:calc(100vw - 112px)}.sb b{font-size:20px!important;min-width:0!important}}.sb b{white-space:nowrap;font-size:26px;color:#ffd23f;min-width:76px}.tc{display:flex;align-items:center;gap:6px}.tc i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff6}
 .sb2{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:5px}.sb2 span{background:rgba(10,14,26,.72);border-radius:9px;padding:3px 9px;font-size:12px;font-weight:800}
 .hb{position:absolute;top:8px;width:46px;height:46px;border-radius:12px;border:none;background:rgba(10,14,26,.82);color:#fff;font-size:20px}#gPause{left:8px}#gCam{right:8px}
 .big3{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:min(12vw,72px);font-weight:900;text-shadow:0 5px 0 #0007,0 0 30px #000a;pointer-events:none;text-align:center;font-family:Nunito,sans-serif;white-space:nowrap}
@@ -55,6 +55,8 @@ body:not(.touch) .tb{display:none!important}
 .cups,.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}.cups div,.badges div{background:var(--card2);border-radius:12px;padding:7px;text-align:center;font-size:12px}.cups span,.badges span{font-size:26px;display:block}.badges b{display:block;font-size:12px}.badges small{color:var(--mut);font-size:10.5px}
 .bad{opacity:.38;filter:grayscale(1)}
 .bigsc{font-size:30px;font-weight:900;text-align:center;margin:4px 0}.cupwin{text-align:center;font-size:52px;margin:6px 0}.cupwin b{display:block;font-size:20px}.cupwin small{display:block;font-size:13px;color:var(--mut)}
+body:not(.ingame) header h1,body:not(.ingame) a.back{color:#fff;text-shadow:0 2px 8px #000c}
+#raceBtn .on-note,#coopBtn .on-note,.on-card .on-note{color:#c3cedd}
 <!--/css-->
 <!--body--><canvas id="cv3" tabindex="0"></canvas>
 <section id="menuScr">

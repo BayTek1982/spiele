@@ -6,10 +6,10 @@
 <!--css-->
 #btnBoard{display:none}
 .hint{color:var(--mut);font-size:14.5px;line-height:1.45;margin:0 0 12px}
-.pl{display:grid;gap:8px;margin:8px 0}
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0}
 .pl>div{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px 8px}
 .pl .av{font-size:26px;padding:4px 8px;line-height:1.1;background:var(--bg2)}
-.pl input{flex:1;font:inherit;font-weight:800;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);min-width:0}
+.pl input{flex:1 1 0;width:0;font:inherit;font-weight:800;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);min-width:0}
 .pl .x{padding:8px 11px;color:var(--mut)}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.quick button{padding:7px 11px;font-size:14px}
 .gcard{position:relative;border-radius:22px;padding:24px 18px 18px;text-align:center;color:#fff;overflow:hidden;border:1px solid #ffffff25;box-shadow:0 14px 34px #0006;margin-bottom:12px}

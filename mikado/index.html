@@ -27,7 +27,7 @@ header h1{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
 /* Schmale Handys: Knöpfe neben „Alle Spiele“, damit der Spielname eine eigene Zeile hat */
 @media(max-width:520px){#app>header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}#app>header .hbtns{grid-column:1/-1;grid-row:1;justify-self:end}#app>header h1{font-size:20px;overflow-wrap:break-word;hyphens:manual}a.back{position:relative;z-index:2}a.back:not(.hidden)+header{margin-top:-32px}}
-img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:min-content;max-width:100%}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
 .ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
 button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
 button:hover:not(:disabled){filter:brightness(1.06)}
@@ -246,12 +246,12 @@ function hud(){$('#scores').innerHTML=G.pl.map((p,i)=>`<div class="${i===G.cur?'
 function take(s){if(MON&&!mApply)NET.emit({t:'take',i:G.st.indexOf(s)});s.gone=true;const P=G.pl[G.cur];P.s+=pts(s);P.cnt++;[600,800].forEach((f,k)=>tone(f+(s.t<0?400:0),.06,k*.05,'triangle',.12));if(s.t<0){confetti();}hud();}
 function fail(s){if(MON&&!mApply)NET.emit({t:'fail',i:G.st.indexOf(s)});const P=G.pl[G.cur];const cov=[...coveredBy(s),...touching(s)];cov.forEach(o=>o.wob=.6);s.wob=.6;$('#wrap').classList.remove('shake');void $('#wrap').offsetWidth;$('#wrap').classList.add('shake');
   tone(160,.3,0,'sawtooth',.1);$('#turn').textContent=`😬 Gewackelt! ${P.n}s Zug ist vorbei.`;G.busy=true;setTimeout(next,1300);}
-function next(){G.cur=(G.cur+1)%G.pl.length;turn();}
-function cpuMove(){const live=G.st.filter(s=>!s.gone);const free=live.filter(s=>!coveredBy(s).length);const safe=free.filter(s=>!touching(s).length);
+function next(){if(!G)return;G.cur=(G.cur+1)%G.pl.length;turn();}
+function cpuMove(){if(!G||!G.st)return;const live=G.st.filter(s=>!s.gone);const free=live.filter(s=>!coveredBy(s).length);const safe=free.filter(s=>!touching(s).length);
   let pick,ok=true;if(safe.length&&Math.random()<.85){pick=safe.sort((a,b)=>pts(b)-pts(a)+(Math.random()-.5)*6)[0];}else if(free.length&&Math.random()<.5){pick=free[Math.floor(Math.random()*free.length)];ok=Math.random()<.5;}else{pick=live[Math.floor(Math.random()*live.length)];ok=!coveredBy(pick).length;}
   // Animation: Stäbchen herausziehen
   const ang=Math.atan2(pick.y2-pick.y1,pick.x2-pick.x1)+Math.PI/2;let k=0;const iv=setInterval(()=>{k++;pick.dx=Math.cos(ang)*k*6;pick.dy=Math.sin(ang)*k*6;
-    if(!ok&&k===4){clearInterval(iv);pick.dx=pick.dy=0;fail(pick);return;}if(k>=18){clearInterval(iv);pick.dx=pick.dy=0;take(pick);if(G.st.every(s=>s.gone)){end();return;}setTimeout(cpuMove,500);}},30);}
+    if(!G){clearInterval(iv);return;}if(!ok&&k===4){clearInterval(iv);pick.dx=pick.dy=0;fail(pick);return;}if(k>=18){clearInterval(iv);pick.dx=pick.dy=0;take(pick);if(G.st.every(s=>s.gone)){end();return;}setTimeout(cpuMove,500);}},30);}
 function pos(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
 cv.addEventListener('pointerdown',e=>{if(!G||G.busy)return;const p=pos(e);const hits=G.st.filter(s=>!s.gone&&segDist(p.x,p.y,s)<12).sort((a,b)=>b.z-a.z);if(!hits.length)return;
   drag={s:hits[0],x0:p.x,y0:p.y,lx:p.x,ly:p.y,lt:performance.now(),checked:false,speed:0};cv.setPointerCapture(e.pointerId);tone(500,.03);});

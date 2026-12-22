@@ -27,7 +27,7 @@ header h1{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
 /* Schmale Handys: Knöpfe neben „Alle Spiele“, damit der Spielname eine eigene Zeile hat */
 @media(max-width:520px){#app>header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}#app>header .hbtns{grid-column:1/-1;grid-row:1;justify-self:end}#app>header h1{font-size:20px;overflow-wrap:break-word;hyphens:manual}a.back{position:relative;z-index:2}a.back:not(.hidden)+header{margin-top:-32px}}
-img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:min-content;max-width:100%}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
 .ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
 button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
 button:hover:not(:disabled){filter:brightness(1.06)}
@@ -96,6 +96,8 @@ body.ingame #app>header,body.ingame #app>.back,body.ingame #app>.idea,body.ingam
 .pbar{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
 .place{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:5;background:#1d1608f0;color:#fff;border:2px solid var(--acc);border-radius:12px;padding:6px 10px;display:flex;gap:6px;align-items:center;font-weight:800;font-size:13px}
 .big{font-size:56px;text-align:center}
+.ab{hyphens:auto;overflow-wrap:anywhere;width:70px}
+@media(max-width:520px){.hc{font-size:11.5px;padding:3px 6px}.hb{height:29px;min-width:29px;font-size:12.5px;padding:0 5px}#mini{width:104px;height:104px}.panel{flex-direction:column;height:calc(204px + env(safe-area-inset-bottom));gap:5px}.pinfo{width:100%;max-height:58px}.pact{min-height:0}.ab{width:calc((100% - 20px)/5);height:62px}}
 
 </style>
 </head>
@@ -609,7 +611,7 @@ function moveGroup(us,tx,ty){const spots=[];for(let r=0;spots.length<us.length&&
 /* ======================= OBERFLÄCHE ======================= */
 function toast(t,bad){const d=document.createElement('div');d.className='tst'+(bad?' bad':'');d.innerHTML=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),4000);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();if(bad)tone(220,.15);}
 let speed=1;for(let i=0;i<4;i++)$('#sp'+i).onclick=()=>{speed=i;hud();};
-function hud(){const P=W.P[0];RN.forEach((r,i)=>{$('#r'+'FWGS'[i]).textContent=RE[r]+' '+fmt(P.res[r]);});const pop=W.U.filter(u=>u.o===0).length,cap=popCap(0);$('#rP').textContent=`👥 ${pop}/${cap}`;$('#rP').classList.toggle('low',pop>=cap);
+function hud(){if(!W)return;const P=W.P[0];RN.forEach((r,i)=>{$('#r'+'FWGS'[i]).textContent=RE[r]+' '+fmt(P.res[r]);});const pop=W.U.filter(u=>u.o===0).length,cap=popCap(0);$('#rP').textContent=`👥 ${pop}/${cap}`;$('#rP').classList.toggle('low',pop>=cap);
   $('#rA').textContent=`${AGES[P.age][1]} ${AGES[P.age][0]} · ⏱️ ${Math.floor(W.time/60)}:${String(Math.floor(W.time%60)).padStart(2,'0')}`;for(let i=0;i<4;i++)$('#sp'+i).classList.toggle('on',speed===i);
   const idle=W.U.filter(u=>u.o===0&&u.t==='vill'&&!u.task).length;$('#nIdle').textContent=idle||'';$('#nArmy').textContent=W.U.filter(u=>u.o===0&&UT[u.t].k!=='vill').length||'';
   const w=W.P.find(p=>p.wonder!=null);if(w&&w.wtime)$('#rA').textContent+=` · 🗽 ${w.id===0?'Dein':PNAME[w.id]+'s'} Weltwunder: ${Math.ceil((300-w.wtime)/60)} Min.`;}

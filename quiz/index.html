@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Alea's Quiz</title>
+<title>Aleas Quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('bs-theme'))||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
@@ -27,7 +27,7 @@ header h1{min-width:0;overflow-wrap:anywhere}
 @media(max-width:420px){header{gap:6px}header .logo{font-size:22px}header h1{font-size:17px}.hbtns{gap:4px}.ib{padding:6px 7px!important;font-size:15px!important}}
 /* Schmale Handys: Knöpfe neben „Alle Spiele“, damit der Spielname eine eigene Zeile hat */
 @media(max-width:520px){#app>header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}#app>header .hbtns{grid-column:1/-1;grid-row:1;justify-self:end}#app>header h1{font-size:20px;overflow-wrap:break-word;hyphens:manual}a.back{position:relative;z-index:2}a.back:not(.hidden)+header{margin-top:-32px}}
-img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:0}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
+img,canvas,video{max-width:100%}.row{flex-wrap:wrap}.card,.card>*{min-width:0;max-width:100%}.seg{flex-wrap:wrap}.seg>button{min-width:min-content;max-width:100%}input,select,textarea{max-width:100%;min-width:0}.plist{grid-template-columns:minmax(0,1fr)}
 .ib{padding:7px 10px!important;font-size:17px!important;line-height:1}
 button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;font-weight:800;color:var(--txt);background:var(--card2);border:1px solid var(--line);transition:filter .15s,transform .1s}
 button:hover:not(:disabled){filter:brightness(1.06)}
@@ -119,7 +119,7 @@ body.ingame #app{zoom:1;--vz:1}
 <body>
 <div id="app">
   <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
-  <header><span class="logo">🧠</span><h1>Alea's <b>Quiz</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
+  <header><span class="logo">🧠</span><h1>Aleas <b>Quiz</b></h1><div class="hbtns"><button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
 
   <div class="idea">💡 Eine Spielidee von <b>Alea</b></div>
   <section id="setup">
@@ -253,7 +253,7 @@ document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closes
   if(document.body)start();else addEventListener('DOMContentLoaded',start);})();
 
 
-window.HELP=`<h2>🧠 So spielst du Alea's Quiz</h2>
+window.HELP=`<h2>🧠 So spielst du Aleas Quiz</h2>
 <h3>Ziel</h3><p>Beantworte möglichst viele Fragen richtig. Für jede richtige Antwort gibt es Punkte – je schneller, desto mehr.</p>
 <h3>Vor dem Start</h3><ul><li><b>Themen:</b> Tippe die Themen an, die du willst (grün = an). „Alle“ wählt alles aus.</li><li><b>Schwierigkeit:</b><br>🙂 <b>Leicht:</b> nur 3 Antworten, keine Zeitbegrenzung, 2 Joker.<br>😎 <b>Normal:</b> 4 Antworten, 25 Sekunden, 1 Joker.<br>🔥 <b>Profi:</b> 4 Antworten, nur 12 Sekunden, kein Joker – dafür doppelte Punkte.</li><li><b>Spieler:</b> Allein oder als Familie (2–4 Spieler wechseln sich reihum ab).</li></ul>
 <h3>Punkte</h3><ul><li>Richtig: 100 Punkte + Zeitbonus (bis zu 50).</li><li>🔥 <b>Serie:</b> Ab 3 richtigen Antworten hintereinander gibt es Extrapunkte.</li><li>🃏 <b>50:50-Joker:</b> entfernt zwei falsche Antworten.</li><li>Falsch oder Zeit abgelaufen: 0 Punkte – die richtige Antwort wird grün angezeigt.</li></ul>
@@ -5384,7 +5384,7 @@ document.addEventListener('keydown',e=>{if($('#play').classList.contains('hidden
   else if(e.key==='Enter'&&G.answered){e.preventDefault();$('#btnNext').click();}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.answered&&G.lv.t){/* Zeit läuft weiter – fair für alle */}});
 window.onTheme=()=>{};applyTheme();renderSetup();
-if(window.NET&&NET.supported()){NET.race({title:"Alea's Quiz",unit:'Punkte',start:()=>start(),score:()=>G&&G.players[0]?G.players[0].pts:0,ends:{finish:()=>G.players[0].pts}});}
+if(window.NET&&NET.supported()){NET.race({title:"Aleas Quiz",unit:'Punkte',start:()=>start(),score:()=>G&&G.players[0]?G.players[0].pts:0,ends:{finish:()=>G.players[0].pts}});}
 
 initHelp('quiz');
 </script>

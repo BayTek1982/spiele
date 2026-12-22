@@ -61,6 +61,7 @@ h1{font-size:30px;font-weight:900;margin:8px 2px 2px;letter-spacing:-.3px}.brand
 .slot .sb{background:var(--card);color:var(--txt);padding:16px 18px 18px}.slot h3{margin:0 0 4px;font-size:23px;font-weight:900}.slot p{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.4;min-height:40px}
 .slot .sr{display:flex;gap:8px}.slot .sr>*{flex:1;font:inherit;font-weight:900;font-size:16px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--tag);color:var(--txt);text-decoration:none;cursor:pointer}.slot .sr .pr{background:var(--acc);color:#14181e;border-color:var(--acc)}
 @media(max-width:700px){.today{grid-template-columns:1fr 1fr;gap:12px}.tdl{grid-column:1/-1}.tdb{min-height:112px;padding:13px}.tdb b{font-size:16.5px}.tdb .te{font-size:52px}.tdb small{font-size:12px}}
+@media(max-width:480px){.hslide p{-webkit-line-clamp:2!important;flex-shrink:0;max-width:84%!important}}
 /* Echte Spielbilder */
 .gart.pic{background-size:cover!important;background-position:center!important}.gart.pic .big,.gart.pic .dec{display:none}.gart .pe{position:absolute;left:10px;bottom:8px;z-index:2;font-size:26px;filter:drop-shadow(0 3px 6px #000a)}
 .hart.pic{background-size:cover;background-position:center}.hart.pic .big,.hart.pic .dec{display:none}
@@ -624,7 +625,7 @@ button,.gc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout
     </a>
     <a class="tile" href="quiz/" data-cat="wissen" data-n="14">
       <div class="ico" style="background:linear-gradient(135deg,#118a74,#22c3a6)">🧠</div>
-      <h2>Alea's Quiz</h2>
+      <h2>Aleas Quiz</h2>
       <p>5000 Fragen aus 19 Themen – von Erdkunde über Englisch und Mathe bis Weltraum. Allein oder als Familie, in drei Schwierigkeitsstufen.</p>
       <div class="tags"><span class="tag">1–4 Spieler</span><span class="tag">19 Themen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Alea</span></div>
     </a>
@@ -895,7 +896,7 @@ const name=t=>t.querySelector('h2').textContent;
 /* „NEU“ nur bei den 12 neuesten Spielen */
 [...tiles].sort((a,b)=>b.dataset.n-a.dataset.n).forEach((t,i)=>{if(i<12)t.dataset.new=1;else delete t.dataset.new;t.querySelectorAll('.tag').forEach(x=>{if(/^neu$/i.test(x.textContent.trim()))x.remove();});});
 /* Spiele mit echtem Bild (vorschau/<ordner>.jpg) */
-const PIC=new Set([/*PICS*/]);const pic=t=>PIC.has(gid(t))?`vorschau/${gid(t)}.jpg`:'';
+const PIC=new Set(['air-hockey-pro', 'all-sports-world', 'autobahn-tycoon', 'brawl-arena', 'delivery-empire', 'die-jagd', 'dino-ueberleben', 'frosch-huepfer', 'glasfabrik', 'iron-legacy', 'kicker-masters', 'liefer-simulator', 'mega-ball-soccer', 'mega-labyrinth', 'mini-insel', 'netzfalke', 'paint-wars', 'piraten-seeschlacht', 'pizza-panic', 'prop-hunt', 'raumschiff-verraeter', 'schneeballschlacht', 'skyline-airlines', 'speedboot-rennen', 'spielzeug-fabrik', 'sternen-abwehr-3d', 'taxi-empire']);const pic=t=>PIC.has(gid(t))?`vorschau/${gid(t)}.jpg`:'';
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isFav=t=>FAV.includes(gid(t));
 const ico=t=>t.querySelector('.ico');const emo=t=>ico(t).innerHTML.trim();const bg=t=>ico(t).style.background||'linear-gradient(135deg,#3a4552,#1a2028)';

@@ -241,5 +241,6 @@ if(window.NET&&NET.supported()){NET.coop({title:'Freundschaftsspiel',label:'Gege
       else if(Date.now()-t0>15000){clearInterval(iv);toast('Der Freund hat noch keinen Verein.');}},400);},
   onData(){},stop(){oState=null;}});}
 /* ======================= START ======================= */
+document.addEventListener('click',e=>{if(S||e.target.closest('#modal,header,a.back,.on-ov,.on-card,.on-bar'))return;e.stopImmediatePropagation();e.preventDefault();if($('#modal').classList.contains('hidden'))clubForm(true);},true);
 if(!S||!S.club){S=null;setTimeout(()=>clubForm(true),500);}else{drawMenu();}
 <!--/js-->
