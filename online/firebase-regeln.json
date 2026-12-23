@@ -118,6 +118,17 @@
           ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1 && $d.matches(/^(handy|computer)$/)"
         }
       }
+    },
+    "einkauf": {
+      "$liste": {
+        "e": {
+          ".read": "$liste.matches(/^[A-Za-z0-9_-]{32}$/)",
+          "$id": {
+            ".write": "$liste.matches(/^[A-Za-z0-9_-]{32}$/) && $id.matches(/^[a-z0-9]{4,20}$/)",
+            ".validate": "newData.isString() && newData.val().length <= 4000"
+          }
+        }
+      }
     }
   }
 }
