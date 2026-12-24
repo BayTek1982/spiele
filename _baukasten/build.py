@@ -19,7 +19,7 @@ TPL='''<!DOCTYPE html>
 </head>
 <body>
 <div id="app">
-  <a class="back hidden" id="hubLink" href="../">‹ Alle Spiele</a>
+  <a class="back hidden" id="hubLink" href="{back}">‹ {backt}</a>
   <header><span class="logo">{emoji}</span><h1>{h1}</h1><div class="hbtns">{extra}<button class="ib" id="btnHelp" title="Anleitung">📖</button><button class="ib" id="btnSound" title="Ton">🔊</button><button class="ib" id="btnTheme" title="Hell / Dunkel">☀️</button></div></header>
 {body}
   <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
@@ -41,7 +41,7 @@ def build(name):
     src=open(_os.path.join(HERE,'src',f'{name}.html')).read()
     meta=dict(re.findall(r'^@(\w+)=(.*)$',src,re.M))
     part=lambda tag: re.search(rf'<!--{tag}-->(.*?)<!--/{tag}-->',src,re.S).group(1)
-    out=TPL.format(title=meta['title'],acc=meta['acc'],ink=meta.get('ink','#14181e'),kcss=vfix(KCSS),css=vfix(part('css')),emoji=meta['emoji'],h1=meta['h1'],
+    out=TPL.format(back=meta.get('back','../'),backt=meta.get('backt','Alle Spiele'),title=meta['title'],acc=meta['acc'],ink=meta.get('ink','#14181e'),kcss=vfix(KCSS),css=vfix(part('css')),emoji=meta['emoji'],h1=meta['h1'],
         extra=meta.get('extra',''),body=vfix(part('body')),kjs=vfix(KJS),js=vfix(part('js').replace('/*@arcade*/',open(_os.path.join(HERE,'arcade.js')).read()))+"\ninitHelp('"+meta['folder']+"');")
     d=_os.path.join(ROOT,meta['folder']);os.makedirs(d,exist_ok=True)
     open(d+'/index.html','w').write(out);print('built',d)
