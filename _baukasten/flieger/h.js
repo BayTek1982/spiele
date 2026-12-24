@@ -1,0 +1,9 @@
+/* =================== GRUNDLAGEN =================== */
+let T=null,R=null,SC=null,CAM=null,SUN=null,HEMI=null;const TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);},rnd=(a,b)=>a+Math.random()*(b-a),wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),fmt=n=>Math.round(n).toLocaleString('de-DE');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* kachelbares Rauschen */
+function tileNoise(n,cells,seed,oct){const r=rng(seed),out=new Float32Array(n*n);let amp=1,tot=0;for(let o=0;o<oct;o++){const c=cells<<o,g=new Float32Array(c*c);for(let i=0;i<g.length;i++)g[i]=r();for(let y=0;y<n;y++){const fy=y/n*c,iy=fy|0,ty=fy-iy,sy=ty*ty*(3-2*ty),y1=(iy+1)%c;for(let x=0;x<n;x++){const fx=x/n*c,ix=fx|0,tx=fx-ix,sx=tx*tx*(3-2*tx),x1=(ix+1)%c;const a=g[iy*c+ix],b=g[iy*c+x1],d=g[y1*c+ix],e=g[y1*c+x1];out[y*n+x]+=amp*(a+(b-a)*sx+(d-a)*sy+(a-b-d+e)*sx*sy);}}tot+=amp;amp*=.5;}for(let i=0;i<out.length;i++)out[i]/=tot;return out;}
+const GQ=[{n:'Niedrig',pr:.8,cube:384,rings:90,seg:120,sh:1024,msaa:0,refl:0,parts:420,cl:.4,tg:80,tr:3600,tl:20,hn:512},{n:'Mittel',pr:1.1,cube:512,rings:120,seg:180,sh:1024,msaa:4,refl:0,parts:700,cl:.7,tg:112,tr:8000,tl:12,hn:1024},{n:'Hoch',pr:1.6,cube:768,rings:170,seg:240,sh:2048,msaa:4,refl:0,parts:1000,cl:1,tg:144,tr:15000,tl:10,hn:1024},{n:'Ultra',pr:2,cube:1024,rings:200,seg:300,sh:2048,msaa:4,refl:0,parts:1300,cl:1.3,tg:176,tr:24000,tl:9,hn:1024}];
+const SET=Object.assign({gfx:TOUCH?((navigator.hardwareConcurrency||4)>=8?1:0):2,auto:TOUCH?1:0,ass:1,sens:1,mus:true,inv:false,fixG:0},KIT.get('hj-set',{}));const saveSet=()=>KIT.set('hj-set',SET),gq=()=>GQ[SET.gfx];
