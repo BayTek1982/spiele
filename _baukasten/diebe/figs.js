@@ -2,7 +2,7 @@
 function joint(p,x,y,z){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;}
 /* Figur: Hüfte hp, Körper bd, Kopf hd, Arme al/ar (+Unterarm), Beine ll/lr (+Unterschenkel); blickt nach +x über root.rotation.y */
 function mkFig(o){const root=new T.Group(),sp=joint(root,0,0,0),L=o.leg,hp=joint(sp,0,L,0),bd=joint(hp,0,0,0),w=o.w,M=o.mats=o.mats||[];const part=(p,f,m)=>{const h=new HB();f(h);const q=h.mesh(m||MT.sat);p.add(q);M.push(q);return q;};const B=o.body;
-  part(bd,h=>{h.lathe([[0,-.10*B],[.62*w*B*.55,-.06*B],[.70*w*B*.6,.25*B],[.62*w*B*.6,.7*B],[.40*w*B*.6,.98*B],[.18*B,1.06*B],[0,1.06*B]],18,[0,0,0],[0,1,0],o.top);});
+  part(bd,h=>{const pr=[[0,-.10*B],[.62*w*B*.55,-.06*B],[.70*w*B*.6,.25*B],[.62*w*B*.6,.7*B],[.40*w*B*.6,.98*B],[.18*B,1.06*B],[0,1.06*B]],L=[];for(let i=0;i<6;i++)for(let j=0,n=[2,9,13,9,3,1][i];j<n;j++)L.push([lerp(pr[i][0],pr[i+1][0],j/n),lerp(pr[i][1],pr[i+1][1],j/n)]);L.push(pr[6]);h.lathe(L,20,[0,0,0],[0,1,0],o.top);});
   const hd=joint(bd,0,1.06*B,0),H=o.head;part(hd,h=>{h.ball(0,H*.86,0,H,'#f0c8a0',1.06);h.ball(0,H*.80,H*.98,H*.19,'#e8a888');for(const s of [-1,1])h.ball(s*H*.97,H*.85,0,H*.2,'#e8b890');o.face&&o.face(h,H);});
   /* Augen */const eyes=[];for(const s of [-1,1]){const e=joint(hd,s*H*.36,H*1.02,H*.82);part(e,h=>h.ball(0,0,0,H*.23,'#ffffff'),MT.glo);const pu=joint(e,0,0,H*.15);part(pu,h=>h.ball(0,0,0,H*.115,'#15161c'),MT.glo);const br=joint(hd,s*H*.36,H*1.36,H*.86);part(br,h=>h.b(0,0,0,H*.42,H*.10,H*.1,o.brow||'#3a2416'));eyes.push({e,pu,br});}const mo=joint(hd,0,H*.50,H*.88);part(mo,h=>h.ball(0,0,0,H*.22,'#6a1c20',.7));
   const lim=(p,x,y,l,r,c,c2,foot)=>{const a=joint(p,x,y,0);part(a,h=>{h.tube([0,0,0],[0,-l*.5,0],r*1.12,r,10,c3(c));h.ball(0,0,0,r*1.15,c);h.ball(0,-l*.5,0,r,c);});const b=joint(a,0,-l*.5,0);part(b,h=>{h.tube([0,0,0],[0,-l*.46,0],r,r*.86,10,c3(c));if(foot){h.ball(0,-l*.47,r*.8,r*1.5,c2,.72);h.ball(0,-l*.47,r*.1,r*1.25,c2,.8);}else h.ball(0,-l*.52,0,r*1.35,c2);});return [a,b];};
@@ -24,7 +24,7 @@ function pose(F,a,dt){/* a: st Zustand, sp Tempo, t Zeit im Zustand, dir */const
    case 'tumble':F.sp.rotation.x+=dt*11;sx=null;oy=.55;R1(F.bd,.8);R1(F.al,-1.8,-.5);R1(F.ar,-1.8,.5);R1(F.ll,-1.7);R1(F.lr,-1.5);R1(F.ll2,1.8);R1(F.lr2,1.8);moS=1.4;ey=1.5;break;
    case 'stick':sx=.18*Math.sin(T0*9);R1(F.bd,.35*Math.sin(T0*6));R1(F.al,-1.2+Math.sin(T0*13)*.9,-.7);R1(F.ar,-1.2-Math.sin(T0*13)*.9,.7);R1(F.ll,-.1);R1(F.lr,-.1);oy=Math.max(0,Math.sin(T0*6))*.10;moS=1.1;br=-.4;break;
    case 'fly':{F.sp.rotation.x-=dt*(a.fx||7);sx=null;oy=.5;R1(F.al,-2.8,-1);R1(F.ar,-2.8,1);R1(F.ll,-.7,-.5);R1(F.lr,-.3,.5);moS=1.6;ey=1.6;break;}
-   case 'launch':{const q=T0/1.5;oy=q<1?Math.sin(q*Math.PI)*1.95:0;R1(F.al,-3.0,-.4);R1(F.ar,-3.0,.4);R1(F.ll,.2,-.3);R1(F.lr,-.2,.3);moS=1.6;ey=1.6;sz=Math.sin(T0*7)*.25;break;}
+   case 'launch':{const q=T0/1.5;oy=q<1?Math.sin(q*Math.PI)*1.5:0;R1(F.al,-3.0,-.4);R1(F.ar,-3.0,.4);R1(F.ll,.2,-.3);R1(F.lr,-.2,.3);moS=1.6;ey=1.6;sz=Math.sin(T0*7)*.25;break;}
    case 'net':sx=.1;R1(F.bd,.5);R1(F.al,-.7+Math.sin(T0*15)*.3,-.1);R1(F.ar,-.7-Math.sin(T0*15)*.3,.1);R1(F.al2,-1.8);R1(F.ar2,-1.8);R1(F.ll,-.3);R1(F.lr,-.3);R1(F.ll2,.6);R1(F.lr2,.6);oy=Math.abs(Math.sin(T0*7))*.12-.1;sz=Math.sin(T0*7)*.14;moS=1;break;
    case 'dizzy':case 'wet':case 'flour':R1(F.bd,.12*Math.sin(T0*4),.12*Math.cos(T0*4));R1(F.hd,.2*Math.sin(T0*5),.25*Math.cos(T0*5));R1(F.al,-.4+Math.sin(T0*9)*.2,-1.0);R1(F.ar,-.4-Math.sin(T0*9)*.2,1.0);R1(F.ll,.1*Math.sin(T0*4),-.12);R1(F.lr,-.1*Math.sin(T0*4),.12);moS=.9;ey=.4;break;
    case 'ice':moS=1.4;ey=1.4;sz=Math.sin(T0*40)*.012;break;
@@ -33,6 +33,7 @@ function pose(F,a,dt){/* a: st Zustand, sp Tempo, t Zeit im Zustand, dir */const
    case 'jump':oy=Math.sin(Math.min(1,T0/.7)*Math.PI)*.95;R1(F.ll,-1.2);R1(F.lr,.5);R1(F.al,-2.4,-.3);R1(F.ar,-2.4,.3);break;
    case 'throw':{const q=T0/.35;R1(F.ar,q<.4?-3.2:-.6,.2);R1(F.ar2,-.4);R1(F.al,-.6,-.3);R1(F.bd,q<.4?-.2:.3);moS=.8;break;}
    case 'taunt':R1(F.al,-2.7,-.2+Math.sin(T0*18)*.35);R1(F.ar,-2.7,.2-Math.sin(T0*18)*.35);R1(F.al2,-1.2);R1(F.ar2,-1.2);R1(F.hd,-.1,Math.sin(T0*12)*.25);oy=Math.abs(Math.sin(T0*10))*.18;ty=0;moS=1.4;break;
+   case 'look':R1(F.bd,.4);R1(F.al,-1.7,-.1);R1(F.ar,-1.7,.1);R1(F.hd,0,0,Math.sin(T0*7)*.7);R1(F.ll,-.3);R1(F.lr,.2);ey=1.4;break;
    case 'cheer':R1(F.al,-2.9,-.3);R1(F.ar,-2.9,.3);R1(F.ll,0);R1(F.lr,0);oy=Math.abs(Math.sin(T0*7))*.3;ty=0;moS=1.2;break;
    case 'build':R1(F.bd,.6);R1(F.al,-1.2+Math.sin(T0*20)*.4,-.1);R1(F.ar,-1.2-Math.sin(T0*20)*.4,.1);R1(F.ll,-.9);R1(F.lr,-.2);R1(F.ll2,1.4);R1(F.lr2,1.2);oy=-.14;break;
    default:idle();if(a.face0)ty=a.dir>0?.6:-.6;}
