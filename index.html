@@ -160,6 +160,36 @@ button,.gc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout
   <div id="list"></div>
   <section class="sec" id="erfolge"><h3>🏅 Erfolge</h3><div class="bsum" id="bsum"></div><div class="bgrid" id="badges"></div></section>
   <div class="grid" id="pool" hidden style="display:none">
+    <a class="tile" href="okey/" data-cat="brett" data-n="131" data-new="1">
+      <div class="ico" style="background:linear-gradient(135deg,#5a3410,#f0b83c)">🀄</div>
+      <h2>Okey</h2>
+      <p>Das türkische Spiel mit den 106 Steinen für 4 Spieler: ziehen, sortieren und als Erster alles passend haben – mit Computern oder online</p>
+      <div class="tags"><span class="tag">Steine</span><span class="tag">Familie</span><span class="tag">Neu</span><span class="tag">Online zusammen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Tekin</span></div>
+    </a>
+    <a class="tile" href="rommee/" data-cat="brett" data-n="130" data-new="1">
+      <div class="ico" style="background:linear-gradient(135deg,#1c3a6a,#6aa8f0)">🎴</div>
+      <h2>Rommé</h2>
+      <p>Der Klassiker für 2 bis 6 Spieler: Folgen und Sätze auslegen, Joker tauschen, als Erster alle Karten loswerden</p>
+      <div class="tags"><span class="tag">Karten</span><span class="tag">Familie</span><span class="tag">Neu</span><span class="tag">Online zusammen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Tekin</span></div>
+    </a>
+    <a class="tile" href="yuz-bir/" data-cat="brett" data-n="129" data-new="1">
+      <div class="ico" style="background:linear-gradient(135deg,#0f4a40,#4ac0a0)">🀄</div>
+      <h2>101 – Yüz Bir</h2>
+      <p>Mit 21 Steinen (oder Karten): ab 101 Punkten oder 5 Paaren eröffnen, anlegen, Strafpunkte vermeiden – mit Computern oder online</p>
+      <div class="tags"><span class="tag">Steine</span><span class="tag">Familie</span><span class="tag">Neu</span><span class="tag">Online zusammen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Tekin</span></div>
+    </a>
+    <a class="tile" href="elli-bir/" data-cat="brett" data-n="128" data-new="1">
+      <div class="ico" style="background:linear-gradient(135deg,#5a1410,#e05a4a)">🃏</div>
+      <h2>51 – Elli Bir</h2>
+      <p>Türkisches Kartenspiel: Folgen und Sätze sammeln, ab 51 Punkten eröffnen, anlegen und Joker holen – mit Computern oder online</p>
+      <div class="tags"><span class="tag">Karten</span><span class="tag">Familie</span><span class="tag">Neu</span><span class="tag">Online zusammen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Tekin</span></div>
+    </a>
+    <a class="tile" href="batak/" data-cat="brett" data-n="127" data-new="1">
+      <div class="ico" style="background:linear-gradient(135deg,#4a1c10,#e09a3a)">♠️</div>
+      <h2>Batak</h2>
+      <p>Türkisches Stichspiel für 4: Stiche ansagen, Trumpf bestimmen und schaffen – einzeln oder 2 gegen 2, mit Computern oder online</p>
+      <div class="tags"><span class="tag">Karten</span><span class="tag">Familie</span><span class="tag">Neu</span><span class="tag">Online zusammen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Tekin</span></div>
+    </a>
     <a class="tile" href="poker/" data-lock="1" data-cat="brett" data-n="126" data-new="1">
       <div class="ico" style="background:linear-gradient(135deg,#0f5a37,#e0b040)">♠️</div>
       <h2>Texas Hold'em 🔒</h2>
@@ -936,7 +966,7 @@ const name=t=>t.querySelector('h2').textContent;
 /* „NEU“ nur bei den 12 neuesten Spielen */
 [...tiles].sort((a,b)=>b.dataset.n-a.dataset.n).forEach((t,i)=>{if(i<12)t.dataset.new=1;else delete t.dataset.new;t.querySelectorAll('.tag').forEach(x=>{if(/^neu$/i.test(x.textContent.trim()))x.remove();});});
 /* Spiele mit echtem Bild (vorschau/<ordner>.jpg) */
-const PIC=new Set(['poker', 'stahlgiganten', 'himmelsjaeger', 'air-hockey-pro', 'all-sports-world', 'auto-fussball', 'autobahn-tycoon', 'autoscooter-arena', 'bahnhof-manager', 'bowling', 'brawl-arena', 'buddel-held', 'burg-verteidigung', 'dame', 'darts-champion', 'delivery-empire', 'die-jagd', 'dino-ueberleben', 'elfmeter', 'fass-kletterer', 'freizeitpark-tycoon', 'frosch-huepfer', 'fussball-kick', 'gaensespiel', 'geschenke-fabrik', 'glasfabrik', 'immobilien-koenig', 'iron-legacy', 'kanonendonner', 'kicker-masters', 'kronenreich', 'kugel-achterbahn', 'labyrinth-jagd', 'leiterspiel', 'liefer-simulator', 'mauerbrecher', 'mega-ball-soccer', 'mega-labyrinth', 'mikado', 'millionen-jagd', 'mini-insel', 'muehle', 'netzfalke', 'paint-wars', 'pinguin-rutsch', 'piraten-seeschlacht', 'pizza-panic', 'prop-hunt', 'raumschiff-verraeter', 'raupen-jagd', 'schach', 'schlitten-mutprobe', 'schneeballschlacht', 'schneemann-raten', 'schokoladen-imperium', 'skyline-airlines', 'speedboot-rennen', 'spielzeug-fabrik', 'stadion-tycoon', 'sternen-abwehr-3d', 'sudoku', 'supermarkt-imperium', 'taxi-empire', 'turm-kampf', 'u-bahn-fahrt', 'viererkette', 'wackelturm', 'waterpark-tycoon', 'weltraum-abenteuer', 'wildcraft', 'wissens-quartett', 'zauber-labor', 'zombie-schule', 'zoo-manager-3d']);const pic=t=>PIC.has(gid(t))?`vorschau/${gid(t)}.jpg`:'';
+const PIC=new Set(['okey', 'rommee', 'yuz-bir', 'elli-bir', 'batak', 'poker', 'stahlgiganten', 'himmelsjaeger', 'air-hockey-pro', 'all-sports-world', 'auto-fussball', 'autobahn-tycoon', 'autoscooter-arena', 'bahnhof-manager', 'bowling', 'brawl-arena', 'buddel-held', 'burg-verteidigung', 'dame', 'darts-champion', 'delivery-empire', 'die-jagd', 'dino-ueberleben', 'elfmeter', 'fass-kletterer', 'freizeitpark-tycoon', 'frosch-huepfer', 'fussball-kick', 'gaensespiel', 'geschenke-fabrik', 'glasfabrik', 'immobilien-koenig', 'iron-legacy', 'kanonendonner', 'kicker-masters', 'kronenreich', 'kugel-achterbahn', 'labyrinth-jagd', 'leiterspiel', 'liefer-simulator', 'mauerbrecher', 'mega-ball-soccer', 'mega-labyrinth', 'mikado', 'millionen-jagd', 'mini-insel', 'muehle', 'netzfalke', 'paint-wars', 'pinguin-rutsch', 'piraten-seeschlacht', 'pizza-panic', 'prop-hunt', 'raumschiff-verraeter', 'raupen-jagd', 'schach', 'schlitten-mutprobe', 'schneeballschlacht', 'schneemann-raten', 'schokoladen-imperium', 'skyline-airlines', 'speedboot-rennen', 'spielzeug-fabrik', 'stadion-tycoon', 'sternen-abwehr-3d', 'sudoku', 'supermarkt-imperium', 'taxi-empire', 'turm-kampf', 'u-bahn-fahrt', 'viererkette', 'wackelturm', 'waterpark-tycoon', 'weltraum-abenteuer', 'wildcraft', 'wissens-quartett', 'zauber-labor', 'zombie-schule', 'zoo-manager-3d']);const pic=t=>PIC.has(gid(t))?`vorschau/${gid(t)}.jpg`:'';
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isFav=t=>FAV.includes(gid(t));
 const ico=t=>t.querySelector('.ico');const emo=t=>ico(t).innerHTML.trim();const bg=t=>ico(t).style.background||'linear-gradient(135deg,#3a4552,#1a2028)';

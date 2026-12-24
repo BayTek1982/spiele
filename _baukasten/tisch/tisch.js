@@ -23,7 +23,7 @@ const SND={card:()=>nzs(.09,2600,.35),deal:n=>{for(let i=0;i<(n||6);i++)nzs(.07,
 let TB=null,GAME=null;const BOTN=[['Hasan','🧔'],['Ayşe','👩‍🦱'],['Mehmet','👨‍🦳'],['Lena','👱‍♀️'],['Onkel Ali','👴'],['Fatma','🧕'],['Tom','🧑‍🦰'],['Zeynep','👩'],['Murat','🧑'],['Nina','👩‍🦰']];
 const saveK=()=>'ts-'+GAME.key;function botSeats(n,used){return shuf(BOTN.filter(b=>!used.includes(b[0])).slice()).slice(0,n).map(b=>({n:b[0],e:b[1],bot:1}));}
 const meName=()=>{try{const m=window.ONLINE&&ONLINE.me;return m?[m.name,m.av]:['Du','🙂'];}catch(e){return ['Du','🙂'];}};
-function startLocal(opts,res){const [n,e]=meName();const seats=res?res.seats:[{n,e},...botSeats(opts.n-1,[])];TB={host:1,on:0,me:0,seats,opts,S:res?res.S:GAME.make(seats.length,opts),sel:[],k:0};openTable();after(1);}
+let startLocal=function(opts,res){const [n,e]=meName();const seats=res?res.seats:[{n,e},...botSeats(opts.n-1,[])];TB={host:1,on:0,me:0,seats,opts,S:res?res.S:GAME.make(seats.length,opts),sel:[],k:0};openTable();after(1);};
 function openTable(){document.body.classList.add('tp','ingame');$('#ts').classList.remove('hidden');$('#say').classList.remove('on');}
 function closeTable(){clearTimeout(TB&&TB.tm);clearInterval(TB&&TB.iv);const on=TB&&TB.on;TB=null;document.body.classList.remove('tp','ingame');$('#ts').classList.add('hidden');if(on)NET.leave();drawMenu();}
 async function quitAsk(){if(!TB)return;const on=TB.on;if(await confirmBox(on?'Tisch wirklich verlassen? Ein Computer spielt für dich weiter.':'Zurück zum Menü? Dein Spiel wird gespeichert.',on?'Verlassen':'Zum Menü'))closeTable();}
