@@ -160,6 +160,12 @@ button,.gc,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callout
   <div id="list"></div>
   <section class="sec" id="erfolge"><h3>🏅 Erfolge</h3><div class="bsum" id="bsum"></div><div class="bgrid" id="badges"></div></section>
   <div class="grid" id="pool" hidden style="display:none">
+    <a class="tile" href="poker/" data-lock="1" data-cat="brett" data-n="126" data-new="1">
+      <div class="ico" style="background:linear-gradient(135deg,#0f5a37,#e0b040)">♠️</div>
+      <h2>Texas Hold'em 🔒</h2>
+      <p>Pokerrunde für 2 bis 8 Spieler mit Computern oder online mit Freunden – nur Spielchips, kein echtes Geld. Gesperrt: nur mit Geheimzahl</p>
+      <div class="tags"><span class="tag">🔒 Geheimzahl</span><span class="tag">Karten</span><span class="tag">Neu</span><span class="tag">Online zusammen</span><span class="tag" style="color:#e8b04b;border-color:#6b5a28">💡 Idee von Tekin</span></div>
+    </a>
     <a class="tile" href="stahlgiganten/" data-cat="action" data-n="125" data-new="1">
       <div class="ico" style="background:linear-gradient(135deg,#2c331a,#a9bf4a)">🛡️</div>
       <h2>STAHLGIGANTEN</h2>
@@ -930,7 +936,7 @@ const name=t=>t.querySelector('h2').textContent;
 /* „NEU“ nur bei den 12 neuesten Spielen */
 [...tiles].sort((a,b)=>b.dataset.n-a.dataset.n).forEach((t,i)=>{if(i<12)t.dataset.new=1;else delete t.dataset.new;t.querySelectorAll('.tag').forEach(x=>{if(/^neu$/i.test(x.textContent.trim()))x.remove();});});
 /* Spiele mit echtem Bild (vorschau/<ordner>.jpg) */
-const PIC=new Set(['stahlgiganten', 'himmelsjaeger', 'air-hockey-pro', 'all-sports-world', 'auto-fussball', 'autobahn-tycoon', 'autoscooter-arena', 'bahnhof-manager', 'bowling', 'brawl-arena', 'buddel-held', 'burg-verteidigung', 'dame', 'darts-champion', 'delivery-empire', 'die-jagd', 'dino-ueberleben', 'elfmeter', 'fass-kletterer', 'freizeitpark-tycoon', 'frosch-huepfer', 'fussball-kick', 'gaensespiel', 'geschenke-fabrik', 'glasfabrik', 'immobilien-koenig', 'iron-legacy', 'kanonendonner', 'kicker-masters', 'kronenreich', 'kugel-achterbahn', 'labyrinth-jagd', 'leiterspiel', 'liefer-simulator', 'mauerbrecher', 'mega-ball-soccer', 'mega-labyrinth', 'mikado', 'millionen-jagd', 'mini-insel', 'muehle', 'netzfalke', 'paint-wars', 'pinguin-rutsch', 'piraten-seeschlacht', 'pizza-panic', 'prop-hunt', 'raumschiff-verraeter', 'raupen-jagd', 'schach', 'schlitten-mutprobe', 'schneeballschlacht', 'schneemann-raten', 'schokoladen-imperium', 'skyline-airlines', 'speedboot-rennen', 'spielzeug-fabrik', 'stadion-tycoon', 'sternen-abwehr-3d', 'sudoku', 'supermarkt-imperium', 'taxi-empire', 'turm-kampf', 'u-bahn-fahrt', 'viererkette', 'wackelturm', 'waterpark-tycoon', 'weltraum-abenteuer', 'wildcraft', 'wissens-quartett', 'zauber-labor', 'zombie-schule', 'zoo-manager-3d']);const pic=t=>PIC.has(gid(t))?`vorschau/${gid(t)}.jpg`:'';
+const PIC=new Set(['poker', 'stahlgiganten', 'himmelsjaeger', 'air-hockey-pro', 'all-sports-world', 'auto-fussball', 'autobahn-tycoon', 'autoscooter-arena', 'bahnhof-manager', 'bowling', 'brawl-arena', 'buddel-held', 'burg-verteidigung', 'dame', 'darts-champion', 'delivery-empire', 'die-jagd', 'dino-ueberleben', 'elfmeter', 'fass-kletterer', 'freizeitpark-tycoon', 'frosch-huepfer', 'fussball-kick', 'gaensespiel', 'geschenke-fabrik', 'glasfabrik', 'immobilien-koenig', 'iron-legacy', 'kanonendonner', 'kicker-masters', 'kronenreich', 'kugel-achterbahn', 'labyrinth-jagd', 'leiterspiel', 'liefer-simulator', 'mauerbrecher', 'mega-ball-soccer', 'mega-labyrinth', 'mikado', 'millionen-jagd', 'mini-insel', 'muehle', 'netzfalke', 'paint-wars', 'pinguin-rutsch', 'piraten-seeschlacht', 'pizza-panic', 'prop-hunt', 'raumschiff-verraeter', 'raupen-jagd', 'schach', 'schlitten-mutprobe', 'schneeballschlacht', 'schneemann-raten', 'schokoladen-imperium', 'skyline-airlines', 'speedboot-rennen', 'spielzeug-fabrik', 'stadion-tycoon', 'sternen-abwehr-3d', 'sudoku', 'supermarkt-imperium', 'taxi-empire', 'turm-kampf', 'u-bahn-fahrt', 'viererkette', 'wackelturm', 'waterpark-tycoon', 'weltraum-abenteuer', 'wildcraft', 'wissens-quartett', 'zauber-labor', 'zombie-schule', 'zoo-manager-3d']);const pic=t=>PIC.has(gid(t))?`vorschau/${gid(t)}.jpg`:'';
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isFav=t=>FAV.includes(gid(t));
 const ico=t=>t.querySelector('.ico');const emo=t=>ico(t).innerHTML.trim();const bg=t=>ico(t).style.background||'linear-gradient(135deg,#3a4552,#1a2028)';
@@ -992,7 +998,7 @@ drawHero(null);
 /* ---------- Heute: Glücksrad, Familien-Turnier, Tages-Aufgaben ---------- */
 const dayStr=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const setLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-const own=tiles.filter(t=>!/^https?:/.test(t.getAttribute('href')));
+const own=tiles.filter(t=>!t.dataset.lock&&!/^https?:/.test(t.getAttribute('href')));
 function daily(){let h=0;for(const c of dayStr())h=(h*31+c.charCodeAt(0))>>>0;const r=()=>(h=(Math.imul(h^h>>>15,2246822519)+0x9e3779b9)>>>0)/4294967296;const pick=(f,ex)=>{const a=own.filter(t=>f(t)&&!ex.includes(t)).sort((x,y)=>x.dataset.n-y.dataset.n);return a[r()*a.length|0];};
   const a=pick(t=>['action','sport'].includes(cat0(t)),[]),b=pick(t=>['knobel','wissen','brett'].includes(cat0(t)),[a]),c=pick(()=>true,[a,b]);return[a,b,c];}
 /* Zählt, wenn ein Tages-Spiel mindestens 45 Sekunden offen war */
