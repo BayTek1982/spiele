@@ -1,0 +1,2 @@
+const http=require('http'),fs=require('fs'),path=require('path');const D=process.env.D||'/home/user/escape-room-hd';
+module.exports=()=>new Promise(k=>{const s=http.createServer((q,r)=>{fs.readFile(path.join(D,decodeURIComponent(q.url.split('?')[0])),(e,b)=>{if(e){r.statusCode=404;return r.end()}r.setHeader('content-type',{'.js':'text/javascript','.html':'text/html;charset=utf-8','.webp':'image/webp','.json':'application/json'}[path.extname(q.url.split('?')[0])]||'application/octet-stream');r.end(b)})}).listen(0,()=>k(s))});
