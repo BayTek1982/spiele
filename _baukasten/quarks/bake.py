@@ -34,7 +34,7 @@ def lamp(kind,loc,e,col,**k):
 def aim(o,to):o.rotation_euler=(V(*to)-o.location).to_track_quat('-Z','Y').to_euler();return o
 L=json.load(open('lights.json'))
 want={'a':['a'],'b':['b'],'view':['a','b']}.get(what,[])
-if room!=1 and what!='view':want=[f'r{room}']
+if room!=1 and what!='view':want=[f'r{room}'] if room<4 else ['r4','r5','r6','r7','r8']
 if what=='view':want+=[f'r{room}'] if room!=1 else []
 for l in L:
     if l['set'] not in want:continue

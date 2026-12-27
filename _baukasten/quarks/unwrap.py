@@ -31,7 +31,8 @@ _,la=cc(coo_matrix((np.ones(len(vi)*2),(np.r_[vi[:,0],vi[:,1]],np.r_[vi[:,1],vi[
 bv=BVHTree.FromPolygons(Q.tolist(),F.tolist());nn=np.cross(Pc[:,1]-Pc[:,0],Pc[:,2]-Pc[:,0]);nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-12
 # Flaechen, die an etwas anliegen oder aus dem Raum zeigen, brauchen kaum Pixel
 rs=np.random.default_rng(1);hid=np.zeros(len(F))
-BX=(-3.49,3.49,-2.99,3.99) if room==1 else (-1.49,5.49,-9.19,-3.21) if room==2 else (5.75,11.73,-11.19,-5.61)
+RB={4:(12.04,18.04,-11.2,-5.6),5:(18.28,24.28,-11.2,-5.6),6:(18.28,24.28,-17.04,-11.44),7:(12.04,18.04,-17.04,-11.44),8:(5.8,11.8,-17.04,-11.44)}
+BX=(-3.49,3.49,-2.99,3.99) if room==1 else (-1.49,5.49,-9.19,-3.21) if room==2 else (5.75,11.73,-11.19,-5.61) if room==3 else (RB[room][0]+.01,RB[room][1]-.01,RB[room][2]+.01,RB[room][3]-.01)
 for s_ in range(4):
     r=rs.dirichlet((1,1,1),len(F));c=(Pc*r[:,:,None]).sum(1)
     for i in np.nonzero(ar>2e-5)[0]:
