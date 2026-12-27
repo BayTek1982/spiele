@@ -76,6 +76,7 @@ input.wort{width:190px;text-transform:uppercase;letter-spacing:4px}
 [hidden]{display:none!important}
 @media(min-width:900px){#dlg{left:auto;right:16px;bottom:16px;width:390px;border:1px solid #ffffff30;border-radius:20px;max-height:calc(100% - 90px)}}
 @media(max-width:480px){h1{font-size:17px}header{gap:6px}header button{padding:6px 10px}#time{font-size:18px}body{font-size:16px}}
+#opt{position:absolute;right:12px;top:62px;display:grid;gap:6px;justify-items:end;pointer-events:none}#opt button{font-size:14px;min-height:38px;padding:4px 12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <main>
@@ -83,6 +84,7 @@ input.wort{width:190px;text-transform:uppercase;letter-spacing:4px}
 <div id="kb"></div>
 <header><h1>Quarks Geheimlabor</h1><span id="time" role="timer" aria-label="Zeit">0:00</span><button id="hint">Tipp</button><button id="snd" class="q" aria-pressed="true">Ton an</button><button id="new" class="q">Neu</button></header>
 <a id="alle" href="../">‹ Alle Spiele</a>
+<div id="opt"><button id="cam" class="q" aria-label="Kamera wechseln"></button><button id="mau" class="q" hidden></button></div>
 <div id="low"><div id="joy" aria-hidden="true"><i></i></div><button id="back" class="q" hidden>Zurück ins Zimmer</button><p id="msg" aria-live="polite"></p><div id="bag"></div></div>
 <p id="got" hidden></p>
 <section id="dlg" aria-labelledby="dt" hidden><button id="x" class="q" aria-label="Schließen">✕</button><h2 id="dt" tabindex="-1"></h2><div id="body"></div><p id="fb" aria-live="polite"></p></section>
@@ -90,7 +92,7 @@ input.wort{width:190px;text-transform:uppercase;letter-spacing:4px}
 </main>
 <script>try{const id='quarks-geheimlabor';let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}</script>
 <script src="three.min.js"></script>
-<script>window.QV="?v=5"</script><script src="rooms.js?v=5"></script><script src="scene.js?v=5"></script><script src="raetsel.js?v=5"></script>
+<script>window.QV="?v=6"</script><script src="rooms.js?v=6"></script><script src="scene.js?v=6"></script><script src="raetsel.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),dlg=$('dlg'),isOpen=()=>!dlg.hidden,KEY='quarklabor1';
@@ -124,7 +126,7 @@ const ITEMS={
  zettel:['Zettel','<path d="M8 4h28v36H8z" fill="#fff" stroke="#b9a878"/><path d="M13 13h18M13 21h18M13 29h12" stroke="#2f8fe0" stroke-width="3"/>']};
 const items=()=>{const f=S.f,a=[];if(f.bat&&!f.robot)a.push('batterie');if(f.simon&&!f.cab)a.push('key');if(f.mix&&!f.plant)a.push('schleim');if(f.plant&&!f.door)a.push('lampe');if(f.clock&&!f.door)a.push('zettel');if(f.key&&!f.haus)a.push('hkey');if(f.k1&&!f.v1)a.push('blau');if(f.k2&&!f.v2)a.push('rot');MEHR.items(f,a);return a};
 
-const fit=()=>{const o=isOpen(),w=innerWidth>=900;Lab.inset(o&&w?406:0,o&&!w?dlg.offsetHeight:w?70:120,60);$('low').hidden=o&&!w;$('msg').hidden=o;$('back').hidden=o||!Lab.focused;$('joy').hidden=o||!!Lab.focused};
+const fit=()=>{const o=isOpen(),w=innerWidth>=900;Lab.inset(o&&w?406:0,o&&!w?dlg.offsetHeight:w?70:120,60);$('low').hidden=o&&!w;$('msg').hidden=o;$('back').hidden=o||!Lab.focused;$('joy').hidden=o||!!Lab.focused;$('opt').hidden=o||!!Lab.focused};
 const shut=()=>{dlg.hidden=true;keyFn=null;simTok++;Lab.mode('');fit()};
 const back=()=>{shut();Lab.morse(0);Lab.home();Lab.sync(S);fit()};
 const R2=['tele','karte','klang','waage','truhe','haus'];
@@ -301,8 +303,13 @@ const NAMES={shelf:'Bücherregal',drawer:'Schublade',clock:'Kuckucksuhr',robot:'
 $('kb').innerHTML=Object.entries(NAMES).map(([k,n])=>`<button data-id="${k}">${n}</button>`).join('');
 $('kb').onclick=e=>{const k=e.target.dataset.id;if(k)pick(k)};
 $('back').onclick=back;
+/* Kamera-Ansicht und Maus-Blick: wird gemerkt, auch nach „Neu“ */
+const SICHT=['Ich','Hinten','Links','Rechts'],MAUS=matchMedia('(hover:hover) and (pointer:fine)').matches;let opt={v:0,m:1};try{opt={...opt,...JSON.parse(localStorage.getItem('quarklabor-opt'))}}catch(e){}opt.v=(opt.v|0)%4;
+const optShow=()=>{$('cam').textContent='Sicht: '+SICHT[opt.v];$('mau').hidden=!MAUS;$('mau').textContent=opt.m?'Maus: frei':'Maus: ziehen';$('mau').setAttribute('aria-label',opt.m?'Maus-Blick ohne Klicken ist an':'Maus-Blick nur beim Ziehen');Lab.view(opt.v);Lab.hover(MAUS&&opt.m);try{localStorage.setItem('quarklabor-opt',JSON.stringify(opt))}catch(e){}};
+const camNext=()=>{opt.v=(opt.v+1)%4;optShow();tone(520,.06);say(['Du schaust wieder mit deinen eigenen Augen.','Die Kamera ist jetzt hinter dir.','Die Kamera schaut über deine linke Schulter.','Die Kamera schaut über deine rechte Schulter.'][opt.v])},mauNext=()=>{opt.m=opt.m?0:1;optShow();tone(520,.06);say(opt.m?'Bewege einfach die Maus, dann schaust du dich um. Am Rand dreht sich das Bild weiter.':'Halte die Maustaste gedrückt und ziehe, um dich umzuschauen.')};
+$('cam').onclick=camNext;$('mau').onclick=mauNext;addEventListener('contextmenu',e=>{if(!e.target.closest('input,select'))e.preventDefault()});
 const typing=e=>e.target.tagName==='INPUT';
-addEventListener('keydown',e=>{if(!Lab)return;if(e.key==='Escape')return back();if(typing(e))return;if(keyFn)return keyFn(e);if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(/^(arrow(up|down|left|right)|[wasdqe])$/.test(k)){if(Lab.focused&&!isOpen())back();if(!Lab.focused){Lab.key(k,1);started()}e.preventDefault()}});
+addEventListener('keydown',e=>{if(!Lab)return;if(e.key==='Escape')return back();if(typing(e))return;if(keyFn)return keyFn(e);if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(!isOpen()&&!e.repeat&&k==='c')return camNext();if(!isOpen()&&!e.repeat&&k==='m'&&MAUS)return mauNext();if(/^(arrow(up|down|left|right)|[wasdqe])$/.test(k)){if(Lab.focused&&!isOpen())back();if(!Lab.focused){Lab.key(k,1);started()}e.preventDefault()}});
 addEventListener('keyup',e=>Lab?.key(e.key.toLowerCase(),0));addEventListener('blur',()=>Lab?.keysOff());
 const started=()=>{S.go=1};
 {const j=$('joy'),n=j.firstElementChild;let id=null;const mv=e=>{const r=j.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/(R*.72),y=(e.clientY-r.top-R)/(R*.72);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}n.style.transform=`translate(${x*R*.55}px,${y*R*.55}px)`;Lab.stick(Math.abs(x)<.12?0:x,Math.abs(y)<.12?0:y)},end=()=>{id=null;n.style.transform='';Lab.stick(0,0)};
@@ -312,13 +319,13 @@ addEventListener('resize',()=>Lab&&fit());
 $('bag').onclick=e=>{const k=e.target.closest('button')?.dataset.i;if(!k)return;if(k==='zettel')return note();if(MEHR.bag(k))return;if(k==='lampe')return say('Die Zauberlampe leuchtet von allein, sobald es dunkel ist.');sel=sel===k?null:k;tone(600,.06);draw();say(sel?`${ITEMS[k][0]} in der Hand. Wo willst du das benutzen?`:'Wieder eingesteckt.')};
 $('x').onclick=back;
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',sound);tone(600,.1)};
-const intro=()=>say('Rums! Die Tür ist zugefallen und du bist im Labor von Professor Quark eingesperrt. '+(matchMedia('(any-pointer:coarse)').matches?'Laufe mit dem runden Knopf oder tippe auf den Boden.':'Laufe mit den Tasten W, A, S, D oder klicke auf den Boden.')+' Ziehe im Bild, um dich umzuschauen, und tippe Sachen an.');
+const intro=()=>say('Rums! Die Tür ist zugefallen und du bist im Labor von Professor Quark eingesperrt. '+(matchMedia('(any-pointer:coarse)').matches?'Laufe mit dem runden Knopf oder tippe auf den Boden.':'Laufe mit den Tasten W, A, S, D oder klicke auf den Boden.')+(MAUS&&opt.m?' Bewege die Maus, um dich umzuschauen, und klicke Sachen an.':' Ziehe im Bild, um dich umzuschauen, und tippe Sachen an.')+' Mit dem Knopf „Sicht“ wechselst du die Kamera.');
 function restart(){clearTimeout(gt);$('got').hidden=true;lo=LO0();S=fresh();sel=null;MEHR.reset();back();Lab.reset();Lab.digits('');draw();intro()}
 $('new').onclick=()=>{open('Von vorne anfangen?','<p>Dann sind alle gelösten Rätsel wieder zu.</p><div class="row"><button id="yes">Ja, neu starten</button><button id="no" class="q">Weiterspielen</button></div>');$('body').onclick=e=>{if(e.target.id==='yes')restart();if(e.target.id==='no')back()}};
 setInterval(()=>{if(S.go&&!S.f.ende&&!document.hidden){S.t++;$('time').textContent=clockStr();save()}},1000);
 const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o?.f)S={...fresh(),...o};if(S.f.drawer&&!S.f.lock)S.f.lock=S.f.bat=1;draw();if(MEHR.resume())return;if(S.f.haus&&!S.f.frei)Lab.focus('haus');else if(S.f.door&&!S.f.haus)Lab.focus('exit');S.f.haus&&!S.f.frei?say('Die grüne Tür ist offen. Dahinter liegt der Maschinenkeller, der schwerste Raum!'):S.f.door&&!S.f.haus?say('Die Labortür ist offen, und dahinter ist ein neuer Raum: die Sternwarte! Geh hindurch.'):S.go?say('Willkommen zurück! Du machst da weiter, wo du aufgehört hast.'):intro()};
 const boot=async()=>{try{Lab=await makeLab($('room'),pick,(m,i)=>subFn?.(i),{canPull:id=>id==='drawer'&&S.f.lock&&!S.f.drawer,progress:v=>{$('pg').value=v},step:()=>{tone(70+Math.random()*14,.07,0,'sine')}})}catch(e){console.error(e);$('load').firstElementChild.textContent='Dein Browser kann das 3D-Labor leider nicht anzeigen. Versuche es mit einem anderen Gerät oder Browser.';return}
-Lab.symbols('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="100" viewBox="0 0 192 40">${CODE.map((k,i)=>at(k,24+i*48,20,1)).join('')}</svg>`));window.Lab=Lab;
+Lab.symbols('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="100" viewBox="0 0 192 40">${CODE.map((k,i)=>at(k,24+i*48,20,1)).join('')}</svg>`));window.Lab=Lab;optShow();
 const h=window.claude?.hot;h?.snapshot?.(()=>({S}));
 const go=d=>{start(d);fit()};h?.ready?h.ready(go):go(h?.data);$('load').remove()};
 boot();

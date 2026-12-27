@@ -22,3 +22,5 @@ Räume 4–8 (seit 27.12.2026, absichtlich sehr schwer): 4 Laser-Labor (Zauberqu
 
 Aufbau seit 27.12.2026: Fenster/Ausgang = Fotos auf Kugel + Boden gelegt (Shader `view`, `eye` = Standpunkt des Fotografen), Steinwände/Ziegel/Böden mit echter Tiefe (`userData.pom`, Höhe steckt im Rotkanal von `tex/*_r.webp`), Teppiche mit Flor (`furs`, 8 Schichten), Kerzenflammen `flames`.
 Nach jeder Änderung an Dateien die Versionsnummer `QV` in `index.html` erhöhen, sonst mischt der Browser alte und neue Dateien.
+
+Kamera und Maus (seit 27.12.2026, Wunsch Isajah): Knopf „Sicht“ (Taste C) wechselt Ich → Hinten → Links → Rechts (`Lab.view(n)`, Figur `hero` in `scene.js`, Kamera-Arm `boom()` stoppt an Wänden und Möbeln). „Maus: frei“ (Taste M, nur an Geräten mit Maus, Standard) dreht die Kamera schon beim Bewegen der Maus, am Bildrand dreht es weiter (`Lab.hover`); das Rechtsklick-Menü ist abgeschaltet. Beides wird in `quarklabor-opt` gemerkt. Test: `node maus.js 1280 720`.

@@ -426,13 +426,13 @@ function seen(n){const v=[0,0,0,0,0,0,0,0,0];v[n]=1;for(let i=n,h=0;i<8&&h<3&&A[
 function cull(){const x=cam.position.x,z=cam.position.z,n=rmOf(cam.position),v=seen(n);for(const q of LM)q.me.visible=!!v[q.room];roomG.forEach((l,i)=>l.forEach(o=>o.visible=!!v[i+2]));furs.forEach((f,i)=>f.visible=v[f.material.userData.room||1]&&Math.hypot(x-(i<5?.1:2.4),z-(i<5?-.9:-6.1))<3.3);
  const k=v.join('');if(k!==lastV){lastV=k;for(let r=4;r<9;r++){if(v[r]&&!ENV[r]&&pg)capRoom(r);if(!v[r]&&Math.abs(r-n)>1)LMX[r]?.dispose()}}}
 /* Spiegelungen der neuen Räume erst aufnehmen, wenn man sie zum ersten Mal sieht */
-let pg=null;function capRoom(r){const b=RB[r],rt=new T.WebGLCubeRenderTarget(512,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.05,60,rt),dv=dust.visible;cc.position.set((b[0]+b[1])/2,1.5,(b[2]+b[3])/2);dust.visible=false;sc.add(cc);cc.update(R,sc);sc.remove(cc);dust.visible=dv;ENV[r]=pg.fromCubemap(rt.texture).texture;rt.dispose();light(A.dark[0])}
+let pg=null;function capRoom(r){const b=RB[r],rt=new T.WebGLCubeRenderTarget(512,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.05,60,rt),dv=dust.visible,hv=hero.g.visible;hero.g.visible=false;cc.position.set((b[0]+b[1])/2,1.5,(b[2]+b[3])/2);dust.visible=false;sc.add(cc);cc.update(R,sc);sc.remove(cc);dust.visible=dv;hero.g.visible=hv;ENV[r]=pg.fromCubemap(rt.texture).texture;rt.dispose();light(A.dark[0])}
 const mirror=(()=>{const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true}),vc=new T.PerspectiveCamera(),f=new T.Vector3(),p=new T.Vector3(),fl=LM.filter(q=>q.m.userData.mir);mir.t.value=rt.texture;let on=1;
  return {size(w,h){rt.setSize(Math.max(8,w>>1),Math.max(8,h>>1))},off(){on=0;mir.on.value=0},get on(){return on},render(){if(!on)return;cam.updateMatrixWorld();cam.getWorldPosition(p);cam.getWorldDirection(f);vc.position.set(p.x,-p.y,p.z);vc.up.set(0,1,0).applyQuaternion(cam.quaternion);vc.up.y*=-1;vc.lookAt(p.x+f.x,-p.y-f.y,p.z+f.z);vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);vc.projectionMatrix.elements[8]*=-1;vc.projectionMatrixInverse.copy(vc.projectionMatrix).invert();
   mir.m.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);const v=fl.map(q=>q.me.visible),d=dust.visible,mv=vc.matrixAutoUpdate;fl.forEach(q=>q.me.visible=false);dust.visible=false;pOn.value=0;const fv=furs.map(f=>f.visible);furs.forEach(f=>f.visible=false);const a=R.autoClear;R.autoClear=true;R.setRenderTarget(rt);R.render(sc,vc);R.autoClear=a;pOn.value=1;furs.forEach((f,i)=>f.visible=fv[i]);fl.forEach((q,i)=>q.me.visible=v[i]);dust.visible=d;mir.on.value=1}}})();
 /* ---------- Kamera ---------- */
 const FO={shelf:[[-2.15,1.85,-2.72],[0,0,1],1.35,1.2],drawer:[[-2.15,.68,-2.1],[0,.42,1],1.15,.62],robot:[[.02,.92,-1.65],[0,.06,1],.95,1.3],cab:[[3.0,1.28,-1.7],[-1,.16,0],1.15,1.35],plant:[[-2.6,.98,-1.25],[.62,.16,.8],1,1.15],clock:[[0,2.03,-2.8],[0,-.05,1],.75,.95],door:[[1.2,1.42,-2.9],[0,0,1],.42,.52],glow:[[-.05,2.35,-2.8],[0,-.12,1],2,1.3],inside:[[-2.13,.58,-1.97],[.05,1,.62],.8,.5],tele:[[1.5,1.25,-8.1],[.5,.12,1],1.5,1.9],karte:[[-1.45,1.7,-5.1],[1,0,0],1,1.3],klang:[[-1.15,1.2,-4.1],[1,.32,0],1.35,1.45],waage:[[5.1,1.12,-4.95],[-1,.16,0],1.15,1],truhe:[[4.95,.5,-7],[-1,.6,.1],1.5,1.2],haus:[[5.45,1.1,-8.35],[-1,.05,.5],1.3,2.4],strom:[[7.35,1.5,-11.1],[0,.02,1],1.12,1.18],krug:[[8.7,1.32,-5.9],[0,.1,-1],1.45,1.35],funk:[[10.05,1.42,-10.95],[0,.06,1],1.15,1.45],tresor:[[11.6,1.3,-8.4],[-1,.03,0],3.1,2.3],exit:[[1.98,1.25,-2.9],[-.1,.05,1],1.5,2.5],...more.FO};
-let yaw=0,pit=-.04,zoom=1,foc=null,ins={r:0,b:0},W=1,Hh=1,moving=1;const P=new T.Vector3(0,1.6,2.75),tp=P.clone(),keys={},stick=[0,0],vel=[0,0];const rmOf=p=>p.z<-11.32?(p.x>18.16?6:p.x>11.92?7:8):p.x>18.16?5:p.x>11.9?4:p.x>5.62?3:p.z<-3.12?2:1;let goal=null,walked=0,stuck=0,tq=new T.Quaternion(),cq=new T.Quaternion(),tmp=new T.Object3D();tmp.rotation.order='YXZ';
+let yaw=0,pit=-.04,zoom=1,foc=null,ins={r:0,b:0},W=1,Hh=1,moving=1;const P=new T.Vector3(0,1.6,2.75),tp=P.clone(),keys={},stick=[0,0],vel=[0,0];const rmOf=p=>p.z<-11.32?(p.x>18.16?6:p.x>11.92?7:8):p.x>18.16?5:p.x>11.9?4:p.x>5.62?3:p.z<-3.12?2:1;let vm=0,hov=0,hin=0,hx=0,hl=null;const VM=[0,[2.4,0,.38],[1.55,-.55,.16],[1.55,.55,.16]];let goal=null,walked=0,stuck=0,tq=new T.Quaternion(),cq=new T.Quaternion(),tmp=new T.Object3D();tmp.rotation.order='YXZ';
 let moved=0,offx=0,offy=0;
 const size=()=>{W=canvas.clientWidth||1;Hh=canvas.clientHeight||1;const r=Math.min(devicePixelRatio||1,2,Math.sqrt(4.6e6/(W*Hh)))*qual;R.setPixelRatio(r);R.setSize(W,Hh,false);post.size(Math.round(W*r),Math.round(Hh*r));mirror.size(Math.round(W*r),Math.round(Hh*r));aim()};
 const fovV=()=>{const a=W/Hh,base=a<1.35?2*Math.atan(Math.tan(.6)/Math.max(a,.42)):.96;return Math.min(base,1.5)*(foc?1:zoom)};
@@ -442,6 +442,8 @@ const ZONES=[[-3.1,3.1,-2.6,3.6],[-1.1,5.1,-8.8,-3.6,'door'],[1.7,2.26,-3.8,-2.4
 function solid(p){for(let n=0;n<3;n++){for(const [x,z,r] of CIR){const dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz)||1e-3,m=r+PRAD;if(d<m){p.x=x+dx/d*m;p.z=z+dz/d*m}}
  for(const [a,b,c,d] of REC){const l=p.x-(a-PRAD),r=b+PRAD-p.x,u=p.z-(c-PRAD),o=d+PRAD-p.z;if(l>0&&r>0&&u>0&&o>0){const m=Math.min(l,r,u,o);if(m===l)p.x=a-PRAD;else if(m===r)p.x=b+PRAD;else if(m===u)p.z=c-PRAD;else p.z=d+PRAD}}
  let b=null;for(const [x0,x1,z0,z1,c] of ZONES){if(c&&!(S&&S.f[c]))continue;const x=Math.max(x0,Math.min(x1,p.x)),z=Math.max(z0,Math.min(z1,p.z)),d=(x-p.x)**2+(z-p.z)**2;if(!b||d<b[2])b=[x,z,d]}p.x=b[0];p.z=b[1]}}
+const clear=(x,z)=>{let ok=0;for(const [x0,x1,z0,z1,c] of ZONES){if(c&&!(S&&S.f[c]))continue;if(x>x0-.15&&x<x1+.15&&z>z0-.15&&z<z1+.15){ok=1;break}}if(!ok)return 0;for(const [a,b,c,d] of REC)if(x>a-.06&&x<b+.06&&z>c-.06&&z<d+.06)return 0;for(const [a,b,r] of CIR)if(Math.hypot(x-a,z-b)<r+.06)return 0;return 1};
+function boom(){const V=VM[vm],cp=Math.cos(pit),s=Math.sin(yaw),c=Math.cos(yaw),dx=s*cp*V[0]+c*V[1],dz=c*cp*V[0]-s*V[1],dy=V[2]-Math.sin(pit)*V[0];let k=0;for(let i=1;i<=18;i++){if(!clear(P.x+dx*i/18,P.z+dz*i/18))break;k=i/18}k=Math.max(0,k-.04);const up=(1-k)*(1-k);tp.set(P.x+dx*k,Math.max(.45,Math.min(2.75,P.y+dy*k+up*.75)),P.z+dz*k);if(up>.001){tmp.rotation.set(pit-up*.55,yaw,0);tq.copy(tmp.quaternion)}}
 function walk(dt){
  let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-stick[1],r=(keys.d?1:0)-(keys.a?1:0)+stick[0];const tu=(keys.arrowleft||keys.q?1:0)-(keys.arrowright||keys.e?1:0);
  if(tu){yaw+=tu*dt*1.9}
@@ -449,10 +451,10 @@ function walk(dt){
  else if(goal){const dx=goal[0]-P.x,dz=goal[1]-P.z,d=Math.hypot(dx,dz);if(d<.08||stuck>.5)goal=null;else{const q=Math.min(1,d/.35);wx=dx/d*q;wz=dz/d*q}}
  const a=1-Math.exp(-dt*9);vel[0]+=(wx*1.9-vel[0])*a;vel[1]+=(wz*1.9-vel[1])*a;const v=Math.hypot(...vel);
  if(v>.03){const ox=P.x,oz=P.z;P.x+=vel[0]*dt;P.z+=vel[1]*dt;solid(P);const m=Math.hypot(P.x-ox,P.z-oz);stuck=m<v*dt*.3?stuck+dt:0;const b=walked;walked+=m;if((b/.68|0)!==(walked/.68|0))opt.step?.()}else stuck=0;
- if(v>.03||tu)aim()}
+ if(hov&&hin&&Math.abs(hx)>.82){yaw-=Math.sign(hx)*(Math.abs(hx)-.82)/.18*1.7*dt;aim()}else if(v>.03||tu)aim()}
 function aim(){
  const f=foc&&FO[foc];
- if(!f){tp.copy(P);tmp.rotation.set(pit,yaw,0);tq.copy(tmp.quaternion);return}
+ if(!f){tmp.rotation.set(pit,yaw,0);tq.copy(tmp.quaternion);vm?boom():tp.copy(P);return}
  const v=fovV(),aw=(W-ins.r)/W,ah=(Hh-ins.b-ins.t)/Hh,th=Math.tan(v/2),ds=Math.min(4.6,Math.max(f[3]/2/(th*ah),f[2]/2/(th*W/Hh*aw)));
  const t=new T.Vector3(...f[0]),n=new T.Vector3(...f[1]).normalize();tp.copy(t).addScaledVector(n,ds);if(f[0][0]>11.9||f[0][2]<-11.32){const b=RB[rmOf({x:f[0][0],z:f[0][2]})];tp.x=Math.max(b[0]+.26,Math.min(b[1]-.26,tp.x));tp.z=Math.max(b[2]+.26,Math.min(b[3]-.26,tp.z))}else if(f[0][0]>5.6){tp.x=Math.max(6,Math.min(11.4,tp.x));tp.z=Math.max(-10.9,Math.min(-5.9,tp.z))}else if(f[0][2]>-3.1)tp.x=Math.max(-3.3,Math.min(3.3,tp.x));else{tp.x=Math.max(-1.3,Math.min(5.3,tp.x));tp.z=Math.min(-3.35,Math.max(-9,tp.z))}tp.y=Math.min(2.9,tp.y);
  const m=new T.Matrix4().lookAt(tp,t,cam.up);tq.setFromRotationMatrix(m)}
@@ -462,6 +464,23 @@ ins.t=60;
 const A={};for(const k of ['drawer','cab','jaw','bird','door','eye','dark','uv','bat','hatch','lid','haus','tilt','strom','tres',...more.keys])A[k]=[0,0];
 let lf=0,slow=0,away=1,mins=720,mCur=720,S=null,first=1;
 const ro=new ResizeObserver(size);ro.observe(canvas);
+/* ---------- Spielfigur: nur zu sehen, wenn die Kamera hinter dir steht ---------- */
+const hero=(()=>{const g=grp(0,0,0,sc),all=[],F=o=>{const m=free({roughness:.7,...o},1);all.push(m);return m},skin=F({color:'#e3b18e',roughness:.55}),coat=F({color:'#eef1f2',roughness:.62}),trou=F({color:'#2c3e5a',roughness:.85}),shoe=F({color:'#8a3324',roughness:.5}),hair=F({color:'#4a2f1c',roughness:.92}),pack=F({color:'#e0a02a',roughness:.6}),dark=F({color:'#2a2d30',roughness:.6}),lens=F({color:'#63f0c4',roughness:.1,emissive:'#1c6b55',emissiveIntensity:.7});
+ const b=grp(0,0,0,g),cap=(m,r,l,x,y,z,p)=>mesh(new T.CapsuleGeometry(r,l,6,14),m,x,y,z,p);
+ const legs=[-1,1].map(q=>{const l=grp(q*.085,.86,0,b);cap(trou,.068,.62,0,-.4,0,l);const f=mesh(new T.CapsuleGeometry(.05,.13,5,12),shoe,0,-.81,-.045,l);f.rotation.x=PI/2;f.scale.set(1.15,1,1);return l});
+ const tor=mesh(new T.CylinderGeometry(.165,.215,.76,22),coat,0,1.05,0,b);tor.scale.z=.7;const sh=mesh(new T.SphereGeometry(.165,22,12),coat,0,1.43,0,b);sh.scale.set(1.18,.42,.72);
+ mesh(new T.CylinderGeometry(.006,.006,.5,6),dark,0,1.14,-.137,b);[1.0,1.14,1.28].forEach(y=>mesh(new T.SphereGeometry(.014,8,6),dark,.03,y,-.132-(1.28-y)*.05,b));
+ const arms=[-1,1].map(q=>{const a=grp(q*.225,1.39,0,b);cap(coat,.05,.44,0,-.26,0,a);mesh(new T.SphereGeometry(.05,12,10),skin,0,-.56,0,a);a.rotation.z=q*.07;return a});
+ mesh(new T.CylinderGeometry(.05,.055,.1,12),skin,0,1.49,0,b);const hd=grp(0,1.61,0,b);const he=mesh(new T.SphereGeometry(.115,24,18),skin,0,0,0,hd);he.scale.y=1.1;
+ const ha=mesh(new T.SphereGeometry(.124,24,14,0,PI*2,0,PI*.56),hair,0,.012,.012,hd);ha.rotation.x=.42;ha.scale.y=1.1;[-1,1].forEach(q=>{mesh(new T.SphereGeometry(.013,8,8),dark,q*.042,.012,-.108,hd);mesh(new T.SphereGeometry(.024,10,8),skin,q*.118,-.005,0,hd)});mesh(new T.SphereGeometry(.018,8,8),skin,0,-.02,-.118,hd);
+ const bd=mesh(new T.TorusGeometry(.117,.011,8,28),dark,0,.062,0,hd);bd.rotation.x=PI/2+.1;[-1,1].forEach(q=>{const l=mesh(new T.CylinderGeometry(.03,.03,.022,16),lens,q*.045,.074,-.108,hd);l.rotation.x=PI/2-.1});
+ const pk=mesh(new T.BoxGeometry(.27,.34,.13),pack,0,1.17,.195,b);mesh(new T.BoxGeometry(.2,.13,.04),pack,0,1.09,.275,b);mesh(new T.BoxGeometry(.2,.012,.045),dark,0,1.165,.276,b);[-1,1].forEach(q=>{const st=mesh(new T.BoxGeometry(.036,.34,.012),dark,q*.1,1.27,-.128,b);st.rotation.x=-.046;mesh(new T.BoxGeometry(.036,.012,.26),dark,q*.1,1.452,.0,b)});
+ const k=document.createElement('canvas');k.width=k.height=64;const q=k.getContext('2d'),gr=q.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(0,0,0,.62)');gr.addColorStop(.6,'rgba(0,0,0,.3)');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,64,64);
+ const sd=mesh(new T.PlaneGeometry(.78,.78),new T.MeshBasicMaterial({map:new T.CanvasTexture(k),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),0,.008,0,g);sd.rotation.x=-PI/2;g.visible=false;
+ let hd0=0,amp=0,rm=0,ph=0,was=0,lx=0,lz=0;
+ return {g,all,tick(dt,t){const on=vm>0&&!foc&&Math.hypot(cam.position.x-P.x,cam.position.z-P.z)>.5;g.visible=on;if(!on){was=0;return}const v=Math.hypot(vel[0],vel[1]),r=rmOf(P);if(!was||Math.hypot(P.x-lx,P.z-lz)>.6){was=1;hd0=g.rotation.y=yaw}lx=P.x;lz=P.z;if(r!==rm){rm=r;all.forEach(m=>m.userData.room=r);light(A.dark[0])}
+  if(v>.12)hd0=Math.atan2(-vel[0],-vel[1]);let d=hd0-g.rotation.y;d-=Math.round(d/(PI*2))*PI*2;g.rotation.y+=d*(calm?1:1-Math.exp(-dt*11));g.position.set(P.x,0,P.z);
+  amp+=(Math.min(1,v/1.5)-amp)*(1-Math.exp(-dt*9));ph=walked/1.36*PI*2;const w=Math.sin(ph)*amp,m=calm?0:1;legs[0].rotation.x=w*.62;legs[1].rotation.x=-w*.62;arms[0].rotation.x=-w*.5;arms[1].rotation.x=w*.5;b.position.y=Math.abs(Math.cos(ph))*.022*amp*m;b.rotation.x=-.05*amp;hd.rotation.x=.05*amp+Math.sin(t*.8)*.02*m*(1-amp);hd.rotation.y=Math.sin(t*.45)*.12*m*(1-amp);tor.scale.x=1+Math.sin(t*1.7)*.008*m;sd.scale.setScalar(1-b.position.y*3)}}})();
 const mats=new Set();sc.traverse(o=>{if(o.material?.isMeshStandardMaterial)mats.add(o.material)});
 const lit=[0,0,0,0],barT=[0,0,0,0,0],tv=new T.Vector3();let wOn=[],lq3=[0,0],lo3=[],ml3=0;let last=performance.now(),fr=0;
 door.sign.color.setScalar(1.5);const DIM=.22;let envA=null,envB=null,envC=null,envD=null;
@@ -472,7 +491,7 @@ function capture(){const cubeRT=()=>new T.WebGLCubeRenderTarget(512,{type:T.Half
 function frame(now){
  requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000,k=calm?1:1-Math.exp(-dt*4.5);let ch=0;
  for(const q in A){const a=A[q],d=a[1]-a[0];if(Math.abs(d)>.0005){a[0]+=d*(calm||first?1:1-Math.exp(-dt*3.2));ch=1}else a[0]=a[1]}
- if(!foc)walk(dt);const kk=first?1:foc||away>.02?k:1-Math.exp(-dt*22);away=foc?1:cam.position.distanceTo(tp);cam.position.lerp(tp,kk);if(!foc&&!calm)cam.position.y+=Math.sin(walked/.68*PI*2)*.0035*Math.min(1,Math.hypot(...vel));cq.slerp(tq,kk);cam.quaternion.copy(cq);if(!calm){const q=foc?.35:1;tmp.rotation.set((Math.sin(t*.9)+Math.sin(t*2.3)*.4)*.0014*q,(Math.sin(t*.7+1)+Math.sin(t*1.9)*.4)*.0017*q,Math.sin(t*.5)*.0012*q);cam.quaternion.multiply(tmp.quaternion)}
+ if(!foc)walk(dt);const kk=first?1:foc?k:vm?1-Math.exp(-dt*9):away>.02?k:1-Math.exp(-dt*22);away=foc?1:cam.position.distanceTo(tp);cam.position.lerp(tp,kk);if(!foc&&!calm&&!vm)cam.position.y+=Math.sin(walked/.68*PI*2)*.0035*Math.min(1,Math.hypot(...vel));hero.tick(dt,t);cq.slerp(tq,kk);cam.quaternion.copy(cq);if(!calm){const q=foc?.35:1;tmp.rotation.set((Math.sin(t*.9)+Math.sin(t*2.3)*.4)*.0014*q,(Math.sin(t*.7+1)+Math.sin(t*1.9)*.4)*.0017*q,Math.sin(t*.5)*.0012*q);cam.quaternion.multiply(tmp.quaternion)}
  const fv=fovV()*180/PI;cam.fov+=(fv-cam.fov)*(first?1:k);cam.aspect=W/Hh;
  const ox=ins.r/2,oy=(ins.b-(foc?ins.t:0))/2;offx+=(ox-offx)*(first?1:k);offy+=(oy-offy)*(first?1:k);cam.setViewOffset(W,Hh,offx,offy,W,Hh);
  if(ch||first){
@@ -520,11 +539,12 @@ const got=(()=>{const g=grp(0,0,-.3,cam),it={},N=(o)=>{const m=new T.MeshPhysica
 const ray=new T.Raycaster(),pt=new T.Vector2(),ptr=new Map();let grab=null,mode='',drag=0,pinch=0,downId=null;
 const at=e=>{const r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);cam.updateMatrixWorld();ray.setFromCamera(pt,cam);const rm=rmOf(P),s=subs.filter(o=>o.userData.sub===mode),a=s.length&&ray.intersectObjects(s,false)[0];return a?a.object.userData:ray.intersectObjects(hits.filter(h=>h.userData.room===rm&&!(S&&(S.f.door&&h.userData.id==='door'||S.f.haus&&h.userData.id==='haus'||h.userData.open&&S.f[h.userData.open]))),false)[0]?.object.userData};
 canvas.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){drag=0;const h=foc&&at(e);grab=h&&opt.canPull?.(h.id)?[h.id,e.clientX,e.clientY]:null}pinch=0;try{canvas.setPointerCapture(e.pointerId)}catch(x){}});
-canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){if(e.pointerType==='mouse')canvas.style.cursor=at(e)?'pointer':'grab';return}
+canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){if(e.pointerType==='mouse'){canvas.style.cursor=at(e)?'pointer':hov?'default':'grab';const r=canvas.getBoundingClientRect();hin=1;hx=(e.clientX-r.left)/r.width*2-1;if(hov&&!foc&&hl){const s=fovV()/Hh*.85,c=v=>Math.max(-90,Math.min(90,v));yaw-=c(e.clientX-hl[0])*s;pit=Math.max(-.95,Math.min(.75,pit-c(e.clientY-hl[1])*s));aim();cq.slerp(tq,.6)}hl=[e.clientX,e.clientY]}return}
  const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;drag+=Math.abs(dx)+Math.abs(dy);
  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomBy(pinch/d);pinch=d;return}
  if(grab){A.drawer[1]=Math.max(0,Math.min(1,(e.clientY-grab[2])/Math.min(170,Hh*.22)));return}
- if(foc||drag<7)return;const s=fovV()/Hh*1.25;yaw+=dx*s;pit=Math.max(-.95,Math.min(.75,pit+dy*s));aim();cq.slerp(tq,.6)});
+ if(foc||drag<7)return;const s=fovV()/Hh*(hov&&e.pointerType==='mouse'?-.85:1.25);yaw+=dx*s;pit=Math.max(-.95,Math.min(.75,pit+dy*s));aim();cq.slerp(tq,.6)});
+for(const n of ['pointerleave','pointerdown'])canvas.addEventListener(n,()=>{hin=0;hl=null});canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const up=e=>{const had=ptr.delete(e.pointerId);if(grab&&drag>=9){const g=grab,o=A.drawer[1]>.35;grab=null;o?onPick(g[0]):A.drawer[1]=0;return}grab=null;if(had&&e.type==='pointerup'&&drag<9&&!ptr.size&&!pinch){const h=at(e);if(h)h.sub?onSub(h.sub,h.id):onPick(h.id);else if(!foc){const o=ray.ray.origin,d=ray.ray.direction;if(d.y<-.05){const t=-o.y/d.y,g={x:o.x+d.x*t,z:o.z+d.z*t};solid(g);goal=[g.x,g.z];stuck=0}}}};
 canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
 const zoomBy=f=>{zoom=Math.max(.45,Math.min(1.12,zoom*f))};
@@ -540,7 +560,7 @@ return {
  reset(){got.stop();goal=null;wOn=[];A.tilt[1]=1;P.set(0,1.6,2.75);yaw=0;pit=-.04;aim()},
  got:k=>got.show(k),jugs(a,b){lq3=[a,b]},lamps(l){lo3=l},morse(o){ml3=o},enter3(){foc=null;P.set(4.35,1.6,-8.35);yaw=-PI/2;pit=-.04;vel[0]=vel[1]=0;goal=[7.1,-8.35];stuck=0;aim()},home(){foc=null;aim()},enter(){foc=null;P.set(1.98,1.6,-1.7);yaw=0;pit=-.05;vel[0]=vel[1]=0;goal=[1.98,-4.5];stuck=0;aim()},get focused(){return foc},walkTo(x,z,yw,gx,gz){foc=null;P.set(x,1.6,z);yaw=yw;pit=-.04;vel[0]=vel[1]=0;goal=gx===undefined?null:[gx,gz];stuck=0;aim()},...more.api,
  inset(r,b,t){ins.r=r;ins.b=b;ins.t=t;aim()},
- mode(m){mode=m},clock(m){mins=m},flash(i,on){lit[i]=on},liquid(c){cab.liq.color.set(c);cab.liq.emissive.set(c)},
+ mode(m){mode=m},view(n){vm=n|0;aim()},hover(on){hov=on?1:0;hl=null},clock(m){mins=m},flash(i,on){lit[i]=on},liquid(c){cab.liq.color.set(c);cab.liq.emissive.set(c)},
  symbols(url){const i=new Image();i.onload=()=>{door.img=i;door.scr.redraw()};i.src=url},
  debug:()=>({calls:R.info.render,qual,w:R.domElement.width}),pose(x,y,z,yw,pt){P.set(x,y,z);yaw=yw;pit=pt;foc=null;aim();first=1},
  dump(){const avg=m=>{const c=m.color.clone(),i=m.map?.image;if(i){const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.drawImage(i,0,0,16,16);const d=g.getImageData(0,0,16,16).data,a=[0,0,0];for(let j=0;j<1024;j++)if(j%4<3)a[j%4]+=d[j]/65280;c.multiply(new T.Color().setRGB(...a).convertSRGBToLinear())}return c.toArray()};
