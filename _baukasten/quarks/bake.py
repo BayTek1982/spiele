@@ -2,7 +2,7 @@
 import bpy,json,numpy as np,sys,time,math,os
 from mathutils import Vector
 room=int(sys.argv[1]);what=sys.argv[2];px=int(sys.argv[3]);spp=int(sys.argv[4]);t0=time.time();HERE=os.path.dirname(os.path.abspath(__file__))
-D=json.load(open('dump.json'));rooms=sorted({m.get('room',1) for m in D})
+D=json.load(open('dump.json'));rooms=sorted({m.get('room',1) for m in D});rooms=[r for r in rooms if (r>8)==(room>8)]
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=spp;S.cycles.use_adaptive_sampling=False;S.cycles.max_bounces=10;S.cycles.diffuse_bounces=8;S.cycles.sample_clamp_indirect=6;S.cycles.caustics_reflective=False;S.cycles.caustics_refractive=False;S.cycles.blur_glossy=1
 B=lambda a:np.c_[a[:,0],-a[:,2],a[:,1]];V=lambda x,y,z:Vector((x,-z,y))
 img=None if what=='view' else bpy.data.images.new('lm',px,px,alpha=False,float_buffer=True,is_data=True)
@@ -34,7 +34,7 @@ def lamp(kind,loc,e,col,**k):
 def aim(o,to):o.rotation_euler=(V(*to)-o.location).to_track_quat('-Z','Y').to_euler();return o
 L=json.load(open('lights.json'))
 want={'a':['a'],'b':['b'],'view':['a','b']}.get(what,[])
-if room!=1 and what!='view':want=[f'r{room}'] if room<4 else ['r4','r5','r6','r7','r8']
+if room!=1 and what!='view':want=[f'r{room}'] if room<4 else ['r4','r5','r6','r7','r8'] if room<9 else ['r9','r10','r11','r12','r13']
 if what=='view':want+=[f'r{room}'] if room!=1 else []
 for l in L:
     if l['set'] not in want:continue
