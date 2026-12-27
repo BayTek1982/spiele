@@ -515,7 +515,7 @@ function frame(now){
  cab.bub.forEach((b,i)=>{const q=(t*(.5+i*.13)+i*.3)%1;b.scale.setScalar(mv?Math.sin(q*PI):.6)});
  if(Math.abs(yaw)>1.2&&fr%3==0||first)plasma.arcs.forEach((l,i)=>{const p=l.geometry.attributes.position,a=t*.5+i*2.4,b=Math.sin(t*.7+i)*1.2;for(let j=0;j<9;j++){const r=.03+j/8*.135,n=j&&j<8?.014:0;p.setXYZ(j,Math.cos(a)*Math.cos(b)*r+(Math.random()-.5)*n,Math.sin(b)*r+(Math.random()-.5)*n,Math.sin(a)*Math.cos(b)*r+(Math.random()-.5)*n)}p.needsUpdate=true});
  dust.rotation.y=Math.sin(t*.05)*.08*mv;dust.position.y=Math.sin(t*.2)*.05*mv;
- more.frame(t,A,calm||first?1:1-Math.exp(-dt*10));
+ more.frame(t,A,calm||first?1:1-Math.exp(-dt*10));if(lk&&fr%5===0){const a=!foc&&!!at();if(a!==lkAim){lkAim=a;opt.aim?.(a)}}
  if(!calm)flames.forEach((f,i)=>{f.scale.set(1,1+.16*Math.sin(t*9+i*2)+.1*Math.sin(t*23+i),1);f.rotation.z=.07*Math.sin(t*3.1+i*4)});cull();got.tick(now);first=0;fr++;if(!calm)view.all.forEach(m=>m.uniforms.tm.value=t%600);mirror.render();post.render(t);
  const ms=now-lf;lf=now;if(ms<200){slow+=((ms>27?1:0)-slow)*.02;if(slow>.6&&qual>.55&&fr>90){if(mirror.on)mirror.off();else if(pOn.value){pOn.value=0;furs.forEach(f=>f.visible=false);furs.length=0}else{qual*=.85;size()}slow=0}}}
 
@@ -537,16 +537,20 @@ const got=(()=>{const g=grp(0,0,-.3,cam),it={},N=(o)=>{const m=new T.MeshPhysica
 
 /* ---------- Bedienung ---------- */
 const ray=new T.Raycaster(),pt=new T.Vector2(),ptr=new Map();let grab=null,mode='',drag=0,pinch=0,downId=null;
-const at=e=>{const r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);cam.updateMatrixWorld();ray.setFromCamera(pt,cam);const rm=rmOf(P),s=subs.filter(o=>o.userData.sub===mode),a=s.length&&ray.intersectObjects(s,false)[0];return a?a.object.userData:ray.intersectObjects(hits.filter(h=>h.userData.room===rm&&!(S&&(S.f.door&&h.userData.id==='door'||S.f.haus&&h.userData.id==='haus'||h.userData.open&&S.f[h.userData.open]))),false)[0]?.object.userData};
+let lk=0,lkWant=0,lkHold=0,lkAim=null;
+/* Maus festhalten: Sie bleibt im Spiel und dreht die Kamera, gezielt wird mit dem Kreuz in der Bildmitte */
+const lock=()=>{if(lk||!hov||lkHold||foc||!canvas.requestPointerLock)return;try{const p=canvas.requestPointerLock();p&&p.catch&&p.catch(()=>{})}catch(x){}};
+document.addEventListener('pointerlockchange',()=>{const on=document.pointerLockElement===canvas;if(on===!!lk)return;lk=on?1:0;hin=0;hl=null;ptr.clear();grab=null;const user=!on&&!lkHold&&!!hov;if(on)lkWant=1;else if(!lkHold)lkWant=0;lkAim=null;opt.locked?.(on,user)});
+const at=e=>{if(lk||!e)pt.set(0,0);else{const r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2)}cam.updateMatrixWorld();ray.setFromCamera(pt,cam);const rm=rmOf(P),s=subs.filter(o=>o.userData.sub===mode),a=s.length&&ray.intersectObjects(s,false)[0];return a?a.object.userData:ray.intersectObjects(hits.filter(h=>h.userData.room===rm&&!(S&&(S.f.door&&h.userData.id==='door'||S.f.haus&&h.userData.id==='haus'||h.userData.open&&S.f[h.userData.open]))),false)[0]?.object.userData};
 canvas.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){drag=0;const h=foc&&at(e);grab=h&&opt.canPull?.(h.id)?[h.id,e.clientX,e.clientY]:null}pinch=0;try{canvas.setPointerCapture(e.pointerId)}catch(x){}});
-canvas.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p){if(e.pointerType==='mouse'){canvas.style.cursor=at(e)?'pointer':hov?'default':'grab';const r=canvas.getBoundingClientRect();hin=1;hx=(e.clientX-r.left)/r.width*2-1;if(hov&&!foc&&hl){const s=fovV()/Hh*.85,c=v=>Math.max(-90,Math.min(90,v));yaw-=c(e.clientX-hl[0])*s;pit=Math.max(-.95,Math.min(.75,pit-c(e.clientY-hl[1])*s));aim();cq.slerp(tq,.6)}hl=[e.clientX,e.clientY]}return}
+canvas.addEventListener('pointermove',e=>{if(lk){if(!foc){const s=fovV()/Hh*.85,c=v=>Math.max(-140,Math.min(140,v||0));yaw-=c(e.movementX)*s;pit=Math.max(-.95,Math.min(.75,pit-c(e.movementY)*s));aim();cq.slerp(tq,.6)}return}const p=ptr.get(e.pointerId);if(!p){if(e.pointerType==='mouse'){canvas.style.cursor=at(e)?'pointer':hov?'default':'grab';const r=canvas.getBoundingClientRect();hin=1;hx=(e.clientX-r.left)/r.width*2-1;if(hov&&!foc&&hl){const s=fovV()/Hh*.85,c=v=>Math.max(-90,Math.min(90,v));yaw-=c(e.clientX-hl[0])*s;pit=Math.max(-.95,Math.min(.75,pit-c(e.clientY-hl[1])*s));aim();cq.slerp(tq,.6)}hl=[e.clientX,e.clientY]}return}
  const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;drag+=Math.abs(dx)+Math.abs(dy);
  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomBy(pinch/d);pinch=d;return}
  if(grab){A.drawer[1]=Math.max(0,Math.min(1,(e.clientY-grab[2])/Math.min(170,Hh*.22)));return}
  if(foc||drag<7)return;const s=fovV()/Hh*(hov&&e.pointerType==='mouse'?-.85:1.25);yaw+=dx*s;pit=Math.max(-.95,Math.min(.75,pit+dy*s));aim();cq.slerp(tq,.6)});
-for(const n of ['pointerleave','pointerdown'])canvas.addEventListener(n,()=>{hin=0;hl=null});canvas.addEventListener('contextmenu',e=>e.preventDefault());
+for(const n of ['pointerleave','pointerdown'])canvas.addEventListener(n,()=>{hin=0;hl=null});addEventListener('blur',()=>{hin=0;hl=null});canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const up=e=>{const had=ptr.delete(e.pointerId);if(grab&&drag>=9){const g=grab,o=A.drawer[1]>.35;grab=null;o?onPick(g[0]):A.drawer[1]=0;return}grab=null;if(had&&e.type==='pointerup'&&drag<9&&!ptr.size&&!pinch){const h=at(e);if(h)h.sub?onSub(h.sub,h.id):onPick(h.id);else if(!foc){const o=ray.ray.origin,d=ray.ray.direction;if(d.y<-.05){const t=-o.y/d.y,g={x:o.x+d.x*t,z:o.z+d.z*t};solid(g);goal=[g.x,g.z];stuck=0}}}};
-canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('pointerup',e=>{up(e);if(e.pointerType==='mouse')lock()});canvas.addEventListener('pointercancel',up);
 const zoomBy=f=>{zoom=Math.max(.45,Math.min(1.12,zoom*f))};
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(!foc)zoomBy(Math.exp(e.deltaY*.001))},{passive:false});
 
@@ -560,7 +564,7 @@ return {
  reset(){got.stop();goal=null;wOn=[];A.tilt[1]=1;P.set(0,1.6,2.75);yaw=0;pit=-.04;aim()},
  got:k=>got.show(k),jugs(a,b){lq3=[a,b]},lamps(l){lo3=l},morse(o){ml3=o},enter3(){foc=null;P.set(4.35,1.6,-8.35);yaw=-PI/2;pit=-.04;vel[0]=vel[1]=0;goal=[7.1,-8.35];stuck=0;aim()},home(){foc=null;aim()},enter(){foc=null;P.set(1.98,1.6,-1.7);yaw=0;pit=-.05;vel[0]=vel[1]=0;goal=[1.98,-4.5];stuck=0;aim()},get focused(){return foc},walkTo(x,z,yw,gx,gz){foc=null;P.set(x,1.6,z);yaw=yw;pit=-.04;vel[0]=vel[1]=0;goal=gx===undefined?null:[gx,gz];stuck=0;aim()},...more.api,
  inset(r,b,t){ins.r=r;ins.b=b;ins.t=t;aim()},
- mode(m){mode=m},view(n){vm=n|0;aim()},hover(on){hov=on?1:0;hl=null},clock(m){mins=m},flash(i,on){lit[i]=on},liquid(c){cab.liq.color.set(c);cab.liq.emissive.set(c)},
+ mode(m){mode=m},view(n){vm=n|0;aim()},hover(on){hov=on?1:0;hl=null;if(!hov&&lk){lkWant=0;document.exitPointerLock()}},hold(b){lkHold=b?1:0;if(b){if(lk){lkWant=1;document.exitPointerLock()}}else if(lkWant&&hov&&!foc)lock()},get locked(){return !!lk},clock(m){mins=m},flash(i,on){lit[i]=on},liquid(c){cab.liq.color.set(c);cab.liq.emissive.set(c)},
  symbols(url){const i=new Image();i.onload=()=>{door.img=i;door.scr.redraw()};i.src=url},
  debug:()=>({calls:R.info.render,qual,w:R.domElement.width}),pose(x,y,z,yw,pt){P.set(x,y,z);yaw=yw;pit=pt;foc=null;aim();first=1},
  dump(){const avg=m=>{const c=m.color.clone(),i=m.map?.image;if(i){const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.drawImage(i,0,0,16,16);const d=g.getImageData(0,0,16,16).data,a=[0,0,0];for(let j=0;j<1024;j++)if(j%4<3)a[j%4]+=d[j]/65280;c.multiply(new T.Color().setRGB(...a).convertSRGBToLinear())}return c.toArray()};
