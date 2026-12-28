@@ -34,3 +34,15 @@ Die fünf Räume liegen in der Szene weit weg von den anderen (z > 24, `RB` in `
 Ablauf für die Räume 9–13: `rooms9.js` (3D) und `raetsel9.js` (Rätsel) ändern → `ro8.py`, `ra8.py`, `sc8.py`, `ix8.py` bauen daraus die Spieldateien (jeweils `<quelle> <ziel>`, Quelle = Stand davor) → `node dump.js` → `uw9.sh` → `bake9.sh 2048 28` (ruft am Ende `emit9.py`). Helligkeit je Raum in `mix.json` (Platz 9–13), Lampen in `lights.json` (Sätze `r9`…`r13`). Bilder zur Kontrolle: `node raum.js 1100 680`.
 
 Raumwahl (Wunsch Isajah): Der Knopf „Räume“ oben rechts (früher „Neu“) zeigt alle 13 Räume. `springe(n)` in `index.html` fängt in Raum n neu an und setzt alle Flaggen der Räume davor (`VOR`). Test: `node full9.js wahl 360 780`, Durchlauf der neuen Räume: `node full9.js <8e|9|10|11|12|13> <breite> <höhe>`.
+
+## Haken-Regel, Finale und Feier (28.12.2026, Wunsch Isajah)
+
+- Quellen: `ix9.py`, `ra9.py`, `sc9.py` (jeweils `<quelle> <ziel>`, Quelle ist der Stand nach `ix8.py`/`ra8.py`/`sc8.py`) und `feier.js` im Spielordner.
+- Haken: `S.ok[n]` = Raum n selbst geschafft, `S.sk[n]` = durch die Raumwahl übersprungen. `haken()` läuft in `draw()` und setzt den Haken, sobald die Tor-Flagge des Raums (`ZIELE`) gesetzt ist und der Raum nicht übersprungen wurde. Raum 13 bekommt seinen Haken beim richtigen Code (`ziel()`).
+- `springe(n)` behält Haken, Zeit und Tipps. Nach einem Sieg beginnt ein Sprung ein neues Spiel. „Alles neu“ fragt nach, wenn schon Haken da sind.
+- Letztes Tor: Fehlen Räume, bleibt es zu und zeigt Knöpfe zu den fehlenden Räumen. Kommt der letzte Haken in einem anderen Raum, öffnet `finale()` ein Fenster, und `zumTor()` bringt die Spielfigur zum offenen Tor.
+- Alte Spielstände ohne `S.ok`: Räume vor `S.ab` gelten als übersprungen, alle anderen fertigen als selbst geschafft.
+- Feier: `feier({sek, tone, ende})` legt eine Zeichenfläche über das Spiel. Sie startet in `win()`, wenn `S.t<3600`. Antippen, Esc, Enter oder Leertaste beenden sie. Im Sieg-Fenster gibt es dann den Knopf „Feier ansehen“.
+- Blätter: Der alte Shader ließ Pflanzen weit weg von den drei Mittelpunkten (`SWC`) riesig ausschlagen. `r` ist jetzt auf 0,45 begrenzt, der Ausschlag liegt bei höchstens etwa 6 mm.
+- Tests: `node haken.js <vor|finale|feier|lang|alt> w h`, `node feier_t.js w h` (nur die Feier), `node blatt2.js <name> x z drehung` (Bilder einer Pflanze in Raum 10).
+

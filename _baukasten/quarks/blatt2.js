@@ -1,0 +1,7 @@
+// Blätter in Raum 10 (weit weg von den drei Mittelpunkten): node blatt2.js <name>  (D=<ordner>)
+const {chromium}=require('playwright');(async()=>{const s=await require('./srv')();const name=process.argv[2]||'neu',[px,pz,yaw]=process.argv.slice(3).map(Number);const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const g=await b.newPage({viewport:{width:600,height:600}});g.on('pageerror',e=>console.log('ERR',e.message));
+await g.addInitScript(x=>{if(!localStorage.quarklabor1)localStorage.setItem('quarklabor1',x)},JSON.stringify({t:5,h:0,go:1,step:'',lvl:3,n:{},dark:0,tief:1,f:Object.fromEntries('lock drawer bat robot simon cab mix plant clock door tele klang waage truhe key haus strom k1 k2 v1 v2 frei q4 li ls t4 hn sb lg t5 c1 c2 c3 wg rb t6 nz t7 gt mm ende t9'.split(' ').map(k=>[k,1]))}));
+await g.goto('http://localhost:'+s.address().port+'/index.html');await g.waitForFunction(()=>window.Lab&&Lab.deepOk,null,{timeout:120000});await g.waitForTimeout(2500);
+await g.evaluate(([x,z,y])=>{Lab.pose(x,1.15,z,y,-.25);for(const q of ['#msg','#low','#opt','header','#joy'])document.querySelector(q)?.style.setProperty('visibility','hidden')},[px,pz,yaw]);await g.waitForTimeout(2500);
+for(let i=0;i<6;i++){await g.screenshot({path:`b2_${name}_${i}.png`});await g.waitForTimeout(1400)}
+await b.close();s.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)})
