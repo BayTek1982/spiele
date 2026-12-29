@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script src="/lib/vr.js?v=1"></script>
 <title>SKYLINE AIRLINES – Deine Airline in 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -492,7 +493,7 @@ function regMark(){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let r='';for(let i=0;i<4
 function addPlane(t,at,o){const P=PT[t];const lay=P.k==='cargo'?1:1;const p={id:uid(),t,reg:regMark(),nm:'',liv:0,cond:100,hrs:0,r:null,loc:at||S.hub,st:'idle',leg:null,val:P.cost,lend:false,
   cab:{lay,f:0,b:P.k==='long'?Math.round(P.seat*.12):P.k==='mid'?Math.round(P.seat*.06):0,sc:0,cp:0,li:0,x:{}}};if(o)Object.assign(p,o);S.fleet.push(p);return p;}
 /* --- Spielzeit, Datum, Tag/Nacht, Jahreszeit --- */
-function gDate(t){return new Date(S.d0+(t??S.t)*3600e3);}
+function gDate(t){return S?new Date(S.d0+(t??S.t)*3600e3):new Date();}
 function dateTxt(){const d=gDate();return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'})+' · '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');}
 function localHour(code,t){const d=gDate(t);return ((d.getUTCHours()+d.getUTCMinutes()/60+AP[code].lo/15)%24+24)%24;}
 function seasonAt(code,t){let m=gDate(t).getUTCMonth();if(AP[code].la<0)m=(m+6)%12;const tr=Math.abs(AP[code].la)<23;return tr?(m>=5&&m<=9?'Regenzeit':'Trockenzeit'):SEASONS[m];}

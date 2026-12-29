@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script src="/lib/vr.js?v=1"></script>
 <meta name="description" content="Escape-Room-Spiel auf Deutsch in realistischem 3D mit dreizehn Räumen, die immer schwerer werden. Man läuft durch Labor, Sternwarte, Maschinenkeller, Laser-Labor, Archiv, Lager, Schaltzentrale, Reaktor-Raum und das Tiefenlabor von Professor Quark, tippt Gegenstände an, sammelt Sachen in einer Tasche und löst über dreißig Rätsel: Zahlencodes, Laser und Spiegel, Scheibenturm, Logikrätsel, Geheimschrift, Waage, Kisten schieben, Leitungen legen, ein Kugelspiel gegen eine Rechenmaschine, einen Farbcode und ganz unten fünf fast unlösbare Denkrätsel. Jeder Raum ist einzeln wählbar. Mit Tipps und Stoppuhr. Point-and-Click-Adventure aus der Ich-Perspektive.">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Quarks Geheimlabor</title>
@@ -79,27 +80,37 @@ input.wort{width:190px;text-transform:uppercase;letter-spacing:4px}
 #kreuz{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #000a,0 0 6px #000;pointer-events:none;transition:transform .12s,background .12s}#kreuz.an{background:var(--y);transform:scale(1.7)}
 #esc{margin:0;padding:6px 10px;border-radius:10px;background:#0b1716d9;border:1px solid #ffffff26;font-size:14px;text-align:right}
 .rw{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px;margin-bottom:12px}.rw h3{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:var(--y)}.hk{color:#6fe08a;font-weight:800;margin-left:auto;padding-left:6px}.kl{font-size:14px;opacity:.85;text-align:center}.bm{background:#ffc92822;border:1px solid var(--y);border-radius:12px;padding:8px 12px;text-align:center}.rw button{justify-content:flex-start;text-align:left;padding:6px 10px;font-size:15px;min-height:40px}.rw button b{min-width:20px}.rw button[aria-current]{outline:2px solid var(--y)}
+#menu{position:absolute;inset:0;z-index:20;overflow:auto;display:grid;place-items:center;padding:16px;background:radial-gradient(900px 600px at 50% 20%,#17403f99,#05080ad9)}.mbox{width:min(460px,100%);background:#10211ff2;border:1px solid #ffffff30;border-radius:22px;padding:20px;display:grid;gap:10px}.mbox h2{margin:0;font-size:36px;color:var(--y);text-align:center}.mbox p{margin:0;text-align:center}.mbox .idee{color:var(--y);font-size:15px}.mbox progress{width:100%;height:10px;accent-color:var(--y)}.mbox .gr{display:block;font-size:20px;min-height:58px}.m2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.vr{background:#6a3df0;color:#fff;border:2px solid #fff;min-height:52px}.mfr{border-top:1px solid #ffffff25;padding-top:12px;display:grid;gap:8px}.mfr label{font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mfr select{font:800 15px Nunito,sans-serif;min-height:42px;border-radius:10px;background:#17302f;color:var(--ink);border:1px solid #ffffff40;padding:4px 10px;flex:1}#mOnline .on-card{background:#17302f;color:var(--ink);border-color:#ffffff30}
+body:not(.ingame) header,body:not(.ingame) #low,body:not(.ingame) #opt{visibility:hidden}body:not(.ingame) #alle{z-index:21;top:12px}body.ingame #onFab{display:none!important}.mfr:not(:has(.on-card)){display:none}@media(max-width:480px){header h1{display:none}header #time{flex:1}}
+#leute{position:absolute;left:12px;top:104px;display:grid;gap:2px;font-size:14px;font-weight:800;text-shadow:0 1px 4px #000;pointer-events:none}
 #opt{position:absolute;right:12px;top:62px;display:grid;gap:6px;justify-items:end;pointer-events:none}#opt button{font-size:14px;min-height:38px;padding:4px 12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <main>
 <canvas id="room" aria-label="Das Labor in 3D"></canvas>
 <div id="kb"></div>
-<header><h1>Quarks Geheimlabor</h1><span id="time" role="timer" aria-label="Zeit">0:00</span><button id="hint">Tipp</button><button id="snd" class="q" aria-pressed="true">Ton an</button><button id="new" class="q">Räume</button></header>
+<header><h1>Quarks Geheimlabor</h1><span id="time" role="timer" aria-label="Zeit">0:00</span><button id="hint">Tipp</button><button id="snd" class="q" aria-pressed="true">Ton an</button><button id="new" class="q">Räume</button><button id="mAuf" class="q" aria-label="Menü">☰</button></header>
 <a id="alle" href="../">‹ Alle Spiele</a>
 <i id="kreuz" hidden aria-hidden="true"></i>
 <div id="opt"><button id="cam" class="q" aria-label="Kamera wechseln"></button><button id="mau" class="q" hidden></button><p id="esc" hidden>Maus ist im Spiel<br><b>Esc</b> = Maus frei · <b>T</b> = Tipp<br><b>C</b> = Sicht · <b>1–9</b> = Tasche</p></div>
 <div id="low"><div id="joy" aria-hidden="true"><i></i></div><button id="back" class="q" hidden>Zurück ins Zimmer</button><p id="msg" aria-live="polite"></p><div id="bag"></div></div>
 <p id="got" hidden></p>
 <section id="dlg" aria-labelledby="dt" hidden><button id="x" class="q" aria-label="Schließen">✕</button><h2 id="dt" tabindex="-1"></h2><div id="body"></div><p id="fb" aria-live="polite"></p></section>
-<div id="load"><p>Das Labor wird aufgebaut …</p><progress id="pg" max="1" value="0" aria-label="Ladefortschritt"></progress><p class="idee">💡 Idee von Isajah</p></div>
+<section id="menu"><div class="mbox"><p class="idee">💡 Idee von Isajah</p><h2>Quarks Geheimlabor</h2><p class="mt">Dreizehn Räume voller Rätsel. Findest du den Weg nach draußen?</p>
+<button id="mWeiter" class="gr" disabled>Labor wird aufgebaut …</button><progress id="mPg" max="1" value="0" aria-label="Ladefortschritt"></progress>
+<div class="m2"><button id="mNeu" class="q" disabled>🔄 Neu anfangen</button><button id="mRaeume" class="q" disabled>🚪 Raum wählen</button></div>
+<button id="mVr" class="vr" hidden>🥽 Mit der VR-Brille spielen</button>
+<div class="mfr"><div id="mOnline"></div><label>Zusammen starten in <select id="mRaum"></select></label></div></div></section>
+<div id="leute" hidden></div>
+<div id="load" hidden><p>Das Labor wird aufgebaut …</p><progress id="pg" max="1" value="0" aria-label="Ladefortschritt"></progress><p class="idee">💡 Idee von Isajah</p></div>
 </main>
 <script>try{const id='quarks-geheimlabor';let r=JSON.parse(localStorage.getItem('bs-recent'))||[];r=[id,...r.filter(x=>x!==id)].slice(0,8);localStorage.setItem('bs-recent',JSON.stringify(r));}catch(e){}</script>
 <script src="three.min.js"></script>
-<script>window.QV="?v=9"</script><script src="rooms.js?v=9"></script><script src="scene.js?v=9"></script><script src="raetsel.js?v=9"></script><script src="feier.js?v=9"></script>
+<script>window.QV="?v=10"</script><script src="rooms.js?v=10"></script><script src="scene.js?v=10"></script><script src="raetsel.js?v=10"></script><script src="feier.js?v=10"></script><script src="freunde.js?v=10"></script>
+<script src="/online/config.js?v=3"></script><script src="/online/online.js?v=12"></script>
 <script>
 {
-const $=i=>document.getElementById(i),dlg=$('dlg'),isOpen=()=>!dlg.hidden,KEY='quarklabor1';
+const $=i=>document.getElementById(i),dlg=$('dlg'),isOpen=()=>!dlg.hidden,KEY0='quarklabor1';let KEY=KEY0,FR=null,cur='',menuAuf=1;const x0=0;
 const fresh=()=>({t:0,h:0,f:{},dark:0,go:0,step:'',lvl:0,n:{},ok:{},sk:{}});
 let Lab,S=fresh(),sel=null,sound=true,ac,simTok=0,had=null,gt=0;
 const C={rot:'#f0503c',blau:'#2f8fe0',gelb:'#ffc928',grün:'#4fae4a',weiß:'#f3ead2'};
@@ -107,7 +118,7 @@ const BOOKS=[['rot','blau','grün','gelb','rot','gelb','weiß'],['gelb','rot','g
 
 const tone=(hz,d=.18,w=0,type='triangle')=>{if(!sound)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
 const good=()=>[523,659,784,1047].forEach((h,i)=>tone(h,.25,i*.1)),bad=()=>{tone(170,.25,0,'square');tone(130,.3,.13,'square')};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}FR&&FR.changed()};
 const say=t=>$('msg').textContent=t;
 const clockStr=()=>Math.floor(S.t/60)+':'+String(S.t%60).padStart(2,'0');
 
@@ -135,7 +146,7 @@ const shut=()=>{dlg.hidden=true;keyFn=null;simTok++;Lab.mode('');fit()};
 const back=()=>{shut();Lab.morse(0);Lab.home();Lab.sync(S);fit()};
 const R2=['tele','karte','klang','waage','truhe','haus'];
 const R3=['strom','krug','funk','tresor'];
-const pick=id=>{S.go=1;if(R2.includes(id)&&!S.f.door||R3.includes(id)&&!S.f.haus||MEHR.locked(id))return;if(isOpen())shut();if(id==='door'&&S.f.door)return enter();if(id==='haus'&&S.f.haus)return enter3();if(id==='switch')Lab.home();else Lab.focus(id);fit();ACT[id]();if(id==='drawer'&&S.f.drawer)Lab.focus(S.f.shut?'drawer':'inside');fit()};
+const pick=id=>{if(menuAuf)return;S.go=1;cur=id;if(R2.includes(id)&&!S.f.door||R3.includes(id)&&!S.f.haus||MEHR.locked(id))return;if(isOpen())shut();if(id==='door'&&S.f.door)return enter();if(id==='haus'&&S.f.haus)return enter3();if(id==='switch')Lab.home();else Lab.focus(id);fit();ACT[id]();if(id==='drawer'&&S.f.drawer)Lab.focus(S.f.shut?'drawer':'inside');fit()};
 let subFn=null,keyFn=null,gefangen=0;
 function draw(){
  Lab.sync(S);if(!isOpen()){Lab.weights(S.f.waage?[1,2,3]:[]);Lab.lamps(S.f.strom?Array(9).fill(1):lo);Lab.jugs(...(S.f.k1?[4,0]:[0,0]));MEHR.idle()}
@@ -318,7 +329,7 @@ const optShow=()=>{$('cam').textContent='Sicht: '+SICHT[opt.v];$('mau').hidden=!
 const camNext=()=>{opt.v=(opt.v+1)%4;optShow();tone(520,.06);say(['Du schaust wieder mit deinen eigenen Augen.','Die Kamera ist jetzt hinter dir.','Die Kamera schaut über deine linke Schulter.','Die Kamera schaut über deine rechte Schulter.'][opt.v])},mauNext=()=>{opt.m=opt.m?0:1;optShow();tone(520,.06);say(opt.m?'Klicke einmal ins Spiel. Dann bleibt die Maus im Spiel, und du schaust dich einfach durch Bewegen um.':'Halte die Maustaste gedrückt und ziehe, um dich umzuschauen.')};
 $('cam').onclick=camNext;$('mau').onclick=mauNext;addEventListener('contextmenu',e=>{if(!e.target.closest('input,select'))e.preventDefault()});
 const typing=e=>e.target.tagName==='INPUT';
-addEventListener('keydown',e=>{if(!Lab)return;if(e.key==='Escape')return back();if(typing(e))return;if(keyFn)return keyFn(e);if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(!isOpen()&&!e.repeat&&k==='c')return camNext();if(!isOpen()&&!e.repeat&&k==='t')return $('hint').click();if(!isOpen()&&!e.repeat&&/^[1-9]$/.test(k)){const b=$('bag').querySelectorAll('button')[k-1];if(b)b.click();return}if(!isOpen()&&!e.repeat&&k==='m'&&MAUS)return mauNext();if(/^(arrow(up|down|left|right)|[wasdqe])$/.test(k)){if(Lab.focused&&!isOpen())back();if(!Lab.focused){Lab.key(k,1);started()}e.preventDefault()}});
+addEventListener('keydown',e=>{if(!Lab||menuAuf||e.target.closest?.('.on-ov'))return;if(e.key==='Escape')return back();if(typing(e))return;if(keyFn)return keyFn(e);if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(!isOpen()&&!e.repeat&&k==='c')return camNext();if(!isOpen()&&!e.repeat&&k==='t')return $('hint').click();if(!isOpen()&&!e.repeat&&/^[1-9]$/.test(k)){const b=$('bag').querySelectorAll('button')[k-1];if(b)b.click();return}if(!isOpen()&&!e.repeat&&k==='m'&&MAUS)return mauNext();if(/^(arrow(up|down|left|right)|[wasdqe])$/.test(k)){if(Lab.focused&&!isOpen())back();if(!Lab.focused){Lab.key(k,1);started()}e.preventDefault()}});
 addEventListener('keyup',e=>Lab?.key(e.key.toLowerCase(),0));addEventListener('blur',()=>Lab?.keysOff());
 const started=()=>{S.go=1};
 {const j=$('joy'),n=j.firstElementChild;let id=null;const mv=e=>{const r=j.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/(R*.72),y=(e.clientY-r.top-R)/(R*.72);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}n.style.transform=`translate(${x*R*.55}px,${y*R*.55}px)`;Lab.stick(Math.abs(x)<.12?0:x,Math.abs(y)<.12?0:y)},end=()=>{id=null;n.style.transform='';Lab.stick(0,0)};
@@ -329,7 +340,7 @@ $('bag').onclick=e=>{const k=e.target.closest('button')?.dataset.i;if(!k)return;
 $('x').onclick=back;
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Ton an':'Ton aus';$('snd').setAttribute('aria-pressed',sound);tone(600,.1)};
 const intro=()=>say('Rums! Die Tür ist zugefallen und du bist im Labor von Professor Quark eingesperrt. '+(matchMedia('(any-pointer:coarse)').matches?'Laufe mit dem runden Knopf oder tippe auf den Boden.':'Laufe mit den Tasten W, A, S, D oder klicke auf den Boden.')+(MAUS&&opt.m?' Klicke einmal ins Spiel: Dann bleibt die Maus im Spiel, und du schaust dich durch Bewegen um. Ziele mit dem Punkt in der Mitte und klicke Sachen an.':' Ziehe im Bild, um dich umzuschauen, und tippe Sachen an.')+' Mit dem Knopf „Sicht“ wechselst du die Kamera.');
-function restart(){fin=0;clearTimeout(gt);$('got').hidden=true;lo=LO0();S=fresh();sel=null;MEHR.reset();back();Lab.reset();Lab.digits('');draw();intro()}
+function restart(){fin=0;clearTimeout(gt);$('got').hidden=true;lo=LO0();S=fresh();sel=null;MEHR.reset();back();Lab.reset();Lab.digits('');draw();intro();FR&&FR.sprung(1)}
 /* Raumwahl: Man kann in jedem Raum neu anfangen. Alles davor gilt dann als gelöst. */
 const RAUM=['Labor','Sternwarte','Maschinenkeller','Laser-Labor','Archiv','Lager','Schaltzentrale','Reaktor','Rangierhalle','Kugelkammer','Springersaal','Lichterraum','Tresorhalle'],STUFE={1:'Das Labor: leicht bis schwer',4:'Hinter dem Tresor: sehr schwer',9:'Das Tiefenlabor: fast unmöglich'},
  VOR={1:'lock drawer bat robot simon cab mix plant clock door',2:'tele klang waage truhe key haus',3:'strom k1 k2 v1 v2 frei',...MEHR.VOR},
@@ -352,15 +363,28 @@ function finale(){if(fin||S.f.ziel||fehlt().length)return false;good();
  open('Alle 13 Räume geschafft!','<p>Jetzt hat jeder Raum seinen Haken. Tief unten in der Tresorhalle rumpelt es: Das allerletzte Tor geht auf!</p><div class="row"><button id="thru">Zum letzten Tor</button></div>');
  $('body').onclick=e=>{if(e.target.id==='thru')zumTor()};return true}
 function zumTor(){fin=1;shut();say('Der Aufzug rattert in die Tiefe …');Lab.deep().then(()=>{for(let i=1;i<13;i++)for(const k of VOR[i].split(' '))S.f[k]=1;S.f.sp=S.f.code=S.f.ziel=1;S.lvl=3;S.tief=1;back();Lab.reset();Lab.digits('');draw();MEHR.enter(13);win()},()=>{fin=0;say('Das Tiefenlabor konnte nicht geladen werden. Prüfe dein Internet und versuche es gleich noch einmal.')})}
-function springe(n){fin=0;clearTimeout(gt);$('got').hidden=true;const alt=S;lo=LO0();S=fresh();if(!alt.f.ziel){S.ok=alt.ok||{};S.t=alt.t;S.h=alt.h}sel=null;MEHR.reset();for(let i=1;i<n;i++){for(const k of VOR[i].split(' '))S.f[k]=1;S.sk[i]=1}if(n>1){S.lvl=3;S.ab=n;S.tief=1}S.go=n>1||S.t>0?1:0;back();Lab.reset();Lab.digits('');draw();save();n===1?intro():n===2?enter():n===3?enter3():MEHR.enter(n)}
-$('new').onclick=()=>{const da=jetzt(),n=13-fehlt().length;open('Räume',`<p>Du bist gerade in Raum ${da}. Wähle einen Raum: Dann fängst du genau dort neu an.</p>${S.f.ziel?'<p>Du hast schon gewonnen. Wählst du einen Raum, beginnt ein neues Spiel: Haken und Zeit fangen von vorne an.</p>':`<p>Räume mit <b class="hk">✓</b> hast du selbst geschafft: <b>${n} von 13</b>. Das allerletzte Tor geht erst auf, wenn alle 13 einen Haken haben. Übersprungene Räume musst du also nachholen. Die Zeit läuft dabei weiter. Schaffst du alles in unter einer Stunde, wartet eine Überraschung!</p>`}<div class="rw">${RAUM.map((r,i)=>(STUFE[i+1]?`<h3>${STUFE[i+1]}</h3>`:'')+`<button class="q" data-r="${i+1}"${i+1===da?' aria-current="true"':''}><b>${i+1}</b> ${r}${S.ok[i+1]?'<span class="hk" aria-label="geschafft">✓</span>':''}</button>`).join('')}</div><div class="row"><button id="yes">Alles neu ab Raum 1</button><button id="no" class="q">Weiterspielen</button></div><p class="kl">„Alles neu“ löscht auch alle Haken und die Zeit.</p>`,1);$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='yes'){if(n&&!b.dataset.ja){b.dataset.ja=1;b.textContent='Wirklich alles löschen?';return}return restart()}if(b.id==='no')return back();if(b.dataset.r)springe(+b.dataset.r)}};
-setInterval(()=>{if(S.go&&!S.f.ziel&&!document.hidden){S.t++;$('time').textContent=clockStr();save();if(!isOpen())finale()}},1000);
+function springe(n){fin=0;clearTimeout(gt);$('got').hidden=true;const alt=S;lo=LO0();S=fresh();if(!alt.f.ziel){S.ok=alt.ok||{};S.t=alt.t;S.h=alt.h}sel=null;MEHR.reset();for(let i=1;i<n;i++){for(const k of VOR[i].split(' '))S.f[k]=1;S.sk[i]=1}if(n>1){S.lvl=3;S.ab=n;S.tief=1}S.go=n>1||S.t>0?1:0;back();Lab.reset();Lab.digits('');draw();save();n===1?intro():n===2?enter():n===3?enter3():MEHR.enter(n);FR&&FR.sprung(n)}
+$('new').onclick=()=>{if(FR&&!FR.host())return say('Im Online-Spiel wählt der Gastgeber den Raum.');const da=jetzt(),n=13-fehlt().length;open('Räume',`<p>Du bist gerade in Raum ${da}. Wähle einen Raum: Dann fängst du genau dort neu an.</p>${S.f.ziel?'<p>Du hast schon gewonnen. Wählst du einen Raum, beginnt ein neues Spiel: Haken und Zeit fangen von vorne an.</p>':`<p>Räume mit <b class="hk">✓</b> hast du selbst geschafft: <b>${n} von 13</b>. Das allerletzte Tor geht erst auf, wenn alle 13 einen Haken haben. Übersprungene Räume musst du also nachholen. Die Zeit läuft dabei weiter. Schaffst du alles in unter einer Stunde, wartet eine Überraschung!</p>`}<div class="rw">${RAUM.map((r,i)=>(STUFE[i+1]?`<h3>${STUFE[i+1]}</h3>`:'')+`<button class="q" data-r="${i+1}"${i+1===da?' aria-current="true"':''}><b>${i+1}</b> ${r}${S.ok[i+1]?'<span class="hk" aria-label="geschafft">✓</span>':''}</button>`).join('')}</div><div class="row"><button id="yes">Alles neu ab Raum 1</button><button id="no" class="q">Weiterspielen</button></div><p class="kl">„Alles neu“ löscht auch alle Haken und die Zeit.</p>`,1);$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='yes'){if(n&&!b.dataset.ja){b.dataset.ja=1;b.textContent='Wirklich alles löschen?';return}return restart()}if(b.id==='no')return back();if(b.dataset.r)springe(+b.dataset.r)}};
+setInterval(()=>{if(!menuAuf&&S.go&&!S.f.ziel&&!document.hidden){S.t++;$('time').textContent=clockStr();save();if(!isOpen())finale()}},1000);
 const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o?.f){S={...fresh(),...o};if(!o.ok){S.ok={};S.sk={};for(let i=1;i<(S.ab||1);i++)S.sk[i]=1;if(S.f.ziel)for(let i=1;i<14;i++)S.ok[i]=1}}haken(1);if(S.f.drawer&&!S.f.lock)S.f.lock=S.f.bat=1;draw();if(MEHR.resume())return;if(S.f.haus&&!S.f.frei)Lab.focus('haus');else if(S.f.door&&!S.f.haus)Lab.focus('exit');S.f.haus&&!S.f.frei?say('Die grüne Tür ist offen. Dahinter liegt der Maschinenkeller, der schwerste Raum!'):S.f.door&&!S.f.haus?say('Die Labortür ist offen, und dahinter ist ein neuer Raum: die Sternwarte! Geh hindurch.'):S.go?say('Willkommen zurück! Du machst da weiter, wo du aufgehört hast.'):intro()};
-const boot=async()=>{try{Lab=await makeLab($('room'),pick,(m,i)=>subFn?.(i),{canPull:id=>id==='drawer'&&S.f.lock&&!S.f.drawer,progress:v=>{$('pg').value=v},step:()=>{tone(70+Math.random()*14,.07,0,'sine')},aim:a=>$('kreuz').classList.toggle('an',a),locked:(on,user)=>{$('kreuz').hidden=!on;$('esc').hidden=!on;$('cam').hidden=on;$('mau').hidden=on||!MAUS;if(on&&!gefangen){gefangen=1;say('Die Maus ist jetzt im Spiel. Ziele mit dem Punkt in der Mitte und klicke. Mit der Taste Esc bekommst du die Maus wieder frei.')}else if(user&&!isOpen())say('Die Maus ist wieder frei. Klicke ins Spiel, um weiterzuspielen.')}})}catch(e){console.error(e);$('load').firstElementChild.textContent='Dein Browser kann das 3D-Labor leider nicht anzeigen. Versuche es mit einem anderen Gerät oder Browser.';return}
+/* Startmenü: weiterspielen, neu, Raum wählen, VR, mit Freunden */
+$('mRaum').innerHTML=RAUM.map((r,i)=>`<option value="${i+1}">Raum ${i+1}: ${r}</option>`).join('');
+const menuZeig=z=>{menuAuf=z?1:0;$('menu').hidden=!z;document.body.classList.toggle('ingame',!z);Lab?.keysOff();if(z)Lab?.hold(1);else if(Lab)fit()};
+function menue(){if(FR?.on)return menuZeig(1);const n=jetzt(),b=$('mWeiter');b.disabled=$('mNeu').disabled=$('mRaeume').disabled=false;$('mPg').hidden=true;b.textContent=S.f.ziel?'▶ Ins Labor':S.go?`▶ Weiterspielen (Raum ${n}: ${RAUM[n-1]})`:'▶ Spielen';$('mNeu').hidden=!S.go&&!S.f.ziel;$('mNeu').textContent='🔄 Neu anfangen';menuZeig(1)}
+$('mWeiter').onclick=()=>{menuZeig(0);tone(600,.08)};
+$('mNeu').onclick=e=>{if(!e.target.dataset.ja){e.target.dataset.ja=1;e.target.textContent='Wirklich alles löschen?';return}delete e.target.dataset.ja;menuZeig(0);restart()};
+$('mRaeume').onclick=()=>{menuZeig(0);$('new').click()};
+$('mAuf').onclick=()=>{if(FR?.on){open('Menü','<p>Ihr spielt gerade zusammen.</p><div class="row"><button id="weg">Verlassen</button><button id="no" class="q">Weiterspielen</button></div>');$('body').onclick=e=>{if(e.target.id==='no')back();if(e.target.id==='weg'){back();FR.leave()}};return}if(isOpen())back();menue()};
+const vrDa=()=>{if(window.VROK)$('mVr').hidden=false};vrDa();document.addEventListener('vrok',vrDa);$('mVr').onclick=()=>window.VR&&VR.start();
+addEventListener('vrstart',()=>{Lab?.vr(1);$('mVr').hidden=true});addEventListener('vrende',()=>{Lab?.vr(0);vrDa()});
+const boot=async()=>{try{Lab=await makeLab($('room'),pick,(m,i)=>subFn?.(i),{canPull:id=>id==='drawer'&&S.f.lock&&!S.f.drawer,progress:v=>{$('mPg').value=v},step:()=>{tone(70+Math.random()*14,.07,0,'sine')},aim:a=>$('kreuz').classList.toggle('an',a),locked:(on,user)=>{$('kreuz').hidden=!on;$('esc').hidden=!on;$('cam').hidden=on;$('mau').hidden=on||!MAUS;if(on&&!gefangen){gefangen=1;say('Die Maus ist jetzt im Spiel. Ziele mit dem Punkt in der Mitte und klicke. Mit der Taste Esc bekommst du die Maus wieder frei.')}else if(user&&!isOpen())say('Die Maus ist wieder frei. Klicke ins Spiel, um weiterzuspielen.')}})}catch(e){console.error(e);$('load').hidden=false;$('menu').hidden=true;$('load').firstElementChild.textContent='Dein Browser kann das 3D-Labor leider nicht anzeigen. Versuche es mit einem anderen Gerät oder Browser.';return}
 Lab.symbols('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="100" viewBox="0 0 192 40">${CODE.map((k,i)=>at(k,24+i*48,20,1)).join('')}</svg>`));window.Lab=Lab;optShow();
+FR=window.quarksFreunde?quarksFreunde({$,get S(){return S},get Lab(){return Lab},get cur(){return cur},names:NAMES,draw,say,back,isOpen,springe,menu:z=>menuZeig(z),win:()=>{if(isOpen())shut();win()},
+ frisch(){S=fresh()},online(an){KEY=an?'quarklabor-online':KEY0;if(!an){fin=0;lo=LO0();S=fresh();sel=null;MEHR.reset();back();Lab.reset();Lab.digits('');start();menue()}},
+ setze(s,n){fin=0;clearTimeout(gt);$('got').hidden=true;lo=LO0();S={...fresh(),...s,go:1};sel=null;had=null;MEHR.reset();back();Lab.reset();Lab.digits('');haken(1);draw();const r=n||jetzt();if(r===1)return;r===2?enter():r===3?enter3():MEHR.enter(r)}}):null;
 const h=window.claude?.hot;h?.snapshot?.(()=>({S}));
 try{if(JSON.parse(localStorage.getItem(KEY))?.f?.ende)await Lab.deep()}catch(e){}
-const go=d=>{start(d);fit()};h?.ready?h.ready(go):go(h?.data);$('load').remove()};
+const go=d=>{start(d);fit();menue()};h?.ready?h.ready(go):go(h?.data);$('load').remove()};
 boot();
 }
 </script></body></html>
