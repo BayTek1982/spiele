@@ -1,6 +1,6 @@
-/* Die große Feier. Sie läuft, wenn man alle 13 Räume in unter einer Stunde schafft.
-   window.feier({sek, tone, ende}) legt eine Zeichenfläche über das Spiel:
-   goldene Rakete -> Funken bilden die Schrift "UNTER 1 STUNDE!" -> Feuerwerk, Pokal,
+/* Die große Feier. Sie läuft, wenn man alle 18 Räume in unter zwei Stunden schafft.
+   window.feier({sek, tone, ende, zeile}) legt eine Zeichenfläche über das Spiel:
+   goldene Rakete -> Funken bilden die Schrift "UNTER 2 STUNDEN!" (zeile) -> Feuerwerk, Pokal,
    zwei tanzende Roboter und die Zeit, die hochzählt. Antippen beendet die Feier. */
 window.feier=o=>{
  const tone=o.tone||(()=>{}),sek=o.sek||0;let zu=0;
@@ -24,7 +24,7 @@ window.feier=o=>{
  const knall=(x,y,col,n,v,ring)=>{if(P.length>1700)return;const c2=FARB[Math.floor(R()*FARB.length)];for(let i=0;i<n;i++){const a=R()*TAU,s=v*(ring?1:.3+R()*.7);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:0,m:1.1+R()*.9,col:R()<.15?'#ffffff':ring&&i%2?c2:col,s:3.6+R()*3.2,g:95,dr:1.25})}
   tone(70+R()*30,.3,0,'sine');tone(1400+R()*900,.06,.05);tone(1900+R()*900,.05,.12)};
  /* Schrift aus Funken: Zielpunkte aus einem unsichtbaren Schriftbild lesen */
- const schrift=()=>{const k=document.createElement('canvas'),g=k.getContext('2d'),Z=['UNTER','1 STUNDE!'];let fs=Math.min(W*.2,H*.11,150);g.font=`${fs}px ${FONT}`;const w0=Math.max(...Z.map(z=>g.measureText(z).width));fs*=Math.min(1,W*.9/w0);
+ const schrift=()=>{const k=document.createElement('canvas'),g=k.getContext('2d'),Z=['UNTER',o.zeile||'2 STUNDEN!'];let fs=Math.min(W*.2,H*.11,150);g.font=`${fs}px ${FONT}`;const w0=Math.max(...Z.map(z=>g.measureText(z).width));fs*=Math.min(1,W*.9/w0);
   k.width=Math.ceil(W);k.height=Math.ceil(fs*2.3);g.font=`${fs}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';Z.forEach((z,i)=>g.fillText(z,W/2,fs*(.6+i*1.08)));
   const d=g.getImageData(0,0,k.width,k.height).data,max=klein?850:1300;let st=3,pts;do{pts=[];for(let y=0;y<k.height;y+=st)for(let x=0;x<k.width;x+=st)if(d[(y*k.width+x)*4+3]>130)pts.push([x,y]);st++}while(pts.length>max);
   const oben=H*.3-fs*1.15;tx0=H*.3;for(const[x,y]of pts){const a=R()*TAU,s=120+R()*620;P.push({x:W/2,y:H*.3,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:0,m:9,col:['#ffc928','#ffe58a','#ff9d2e','#ffffff'][Math.floor(R()*4)],s:2.2+R()*1.6,tx:x,ty:y+oben,d:.2+R()*.7,ph:R()*TAU})}};
@@ -103,7 +103,7 @@ window.feier=o=>{
   /* die Zeit zählt hoch */
   if(t>T_ZAHL-.3){const p=cl((t-T_ZAHL)/1.6),n=Math.round(sek*raus(p)),px=Math.min(W*.24,H*.115,130),al=cl((t-T_ZAHL+.3)/.3),puls=p>=1?1+Math.max(0,.25-(t-T_ZAHL-1.6))*.9+Math.sin(t*4)*.02:1;c.globalAlpha=al;
    text('Alle 13 Räume in',W/2,H*.245,px*.3,'#fff');c.save();c.translate(W/2,H*.335);c.scale(puls,puls);const g=c.createLinearGradient(0,-px/2,0,px/2);g.addColorStop(0,'#fff6c2');g.addColorStop(.5,'#ffc928');g.addColorStop(1,'#e08a12');text(uhr(n),0,0,px,g);c.restore();
-   if(p>=1)text('Minuten. Schneller als eine Stunde!',W/2,H*.335+px*.72,Math.min(px*.25,W*.05),'#7df9ff');c.globalAlpha=1;
+   if(p>=1)text('Minuten. Schneller als zwei Stunden!',W/2,H*.335+px*.72,Math.min(px*.25,W*.05),'#7df9ff');c.globalAlpha=1;
    if(p<1&&Math.floor(t*14)!==einmal.tk){einmal.tk=Math.floor(t*14);tone(900+p*900,.03)}}
   /* Konfetti */
   for(const k of KONF){k.y+=k.v*dt;k.w+=k.dw*dt;if(k.y>H+20){k.y=-20;k.x=R()*W}c.save();c.translate(k.x+Math.sin(t*2+k.p)*22,k.y);c.rotate(k.w);c.scale(1,Math.cos(t*5+k.p));c.fillStyle=k.col;c.fillRect(-k.b/2,-k.b*.75,k.b,k.b*1.5);c.restore()}
