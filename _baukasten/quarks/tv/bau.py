@@ -1,5 +1,5 @@
 import re,subprocess,os,sys,shutil,json
-W=os.path.dirname(os.path.abspath(__file__));Q='/home/user/spiele/quarks-geheimlabor';Z=W+'/out';V='1'
+W=os.path.dirname(os.path.abspath(__file__));Q='/home/user/spiele/quarks-geheimlabor';Z=W+'/out';V='2'
 s=open(Q+'/index.html').read()
 def R(a,b,n=1):
     global s
@@ -33,7 +33,8 @@ B('Dann wähle hier eine sparsamere Grafik:','Dann wähle hier eine kleinere Auf
 B('<button id="mVr" class="vr" hidden>🥽 Mit der VR-Brille spielen</button>','<button id="mVr" hidden></button>')
 B('</main>','''<div id="tvz" hidden></div>
 <div id="tvp" hidden><button data-l="arrowleft" aria-label="Nach links drehen">⟲</button><button data-l="w" aria-label="Vorwärts">▲</button><button data-l="arrowright" aria-label="Nach rechts drehen">⟳</button><button id="tvq0" class="q" onclick="TVX.menue()" aria-label="TV-Menü">☰</button><button data-l="s" aria-label="Rückwärts">▼</button><button id="tvo" class="q">OK</button></div>
-<section id="tvm" class="deck" hidden><div class="mbox"><h2>Menü</h2><div id="tvb"></div><button id="tvw" class="gr">▶ Weiterspielen</button><div class="m2"><button class="q" data-k="hint">💡 Tipp</button><button class="q" data-k="new">🚪 Räume</button><button class="q" data-k="cam">🎥 Sicht wechseln</button><button class="q" data-k="snd">🔊 Ton an / aus</button><button class="q" data-k="gra">🖥️ Grafik</button><button class="q" data-k="mAuf">🏠 Startmenü</button></div></div></section>
+<section id="tvm" class="deck" hidden><div class="mbox"><h2>Menü</h2><div id="tvb"></div><button id="tvw" class="gr">▶ Weiterspielen</button><div class="m2"><button class="q" data-k="hint">💡 Tipp</button><button class="q" data-k="new">🚪 Räume</button><button class="q" data-k="cam">🎥 Sicht wechseln</button><button class="q" data-k="snd">🔊 Ton an / aus</button><button class="q" data-k="gra">🖥️ Grafik</button><button class="q" data-k="mAuf">🏠 Startmenü</button></div><button id="tvpad" class="q">🎮 Controller testen und einstellen</button></div></section>
+<section id="tvc" class="deck" hidden><div class="mbox"><h2>Controller</h2><p id="tvct"></p><div class="m2"><button id="tvcz">Schließen</button><button id="tvcl" class="q">Knöpfe festlegen</button><button id="tvcs" class="q">Zurücksetzen</button></div></div></section>
 <section id="abc" class="deck" hidden><div class="mbox"><output id="abt"></output><div id="abk"></div></div></section>
 <section id="tvf" class="deck" style="display:none"><div class="mbox"><h2>Das hat nicht geklappt</h2><p>Bitte mach ein Foto von diesem Text:</p><pre id="tvt"></pre></div></section>
 </main>''')
