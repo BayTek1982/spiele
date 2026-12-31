@@ -1,0 +1,13 @@
+// Rätsel-Arten mit der Fernbedienung: Wort, Zahlen, Auswahl, Leitungen, Bild, Kisten, Eis, Laser, Notiz, Zettel
+(async()=>{const T=await require('./hilf')({D:process.env.D,P:process.env.P});const {g,k,w,ja,auf,raum}=T;const S=x=>g.evaluate(x=>!!TVX.S.f[x],x),pick=async(id,f)=>{await g.evaluate(([id,f])=>{Object.assign(TVX.S.f,f||{});TVX.back();TVX.draw();TVX.pick(id)},[id,f]);await w(350)};
+await k('Enter',1,400);
+await raum(3);await pick('funk',{strom:1});await auf('#wort');for(const c of 'STERN')await auf(`[data-b="${c}"]`);await g.screenshot({path:'c1.png'});await auf('[data-b="ok"]');await auf('#okw');ja(await S('k2'),'Wort STERN getippt');
+await raum(5);await pick('c1');ja(await g.evaluate(()=>!!document.getElementById('tvs')),'Notiz hat Schließen-Knopf');await k('Enter',1,300);ja(!(await g.evaluate(()=>TVX.isOpen())),'Notiz geschlossen');
+await pick('logik');const v0=await g.evaluate(()=>document.querySelector('.lg select').value);await auf('.lg select');ja(await g.evaluate(()=>document.querySelector('.lg select').value)!==v0,'Auswahl ändern');await g.screenshot({path:'c2.png'});
+await raum(4);await pick('laser',{li:1,ls:1,q4:1});await auf('.gr .mi');ja(await g.evaluate(()=>/[╱╲\/\\]|svg|<i/.test(document.querySelector('.gr .mi').innerHTML)||document.querySelector('.gr .mi').className),'Spiegel gesetzt');await g.screenshot({path:'c3.png'});
+await raum(7);await pick('netz');for(const c of [0,1,2,3,4,5,11])await auf(`#nz rect[data-c="${c}"]`);ja(await g.evaluate(()=>document.getElementById('nzp').innerHTML.length)>40,'Leitung gelegt');await g.screenshot({path:'c4.png'});
+await raum(6);await pick('soko',{wg:1,rb:1});const h=()=>g.evaluate(()=>document.getElementById('skg').innerHTML);const h0=await h();await auf('#tvd');await k('ArrowDown');await k('ArrowRight');await k('ArrowLeft');ja(await h()!==h0,'Kisten mit Pfeilen');await g.screenshot({path:'c5.png'});await k('Enter');ja(await g.evaluate(()=>!document.getElementById('dlg').classList.contains('direkt')),'OK beendet Pfeil-Spiel');
+await raum(17);await pick('eis');await auf('#tvd');for(const d of [3,2,1,2,3,0,1,2,0,3,2,1,0,3,0,1,2,1,0,3,2,1,0,2,3,0,3,0,3,0,1,0])await k(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'][d],1,290);await w(900);ja(await S('t17'),'Eis-Rätsel ganz gelöst');
+await raum(15);await pick('bild');await auf('#ngg i[data-c="5"]');ja(await g.evaluate(()=>!!TVX.S.p.bi[5]),'Lichterfeld gesetzt');await g.screenshot({path:'c6.png'});
+await raum(14);await pick('sudoku');await g.screenshot({path:'c7.png'});await raum(16);await pick('rohr');await g.screenshot({path:'c8.png'});await raum(18);await pick('kette');await g.screenshot({path:'c9.png'});
+await T.ende()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)})

@@ -62,3 +62,14 @@ Wunsch: „noch 5 Räume, noch schwieriger, dass man wirklich lange Zeit braucht
 - Absturz-Schutz: Solange das Spiel sichtbar läuft, steht `quarklabor-lauf` im Speicher (wird bei `pagehide` und im Hintergrund gelöscht). Steht die Marke beim Start noch da, geht es eine Stufe sparsamer weiter (nur wenn die Stufe nicht selbst gewählt wurde), mit Hinweis. Bei `webglcontextlost` erscheint ein Fenster mit „Mit sparsamer Grafik neu laden“.
 - Tests: `node full14.js <13e|14|15|16|17|18|sprung|finale|feier|lang|alt|grafik> w h`.
 - Internetseite: Dort hat `index.html` seit dem 29.12.2026 zusätzlich Startmenü, Online-Modus (`freunde.js`) und VR. `ix10.py` und `sc10.py` laufen deshalb für die Internetseite auf dem Stand direkt davor aus dem Repo (Commit a8066e5) und setzen die Grafik-Wahl ins Startmenü statt aufs Ladebild; `QV` wird dabei `?v=11`. Tests gegen die Internetseite: `D=<Ordner des Repos> P=/quarks-geheimlabor node full14.js …` und `D=<Ordner des Repos> node menu_t.js 360 780` (Startmenü mit Grafik-Wahl).
+
+## TV-Fassung (`quarks-geheimlabor/tv/`, 31.12.2026)
+Leichte Fassung für Fernseher: gleiche Räume und Rätsel, aber wenig Speicher und einfacher Code. Werkzeuge in `tv/`; zum Bauen alles in einen Arbeitsordner kopieren, dort `npm i esbuild meshoptimizer`, Pfade oben in `bau.py` prüfen.
+1. `node rooms_t.js` schreibt `rooms.json` (Raum je Teil; nur nötig, wenn sich die Teile ändern).
+2. `node daten.mjs <Spielordner> out rooms.json` macht je Raum eine `raum_N.bin` mit etwa halb so vielen Dreiecken.
+3. `python3 bilder.py <Spielordner> out` verkleinert Bilder und Lichtkarten (nur Farbe, keine Relief-Bilder).
+4. `python3 szene.py scene.js scene-tv.js` baut die einfache Grafik: eigener kleiner Shader statt des großen, keine Zwischenbilder, läuft auch mit WebGL 1, geladen sind nur der aktuelle Raum und seine Nachbarn.
+5. `python3 bau.py` packt alles in `out/spiel.js`, umgewandelt für Chrome ab 53 (`alt.js` rüstet fehlende Funktionen nach). Bei Änderungen dort `V` erhöhen.
+- `steuer.js`: Pfeile laufen und drehen, OK benutzt die Sache mit dem gelben Schild, Zurück öffnet das TV-Menü. In Fenstern springen die Pfeile von Knopf zu Knopf. Eigene Bildschirm-Tastatur für Wörter und Zahlen.
+- Klappt etwas nicht, zeigt die Seite einen Fehlerbericht zum Abfotografieren (`tvBericht`).
+- Tests: `t3.js 1 9` (alle Räume, jeder Knopf erreichbar), `t4.js` und `t4.js alt` (Raum 1 nur mit Tasten, auch mit nachgestelltem altem Browser), `t5.js`, `t6.js`. Auf einem echten Fernseher noch nicht geprüft.

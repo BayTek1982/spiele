@@ -1,0 +1,22 @@
+
+/* ---------- Fernseher ---------- */
+body.tv #joy,body.tv #kreuz,body.tv #esc,body.tv #mau,body.tv #opt,body.tv #leute,body.tv #kb,body.tv #mVr,body.tv #kreuz{display:none!important}
+body.tv header{padding:8px 26px 20px}body.tv #low{padding:8px 26px 18px}
+body.tv #alle{left:26px;top:52px}
+body.tv #dlg{left:auto;right:20px;bottom:20px;width:390px;border-radius:20px;border:1px solid #ffffff30}
+body.tv #dlg p,body.tv #dlg .row{margin-bottom:8px}
+.tvf{outline:4px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 8px #ffb300,0 0 22px #ffb300!important;position:relative;z-index:2}
+#nz rect.tvf{stroke:#fff!important;stroke-width:.12!important;fill:#4a6a20!important;outline:none!important}
+#ngg i.tvf,.gr .tvf,.sd .tvf,.lb .tvf{outline-width:3px!important;outline-offset:-1px;box-shadow:0 0 0 5px #ffb300!important}
+.direkt{border:3px solid #ffb300!important}
+.deck{position:absolute;top:0;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(3,8,10,.72);overflow:auto}
+#tvm .mbox,#abc .mbox{width:480px;max-width:100%}#tvb p{margin:0 0 8px}#tvb .row{margin:0}#tvb button{display:flex;align-items:center}#tvb svg{width:34px;height:34px;margin-right:6px}
+#abt{display:block;text-align:center;font:400 34px/1.4 "Lilita One",sans-serif;background:#04100e;color:#63f0c4;border-radius:10px;letter-spacing:4px}
+#abk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}#abk button{padding:4px;font-size:20px}#abk [data-b=ok]{font-size:14px;padding:0}
+#tvz{position:absolute;transform:translate(-50%,-50%);background:#ffd23f;color:#2b2100;font:800 17px Nunito,sans-serif;padding:6px 14px 6px 8px;border-radius:12px;box-shadow:0 3px 14px #000b;white-space:nowrap;cursor:pointer;z-index:2}#tvz b{background:#2b2100;color:#ffd23f;border-radius:8px;padding:2px 8px;margin-right:4px}
+#tvp{position:absolute;right:26px;bottom:20px;display:grid;grid-template-columns:repeat(3,52px);gap:6px;opacity:.8}#tvp button{min-height:50px;padding:0;font-size:22px;background:#17302f;color:#fff6e0;border:1px solid #ffffff50;-webkit-user-select:none;user-select:none}
+.fern #tvp{opacity:.35}
+.tvh{font-size:15px;background:#ffc92822;border:1px solid #ffd23f;border-radius:12px;padding:8px 10px}
+#tvf .mbox{width:900px;max-width:94%}#tvt{white-space:pre-wrap;word-break:break-word;font:700 22px/1.45 monospace;background:#04100e;color:#63f0c4;padding:14px;border-radius:10px;margin:0;text-align:left}
+.keingap .row>*,.keingap #bag>*,.keingap header>*{margin:4px}
+#menu,#load{top:0;left:0;right:0;bottom:0}

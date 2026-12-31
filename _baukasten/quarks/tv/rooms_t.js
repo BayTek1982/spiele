@@ -1,0 +1,4 @@
+// Raum-Nummer je Teil in der Reihenfolge der lab-Dateien
+const {chromium}=require('playwright');(async()=>{process.env.D='/home/user/spiele/quarks-geheimlabor';const s=await require('../srv')();const b=await chromium.launch();const g=await b.newPage();
+await g.route('**/scene.js*',async r=>{const t=require('fs').readFileSync(process.env.D+'/scene.js','utf8');r.fulfill({contentType:'text/javascript',body:t.replace('/* lab.json: Formen','window.RAEUME=LM.map(q=>q.room);/* lab.json: Formen')})});
+await g.goto('http://localhost:'+s.address().port+'/index.html');await g.waitForFunction(()=>window.RAEUME,null,{timeout:120000});const r=await g.evaluate(()=>RAEUME);const o=[...r.filter(x=>x<9),...r.filter(x=>x>8&&x<14),...r.filter(x=>x>13)];require('fs').writeFileSync('rooms.json',JSON.stringify(o));console.log(r.length);await b.close();s.close()})()
